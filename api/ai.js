@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     const client = new Anthropic({ apiKey: AKEY });
     const r = await client.messages.create({
       model: 'claude-haiku-5-5',
-      max_tokens: 2000,
+      max_tokens: 8000, // room for thinking + EN and VI notes for 5 coins
       output_config: { effort: 'low', format: { type: 'json_schema', schema } },
       system: SYSTEM,
       messages: [{ role: 'user', content: JSON.stringify(top.map(compact)) }],
