@@ -409,6 +409,42 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 .aiw{position:absolute;top:52px;bottom:12px;left:calc(var(--cw,170px) + 28px);right:14px;overflow:auto;font-size:13px;line-height:1.55;opacity:0;visibility:hidden;transition:opacity .2s .15s}.aiw p{margin:0 0 6px}
 .t5.x .aiw{opacity:1;visibility:visible}
 @media(prefers-reduced-motion:reduce){.t5,.aiw{transition:none!important}}
+/* sidebar: 220px with labels, 64px icon rail when collapsed, left drawer under 900px */
+.side button .i{width:18px;height:18px}.side button .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.side .scol{position:sticky;bottom:-24px;margin-top:14px;background:var(--bg)!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:12px 10px!important}
+#stip{position:fixed;z-index:90;transform:translateY(-50%);background:var(--ink);color:var(--bg);font:600 12px Inter;padding:5px 9px;border-radius:7px;pointer-events:none;opacity:0;transition:opacity .12s;white-space:nowrap}#stip.on{opacity:1}
+@media(min-width:900px){
+  .shell{grid-template-columns:220px minmax(0,1fr)!important;transition:grid-template-columns .2s ease}
+  body.sidec .shell{grid-template-columns:64px minmax(0,1fr)!important}
+  .side{position:sticky!important;top:56px!important;bottom:auto!important;left:auto!important;right:auto!important;height:calc(100vh - 56px)!important;width:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;visibility:visible!important;z-index:auto!important;box-shadow:none!important;padding:14px 10px 24px!important;border-right:1px solid var(--line)!important;overflow-x:hidden}
+  body.sidec .side{padding:10px 8px 24px!important}
+  body.sidec .side h6{font-size:0;margin:8px 6px;height:1px;background:var(--line)}
+  body.sidec .side button{justify-content:center;padding:10px 0;position:relative}body.sidec .side .lb,body.sidec .side .x{display:none}
+  body.sidec .side .n{position:absolute;top:4px;right:6px;font-size:0;width:8px;height:8px;padding:0}
+  body.sidec .side button.on{box-shadow:none;color:var(--lime);background:#c6ff3d1a}
+  body.sidec .scol svg{transform:scaleX(-1)}
+  .sdt{display:inline-flex!important}
+  body.sideo .scrim{display:none!important}
+}
+@media(min-width:1280px){body.dpo .shell{grid-template-columns:220px minmax(0,1fr) 420px!important}body.sidec.dpo .shell{grid-template-columns:64px minmax(0,1fr) 420px!important}}
+@media(max-width:899px){
+  .shell,body.dpo .shell{grid-template-columns:minmax(0,1fr)!important}
+  .side{position:fixed!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;width:min(300px,85vw)!important;height:auto!important;max-height:none!important;border-radius:0 16px 16px 0!important;z-index:60;background:var(--bg);transform:translateX(-102%)!important;transition:transform .22s ease!important;visibility:visible!important;padding:16px 10px 24px!important}
+  body.sideo .side{transform:none!important}body.sideo .scrim{display:block!important;position:fixed;inset:0;background:#0009;z-index:55}
+  .side .scol{display:none}
+}
+@media(prefers-reduced-motion:reduce){.shell,.side{transition:none!important}}
+/* pump history: fits any width, cards under 760px */
+#fame .fm b{color:var(--lime);font:700 15px 'JetBrains Mono',monospace}.fbar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:4px;min-width:60px}.fbar i{display:block;height:100%;border-radius:2px;background:var(--lime)}
+#fame .fd small{display:block;color:var(--dim);font-size:11px}#fame td{white-space:nowrap}
+#fame~*,.pt:has(#fame){table-layout:auto}.tbl:has(#fame){container-type:inline-size}
+@container (max-width:880px){.pt:has(#fame) th:nth-child(3),#fame .fp,.pt:has(#fame) th:nth-child(5),#fame .fa{display:none}}
+@container (max-width:640px){.pt:has(#fame) thead{display:none}.pt:has(#fame),#fame{display:block}
+  #fame tr.fr{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"c b b m" "d d x k";gap:4px 10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+  #fame td{display:block;padding:0!important;border:0!important;text-align:left}
+  #fame .fc{grid-area:c}#fame .fm{display:contents!important}#fame .fm b{grid-area:m;font-size:20px;text-align:right;grid-column:4}#fame .fm .fbar{grid-area:b;margin:0}
+  #fame .fd{grid-area:d;font-size:12px;color:var(--mute)}#fame .fd small{display:inline;margin-left:6px}#fame .fd small::before{content:'· '}
+  #fame .fdd{grid-area:x;justify-self:end;font-size:12px}#fame .fk{grid-area:k;font-size:11px}#fame .fp,#fame .fa{display:none!important}}
 .sgn{font-size:11.5px;margin-top:8px}.shst{display:flex;align-items:flex-end;gap:3px;height:64px}.shst i{flex:1;max-width:14px;background:var(--line2);border-radius:3px 3px 0 0}.shst i.t5{background:var(--lime)}#apMulL a{color:var(--ink)}.vpr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px;gap:8px;align-items:center;font:500 12px 'JetBrains Mono',monospace;padding:2px 0}.vpr i{display:block;height:8px;border-radius:4px;background:var(--line2)}.vpr.here{color:var(--lime)}.vpr.here i{background:var(--lime)}.vpr b{text-align:right;font-weight:500}
 .mkb{margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #ff6b5a66;background:#ff6b5a1a;color:var(--ink);font-size:14px}.mkb b{color:var(--coral)}
 .apc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.apc label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}
@@ -417,7 +453,6 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 .ic{border-radius:28%!important}#tbl .tok .ic{border-radius:28%!important}
 .tg{width:46px;height:46px;border-radius:15px}.tg::before{border-radius:15px}.tg svg{width:23px;height:23px}
 .sdt{flex:none}
-@media(min-width:1280px){body.sidec .shell{grid-template-columns:0 minmax(0,1fr)}body.sidec.dpo .shell{grid-template-columns:0 minmax(0,1fr)!important}body.sidec .side{visibility:hidden;padding:0;border:0;overflow:hidden}}
 @media(max-width:767px){.sdt{display:none}}
 .mstats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
 .mstats>div{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;background:var(--card);min-width:0}
@@ -665,7 +700,7 @@ en:{
   liveSrc:'Live prices',
   navPumps:'Pump history',pumpsH:'Pump history',pumpsSub:'Hall of fame: every coin here whose price went from a daily low to at least 5x within 30 days since listing (daily candles). Tap a row for details.',
   nowH:'Pumping now',nowNote:'24h ≥ +30% or 7 days ≥ +80%, live prices.',nowNone:'Nothing right now.',
-  fameCols:['Coin','Multiple','Start','Peak','Days after Futures listing','Since peak','Day before (S1 · S2 · C5)'],restNa:'others n/a',
+  fameCols:['Coin','Multiple','Low → peak','Start · to peak','After Futures','Since peak','S1 · S2 · C5'],restNa:'others n/a',
   aptH:'Alpha points calculator',aptSub:'Daily points from your balance and trading volume, and the volume you need for a 15-day target.',aptBal:'Alpha balance (USD)',aptVol:'Volume today (USD)',aptMul:'Token multiplier',aptGoal:'15-day target (points)',aptNote:'Binance published rules: balance $100 = 1 pt, $1K = 2, $10K = 3, $100K = 4; volume $2 = 1 pt and +1 pt each time it doubles. Multiplier tokens count volume ×2 or ×4. Binance can change the rules; check the Alpha Points page before you trade.',apB:'Balance pts',apV:'Volume pts',apD:'Points / day',apN:v=>`Volume / day for the target`,
   paperH:'Paper portfolio',paperSub:'Practice picks with no money: tap "Paper buy" in a coin. Saved in this browser only.',paperCols:['Coin','Entry','Date','Now','P&L',''],paperNone:'No paper trades yet.',paperBuy:'📝 Paper buy',paperAdded:'Added to paper portfolio',
   droppedH:'Signals tested and dropped',droppedBody:'<p>Measured by ZeroBots on 10 big Alpha pumps; these did not separate winners well, so they are not criteria:</p><ul style="padding-left:18px;margin:6px 0"><li>Bollinger squeeze before the pump: only 2 of 9.</li><li>BTC over the 14 days before: anywhere from −18% to +11%.</li><li>7-day volume above 2x the 30-day average: 5 of 9.</li><li>Days from Futures listing to the pump: 1 to 334.</li></ul>',
@@ -763,7 +798,7 @@ vi:{
   liveSrc:'Giá realtime',
   navPumps:'Lịch sử pump',pumpsH:'Lịch sử pump',pumpsSub:'Bảng vàng: mọi coin ở đây từng tăng từ đáy ngày lên ít nhất 5 lần trong 30 ngày kể từ khi list (nến ngày). Bấm dòng để xem chi tiết.',
   nowH:'Đang pump',nowNote:'24h ≥ +30% hoặc 7 ngày ≥ +80%, giá realtime.',nowNone:'Hiện chưa có.',
-  fameCols:['Coin','Số lần','Bắt đầu','Đỉnh','Số ngày sau khi lên Futures','Từ đỉnh','Ngày trước đó (S1 · S2 · C5)'],restNa:'còn lại n/a',
+  fameCols:['Coin','Số lần','Đáy → đỉnh','Bắt đầu · tới đỉnh','Sau Futures','Từ đỉnh','S1 · S2 · C5'],restNa:'còn lại n/a',
   aptH:'Máy tính điểm Alpha',aptSub:'Điểm mỗi ngày từ số dư và volume giao dịch, và volume cần để đạt mục tiêu 15 ngày.',aptBal:'Số dư Alpha (USD)',aptVol:'Volume hôm nay (USD)',aptMul:'Hệ số token',aptGoal:'Mục tiêu 15 ngày (điểm)',aptNote:'Theo quy tắc Binance công bố: số dư $100 = 1 điểm, $1K = 2, $10K = 3, $100K = 4; volume $2 = 1 điểm, mỗi lần gấp đôi thêm 1 điểm. Token có hệ số tính volume ×2 hoặc ×4. Binance có thể đổi quy tắc, hãy xem trang Alpha Points trước khi giao dịch.',apB:'Điểm số dư',apV:'Điểm volume',apD:'Điểm / ngày',apN:v=>`Volume / ngày cho mục tiêu`,
   paperH:'Danh mục giả lập',paperSub:'Tập chọn coin không tốn tiền: bấm "Mua giả lập" trong một coin. Chỉ lưu trên trình duyệt này.',paperCols:['Coin','Giá vào','Ngày','Hiện tại','Lãi/lỗ',''],paperNone:'Chưa có lệnh giả lập.',paperBuy:'📝 Mua giả lập',paperAdded:'Đã thêm vào danh mục giả lập',
   droppedH:'Tín hiệu đã thử và bỏ',droppedBody:'<p>ZeroBots đo trên 10 đợt pump Alpha lớn; các tín hiệu này không phân biệt được coin thắng nên không dùng làm tiêu chí:</p><ul style="padding-left:18px;margin:6px 0"><li>Dải Bollinger thắt lại trước khi pump: chỉ 2/9.</li><li>BTC 14 ngày trước đó: từ −18% đến +11%.</li><li>Volume 7 ngày cao hơn 2 lần trung bình 30 ngày: 5/9.</li><li>Số ngày từ khi lên Futures đến lúc pump: 1 đến 334.</li></ul>',
@@ -1068,9 +1103,10 @@ function fameTable(){
   const V=L(),T=DATA.tokens.filter(t=>t.hist&&t.hist.fame).sort((a,b)=>b.hist.fame.mult-a.hist.fame.mult);
   $('#fameH').innerHTML=V.fameCols.map(c=>`<th>${c}</th>`).join('');
   const DAY=864e5,ck=(ok,txt)=>ok==null?`<span class="mute">n/a</span>`:`<span class="st ${ok?'pass':'fail'}" title="${esc(txt)}">${ok?'✓':'✗'}</span>`;
-  $('#fame').innerHTML=T.length?T.map(t=>{const f=t.hist.fame,af=t.futOnboard?Math.round((f.from-t.futOnboard)/DAY):null;
-    return `<tr data-id="${esc(t.alphaId)}"><td><div class="tok">${ico(t)}<b>${esc(t.symbol)}</b></div></td><td><b style="color:var(--lime)">${nf(f.mult,1)}x</b></td><td>${dt(f.from)}</td><td>${dt(f.to)}</td><td>${af==null?'n/a':af}</td><td class="dn">${sp(f.ddFromPeak)}</td>
-    <td>S1 ${ck(af==null?null:af>=0&&af<=365,V.SN[0])} S2 ${ck(f.belowAthBefore==null?null:f.belowAthBefore>=50,V.SN[1])} C5 ${ck(f.pumpsBefore===0,V.CN[4])} <span class="mute">${V.restNa}</span></td></tr>`}).join(''):`<tr><td colspan="7" class="mute">—</td></tr>`;
+  const mx=Math.log(Math.max(...T.map(t=>t.hist.fame.mult),2));
+  $('#fame').innerHTML=T.length?T.map(t=>{const f=t.hist.fame,af=t.futOnboard?Math.round((f.from-t.futOnboard)/DAY):null,dd=Math.round((f.to-f.from)/DAY);
+    return `<tr class="fr" data-id="${esc(t.alphaId)}"><td class="fc"><div class="tok">${ico(t)}<b>${esc(t.symbol)}</b></div></td><td class="fm"><b>${nf(f.mult,1)}x</b><i class="fbar"><i style="width:${(Math.log(f.mult)/mx*100).toFixed(0)}%"></i></i></td><td class="fp">${px(f.low)} → ${px(f.peak)}</td><td class="fd">${dts(f.from)}<small>${VI(`${dd} d to peak`,`${dd} ngày tới đỉnh`)}</small></td><td class="fa">${af==null?'—':(af>=0?'+':'')+af+VI(' d',' ng')}</td><td class="dn fdd">${sp(f.ddFromPeak)}</td>
+    <td class="fk">${ck(af==null?null:af>=0&&af<=365,V.SN[0])} ${ck(f.belowAthBefore==null?null:f.belowAthBefore>=50,V.SN[1])} ${ck(f.pumpsBefore===0,V.CN[4])}</td></tr>`}).join(''):`<tr><td colspan="7" class="mute">—</td></tr>`;
 }
 function pumpingNow(){
   if(!DATA)return;const V=L();
@@ -1285,10 +1321,19 @@ function navGo(k){
   else if(SCR[k]){F.scr=k;if(SCR[k].s){SORT=SCR[k].s;ASC=!!SCR[k].a}}
   document.body.classList.remove('sideo');render();
 }
+const NIC={top5:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4',all:'M4 6h16M4 12h16M4 18h16',mcTop:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  newA:'M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z',newF:'M3 17l6-6 4 4 8-8M15 7h6v6',tge:'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7a3 3 0 1 1 3-3c0 2-3 3-3 3s-3-1-3-3a3 3 0 0 1 3 3',
+  mul:'M6 6l12 12M18 6 6 18',anom:'M12 3 2 20h20zM12 10v4M12 17h.01',brk:'M3 20h18M5 16l5-5 3 3 6-8M15 6h4v4',fundX:'M4 12h4l3-8 4 16 3-8h2',squeeze:'M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6',
+  smart:'M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3zM9 22h6',smUp:'M12 19V5M5 12l7-7 7 7',devDn:'M12 5v14M5 12l7 7 7-7',kol:'M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8a5 5 0 0 1 0 8',
+  traded:'M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4',gain:'M3 17l6-6 4 4 8-8',lose:'M3 7l6 6 4-4 8 8',liqBig:'M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z',liqSmall:'M12 8s4 4.3 4 7a4 4 0 0 1-8 0c0-2.7 4-7 4-7z',
+  thin:'M5 12h14',deep:'M4 8h16M4 12h16M4 16h16',whale:'M3 13c2-5 9-6 13-3l5-3-1 6c-2 5-11 6-17 0zM8 12h.01',dist:'M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01',
+  float:'M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',never:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',np:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',watch:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',view:'M6 3h12v18l-6-4-6 4z'};
+const nic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${NIC[k]||NIC.all}"/></svg>`;
 function scrBar(){
   const V=L(),sv=store.get('zb.views',[]),cur=curNav(),na=DATA?DATA.tokens.filter(t=>anom(t).length).length:0;
-  $('#side').innerHTML=NAVS.map(([g,ks])=>`<h6>${esc(V.navG[g])}</h6>`+ks.map(k=>`<button type="button" class="${cur===k?'on':''}" data-nav="${k}" title="${esc(V.scr[k]?V.scr[k][1]:'')}">${esc(navLabel(k))}${k==='anom'&&na?`<span class="n">${na}</span>`:''}</button>`).join('')).join('')+
-    sv.map((v,i)=>`<button type="button" data-view="${i}">${esc(v.n)}<span class="x" data-del="${i}" aria-label="Delete">✕</span></button>`).join('');
+  $('#side').innerHTML=NAVS.map(([g,ks])=>`<h6>${esc(V.navG[g])}</h6>`+ks.map(k=>`<button type="button" class="${cur===k?'on':''}" data-nav="${k}" data-tip="${esc(navLabel(k))}" title="${esc(V.scr[k]?V.scr[k][1]:'')}">${nic(k)}<span class="lb">${esc(navLabel(k))}</span>${k==='anom'&&na?`<span class="n">${na}</span>`:''}</button>`).join('')).join('')+
+    sv.map((v,i)=>`<button type="button" data-view="${i}" data-tip="${esc(v.n)}">${nic('view')}<span class="lb">${esc(v.n)}</span><span class="x" data-del="${i}" aria-label="Delete">✕</span></button>`).join('')+
+    `<button type="button" class="scol" id="sideC" aria-label="${esc(VI('Collapse sidebar','Thu gọn thanh bên'))}" data-tip="${esc(VI('Expand','Mở rộng'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="lb">${esc(VI('Collapse','Thu gọn'))}</span></button>`;
   $('#mchips').innerHTML=MCH.map(k=>`<button type="button" class="chip ${cur===k?'on':''}" data-nav="${k}">${esc(navLabel(k))}</button>`).join('')+`<button type="button" class="chip" data-more="1">${esc(V.tabMore)}…</button>`;
   $('#vtitle').textContent=navLabel(cur);
   document.querySelectorAll('#per button').forEach(b=>b.classList.toggle('on',b.dataset.per===PER));
@@ -1544,8 +1589,17 @@ function apCalc(){const V=L(),b=+$('#apBal').value||0,v=+$('#apVol').value||0,m=
   const ml=DATA?DATA.tokens.filter(t=>t.mulPoint>1).sort((a,b)=>b.mulPoint-a.mulPoint):[];$('#apMulL').innerHTML=ml.length?`${VI('Multiplier tokens now','Token đang có hệ số')}: `+ml.map(t=>`<a href="${coinURL(t)}">${esc(t.symbol)} ×${t.mulPoint}</a>`).join(' · '):'';
   $('#apOut').innerHTML=`<div><small>${V.apB}</small><b>${bp}</b></div><div><small>${V.apV}</small><b>${vp}</b></div><div><small>${V.apD}</small><b class="up">${bp+vp}</b></div><div><small>${V.apN()}</small><b>${usd(nv)}</b></div>`}
 for(const id of ['apBal','apVol','apMul','apGoal'])$('#'+id).addEventListener('input',apCalc);
-$('#sideT').addEventListener('click',()=>{if(innerWidth>=1280){const c=document.body.classList.toggle('sidec');store.set('zb.sidec',c)}else document.body.classList.add('sideo')});
-if(store.get('zb.sidec',false))document.body.classList.add('sidec');
+const sideTog=()=>{if(innerWidth>=900){const c=document.body.classList.toggle('sidec');store.set('zb.sidec',c)}else document.body.classList.add('sideo')};
+$('#sideT').addEventListener('click',sideTog);
+$('#side').addEventListener('click',e=>{if(e.target.closest('#sideC'))sideTog()},true);
+{const v=store.get('zb.sidec',null);if(v===true||(v===null&&innerWidth<1280))document.body.classList.add('sidec')}
+// collapsed rail: label tooltip on hover / keyboard focus
+{const tip=document.createElement('div');tip.id='stip';tip.setAttribute('role','tooltip');document.body.append(tip);
+ const show=e=>{const b=e.target.closest('#side button');if(!b||!document.body.classList.contains('sidec')||innerWidth<900)return tip.classList.remove('on');const r=b.getBoundingClientRect();tip.textContent=b.dataset.tip||'';tip.style.top=(r.top+r.height/2)+'px';tip.style.left=(r.right+8)+'px';tip.classList.add('on')};
+ const hide=()=>tip.classList.remove('on');
+ $('#side').addEventListener('mouseover',show);$('#side').addEventListener('focusin',show);$('#side').addEventListener('mouseleave',hide);$('#side').addEventListener('focusout',hide);$('#side').addEventListener('scroll',hide)}
+// drawer: swipe left to close
+{let x0=null;$('#side').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('#side').addEventListener('touchend',e=>{if(x0!=null&&e.changedTouches[0].clientX-x0<-60)document.body.classList.remove('sideo');x0=null})}
 const flClose=()=>{$('#fl').classList.remove('on');$('#fbtn2').classList.remove('on');document.body.classList.remove('flo')};
 $('#flx').addEventListener('click',flClose);$('#fapply').addEventListener('click',()=>{if(innerWidth<768)flClose()});
 $('#scrim').addEventListener('click',()=>{flClose();document.body.classList.remove('sideo');closeDp()});
