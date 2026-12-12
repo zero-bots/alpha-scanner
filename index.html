@@ -396,6 +396,12 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 }
 @media(max-width:400px){.brandl .wm{display:none}.m1 .ag{display:none}}
 /* ---- v3: layout polish ---- */
+.shb{background:none;border:0;color:var(--dim);cursor:pointer;padding:0 4px;vertical-align:1px}.shb:hover{color:var(--ink)}.shb .i{width:17px;height:17px}
+.flk{color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.mkb{margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #ff6b5a66;background:#ff6b5a1a;color:var(--ink);font-size:14px}.mkb b{color:var(--coral)}
+.apc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.apc label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}
+.apo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.apo>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}.apo small{display:block;color:var(--dim);font-size:11.5px}.apo b{font:700 18px 'JetBrains Mono',monospace}
+@media(max-width:640px){.apc{grid-template-columns:1fr 1fr}.apo{grid-template-columns:1fr 1fr}}
 .ic{border-radius:28%!important}#tbl .tok .ic{border-radius:28%!important}
 .tg{width:46px;height:46px;border-radius:15px}.tg::before{border-radius:15px}.tg svg{width:23px;height:23px}
 .sdt{flex:none}
@@ -437,10 +443,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 @media(max-width:640px){.evt .evp{display:none}.evt td,.evt th{padding:9px 8px!important}}
 .evt td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.evt tr:last-child td{border-bottom:0}
 .evt tr.up td:first-child b{color:var(--grn)}.evt tr.dn td:first-child b{color:var(--coral)}.evt td.up{color:var(--grn)}.evt td.dn{color:var(--coral)}
-/* sticky action bar on the token page */
-.dbar{position:sticky;bottom:0;z-index:20;display:flex;gap:10px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:8px;background:linear-gradient(transparent,var(--bg) 30%)}
-.dbar .btn{flex:1;justify-content:center;max-width:260px}
-@media(max-width:767px){.dbar{bottom:60px}body.dpo .tg{display:none}}
+
 </style>
 </head>
 <body>
@@ -448,7 +451,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
   <button type="button" class="tbtn sdt" id="sideT" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="brandl" href="/" aria-label="Alpha Radar"><img class="zlogo lg-d" src="/brand/zb-logo.svg" alt="ZeroBots"><img class="zlogo lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots"><span class="wm"><i></i>ALPHA&nbsp;RADAR</span></a>
   <label class="srch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" autocomplete="off" maxlength="200" data-ip="qPh"><span class="aitag">AI</span><kbd>/</kbd></label>
-  <nav class="tl"><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#how" data-i="navHow"></a></nav>
+  <nav class="tl"><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#apts" data-i="aptH"></a><a href="#how" data-i="navHow"></a></nav>
   <span class="live" id="live"><i></i><span></span></span>
   <button class="lng" id="lng"></button>
   <button class="tbtn" id="theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -459,6 +462,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 <main class="mainc" id="mainc">
   <article class="dp" id="dp" hidden></article>
   <div hidden><div id="stats"></div><div class="mq" id="mq"><div class="mq-row" id="mqr"></div></div><span id="fchip1"></span></div>
+  <div class="mkb" id="mkb" role="status" hidden></div>
   <div class="mstats" id="mstats"></div>
   <section id="top5">
     <div class="sechd"><h2 data-i="top5H"></h2><span class="mute" data-i="notForecast"></span></div>
@@ -545,6 +549,15 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
     </div>
   </section>
 
+  <section id="apts">
+    <div class="shrow sr"><div><h2 class="sh" data-i="aptH"></h2><p class="sub" data-i="aptSub"></p></div></div>
+    <div class="bx"><div class="apc">
+      <label><span data-i="aptBal"></span><input class="in" id="apBal" type="number" inputmode="decimal" min="0" value="1000"></label>
+      <label><span data-i="aptVol"></span><input class="in" id="apVol" type="number" inputmode="decimal" min="0" value="1024"></label>
+      <label><span data-i="aptMul"></span><select class="in" id="apMul"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></label>
+      <label><span data-i="aptGoal"></span><input class="in" id="apGoal" type="number" inputmode="numeric" min="0" value="200"></label>
+    </div><div class="apo" id="apOut"></div><p class="note" data-i="aptNote"></p></div>
+  </section>
   <section id="paper">
     <div class="shrow sr"><div><h2 class="sh" data-i="paperH"></h2><p class="sub" data-i="paperSub"></p></div></div>
     <div class="bx" style="padding:0"><div class="tbl" style="border:0"><table class="pt"><thead><tr id="paperHd"></tr></thead><tbody id="paperB"></tbody></table></div></div>
@@ -644,6 +657,7 @@ en:{
   navPumps:'Pump history',pumpsH:'Pump history',pumpsSub:'Hall of fame: every coin here whose price went from a daily low to at least 5x within 30 days since listing (daily candles). Tap a row for details.',
   nowH:'Pumping now',nowNote:'24h ≥ +30% or 7 days ≥ +80%, live prices.',nowNone:'Nothing right now.',
   fameCols:['Coin','Multiple','Start','Peak','Days after Futures listing','Since peak','Day before (S1 · S2 · C5)'],restNa:'others n/a',
+  aptH:'Alpha points calculator',aptSub:'Daily points from your balance and trading volume, and the volume you need for a 15-day target.',aptBal:'Alpha balance (USD)',aptVol:'Volume today (USD)',aptMul:'Token multiplier',aptGoal:'15-day target (points)',aptNote:'Binance published rules: balance $100 = 1 pt, $1K = 2, $10K = 3, $100K = 4; volume $2 = 1 pt and +1 pt each time it doubles. Multiplier tokens count volume ×2 or ×4. Binance can change the rules; check the Alpha Points page before you trade.',apB:'Balance pts',apV:'Volume pts',apD:'Points / day',apN:v=>`Volume / day for the target`,
   paperH:'Paper portfolio',paperSub:'Practice picks with no money: tap "Paper buy" in a coin. Saved in this browser only.',paperCols:['Coin','Entry','Date','Now','P&L',''],paperNone:'No paper trades yet.',paperBuy:'📝 Paper buy',paperAdded:'Added to paper portfolio',
   droppedH:'Signals tested and dropped',droppedBody:'<p>Measured by ZeroBots on 10 big Alpha pumps; these did not separate winners well, so they are not criteria:</p><ul style="padding-left:18px;margin:6px 0"><li>Bollinger squeeze before the pump: only 2 of 9.</li><li>BTC over the 14 days before: anywhere from −18% to +11%.</li><li>7-day volume above 2x the 30-day average: 5 of 9.</li><li>Days from Futures listing to the pump: 1 to 334.</li></ul>',
   lDev:'Max dev holding (%)',lBs:'Max bundler + sniper (%)',botLike:'Average trade under $50: many tiny trades, often bots or point farming',
@@ -656,7 +670,7 @@ en:{
   askPh:'Ask: "under 50M, OI rising, not pumped"',askBtn:'Ask AI',askWait:'Thinking…',askOff:'AI filter is not available right now.',askLimit:'Daily limit reached (20 questions).',askNone:'Could not turn that into a filter. Try other words.',
   reset:'Reset all filters',wlMove:(s,a,b)=>`${s}: score ${a} → ${b}`,ago:s=>`${s}s ago`,
   an:['1h volume > 3× the hourly average','Price moved > 15% in 1h','Futures vs on-chain price gap > 3%','Funding beyond ±0.1%','Open interest +30% in 24h','One-sided 1h flow (buys > 70% or < 30%)','New wallets hold > 10%','Liquidity −20% since the last scan'],
-  scr:{liqBig:['Biggest LP','Most on-chain liquidity first'],liqSmall:['Smallest LP','Least on-chain liquidity first: easy to move, hard to exit'],thin:['Thin LP','Liquidity under 2% of market cap'],deep:['Deep LP','Liquidity over 10% of market cap'],anom:['Anomalies','Any unusual signal: volume spike, 1h move > 15%, price gap, extreme funding, OI jump, one-sided flow, new wallets, liquidity drop'],newA:['New on Alpha','Listed on Binance Alpha in the last 7 days'],newF:['New on Futures','Perpetual contract launched in the last 30 days'],tge:['TGE / Airdrop','Recent Binance Wallet TGE or airdrop coins'],squeeze:['Squeeze?','Funding below −0.05% and open interest rising: shorts are crowded'],whale:['Whale-held','Top 10 wallets hold over 80%'],dist:['Distributed','Top 10 wallets hold under 40%'],float:['Low float','Under 30% of supply circulating: unlock risk'],traded:['Most traded','Highest Futures volume (7d average) vs market cap'],smart:['Smart money in','Smart-money wallets hold it'],g1:['Gainers 1h','Biggest rise in the last hour'],l1:['Losers 1h','Biggest drop in the last hour'],g24:['Gainers 24h','Biggest rise in 24 hours'],l24:['Losers 24h','Biggest drop in 24 hours'],g7:['Gainers 7d','Biggest rise in 7 days'],l7:['Losers 7d','Biggest drop in 7 days'],never:['Never pumped','No 5× run in the price history'],top5:['Top 5','The five coins in today\'s Top 5']},
+  scr:{brk:['7d breakout','Price above the 7-day high with 24h volume at least 2× the 7-day average'],fundX:['Funding outliers','Funding at or beyond ±0.05% per interval, most extreme first'],liqBig:['Biggest LP','Most on-chain liquidity first'],liqSmall:['Smallest LP','Least on-chain liquidity first: easy to move, hard to exit'],thin:['Thin LP','Liquidity under 2% of market cap'],deep:['Deep LP','Liquidity over 10% of market cap'],anom:['Anomalies','Any unusual signal: volume spike, 1h move > 15%, price gap, extreme funding, OI jump, one-sided flow, new wallets, liquidity drop'],newA:['New on Alpha','Listed on Binance Alpha in the last 7 days'],newF:['New on Futures','Perpetual contract launched in the last 30 days'],tge:['TGE / Airdrop','Recent Binance Wallet TGE or airdrop coins'],squeeze:['Squeeze?','Funding below −0.05% and open interest rising: shorts are crowded'],whale:['Whale-held','Top 10 wallets hold over 80%'],dist:['Distributed','Top 10 wallets hold under 40%'],float:['Low float','Under 30% of supply circulating: unlock risk'],traded:['Most traded','Highest Futures volume (7d average) vs market cap'],smart:['Smart money in','Smart-money wallets hold it'],g1:['Gainers 1h','Biggest rise in the last hour'],l1:['Losers 1h','Biggest drop in the last hour'],g24:['Gainers 24h','Biggest rise in 24 hours'],l24:['Losers 24h','Biggest drop in 24 hours'],g7:['Gainers 7d','Biggest rise in 7 days'],l7:['Losers 7d','Biggest drop in 7 days'],never:['Never pumped','No 5× run in the price history'],top5:['Top 5','The five coins in today\'s Top 5']},
   colTips:['Rank in the current sort','Coin, chain and badges','Live price (Binance Futures when available)','Price change over 24 hours','Price change over 7 days','Price change over 30 days','On-chain volume in 24 hours','Market cap = price × circulating supply','Rank by market cap among live Alpha coins','Fully diluted value = price × max supply','Market cap ÷ FDV: low means many tokens still locked','24h volume ÷ market cap','Futures open interest ÷ market cap','Futures funding rate per interval','Share held by the 10 largest wallets','Share held by the dev wallet','Average trade size on Binance Alpha','Binance Alpha score','Open interest change in 24 hours','Open interest change in 3 days','Futures price vs on-chain price','Similarity to past big pumps','Number of past 5× runs','Core criteria passed (of 10)','Strict criteria passed (of 10)','Total criteria passed (of 20)','Potential score (0–100)','All-time high since listing (Binance Alpha daily candles)','Current price vs the all-time high','All-time low since listing','Current price as a multiple of the all-time low','Binance Alpha listing date','Days since the Binance Alpha listing'],
   chNp:'No pump-and-crash',chMc:'Top by market cap',lMcr:'Max MC rank (#)',
   btH:'Backtest: chance of a 3x within 30 days',btSub:(c,d,t)=>`${d} coin-days of Binance Futures daily candles from ${c} coins on this page (run ${t}). Only price-based rules can be tested; criteria 1–4 use today's status.`,
@@ -741,6 +755,7 @@ vi:{
   navPumps:'Lịch sử pump',pumpsH:'Lịch sử pump',pumpsSub:'Bảng vàng: mọi coin ở đây từng tăng từ đáy ngày lên ít nhất 5 lần trong 30 ngày kể từ khi list (nến ngày). Bấm dòng để xem chi tiết.',
   nowH:'Đang pump',nowNote:'24h ≥ +30% hoặc 7 ngày ≥ +80%, giá realtime.',nowNone:'Hiện chưa có.',
   fameCols:['Coin','Số lần','Bắt đầu','Đỉnh','Số ngày sau khi lên Futures','Từ đỉnh','Ngày trước đó (S1 · S2 · C5)'],restNa:'còn lại n/a',
+  aptH:'Máy tính điểm Alpha',aptSub:'Điểm mỗi ngày từ số dư và volume giao dịch, và volume cần để đạt mục tiêu 15 ngày.',aptBal:'Số dư Alpha (USD)',aptVol:'Volume hôm nay (USD)',aptMul:'Hệ số token',aptGoal:'Mục tiêu 15 ngày (điểm)',aptNote:'Theo quy tắc Binance công bố: số dư $100 = 1 điểm, $1K = 2, $10K = 3, $100K = 4; volume $2 = 1 điểm, mỗi lần gấp đôi thêm 1 điểm. Token có hệ số tính volume ×2 hoặc ×4. Binance có thể đổi quy tắc, hãy xem trang Alpha Points trước khi giao dịch.',apB:'Điểm số dư',apV:'Điểm volume',apD:'Điểm / ngày',apN:v=>`Volume / ngày cho mục tiêu`,
   paperH:'Danh mục giả lập',paperSub:'Tập chọn coin không tốn tiền: bấm "Mua giả lập" trong một coin. Chỉ lưu trên trình duyệt này.',paperCols:['Coin','Giá vào','Ngày','Hiện tại','Lãi/lỗ',''],paperNone:'Chưa có lệnh giả lập.',paperBuy:'📝 Mua giả lập',paperAdded:'Đã thêm vào danh mục giả lập',
   droppedH:'Tín hiệu đã thử và bỏ',droppedBody:'<p>ZeroBots đo trên 10 đợt pump Alpha lớn; các tín hiệu này không phân biệt được coin thắng nên không dùng làm tiêu chí:</p><ul style="padding-left:18px;margin:6px 0"><li>Dải Bollinger thắt lại trước khi pump: chỉ 2/9.</li><li>BTC 14 ngày trước đó: từ −18% đến +11%.</li><li>Volume 7 ngày cao hơn 2 lần trung bình 30 ngày: 5/9.</li><li>Số ngày từ khi lên Futures đến lúc pump: 1 đến 334.</li></ul>',
   lDev:'Dev giữ tối đa (%)',lBs:'Bundler + sniper tối đa (%)',botLike:'Lệnh trung bình dưới $50: nhiều lệnh rất nhỏ, thường là bot hoặc cày điểm',
@@ -753,7 +768,7 @@ vi:{
   askPh:'Hỏi: "dưới 50M, OI tăng, chưa pump"',askBtn:'Hỏi AI',askWait:'Đang xử lý…',askOff:'Bộ lọc AI tạm thời không dùng được.',askLimit:'Hết lượt hôm nay (20 câu).',askNone:'Chưa hiểu yêu cầu. Thử nói cách khác.',
   reset:'Xoá hết bộ lọc',wlMove:(s,a,b)=>`${s}: điểm ${a} → ${b}`,ago:s=>`${s}s trước`,
   an:['Volume 1h > 3 lần trung bình mỗi giờ','Giá chạy > 15% trong 1h','Lệch giá Futures và on-chain > 3%','Funding vượt ±0,1%','OI tăng 30% trong 24h','Dòng tiền 1h lệch một phía (mua > 70% hoặc < 30%)','Ví mới giữ > 10%','Thanh khoản giảm 20% so với lần quét trước'],
-  scr:{liqBig:['LP lớn nhất','Thanh khoản on-chain nhiều nhất trước'],liqSmall:['LP nhỏ nhất','Thanh khoản ít nhất trước: dễ đẩy giá, khó thoát'],thin:['LP mỏng','Thanh khoản dưới 2% vốn hoá'],deep:['LP dày','Thanh khoản trên 10% vốn hoá'],anom:['Bất thường','Có tín hiệu lạ: volume đột biến, giá chạy > 15%/1h, lệch giá, funding cực đoan, OI tăng mạnh, dòng tiền một phía, ví mới, thanh khoản giảm'],newA:['Mới lên Alpha','Lên Binance Alpha trong 7 ngày'],newF:['Mới lên Futures','Có hợp đồng Futures trong 30 ngày'],tge:['TGE / Airdrop','Coin TGE hoặc airdrop gần đây của Binance Wallet'],squeeze:['Squeeze?','Funding dưới −0,05% và OI đang tăng: phe short đông'],whale:['Cá voi giữ','Top 10 ví giữ trên 80%'],dist:['Phân tán','Top 10 ví giữ dưới 40%'],float:['Lưu hành ít','Dưới 30% nguồn cung đang lưu hành: rủi ro mở khoá'],traded:['Giao dịch nhiều','Volume Futures (TB 7 ngày) cao nhất so với vốn hoá'],smart:['Smart money','Có ví smart money đang giữ'],g1:['Tăng 1h','Tăng mạnh nhất 1 giờ qua'],l1:['Giảm 1h','Giảm mạnh nhất 1 giờ qua'],g24:['Tăng 24h','Tăng mạnh nhất 24 giờ'],l24:['Giảm 24h','Giảm mạnh nhất 24 giờ'],g7:['Tăng 7N','Tăng mạnh nhất 7 ngày'],l7:['Giảm 7N','Giảm mạnh nhất 7 ngày'],never:['Chưa từng pump','Chưa từng tăng 5 lần trong lịch sử giá'],top5:['Top 5','5 coin trong Top 5 hôm nay']},
+  scr:{brk:['Phá đỉnh 7N','Giá vượt đỉnh 7 ngày và volume 24h gấp ít nhất 2 lần trung bình 7 ngày'],fundX:['Funding lệch','Funding từ ±0,05% mỗi kỳ trở lên, lệch nhất xếp trước'],liqBig:['LP lớn nhất','Thanh khoản on-chain nhiều nhất trước'],liqSmall:['LP nhỏ nhất','Thanh khoản ít nhất trước: dễ đẩy giá, khó thoát'],thin:['LP mỏng','Thanh khoản dưới 2% vốn hoá'],deep:['LP dày','Thanh khoản trên 10% vốn hoá'],anom:['Bất thường','Có tín hiệu lạ: volume đột biến, giá chạy > 15%/1h, lệch giá, funding cực đoan, OI tăng mạnh, dòng tiền một phía, ví mới, thanh khoản giảm'],newA:['Mới lên Alpha','Lên Binance Alpha trong 7 ngày'],newF:['Mới lên Futures','Có hợp đồng Futures trong 30 ngày'],tge:['TGE / Airdrop','Coin TGE hoặc airdrop gần đây của Binance Wallet'],squeeze:['Squeeze?','Funding dưới −0,05% và OI đang tăng: phe short đông'],whale:['Cá voi giữ','Top 10 ví giữ trên 80%'],dist:['Phân tán','Top 10 ví giữ dưới 40%'],float:['Lưu hành ít','Dưới 30% nguồn cung đang lưu hành: rủi ro mở khoá'],traded:['Giao dịch nhiều','Volume Futures (TB 7 ngày) cao nhất so với vốn hoá'],smart:['Smart money','Có ví smart money đang giữ'],g1:['Tăng 1h','Tăng mạnh nhất 1 giờ qua'],l1:['Giảm 1h','Giảm mạnh nhất 1 giờ qua'],g24:['Tăng 24h','Tăng mạnh nhất 24 giờ'],l24:['Giảm 24h','Giảm mạnh nhất 24 giờ'],g7:['Tăng 7N','Tăng mạnh nhất 7 ngày'],l7:['Giảm 7N','Giảm mạnh nhất 7 ngày'],never:['Chưa từng pump','Chưa từng tăng 5 lần trong lịch sử giá'],top5:['Top 5','5 coin trong Top 5 hôm nay']},
   colTips:['Thứ tự theo cách sắp xếp hiện tại','Coin, chuỗi và nhãn','Giá realtime (Binance Futures nếu có)','% giá trong 24 giờ','% giá trong 7 ngày','% giá trong 30 ngày','Volume on-chain 24 giờ','Vốn hoá = giá × nguồn cung lưu hành','Hạng vốn hoá trong các coin Alpha','FDV = giá × tổng cung tối đa','Vốn hoá ÷ FDV: thấp là còn nhiều token bị khoá','Volume 24h ÷ vốn hoá','Open interest Futures ÷ vốn hoá','Funding Futures mỗi kỳ','Phần trăm 10 ví lớn nhất giữ','Phần trăm ví dev giữ','Giá trị lệnh trung bình trên Binance Alpha','Điểm Binance Alpha','OI thay đổi trong 24 giờ','OI thay đổi trong 3 ngày','Giá Futures so với giá on-chain','Độ giống các coin từng pump mạnh','Số lần từng tăng 5 lần','Số tiêu chí gốc đạt (trên 10)','Số tiêu chí khắt khe đạt (trên 10)','Tổng tiêu chí đạt (trên 20)','Điểm tiềm năng (0–100)','Giá cao nhất từ lúc niêm yết (nến ngày Binance Alpha)','Giá hiện tại so với đỉnh','Giá thấp nhất từ lúc niêm yết','Giá hiện tại gấp bao nhiêu lần đáy','Ngày niêm yết trên Binance Alpha','Số ngày từ khi niêm yết trên Binance Alpha'],
   chNp:'Chưa pump rồi sập',chMc:'Top theo vốn hoá',lMcr:'Hạng vốn hoá tối đa (#)',
   btH:'Backtest: xác suất tăng 3 lần trong 30 ngày',btSub:(c,d,t)=>`${d} ngày-coin từ nến ngày Binance Futures của ${c} coin trên trang (chạy ${t}). Chỉ kiểm tra được các tiêu chí dựa trên giá; tiêu chí 1–4 dùng trạng thái hôm nay.`,
@@ -1079,8 +1094,7 @@ function detail(t){
   const h=t.hist,V=L(),K=V.kv,P=t.pot;
   const ev=h?[...h.pumps.map(p=>({...p,k:'up'})),...h.dumps.map(p=>({...p,k:'dn'}))].sort((a,b)=>b.from-a.from):[];
   const links=[];
-  if(t.futSyms[0])links.push(`<a class="btn sm" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">${V.futures}</a>`);
-  if(EXPL[t.chainId])links.push(`<a class="btn sm ghost" href="${EXPL[t.chainId]}${esc(t.contract)}" target="_blank" rel="noopener">${V.contract}</a>`);
+    if(EXPL[t.chainId])links.push(`<a class="btn sm ghost" href="${EXPL[t.chainId]}${esc(t.contract)}" target="_blank" rel="noopener">${V.contract}</a>`);
   links.push(`<a class="btn sm ghost" href="https://tokenomist.ai/search?q=${encodeURIComponent(t.ticker)}" target="_blank" rel="noopener">${V.unlock}</a>`);
   if(BUBBLE[t.chainId])links.push(`<a class="btn sm ghost" href="https://app.bubblemaps.io/${BUBBLE[t.chainId]}/token/${esc(t.contract)}" target="_blank" rel="noopener">Bubblemaps ↗</a>`);
   const cell=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`,n0=v=>v==null?'—':nf(v);
@@ -1115,10 +1129,9 @@ function detail(t){
     <div class="panel" id="xp"><h4>${V.mktH}</h4><div class="hr"><span>${V.depth}</span><span id="depthv">…</span><span></span><span>${V.avgTrade}</span><span>${t.avgTrade!=null?usd(t.avgTrade):'—'}</span><span>${t.avgTrade!=null&&t.avgTrade<50?'<span class="bdg y">bot?</span>':''}</span></div><div class="mute" style="font-size:11.5px;margin-top:6px">${V.oi30}</div><svg class="spk" id="oisvg" viewBox="0 0 300 46" preserveAspectRatio="none"></svg></div>
     </div>
     <div class="tp${DTAB==='ho'?' on':''}" data-tp="ho">${holdPanel(t)}${flowPanel(t)}</div>
-    <div class="tp${DTAB==='fu'?' on':''}" data-tp="fu">${futPanel(t)||`<p class="mute">${VI('Not on Binance Futures','Chưa có trên Binance Futures')}</p>`}</div>
+    <div class="tp${DTAB==='fu'?' on':''}" data-tp="fu">${t.futSyms[0]?`<p><a class="flk" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">${VI('View on Binance Futures','Xem trên Binance Futures')} ↗</a></p>`:''}${futPanel(t)||`<p class="mute">${VI('Not on Binance Futures','Chưa có trên Binance Futures')}</p>`}</div>
     <div class="tp${DTAB==='sf'?' on':''}" data-tp="sf"><div class="panel" id="riskp"><h4>${V.riskH}</h4><span class="mute">${V.loading}</span></div>${riskTool(t)}</div>
-  </div><div class="crr">${crit}</div></div>
-  <div class="dbar">${t.futSyms[0]?`<a class="btn" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">Futures ↗</a>`:`<a class="btn" href="https://www.binance.com/en/alpha/${esc(BUBBLE[t.chainId]||'bsc')}/${esc(t.contract)}" target="_blank" rel="noopener">Binance Alpha ↗</a>`}<button type="button" class="btn ghost" data-act="share">${V.share}</button></div>`;
+  </div><div class="crr">${crit}</div></div>`;
 }
 const badges=t=>{const V=L(),b=[];
   if(pumped(t))b.push(`<span class="bdg r" title="${esc(V.bPumped)}">${V.pumpedTag}</span>`);
@@ -1127,6 +1140,7 @@ const badges=t=>{const V=L(),b=[];
   if(t.fundingHours&&t.fundingHours<4)b.push(`<span class="bdg y" title="${esc(V.bFund(t.fundingHours))}">${t.fundingHours}h</span>`);
   if(t.delistWatch)b.push(`<span class="bdg r" title="${esc(V.bDelist)}">⚠</span>`);
   if(rugPct(t)>=20)b.push(`<span class="bdg r" title="${esc(V.bRug(pc(rugPct(t))))}">${V.rug}</span>`);
+  if(brk7(t))b.push(`<span class="bdg l" title="${esc(L().scr.brk[1])}">7D↑</span>`);
   if(squeeze(t))b.push(`<span class="bdg l" title="${esc(V.bSqz)}">${V.sqz}</span>`);
   const nw=NEWS&&NEWS.find(n=>Date.now()-n.t<7*864e5&&n.syms.some(x=>x===t.ticker||x===t.symbol.toUpperCase()));
   if(nw)b.push(`<span class="bdg l" title="${esc(nw.title)}">${V.kindShort[nw.kind]}</span>`);
@@ -1167,7 +1181,7 @@ function row(t,i){
   </tr>`;
 }
 const fAth=t=>t.hist&&t.hist.ath&&lp(t)?(lp(t)/t.hist.ath.price-1)*100:null,xAtl=t=>t.hist&&t.hist.atl&&t.hist.atl.price&&lp(t)?lp(t)/t.hist.atl.price:null;
-const KEY={athP:t=>t.hist?t.hist.ath.price:-1,fath:t=>fAth(t)??-1e9,atlP:t=>t.hist&&t.hist.atl?t.hist.atl.price:-1,xatl:t=>xAtl(t)??-1,listed:t=>t.listingTime||0,age:t=>t.listingTime?-t.listingTime:-1e15,total:t=>t.total*1e3+t.pot.s,score:t=>t.score*1e3+t.total,strict:t=>t.strictScore*1e3+t.total,pot:t=>t.pot.s,vm:t=>t.volToMc||0,oi:t=>ratio(t.oiUsd,t.mc)??-1,fund:t=>t.funding??-1e9,mcA:t=>-(t.mc||0),mcD:t=>t.mc||0,ch:t=>chP(t)??-1e9,ch7:t=>t.hist?t.hist.ch7:-1e9,ch30:t=>t.hist?t.hist.ch30:-1e9,ath:t=>t.hist?-t.hist.fromAth:-1e9,rec:t=>t.hist?t.hist.fromLow30:-1e9,new:t=>t.listingTime||0,price:t=>lp(t)||0,vol:t=>t.vol24h||0,t10:t=>t.top10??-1,dev:t=>t.hold&&t.hold.devHoldingPercent!=null?-t.hold.devHoldingPercent:-1e9,avg:t=>t.avgTrade??-1,ascore:t=>t.alphaScore??-1,mcr:t=>t.mcRank?-t.mcRank:-1e9,fdv:t=>t.fdv||0,mcfdv:t=>t.mc&&t.fdv?t.mc/t.fdv:-1,oi1:t=>t.oiCh1d??-1e9,oi3:t=>t.oiCh3d??-1e9,gap:t=>t.gap==null?-1:Math.abs(t.gap),like:t=>t.like?t.like.score:-1,pumps:t=>t.hist?t.hist.pumps.length:-1,sym:t=>t.symbol,liq:t=>t.liquidity||0,newF:t=>t.futOnboard||0,fvm:t=>t.futVol7ToMc??-1,sm:t=>t.smartMoneyHolders??-1,ch1h:t=>t.ch1h??-1e9};
+const KEY={fabs:t=>t.funding!=null?Math.abs(t.funding):-1,athP:t=>t.hist?t.hist.ath.price:-1,fath:t=>fAth(t)??-1e9,atlP:t=>t.hist&&t.hist.atl?t.hist.atl.price:-1,xatl:t=>xAtl(t)??-1,listed:t=>t.listingTime||0,age:t=>t.listingTime?-t.listingTime:-1e15,total:t=>t.total*1e3+t.pot.s,score:t=>t.score*1e3+t.total,strict:t=>t.strictScore*1e3+t.total,pot:t=>t.pot.s,vm:t=>t.volToMc||0,oi:t=>ratio(t.oiUsd,t.mc)??-1,fund:t=>t.funding??-1e9,mcA:t=>-(t.mc||0),mcD:t=>t.mc||0,ch:t=>chP(t)??-1e9,ch7:t=>t.hist?t.hist.ch7:-1e9,ch30:t=>t.hist?t.hist.ch30:-1e9,ath:t=>t.hist?-t.hist.fromAth:-1e9,rec:t=>t.hist?t.hist.fromLow30:-1e9,new:t=>t.listingTime||0,price:t=>lp(t)||0,vol:t=>t.vol24h||0,t10:t=>t.top10??-1,dev:t=>t.hold&&t.hold.devHoldingPercent!=null?-t.hold.devHoldingPercent:-1e9,avg:t=>t.avgTrade??-1,ascore:t=>t.alphaScore??-1,mcr:t=>t.mcRank?-t.mcRank:-1e9,fdv:t=>t.fdv||0,mcfdv:t=>t.mc&&t.fdv?t.mc/t.fdv:-1,oi1:t=>t.oiCh1d??-1e9,oi3:t=>t.oiCh3d??-1e9,gap:t=>t.gap==null?-1:Math.abs(t.gap),like:t=>t.like?t.like.score:-1,pumps:t=>t.hist?t.hist.pumps.length:-1,sym:t=>t.symbol,liq:t=>t.liquidity||0,newF:t=>t.futOnboard||0,fvm:t=>t.futVol7ToMc??-1,sm:t=>t.smartMoneyHolders??-1,ch1h:t=>t.ch1h??-1e9};
 const COLK=['total','sym','price','ch','ch7','ch30','vol','mcD','mcr','fdv','mcfdv','vm','oi','fund','t10','dev','avg','ascore','oi1','oi3','gap','like','pumps','score','strict','total','pot','athP','fath','atlP','xatl','listed','age'];const HM=new Set([9,10,15,16,17,18,19,20,21]);
 const DAY=864e5;
 const chP=t=>{const h=t.hist;return PER==='1h'?t.ch1h:PER==='24h'?lch(t):!h?null:PER==='7d'?h.ch7:PER==='30d'?h.ch30:PER==='90d'?h.ch90:h.fromListOpen};
@@ -1182,13 +1196,14 @@ function anom(t){
   return r;
 }
 // one-tap screens: f = keep, s/a = sort key and ascending
-const SCR={liqBig:{s:'liq'},liqSmall:{f:t=>t.liquidity>0,s:'liq',a:1},thin:{f:t=>liqMc(t)!=null&&liqMc(t)<.02},deep:{f:t=>liqMc(t)>.1},
+const brk7=t=>{const h=t.hist;return !!(h&&h.hi7&&h.qv7avg&&lp(t)>h.hi7&&(t.volRaw??0)>=2*h.qv7avg)};
+const SCR={brk:{f:brk7,s:'ch'},fundX:{f:t=>t.funding!=null&&Math.abs(t.funding)>=.0005,s:'fabs'},liqBig:{s:'liq'},liqSmall:{f:t=>t.liquidity>0,s:'liq',a:1},thin:{f:t=>liqMc(t)!=null&&liqMc(t)<.02},deep:{f:t=>liqMc(t)>.1},
   anom:{f:t=>anom(t).length>0},newA:{f:t=>t.listingTime>Date.now()-7*DAY,s:'new'},newF:{f:t=>t.futOnboard>Date.now()-30*DAY,s:'newF'},tge:{f:t=>TGES.has(t.symbol)},
   squeeze:{f:t=>t.funding!=null&&t.funding<-.0005&&t.oiCh1d>0,s:'fund',a:1},whale:{f:t=>t.top10>80},dist:{f:t=>t.top10!=null&&t.top10<40},
   float:{f:t=>t.circRatio!=null&&t.circRatio<.3},traded:{f:t=>t.futVol7ToMc!=null,s:'fvm'},smart:{f:t=>t.smartMoneyHolders>0,s:'sm'},
   g1:{f:t=>t.ch1h!=null,s:'ch1h'},l1:{f:t=>t.ch1h!=null,s:'ch1h',a:1},g24:{f:t=>lch(t)!=null,s:'ch'},l24:{f:t=>lch(t)!=null,s:'ch',a:1},
   g7:{f:t=>!!t.hist,s:'ch7'},l7:{f:t=>!!t.hist,s:'ch7',a:1},never:{f:t=>pumped(t)===false},top5:{f:t=>(DATA.top5||[]).includes(t.alphaId)}};
-const NAVS=[['dis',['top5','all','mcTop','newA','newF','tge']],['sig',['anom','squeeze','smart','traded','gain','lose']],['liq',['liqBig','liqSmall','thin','deep']],['hold',['whale','dist','float']],['safe',['never','np']],['my',['watch']]];
+const NAVS=[['dis',['top5','all','mcTop','newA','newF','tge']],['sig',['anom','brk','fundX','squeeze','smart','traded','gain','lose']],['liq',['liqBig','liqSmall','thin','deep']],['hold',['whale','dist','float']],['safe',['never','np']],['my',['watch']]];
 const MCH=['all','top5','anom','newA','squeeze','gain'];
 let PER=store.get('zb.per','24h'),DROPV=0,DROPS=null,DT='hist',DS={k:'t',a:false};
 async function loadDrops(){
@@ -1365,17 +1380,20 @@ function tick(rows){
 }
 let liveState='connecting';
 function setLive(on,k){liveState=k;$('#live').classList.toggle('on',on);$('#live span').textContent=L()[k]}
+async function mkCheck(){ // bad-market banner: BTC 24h from Binance Futures
+  try{const x=await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=BTCUSDT').then(r=>r.json());const c=+x.priceChangePercent,e=$('#mkb');
+    if(isFinite(c)&&c<=-5){e.innerHTML=VI(`<b>BTC ${sp(c)} in 24h.</b> Weak market: Alpha coins often fall with it.`,`<b>BTC ${sp(c)} trong 24h.</b> Thị trường xấu: coin Alpha thường giảm theo.`);e.hidden=false}else e.hidden=true}catch(_){}}
 let pollT=null;
 function connect(){
   if(pollT)return;
   const run=async()=>{if(document.hidden)return;try{const j=await fetch('/api/list').then(r=>r.json());if(!j.tokens||!j.tokens.length)throw 0;tick(j.tokens);setLive(true,'live10')}catch(e){setLive(false,'delayed')}};
-  run();pollT=setInterval(run,10000);
+  run();pollT=setInterval(run,10000);mkCheck();setInterval(()=>{if(!document.hidden)mkCheck()},120000);
 }
 
 // ---- language ----
 function thHead(){const V=L(),per=PER==='24h'?V.cols[3]:PER==='all'?V.perAll:PER;
   $('#th').innerHTML=V.cols.map((c,i)=>`<th data-k="${COLK[i]}" class="${HM.has(i)?'hm':''}" title="${esc(V.colTips[i])}">${i===3?per:i===23?V.crit:c}</th>`).join('')}
-function applyLang(){if(DROPV)setTimeout(drawDrops);
+function applyLang(){if(DROPV)setTimeout(drawDrops);setTimeout(()=>{try{apCalc()}catch(_){}});
   const V=L();document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=V[e.dataset.i]);
   document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=V[e.dataset.ip]);
@@ -1467,6 +1485,11 @@ $('#dtab').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if
 $('#dmon').addEventListener('change',drawDrops);$('#dq').addEventListener('input',drawDrops);
 $('#dbody').addEventListener('click',e=>{const th=e.target.closest('[data-dk]');if(!th)return;const k=th.dataset.dk;DS=DS.k===k?{k,a:!DS.a}:{k,a:k==='sym'};drawDrops()});$('#mchips').addEventListener('click',navClick);
 $('#moreTab').addEventListener('click',()=>document.body.classList.add('sideo'));
+const apBalPts=b=>b>=1e5?4:b>=1e4?3:b>=1e3?2:b>=100?1:0,apVolPts=v=>v>=2?Math.floor(Math.log2(v)):0;
+function apCalc(){const V=L(),b=+$('#apBal').value||0,v=+$('#apVol').value||0,m=+$('#apMul').value||1,g=+$('#apGoal').value||0;
+  const bp=apBalPts(b),vp=apVolPts(v*m),need=Math.max(0,Math.ceil(g/15)-bp),nv=need>0?2**need/m:0;
+  $('#apOut').innerHTML=`<div><small>${V.apB}</small><b>${bp}</b></div><div><small>${V.apV}</small><b>${vp}</b></div><div><small>${V.apD}</small><b class="up">${bp+vp}</b></div><div><small>${V.apN()}</small><b>${usd(nv)}</b></div>`}
+for(const id of ['apBal','apVol','apMul','apGoal'])$('#'+id).addEventListener('input',apCalc);
 $('#sideT').addEventListener('click',()=>{if(innerWidth>=1280){const c=document.body.classList.toggle('sidec');store.set('zb.sidec',c)}else document.body.classList.add('sideo')});
 if(store.get('zb.sidec',false))document.body.classList.add('sidec');
 const flClose=()=>{$('#fl').classList.remove('on');$('#fbtn2').classList.remove('on');document.body.classList.remove('flo')};
@@ -1542,7 +1565,7 @@ function openById(id,keep,nav){
   const h=t.hist,V=L();if(DTAB==='cr'&&innerWidth>900)DTAB='ov';
   const card=(l,v,x='')=>`<div><small>${l}</small><b${x}>${v}</b></div>`;
   dp.innerHTML=`<div class="dph dhd"><div class="dhl">
-      <div class="dtn"><button type="button" class="ib" id="dpb" aria-label="Back">←</button>${ico(t)}<div class="dnm"><h1>${esc(t.symbol)}<span class="q">/USDT</span><button type="button" class="stb" data-act="star" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button></h1><div class="sub">${esc(t.name||'')} · ${esc(t.chain)} ${anBadge(t)}${badges(t)}</div></div></div>
+      <div class="dtn"><button type="button" class="ib" id="dpb" aria-label="Back">←</button>${ico(t)}<div class="dnm"><h1>${esc(t.symbol)}<span class="q">/USDT</span><button type="button" class="stb" data-act="star" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button><button type="button" class="shb" data-act="share" aria-label="${esc(V.share)}" title="${esc(V.share)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></h1><div class="sub">${esc(t.name||'')} · ${esc(t.chain)} ${anBadge(t)}${badges(t)}</div></div></div>
       <div class="dpz"><div class="bp" data-p="${esc(t.alphaId)}">${px(lp(t))}</div><div class="chs"><span><small>24h</small><b data-c="${esc(t.alphaId)}">${pct(lch(t))}</b></span><span><small>1h</small><b>${pct(t.ch1h)}</b></span></div></div>
     </div>
     <div class="dgr">
