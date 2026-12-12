@@ -748,6 +748,8 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 .dhd .dgr b{font-size:16px}
 @media(max-width:640px){.dhd .dgr{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 0!important}.dhd .dgr>div{padding:0 8px!important}.dhd .dgr>div:nth-child(4n+1){padding-left:0!important;border-left:0!important}.dhd .dgr b{font-size:13px}}
 .crr .scs .hr{grid-template-columns:auto 1fr 0}.crr .panel+.panel{margin-top:12px}
+#patt .hr{grid-template-columns:auto auto 1fr}#patt .hr a{color:var(--ink)}
+.ptr{position:fixed;left:50%;top:0;z-index:400;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transform:translate(-50%,-50px);transition:transform .2s;pointer-events:none;color:var(--mute);box-shadow:0 4px 14px #0003}.ptr.on{color:var(--lime);border-color:var(--lime)}.ptr.spin{transform:translate(-50%,16px);animation:ptrs .8s linear infinite}@keyframes ptrs{to{transform:translate(-50%,16px) rotate(360deg)}}@media(hover:hover){.ptr{display:none}}
 </style>
 </head>
 <body>
@@ -1562,8 +1564,29 @@ async function loadPerf(t){ // Binance Alpha daily closes for 7d…1y; 24h chang
     if($('#dp').dataset.for!==t.alphaId||!Array.isArray(k)||!k.length)return;
     const c=k.map(r=>+r[4]),n=c.length,now=lp(t)||c[n-1],ago=d=>n>d&&c[n-1-d]?(now/c[n-1-d]-1)*100:null;
     $('#perf').innerHTML=perfCells([lch(t),ago(7),ago(30),ago(90),ago(180),ago(365)]);
-  }catch(e){}
+    patterns(t,k);
+  }catch(e){patterns(t,null)}
 }
+// token "Patterns" panel: BTC correlation, unusual candles, pump rhythm, coins listed the same week. All from Binance candles and the Alpha list.
+let BTCD=null;
+async function patterns(t,k){const el=$('#patt');if(!el)return;const rows=[],row=(a,b,c='')=>rows.push(`<span>${a}</span><span>${b}</span><span class="mute">${c}</span>`);
+  if(k&&k.length>=31){
+    try{BTCD=BTCD||await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=120').then(r=>r.json());
+      const bm=new Map(BTCD.map(r=>[+r[0],+r[4]])),a=[],b=[];
+      for(let i=Math.max(1,k.length-60);i<k.length;i++){const t0=+k[i][0],t1=+k[i-1][0];if(bm.has(t0)&&bm.has(t1)){a.push(k[i][4]/k[i-1][4]-1);b.push(bm.get(t0)/bm.get(t1)-1)}}
+      if(a.length>=20){const m=x=>x.reduce((s,v)=>s+v,0)/x.length,ma=m(a),mb=m(b);let sab=0,saa=0,sbb=0;for(let i=0;i<a.length;i++){sab+=(a[i]-ma)*(b[i]-mb);saa+=(a[i]-ma)**2;sbb+=(b[i]-mb)**2}
+        const r=sab/Math.sqrt(saa*sbb);row(VI('Moves with BTC','Đi theo BTC'),nf(r,2),Math.abs(r)<.3?VI(`weak link, ${a.length} days`,`liên quan yếu, ${a.length} ngày`):r>=.6?VI(`strong link, ${a.length} days`,`liên quan mạnh, ${a.length} ngày`):VI(`some link, ${a.length} days`,`liên quan vừa, ${a.length} ngày`))}}catch(_){}
+    const D=k.slice(-90),vol=x=>+x[7],med=a=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)]||0},odd=[];
+    D.forEach((x,i)=>{const o=+x[1],h=+x[2],l=+x[3],c=+x[4],body=Math.abs(c-o),wick=Math.max(h-Math.max(o,c),Math.min(o,c)-l),base=med(k.slice(Math.max(0,k.length-90+i-20),k.length-90+i).map(vol));
+      if(o>0&&wick>=2*body&&wick/o>=.15&&base>0&&vol(x)>=3*base)odd.push(+x[0])});
+    row(VI('Unusual candles, 90d','Nến bất thường, 90 ngày'),String(odd.length),odd.length?VI('long wick + volume ≥3× usual: ','râu dài + volume ≥3× bình thường: ')+odd.slice(-3).map(d=>dts(d)).join(', '):VI('none','không có'))}
+  const P=t.hist&&t.hist.pumps;if(P&&P.length){const last=P.reduce((m,p)=>p.to>m.to?p:m,P[0]),since=Math.floor((Date.now()-last.to)/DAY),st=P.map(p=>p.from).sort((a,b)=>a-b),g=st.slice(1).map((v,i)=>(v-st[i])/DAY).sort((a,b)=>a-b);
+    row(VI('Last pump','Lần pump gần nhất'),VI(`${since} d ago`,`${since} ngày trước`),`${sp(last.pct)} · ${P.length} ${VI('pumps in total','lần pump')}${g.length?VI(`, usual gap ${Math.round(g[Math.floor(g.length/2)])} d`,`, thường cách ${Math.round(g[Math.floor(g.length/2)])} ngày`):''}`)}
+  const lt=t.listingTime;if(lt){const C=MK.filter(m=>m.listingTime&&Math.abs(m.listingTime-lt)<=3*DAY&&m.symbol!==t.symbol);
+    if(C.length){const all=[...C,{symbol:t.symbol,mc:lmc(t)}].filter(x=>x.mc>0).sort((a,b)=>b.mc-a.mc),rk=all.findIndex(x=>x.symbol===t.symbol)+1;
+      row(VI('Listed the same week','Lên Alpha cùng tuần'),rk?`#${rk}/${all.length} MC`:'—',C.sort((a,b)=>(b.mc||0)-(a.mc||0)).slice(0,4).map(m=>`<a href="/t/${encodeURIComponent(m.symbol)}">${esc(m.symbol)}</a> ${usd(m.mc)}`).join(' · '))}}
+  if($('#dp').dataset.for!==t.alphaId)return;
+  el.innerHTML=`<h4>${VI('Patterns','Đặc điểm')}</h4>${rows.length?`<div class="hr">${rows.join('')}</div>`:`<p class="mute">${VI('Not enough history yet.','Chưa đủ dữ liệu.')}</p>`}<div class="mute" style="font-size:11.5px;margin-top:6px">${VI('From Binance daily candles and the Alpha list. Facts, not signals to trade.','Từ nến ngày của Binance và danh sách Alpha. Chỉ là dữ kiện, không phải tín hiệu giao dịch.')}</div>`}
 function detail(t){
   const h=t.hist,V=L(),K=V.kv,P=t.pot;
   const ev=h?[...h.pumps.map(p=>({...p,k:'up'})),...h.dumps.map(p=>({...p,k:'dn'}))].sort((a,b)=>b.from-a.from):[];
@@ -1587,6 +1610,7 @@ function detail(t){
     ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<4&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
     <details class="cm"><summary>${V.sumH}</summary>${esc(comment(t))}${aiNote(t)}</details>
     <div class="panel"><h4>${VI('Score per day (/20)','Điểm theo ngày (/20)')}</h4><div id="shH" data-id="${esc(t.alphaId)}">${scoreHist(t)}</div></div>
+    <div class="panel" id="patt"><h4>${VI('Patterns','Đặc điểm')}</h4><div class="mute">…</div></div>
     <h3>${V.hist(ev.length)}</h3>
     ${ev.length?`<div class="evw"><table class="evt"><thead><tr><th>${VI('Move','Biến động')}</th><th>${VI('Dates','Thời gian')}</th><th class="evp">${VI('Price','Giá')}</th></tr></thead><tbody>${ev.map(e=>`<tr class="${e.k}"><td><b>${e.k==='up'?V.pump:V.dump}</b> <span class="${e.k}">${sp(e.pct)}</span></td><td>${dts(e.from)} → ${dts(e.to)} <span class="mute">· ${e.days}${VI('d',' ng')}</span></td><td class="evp">${px(e.k==='up'?e.low:e.high)} → ${px(e.k==='up'?e.high:e.low)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="mute">${V.noEv}</p>`}
     <div class="lk">${links.join('')}</div>
@@ -1976,11 +2000,17 @@ function setLive(on,k){liveState=k;$('#live').classList.toggle('on',on);$('#live
 async function mkCheck(){ // bad-market banner: BTC 24h from Binance Futures
   try{const x=await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=BTCUSDT').then(r=>r.json());const c=+x.priceChangePercent,e=$('#mkb');
     if(isFinite(c)&&c<=-5){e.innerHTML=VI(`<b>BTC ${sp(c)} in 24h.</b> Weak market: Alpha coins often fall with it.`,`<b>BTC ${sp(c)} trong 24h.</b> Thị trường xấu: coin Alpha thường giảm theo.`);e.hidden=false}else e.hidden=true}catch(_){}}
-let pollT=null;
+let pollT=null,LIVERUN=null;
+// phone: pull down at the top of the page to refresh prices now
+{let y0=null,dy=0;const ind=Object.assign(document.createElement('div'),{className:'ptr',textContent:'↓'});document.body.appendChild(ind);
+ addEventListener('touchstart',e=>{y0=scrollY<=0&&e.touches.length===1&&!document.querySelector('.ccw.fs')?e.touches[0].clientY:null;dy=0},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);ind.style.transform=`translate(-50%,${Math.min(dy,90)-50}px) rotate(${dy*2}deg)`;ind.classList.toggle('on',dy>70)},{passive:true});
+ addEventListener('touchend',async()=>{if(y0==null)return;y0=null;const go=dy>70;dy=0;ind.style.transform='';ind.classList.remove('on');
+   if(go&&LIVERUN){navigator.vibrate?.(10);ind.classList.add('spin');await LIVERUN();ind.classList.remove('spin')}});}
 function connect(){
   if(pollT)return;
   const run=async()=>{if(document.hidden)return;try{const j=await fetch('/api/list').then(r=>r.json());if(!j.tokens||!j.tokens.length)throw 0;tick(j.tokens);mkSet(j.tokens);lastOk=Date.now();setLive(true,'live10')}catch(e){setLive(false,'delayed');if(lastOk){const m=Math.max(1,Math.round((Date.now()-lastOk)/6e4));$('#live span').textContent=VI(`Using data from ${m} min ago`,`Đang dùng dữ liệu ${m} phút trước`)}}};
-  run();pollT=setInterval(run,10000);mkCheck();setInterval(()=>{if(!document.hidden)mkCheck()},120000);
+  LIVERUN=run;run();pollT=setInterval(run,10000);mkCheck();setInterval(()=>{if(!document.hidden)mkCheck()},120000);
 }
 
 // ---- language ----
