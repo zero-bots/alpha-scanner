@@ -405,6 +405,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 .t5in{position:static;display:flex;flex-direction:column;gap:6px;width:100%;flex:none}.t5.x .t5in{width:var(--cw)}
 .t5 .ps{position:static!important;margin-top:2px!important}.t5 .ps b{font-size:24px!important}
 .t5nm{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;cursor:pointer;width:max-content;max-width:100%}.t5nm:hover .s{color:var(--lime)}
+.aib:disabled{opacity:.35;cursor:default}.t5:has(.aiw){cursor:pointer}
 .aib{position:absolute;top:4px;right:4px;min-width:44px;height:44px;padding:0 8px;border:0;border-radius:12px;background:transparent;color:var(--lime);font:600 12px 'JetBrains Mono',monospace;cursor:pointer;z-index:2}.aib:hover,.t5.x .aib{background:#c6ff3d1a}.aib:focus-visible{outline:2px solid var(--lime)}
 .aiw{position:absolute;top:52px;bottom:12px;left:calc(var(--cw,170px) + 28px);right:14px;overflow:auto;font-size:13px;line-height:1.55;opacity:0;visibility:hidden;transition:opacity .2s .15s}.aiw p{margin:0 0 6px}
 .t5.x .aiw{opacity:1;visibility:visible}
@@ -1455,7 +1456,7 @@ function render(){
 function top5(){
   const C=(DATA.top5||[]).map(byId).filter(Boolean);
   $('#t5').innerHTML=C.length?C.map((t,i)=>{const a=AI&&AI.coins&&AI.coins.find(x=>x.symbol===t.symbol);
-    return `<div class="bx t5 sr" style="transition-delay:${i*80}ms" data-id="${esc(t.alphaId)}">${i===0?'<div class="ring"></div>':''}<div class="t5in"><div class="no">#${i+1}</div><a class="t5nm" href="${coinURL(t)}">${ico(t)}<span class="s">${esc(t.symbol)}</span></a><div class="pr"><span class="px" data-p="${esc(t.alphaId)}">${px(lp(t))}</span> <span data-c="${esc(t.alphaId)}">${pct(lch(t))}</span></div><div style="font-size:12px" class="mute">${esc(t.chain)} · MC ${usd(t.mc)}</div><div class="ps"><b>${t.pot.s}</b><span class="mute" style="font-size:12px">${L().pts}</span></div></div>${a?`<button type="button" class="aib" aria-expanded="false" aria-label="${esc(L().aiLbl)}">AI ✦</button><div class="aiw"><p>${esc(a[LANG]||a.en)}</p><small class="mute">${L().aiUpd} ${new Date(AI.updatedAt).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</small></div>`:''}</div>`}).join(''):`<div class="bx">${L().noTop5}</div>`;
+    return `<div class="bx t5 sr" style="transition-delay:${i*80}ms" data-id="${esc(t.alphaId)}">${i===0?'<div class="ring"></div>':''}<div class="t5in"><div class="no">#${i+1}</div><a class="t5nm" href="${coinURL(t)}">${ico(t)}<span class="s">${esc(t.symbol)}</span></a><div class="pr"><span class="px" data-p="${esc(t.alphaId)}">${px(lp(t))}</span> <span data-c="${esc(t.alphaId)}">${pct(lch(t))}</span></div><div style="font-size:12px" class="mute">${esc(t.chain)} · MC ${usd(t.mc)}</div><div class="ps"><b>${t.pot.s}</b><span class="mute" style="font-size:12px">${L().pts}</span></div></div>${a?`<button type="button" class="aib" aria-expanded="false" aria-label="${esc(L().aiLbl)}">AI ✦</button><div class="aiw"><p>${esc(a[LANG]||a.en)}</p><small class="mute">${L().aiUpd} ${new Date(AI.updatedAt).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</small></div>`:`<button type="button" class="aib" disabled aria-label="${esc(L().aiLbl)}">AI ✦</button>`}</div>`}).join(''):`<div class="bx">${L().noTop5}</div>`;
   if(C[0])$('#fchip1').textContent='#1 '+C[0].symbol;
   reveal();
 }
@@ -1764,8 +1765,8 @@ $('#pnow').addEventListener('click',e=>{const r=e.target.closest('[data-id]');if
 $('#paperB').addEventListener('click',e=>{const b=e.target.closest('[data-rmp]');if(b){PAPER.splice(+b.dataset.rmp,1);store.set('zb.paper',PAPER);paperTable()}});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 $('#t5').addEventListener('click',e=>{const c=e.target.closest('.t5');if(!c)return;
-  const b=e.target.closest('.aib');if(b){e.preventDefault();e.stopPropagation();return t5x(c)}
-  const n=e.target.closest('.t5nm');if(n&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(c.dataset.id)}});
+  const n=e.target.closest('.t5nm');if(n){if(!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(c.dataset.id)}return}
+  if(c.querySelector('.aiw')&&!e.target.closest('.aiw')){e.preventDefault();t5x(c)}}); // anywhere but the coin name toggles AI, so AI taps never open the coin
 function t5x(c){ // AI ✦: the card widens sideways to show the text; height stays, the row scrolls
   const open=!c.classList.contains('x');
   for(const o of $('#t5').querySelectorAll('.t5.x'))if(o!==c){o.classList.remove('x');o.querySelector('.aib').setAttribute('aria-expanded','false')}
