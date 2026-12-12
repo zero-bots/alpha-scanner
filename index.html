@@ -586,6 +586,14 @@ body.cvd{--grn:#3b9eff;--coral:#ff9f1c}
 .tape:hover .tpi{animation-play-state:paused}@keyframes tp{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tpi{animation:none}}
 #tabs [data-tab].on{color:var(--lime)}
+#hpv{position:fixed;z-index:40;width:300px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line2);box-shadow:0 12px 32px #0007;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s,transform .15s}
+#hpv.on{opacity:1;transform:none}#hpv .tok{display:flex;align-items:center;gap:8px;margin-bottom:10px}#hpv .tok small{font-size:11.5px}
+.hpg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;margin-bottom:8px}.hpg small{display:block;color:var(--dim);font-size:11px}.hpg b{font:600 13px 'JetBrains Mono',monospace}
+.hps svg{width:100%;height:36px}
+body.present .side,body.present #tabs,body.present .tg,body.present #totop,body.present footer{display:none!important}
+body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present main{font-size:110%}
+.fqq{margin:14px 0 4px;font:600 14.5px Inter;color:var(--ink)}.fqq:first-child{margin-top:4px}.fqa{margin:0;line-height:1.6}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 </style>
 </head>
 <body>
@@ -736,6 +744,7 @@ body.cvd{--grn:#3b9eff;--coral:#ff9f1c}
     <details class="box"><summary data-i="potH"></summary><div class="in2" data-i="potBody"></div></details>
     <details class="box"><summary data-i="droppedH"></summary><div class="in2" data-i="droppedBody"></div></details>
     <details class="box"><summary data-i="srcH"></summary><div class="in2" id="srcs"></div></details>
+    <details class="box wide" id="faq"><summary id="faqH"></summary><div class="in2" id="faqB"></div></details>
     </div>
   </section>
 <footer class="ft2" id="foot"><div class="wrap">
@@ -1899,7 +1908,7 @@ function openById(id,keep,nav){
   loadExtras(t);loadPerf(t);loadSig(t);rtCalc(t);document.querySelectorAll('#rt input').forEach(i=>i.addEventListener('input',()=>rtCalc(t)));
   {const iv=CH&&CH.id===t.alphaId?CH.iv:'1d';if(CH&&CH.id===t.alphaId&&CH.k){drawCandles(true);document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv))}else loadCandles(t,iv)}
 }
-function openRow(tr,keep){openById(tr.dataset.id,keep)}
+function openRow(tr,keep){const go=()=>openById(tr.dataset.id,keep);if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()}
 function openCoin(id){openById(id,true);const tr=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(tr&&innerWidth>=1280)tr.scrollIntoView({behavior:'smooth',block:'center'})}
 function toggleWatch(id){WL.has(id)?WL.delete(id):WL.add(id);store.set('zb.watch',[...WL])}
 $('#qsort').addEventListener('change',e=>{SORT=e.target.value;ASC=false;$('#sort').value=SORT;render()});
@@ -1976,6 +1985,26 @@ function mkDraw(){
   if(e.target.closest('#mkMore')){MKS.n+=100;return mkDraw()}
   if(r){const id=r.dataset.mk;if(DATA&&byId(id))return openCoin(id);const t=MK.find(x=>x.alphaId===id);if(t&&t.contract)window.open('https://dexscreener.com/search?q='+encodeURIComponent(t.contract),'_blank','noopener')}})}
 if(MK.length)setTimeout(mkDraw,0);
+// ---- Hover preview on screener rows (u9, desktop only) ----
+{const pv=document.createElement('div');pv.id='hpv';pv.setAttribute('role','tooltip');document.body.append(pv);let ht=0,cur='';
+ const hide=()=>{clearTimeout(ht);cur='';pv.classList.remove('on')};
+ $('#list').addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover) and (min-width:900px)').matches)return;const tr=e.target.closest('tr.r');if(!tr||tr.dataset.id===cur)return;cur=tr.dataset.id;clearTimeout(ht);
+  ht=setTimeout(()=>{const t=byId(cur);if(!t)return;const h=t.hist||{},r=tr.querySelector('td:nth-child(2)')?.getBoundingClientRect()||tr.getBoundingClientRect();
+   pv.innerHTML=`<div class="tok">${ico(t)}<b>${esc(t.symbol)}</b><small class="mute">${esc(t.name||'')} · ${esc(t.chain||'')}</small></div><div class="hpg"><div><small>${VI('Price','Giá')}</small><b>${px(lp(t))}</b></div><div><small>24h</small><b>${pct(lch(t))}</b></div><div><small>7D</small><b>${pct(h.ch7)}</b></div><div><small>MC</small><b>${usd(t.mc)}</b></div><div><small>Holder</small><b>${t.holders!=null?nf(t.holders):'—'}</b></div><div><small>${VI('Score','Điểm')}</small><b>${t.total}/20</b></div></div><div class="hps">${spk(h)}</div><small class="mute">${VI('Click to open · Esc to close','Bấm để mở · Esc để đóng')}</small>`;
+   pv.style.top=Math.min(innerHeight-250,r.bottom+6)+'px';pv.style.left=Math.max(8,r.left)+'px';pv.classList.add('on')},450)});
+ $('#list').addEventListener('mouseleave',hide);addEventListener('scroll',hide,{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});$('#list').addEventListener('click',hide)}
+// ---- Presentation mode (u27): no sidebar, larger text, for screenshots and streams ----
+function present(on){document.body.classList.toggle('present',on);if(on)toast(VI('Presentation mode · press P or Esc to exit','Chế độ trình chiếu · bấm P hoặc Esc để thoát'))}
+document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(typing||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='p'||e.key==='P')present(!document.body.classList.contains('present'));else if(e.key==='Escape'&&document.body.classList.contains('present'))present(false)});
+function faqDraw(){const Q=[
+ ['What is Alpha Radar?','Alpha Radar là gì?','A free screener for Binance Alpha coins: live prices, 20 criteria, a Top 5 and pump history, all from public data.','Công cụ miễn phí để xem coin Binance Alpha: giá trực tiếp, 20 tiêu chí, Top 5 và lịch sử pump, tất cả từ dữ liệu công khai.'],
+ ['Why do only some coins have a score?','Vì sao chỉ một số coin có điểm?','Scores need Futures data (funding, open interest), so only coins listed on both Binance Alpha and Binance Futures are scored. The market table still lists every Alpha coin.','Điểm cần dữ liệu Futures (funding, hợp đồng mở), nên chỉ coin có cả Binance Alpha và Binance Futures mới được chấm. Bảng thị trường vẫn hiện đủ mọi coin Alpha.'],
+ ['How fresh is the data?','Dữ liệu mới tới đâu?','Prices refresh every 10 seconds. Scores and holder data refresh every 15 minutes. Each block shows when it was last updated.','Giá cập nhật mỗi 10 giây. Điểm và dữ liệu holder cập nhật mỗi 15 phút. Mỗi phần đều ghi thời điểm cập nhật.'],
+ ['Is the Top 5 a buy list?','Top 5 có phải danh sách nên mua?','No. It ranks coins by a public formula that describes structure, not future price. Nothing here is financial advice.','Không. Top 5 xếp hạng theo công thức công khai mô tả cấu trúc coin, không dự báo giá. Không có gì ở đây là lời khuyên đầu tư.'],
+ ['Does Alpha Radar have a token?','Alpha Radar có token không?','No. Alpha Radar and ZeroBots have not issued any token. Any token or airdrop claiming to be ours is a scam.','Không. Alpha Radar và ZeroBots không phát hành token nào. Mọi token hay airdrop mạo danh đều là lừa đảo.'],
+ ['Keyboard shortcuts','Phím tắt','/ or Ctrl+K search · J/K move between rows · Enter open · P presentation mode · Esc close','/ hoặc Ctrl+K tìm · J/K lên xuống dòng · Enter mở · P chế độ trình chiếu · Esc đóng']];
+ $('#faqH').textContent=VI('Frequently asked questions','Câu hỏi thường gặp');$('#faqB').innerHTML=Q.map(q=>`<h4 class="fqq">${VI(q[0],q[1])}</h4><p class="fqa">${VI(q[2],q[3])}</p>`).join('')}
+faqDraw();$('#lng').addEventListener('click',faqDraw);
 // ---- Mobile tab bar (u21) ----
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;e.preventDefault();navigator.vibrate?.(8);closeDp(false);
   const k=t.dataset.tab;if(k==='home'){if(DROPV)navGo('all');scrollTo({top:0,behavior:'smooth'})}
