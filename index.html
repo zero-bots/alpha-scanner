@@ -413,6 +413,11 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 /* sidebar: 220px with labels, 64px icon rail when collapsed, left drawer under 900px */
 .side button .i{width:18px;height:18px}.side button .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .side .scol{position:sticky;bottom:-24px;margin-top:14px;background:var(--bg)!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:12px 10px!important}
+#sideH{display:none}
+@media(min-width:900px){#sideH{display:grid;place-items:center;position:fixed;z-index:30;top:72px;left:207px;width:26px;height:26px;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--bg);color:var(--dim);cursor:pointer;box-shadow:0 2px 8px #0002;transition:left .2s ease,color .15s}
+ #sideH:hover{color:var(--ink);border-color:var(--ink)}#sideH .i{width:14px;height:14px}body.sidec #sideH{left:51px}body.sidec #sideH svg{transform:scaleX(-1)}
+ #sideH::before{content:'';position:absolute;inset:-9px}}
+@media(prefers-reduced-motion:reduce){#sideH{transition:none}}
 #stip{position:fixed;z-index:90;transform:translateY(-50%);background:var(--ink);color:var(--bg);font:600 12px Inter;padding:5px 9px;border-radius:7px;pointer-events:none;opacity:0;transition:opacity .12s;white-space:nowrap}#stip.on{opacity:1}
 @media(min-width:900px){
   .shell{grid-template-columns:220px minmax(0,1fr)!important;transition:grid-template-columns .2s ease}
@@ -504,7 +509,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 </header>
 
 <div class="shell">
-<aside class="side" id="side"></aside>
+<aside class="side" id="side"></aside><button type="button" id="sideH" aria-label="Sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
 <main class="mainc" id="mainc">
   <article class="dp" id="dp" hidden></article>
   <div hidden><div id="stats"></div><div class="mq" id="mq"><div class="mq-row" id="mqr"></div></div><span id="fchip1"></span></div>
@@ -1637,6 +1642,7 @@ for(const id of ['apBal','apVol','apMul','apGoal'])$('#'+id).addEventListener('i
 const sideTog=()=>{if(innerWidth>=900){const c=document.body.classList.toggle('sidec');store.set('zb.sidec',c)}else document.body.classList.add('sideo')};
 $('#sideT').addEventListener('click',sideTog);
 $('#side').addEventListener('click',e=>{if(e.target.closest('#sideC'))sideTog()},true);
+$('#sideH').addEventListener('click',sideTog);
 {const v=store.get('zb.sidec',null);if(v===true||(v===null&&innerWidth<1280))document.body.classList.add('sidec')}
 // collapsed rail: label tooltip on hover / keyboard focus
 {const tip=document.createElement('div');tip.id='stip';tip.setAttribute('role','tooltip');document.body.append(tip);
