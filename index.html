@@ -398,6 +398,17 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 /* ---- v3: layout polish ---- */
 .shb{background:none;border:0;color:var(--dim);cursor:pointer;padding:0 4px;vertical-align:1px}.shb:hover{color:var(--ink)}.shb .i{width:17px;height:17px}
 .flk{color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+/* Top 5 row: AI ✦ widens the card sideways */
+.top5{display:flex!important;overflow-x:auto!important;scroll-snap-type:x proximity!important;gap:10px!important;scrollbar-width:none;padding-bottom:2px}
+.t5{flex:0 0 calc((100% - 40px)/5);min-width:170px;cursor:default!important;transition:flex-basis .35s cubic-bezier(.2,.8,.2,1),border-color .25s!important;overflow:hidden}
+.t5.x{flex-basis:min(620px,calc(100% - 24px));border-color:var(--lime)!important}
+.t5in{position:static;display:flex;flex-direction:column;gap:6px;width:100%;flex:none}.t5.x .t5in{width:var(--cw)}
+.t5 .ps{position:static!important;margin-top:2px!important}.t5 .ps b{font-size:24px!important}
+.t5nm{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;cursor:pointer;width:max-content;max-width:100%}.t5nm:hover .s{color:var(--lime)}
+.aib{position:absolute;top:4px;right:4px;min-width:44px;height:44px;padding:0 8px;border:0;border-radius:12px;background:transparent;color:var(--lime);font:600 12px 'JetBrains Mono',monospace;cursor:pointer;z-index:2}.aib:hover,.t5.x .aib{background:#c6ff3d1a}.aib:focus-visible{outline:2px solid var(--lime)}
+.aiw{position:absolute;top:52px;bottom:12px;left:calc(var(--cw,170px) + 28px);right:14px;overflow:auto;font-size:13px;line-height:1.55;opacity:0;visibility:hidden;transition:opacity .2s .15s}.aiw p{margin:0 0 6px}
+.t5.x .aiw{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.t5,.aiw{transition:none!important}}
 .sgn{font-size:11.5px;margin-top:8px}.shst{display:flex;align-items:flex-end;gap:3px;height:64px}.shst i{flex:1;max-width:14px;background:var(--line2);border-radius:3px 3px 0 0}.shst i.t5{background:var(--lime)}#apMulL a{color:var(--ink)}.vpr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px;gap:8px;align-items:center;font:500 12px 'JetBrains Mono',monospace;padding:2px 0}.vpr i{display:block;height:8px;border-radius:4px;background:var(--line2)}.vpr.here{color:var(--lime)}.vpr.here i{background:var(--lime)}.vpr b{text-align:right;font-weight:500}
 .mkb{margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #ff6b5a66;background:#ff6b5a1a;color:var(--ink);font-size:14px}.mkb b{color:var(--coral)}
 .apc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.apc label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}
@@ -414,9 +425,6 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 .mstats b{font:700 18px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .mstats .mg{cursor:pointer}
 @media(max-width:767px){.mstats{grid-template-columns:1fr 1fr;gap:8px}.mstats>div{padding:9px 11px}.mstats b{font-size:15px}}
-#t5{position:relative}.t5ph{visibility:hidden}
-.t5.x{position:absolute!important;z-index:45;box-shadow:0 24px 60px #000a;border-color:var(--lime)!important;transform:none!important}
-.t5.x ul{display:block!important}.t5.x details.ai{font-size:13.5px;line-height:1.55;color:var(--ink)}
 /* token page header: identity + price on the left, equal stat cards on the right */
 .dhd{display:grid!important;grid-template-columns:minmax(260px,1fr) minmax(0,1.5fr);gap:20px 28px;align-items:center;padding:6px 0 22px!important}
 .dhl{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -1134,7 +1142,7 @@ function detail(t){
     <div class="acts"><button class="btn sm ghost" data-act="watch">${WL.has(t.alphaId)?V.watching:V.watch}</button><button class="btn sm ghost" data-act="share">${V.share}</button><button class="btn sm ghost" data-act="cmp">${CMP.includes(t.alphaId)?V.inCmp:V.compare}</button><button class="btn sm ghost" data-act="paper">${V.paperBuy}</button></div>
     ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<4&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
     <details class="cm"><summary>${V.sumH}</summary>${esc(comment(t))}${aiNote(t)}</details>
-    <div class="panel"><h4>${VI('Score per day (/20)','Điểm theo ngày (/20)')}</h4>${scoreHist(t)}</div>
+    <div class="panel"><h4>${VI('Score per day (/20)','Điểm theo ngày (/20)')}</h4><div id="shH" data-id="${esc(t.alphaId)}">${scoreHist(t)}</div></div>
     <h3>${V.hist(ev.length)}</h3>
     ${ev.length?`<div class="evw"><table class="evt"><thead><tr><th>${VI('Move','Biến động')}</th><th>%</th><th>${VI('Dates','Thời gian')}</th><th>${VI('Days','Ngày')}</th><th class="evp">${VI('Price','Giá')}</th></tr></thead><tbody>${ev.map(e=>`<tr class="${e.k}"><td><b>${e.k==='up'?V.pump:V.dump}</b></td><td class="${e.k}">${sp(e.pct)}</td><td>${dts(e.from)} → ${dts(e.to)}</td><td>${e.days}</td><td class="evp">${px(e.k==='up'?e.low:e.high)} → ${px(e.k==='up'?e.high:e.low)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="mute">${V.noEv}</p>`}
     <div class="lk">${links.join('')}</div>
@@ -1357,7 +1365,8 @@ function render(){
 }
 function top5(){
   const C=(DATA.top5||[]).map(byId).filter(Boolean);
-  $('#t5').innerHTML=C.length?C.map((t,i)=>`<div class="bx t5 sr" style="transition-delay:${i*80}ms" data-id="${esc(t.alphaId)}">${i===0?'<div class="ring"></div>':''}<div class="no">#${i+1}</div>${ico(t)}<div class="s">${esc(t.symbol)}</div><div class="pr"><span class="px" data-p="${esc(t.alphaId)}">${px(lp(t))}</span> <span data-c="${esc(t.alphaId)}">${pct(lch(t))}</span></div><div style="font-size:12px" class="mute">${esc(t.chain)} · MC ${usd(t.mc)}</div><div class="ps"><b>${t.pot.s}</b><span class="mute" style="font-size:12px">${L().pts}</span></div><ul>${reasons(t).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${aiNote(t)}</div>`).join(''):`<div class="bx">${L().noTop5}</div>`;
+  $('#t5').innerHTML=C.length?C.map((t,i)=>{const a=AI&&AI.coins&&AI.coins.find(x=>x.symbol===t.symbol);
+    return `<div class="bx t5 sr" style="transition-delay:${i*80}ms" data-id="${esc(t.alphaId)}">${i===0?'<div class="ring"></div>':''}<div class="t5in"><div class="no">#${i+1}</div><a class="t5nm" href="${coinURL(t)}">${ico(t)}<span class="s">${esc(t.symbol)}</span></a><div class="pr"><span class="px" data-p="${esc(t.alphaId)}">${px(lp(t))}</span> <span data-c="${esc(t.alphaId)}">${pct(lch(t))}</span></div><div style="font-size:12px" class="mute">${esc(t.chain)} · MC ${usd(t.mc)}</div><div class="ps"><b>${t.pot.s}</b><span class="mute" style="font-size:12px">${L().pts}</span></div></div>${a?`<button type="button" class="aib" aria-expanded="false" aria-label="${esc(L().aiLbl)}">AI ✦</button><div class="aiw"><p>${esc(a[LANG]||a.en)}</p><small class="mute">${L().aiUpd} ${new Date(AI.updatedAt).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</small></div>`:''}</div>`}).join(''):`<div class="bx">${L().noTop5}</div>`;
   if(C[0])$('#fchip1').textContent='#1 '+C[0].symbol;
   reveal();
 }
@@ -1487,7 +1496,7 @@ async function loadHist(){try{
   const [idx,ser]=await Promise.all([fetch(HURL+'index.json').then(r=>r.json()),fetch(HURL+'series.json').then(r=>r.json())]);SERIES=ser;
   const today=new Date().toISOString().slice(0,10),d=(idx.days||[]).filter(x=>x<today).pop();
   if(d){const j=await fetch(HURL+d+'.json').then(r=>r.json());PREV={day:d,m:Object.fromEntries(j.rows.map(r=>[r.id,r]))}}
-  render()}catch(_){}}
+  render();try{apCalc()}catch(_){}const e=$('#shH'),t=e&&byId(e.dataset.id);if(t)e.innerHTML=scoreHist(t)}catch(_){}}
 const smUp=t=>{const o=PREV&&PREV.m[t.alphaId],n=t.hold?.smartMoneyHolders??t.smartMoneyHolders;return o&&o.sm!=null&&n!=null?n-o.sm:null};
 const devDn=t=>{const o=PREV&&PREV.m[t.alphaId],n=t.hold?.devHoldingPercent;return o&&o.dev!=null&&n!=null?n-o.dev:null};
 function scoreHist(t){const a=SERIES&&SERIES[t.alphaId];if(!a||!a.length)return `<span class="mute">${VI('Recording started 12/12/26: one point a day.','Bắt đầu ghi từ 12/12/26, mỗi ngày 1 điểm.')}</span>`;
@@ -1654,20 +1663,14 @@ $('#pnow').addEventListener('click',e=>{const r=e.target.closest('[data-id]');if
 $('#paperB').addEventListener('click',e=>{const b=e.target.closest('[data-rmp]');if(b){PAPER.splice(+b.dataset.rmp,1);store.set('zb.paper',PAPER);paperTable()}});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 $('#t5').addEventListener('click',e=>{const c=e.target.closest('.t5');if(!c)return;
-  if(e.target.closest('details.ai summary')){e.preventDefault();return t5x(c)}
-  if(c.classList.contains('x')&&e.target.closest('details.ai'))return;
-  openCoin(c.dataset.id)});
-function t5x(c){ // AI analysis: grow the card over the row, tap again to put it back
-  const g=$('#t5'),d=c.querySelector('details.ai'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const open=!c.classList.contains('x'),ph=g.querySelector('.t5ph');
-  g.querySelectorAll('.t5.x').forEach(o=>{if(o!==c){o.classList.remove('x');o.style.cssText='';o.querySelector('details.ai').open=false;const p=g.querySelector('.t5ph');if(p)p.remove()}});
-  const r0={l:c.offsetLeft,w:c.offsetWidth};
-  if(open){const p=document.createElement('div');p.className='t5ph';p.style.height=c.offsetHeight+'px';c.after(p);
-    c.classList.add('x');d.open=true;c.style.top=p.offsetTop+'px';c.style.left=g.scrollLeft+'px';c.style.width=g.clientWidth+'px';
-    if(!rm)c.animate([{left:(p.offsetLeft)+'px',width:r0.w+'px'},{left:g.scrollLeft+'px',width:g.clientWidth+'px'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}
-  else{const p=ph;const done=()=>{c.classList.remove('x');c.style.cssText='';d.open=false;if(p)p.remove()};
-    if(rm||!p)return done();
-    c.animate([{left:r0.l+'px',width:r0.w+'px'},{left:p.offsetLeft+'px',width:p.offsetWidth+'px'}],{duration:280,easing:'cubic-bezier(.4,0,.2,1)'}).finished.then(done,done)}
+  const b=e.target.closest('.aib');if(b){e.preventDefault();e.stopPropagation();return t5x(c)}
+  const n=e.target.closest('.t5nm');if(n&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(c.dataset.id)}});
+function t5x(c){ // AI ✦: the card widens sideways to show the text; height stays, the row scrolls
+  const open=!c.classList.contains('x');
+  for(const o of $('#t5').querySelectorAll('.t5.x'))if(o!==c){o.classList.remove('x');o.querySelector('.aib').setAttribute('aria-expanded','false')}
+  if(open)c.style.setProperty('--cw',c.querySelector('.t5in').offsetWidth+'px');
+  c.classList.toggle('x',open);c.querySelector('.aib').setAttribute('aria-expanded',String(open));
+  if(open){const g=$('#t5'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>g.scrollTo({left:c.offsetLeft-g.firstElementChild.offsetLeft,behavior:rm?'auto':'smooth'}),rm?0:380)}
 }
 $('#cchips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){toggleCmp(b.dataset.rm);const a=document.querySelector(`#dp[data-for="${CSS.escape(b.dataset.rm)}"] [data-act="cmp"]`);if(a)a.textContent=L().compare}});
 $('#copen').addEventListener('click',()=>{cmpTable();$('#cmpd').showModal()});
