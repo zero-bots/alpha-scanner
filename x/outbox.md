@@ -1,0 +1,25 @@
+
+## 2026-12-12T08:28:59.973Z
+
+```
+--- dry daily:2026-12-12 (238 chars)
+📡 Today's Top 5 Binance Alpha setups
+
+1. $IDOL · 15/20 · MC $25.3M · +0.7%
+2. $STAR · 10/20 · MC $7.1M · +11.9%
+3. $H · 13/20 · MC $9.9M · 0.0%
+4. $TAG · 12/20 · MC $80.3M · -5.6%
+5. $AVAAI · 11/20 · MC $7.4M · -7.4%
+
+#BinanceAlpha · NFA
+
+--- dry movers:2026-12-12 (139 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $RIVER +49.4% · MC $43.2M
+• $龙虾 +29.5% · MC $10.7M
+• $PONS +25.0% · MC $87.8M
+
+#BinanceAlpha · NFA
+
+```
