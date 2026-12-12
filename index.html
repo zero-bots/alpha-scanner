@@ -1176,7 +1176,7 @@ const VI=(en,vi)=>LANG==='vi'?vi:en;
 const futMult=s=>/^1000000/.test(s)?1e6:/^(1000|1M)/.test(s)?1e3:1;
 const ratio=(a,b)=>a!=null&&b?a/b:null;
 const byId=id=>DATA.tokens.find(x=>x.alphaId===id);
-function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function toast(m,ms){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms||1800)}
 async function copy(u){try{await navigator.clipboard.writeText(u)}catch(e){ // fallback for in-app browsers without the clipboard API
   const ta=Object.assign(document.createElement('textarea'),{value:u});ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();if(!ok)return toast(u)}toast(L().copied)}
 
@@ -2338,7 +2338,7 @@ function chTabs(el,rows){const c={};for(const t of rows)if(t.chain)c[t.chain]=(c
 function setCh(c){MKS.ch=c;MKS.n=50;store.set('zb.ch',c);const u=new URL(location);if(c==='All')u.searchParams.delete('chain');else u.searchParams.set('chain',c);history.replaceState(history.state,'',u)}
 const MKT={gain:['Gainers','Tăng mạnh'],lose:['Losers','Giảm mạnh'],vol:['Volume','Khối lượng'],nw:['New (90 d)','Mới niêm yết (90 ngày)'],hot:['Trending','Đang hot'],mul:['×2 / ×4','×2 / ×4']};
 const MKC=[['ch24h','24h %'],['price',null],['volRaw','Vol 24h'],['mc','MC'],['liquidity',null],['holders','Holder'],['trades',null],['listingTime',null],['score',null]];
-function mkSet(rows){const T=rows.filter(x=>x.symbol);if(!T.length)return;const first=!MK.length;MK=T;if(first){setTimeout(tape,0);setTimeout(heat,0)}if(PENDT){const fid=findSym(PENDT);PENDT=null;if(fid)openById(fid,true)}try{store.set('zb.mk',T.slice(0,500))}catch(_){}mkDraw()}
+function mkSet(rows){const T=rows.filter(x=>x.symbol);if(!T.length)return;const first=!MK.length;MK=T;if(first){setTimeout(tape,0);setTimeout(heat,0)}if(PENDT){const w=PENDT,fid=findSym(w);PENDT=null;if(fid)openById(fid,true);else{if(location.pathname.startsWith('/t/'))history.replaceState(null,'','/'+location.search);toast(VI(`${w} is not on Binance Alpha now (moved to Spot or delisted)`,`${w} hiện không còn trên Binance Alpha (đã lên Spot hoặc bị gỡ)`),5000)}}try{store.set('zb.mk',T.slice(0,500))}catch(_){}mkDraw()}
 const TIP={mc:['Market cap: price × circulating supply','Vốn hoá: giá × lượng token đang lưu hành'],fdv:['Fully diluted value: price × total supply','Định giá pha loãng: giá × tổng cung'],liquidity:['Liquidity: money in the DEX pools, the depth you can trade against','Thanh khoản: tiền trong pool DEX, càng dày càng khó bị đẩy giá'],volRaw:['24h trading volume on Binance Alpha','Khối lượng giao dịch 24h trên Binance Alpha'],holders:['Number of wallets holding the token','Số ví đang giữ token'],oiUsd:['Open interest: value of open Futures positions','Hợp đồng mở: giá trị các vị thế Futures đang mở'],funding:['Funding: fee longs and shorts pay each other; very high or low means one side is crowded','Funding: phí phe long và short trả nhau; quá cao hay quá thấp nghĩa là một phe đang đông'],trades:['Number of trades in 24h','Số lệnh giao dịch trong 24h']};
 const tipOf=k=>TIP[k]?VI(TIP[k][0],TIP[k][1]):'';
 const MKF=()=>[
