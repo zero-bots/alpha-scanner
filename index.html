@@ -488,7 +488,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 .evt th{text-align:left;font:600 11.5px Inter,sans-serif;color:var(--dim);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 @media(max-width:640px){.evt .evp{display:none}.evt td,.evt th{padding:9px 8px!important}}
 .evt td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.evt tr:last-child td{border-bottom:0}
-.evt tr.up td:first-child b{color:var(--grn)}.evt tr.dn td:first-child b{color:var(--coral)}.evt td.up{color:var(--grn)}.evt td.dn{color:var(--coral)}
+.evt tr.up td:first-child b{color:var(--grn)}.evt tr.dn td:first-child b{color:var(--coral)}.evt td.up,.evt span.up{color:var(--grn)}.evt td{white-space:normal!important}.evt td.dn,.evt span.dn{color:var(--coral)}
 
 </style>
 </head>
@@ -1217,7 +1217,7 @@ function detail(t){
     <details class="cm"><summary>${V.sumH}</summary>${esc(comment(t))}${aiNote(t)}</details>
     <div class="panel"><h4>${VI('Score per day (/20)','Điểm theo ngày (/20)')}</h4><div id="shH" data-id="${esc(t.alphaId)}">${scoreHist(t)}</div></div>
     <h3>${V.hist(ev.length)}</h3>
-    ${ev.length?`<div class="evw"><table class="evt"><thead><tr><th>${VI('Move','Biến động')}</th><th>%</th><th>${VI('Dates','Thời gian')}</th><th>${VI('Days','Ngày')}</th><th class="evp">${VI('Price','Giá')}</th></tr></thead><tbody>${ev.map(e=>`<tr class="${e.k}"><td><b>${e.k==='up'?V.pump:V.dump}</b></td><td class="${e.k}">${sp(e.pct)}</td><td>${dts(e.from)} → ${dts(e.to)}</td><td>${e.days}</td><td class="evp">${px(e.k==='up'?e.low:e.high)} → ${px(e.k==='up'?e.high:e.low)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="mute">${V.noEv}</p>`}
+    ${ev.length?`<div class="evw"><table class="evt"><thead><tr><th>${VI('Move','Biến động')}</th><th>${VI('Dates','Thời gian')}</th><th class="evp">${VI('Price','Giá')}</th></tr></thead><tbody>${ev.map(e=>`<tr class="${e.k}"><td><b>${e.k==='up'?V.pump:V.dump}</b> <span class="${e.k}">${sp(e.pct)}</span></td><td>${dts(e.from)} → ${dts(e.to)} <span class="mute">· ${e.days}${VI('d',' ng')}</span></td><td class="evp">${px(e.k==='up'?e.low:e.high)} → ${px(e.k==='up'?e.high:e.low)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="mute">${V.noEv}</p>`}
     <div class="lk">${links.join('')}</div>
     </div>
     <div class="tp${DTAB==='cr'?' on':''}" data-tp="cr">${crit}</div>
