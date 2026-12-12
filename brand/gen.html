@@ -72,10 +72,22 @@ function social(){ // 1200x630 share card for alpha.zerobots.network
   text(c,'Research only, not financial advice.',80,578,'500 18px Inter','#7C8592');
   return e;
 }
+function xCover(){ // X / Twitter header 1500x500; profile picture covers the lower-left, phones crop top and bottom
+  const e=canvas(1500,500),c=e.getContext('2d');
+  bg(c,1500,500);
+  c.strokeStyle='#C6FF3D14';c.lineWidth=1;for(const r of [180,300,420]){c.beginPath();c.arc(1250,250,r,0,7);c.stroke()}
+  radar(c,1250,250,190);mark(c,1250,250,170);
+  text(c,'ZEROBOTS',430,162,'700 22px Silkscreen',LIME,3);
+  text(c,'Alpha Radar',424,250,'700 84px "Space Grotesk"',INK,-3);
+  text(c,'Binance Alpha screener · AI Top 5',430,300,'500 26px Inter',MUTE);
+  let x=430;x+=chip(c,'20 criteria',x,326,44)+10;x+=chip(c,'Pump history',x,326,44)+10;chip(c,'EN · VI',x,326,44);
+  text(c,'alpha.zerobots.network',430,412,'600 22px Inter',INK);
+  return e;
+}
 (async()=>{
   await Promise.all(['700 20px Silkscreen','700 20px "Space Grotesk"','500 20px Inter','600 20px Inter'].map(f=>document.fonts.load(f)));
   const av=avatar(),sz=n=>{const e=canvas(n,n);e.getContext('2d').drawImage(av,0,0,n,n);return e};
-  const out=[['bot-avatar-640.png',av],['bot-description-640x360.png',descPic()],['og-alpha-1200x630.png',social()]];
+  const out=[['bot-avatar-640.png',av],['bot-description-640x360.png',descPic()],['og-alpha-1200x630.png',social()],['x-cover-1500x500.png',xCover()],['x-avatar-400.png',sz(400)]];
   for(const [n,e] of out)await fetch('/save?name='+n,{method:'POST',body:e.toDataURL('image/png')});
   document.getElementById('st').textContent='saved '+out.map(o=>o[0]).join(', ');
 })();
