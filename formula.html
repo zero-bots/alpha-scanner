@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Formula · Alpha Radar</title>
-<meta name="description" content="How Alpha Radar scores coins and picks the Top 5: gates, factors, weights and backtest.">
+<meta name="description" content="How Alpha Radar scores coins and picks the Top 6: gates, factors, weights and backtest.">
 <link rel="icon" href="/favicon.svg">
 <script>(function(){try{var t=localStorage.getItem('zb.alpha.theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('zb.lang')||'null');if(l==='en'||l==='vi')document.documentElement.lang=l}catch(e){}})()</script>
 <style>
@@ -35,7 +35,7 @@ a{color:var(--lime)}
 <main>
 <header><a class="home" href="/">← ALPHA RADAR</a><span class="sp"></span><button class="lg" id="lg" type="button"></button></header>
 
-<h1><span lang="en">How the Top 5 is scored</span><span lang="vi">Công thức chấm điểm Top 5</span></h1>
+<h1><span lang="en">How the Top 6 is scored</span><span lang="vi">Công thức chấm điểm Top 6</span></h1>
 <div class="ver mute"><span class="pill">v1.2</span><span class="pill"><span lang="en">Last updated</span><span lang="vi">Cập nhật</span> 2026-12-13</span></div>
 <p class="mute"><span lang="en">This is the exact formula the site runs (code: <code>lib/scan.mjs</code>, functions <code>potential</code> and <code>top5</code>). It ranks coins by a transparent 0–100 score. It is not a price forecast and not financial advice.</span><span lang="vi">Đây là đúng công thức web đang chạy (mã: <code>lib/scan.mjs</code>, hàm <code>potential</code> và <code>top5</code>). Công thức xếp hạng coin bằng điểm 0–100 công khai. Đây không phải dự báo giá, không phải lời khuyên đầu tư.</span></p>
 
@@ -67,7 +67,7 @@ a{color:var(--lime)}
 </tbody></table></div>
 <p class="mute"><span lang="en">Score = sum of the seven parts (each rounded to 0.1), rounded to a whole number. Each token page shows its own breakdown.</span><span lang="vi">Điểm = tổng 7 phần (mỗi phần làm tròn 0,1), rồi làm tròn thành số nguyên. Trang từng token có bảng điểm chi tiết.</span></p>
 
-<h2><span lang="en">3. How the Top 5 is picked</span><span lang="vi">3. Cách chọn Top 5</span></h2>
+<h2><span lang="en">3. How the Top 6 is picked</span><span lang="vi">3. Cách chọn Top 6</span></h2>
 <ul>
 <li><span lang="en">Every scan (about every 5 minutes), all coins that pass the gates are sorted by score; the 5 highest are shown.</span><span lang="vi">Mỗi lần quét (khoảng 5 phút một lần), mọi coin qua cổng được xếp theo điểm; lấy 5 coin cao nhất.</span></li>
 <li><span lang="en">Ties keep the order of the scan list. There is no minimum score.</span><span lang="vi">Bằng điểm thì giữ thứ tự trong danh sách quét. Không có điểm tối thiểu.</span></li>
@@ -95,6 +95,7 @@ a{color:var(--lime)}
 <li><span lang="en">Daily list: every day at 00:20 UTC. Weekly list: fixed each Monday. Monthly list: fixed on the 1st. Ties: bigger 30-day rebound first, then symbol A–Z.</span><span lang="vi">Danh sách ngày: 00:20 UTC mỗi ngày. Tuần: chốt thứ Hai. Tháng: chốt ngày 1. Bằng điểm: coin bật khỏi đáy 30 ngày mạnh hơn đứng trước, rồi theo tên A–Z.</span></li>
 <li><span lang="en">Each card also lists 5 signals with their past hit rate; only the three in the formula add points.</span><span lang="vi">Mỗi thẻ có 5 dấu hiệu kèm tỉ lệ trong quá khứ; chỉ 3 dấu hiệu trong công thức được cộng điểm.</span></li>
 </ul>
+<p class="note"><span lang="en">Since 13 Dec 2026 the site shows 6 coins a day (Top 6). The backtest rows below were measured on the daily Top 5 and will be updated after a re-run with 6 picks.</span><span lang="vi">Từ 13/12/2026 trang hiện 6 coin mỗi ngày (Top 6). Các dòng kiểm tra quá khứ dưới đây đo trên Top 5 mỗi ngày, sẽ cập nhật sau khi chạy lại với 6 coin.</span></p>
 <div class="tw"><table>
 <thead><tr><th><span lang="en">Pick</span><span lang="vi">Cách chọn</span></th><th><span lang="en">Picks</span><span lang="vi">Số lần chọn</span></th><th>≥ 2×</th><th>≥ 3×</th><th>≥ 5×</th></tr></thead>
 <tbody id="bt2"></tbody></table></div>

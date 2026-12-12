@@ -133,12 +133,12 @@ const ROWS=['rows','rows','Rows: SYMBOL | value | note','Dòng: MÃ | giá trị
 const CARDS=['cards','cards','Boxes: label | value | note','Ô: nhãn | giá trị | ghi chú'];
 const ALL=['x','tg','sq','pt','st','og'];
 const TPL=[
- {id:'top5',cat:'data',kind:'list',en:'Daily Top 5',vi:'Top 5 mỗi ngày',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
-  d:{en:{badge:"Today's Top 5",kicker:'ALPHA RADAR',title:"Today's Top 5",title2:'on Binance Alpha',sub:'Scored on 20 criteria learned from past big pumps. Coins up more than 50% in 7 days are left out.'},
-     vi:{badge:'Top 5 hôm nay',kicker:'ALPHA RADAR',title:'Top 5 hôm nay',title2:'trên Binance Alpha',sub:'Chấm điểm theo 20 tiêu chí học từ các đợt pump lớn. Coin đã tăng hơn 50% trong 7 ngày bị loại.'}}},
- {id:'almost',cat:'data',kind:'list',en:'Almost Top 5',vi:'Sắp vào Top 5',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
-  d:{en:{badge:'Watchlist',kicker:'ALPHA RADAR',title:'Close to Top 5',title2:'today',sub:'Next in line by score. Not in Top 5 yet.'},
-     vi:{badge:'Theo dõi',kicker:'ALPHA RADAR',title:'Sắp vào Top 5',title2:'hôm nay',sub:'Xếp ngay sau Top 5 theo điểm. Chưa vào Top 5.'}}},
+ {id:'top5',cat:'data',kind:'list',en:'Daily Top 6',vi:'Top 6 mỗi ngày',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:"Today's Top 6",kicker:'ALPHA RADAR',title:"Today's Top 6",title2:'on Binance Alpha',sub:'Scored on 20 criteria learned from past big pumps. Coins up more than 50% in 7 days are left out.'},
+     vi:{badge:'Top 6 hôm nay',kicker:'ALPHA RADAR',title:'Top 6 hôm nay',title2:'trên Binance Alpha',sub:'Chấm điểm theo 20 tiêu chí học từ các đợt pump lớn. Coin đã tăng hơn 50% trong 7 ngày bị loại.'}}},
+ {id:'almost',cat:'data',kind:'list',en:'Almost Top 6',vi:'Sắp vào Top 6',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:'Watchlist',kicker:'ALPHA RADAR',title:'Close to Top 6',title2:'today',sub:'Next in line by score. Not in Top 6 yet.'},
+     vi:{badge:'Theo dõi',kicker:'ALPHA RADAR',title:'Sắp vào Top 6',title2:'hôm nay',sub:'Xếp ngay sau Top 6 theo điểm. Chưa vào Top 6.'}}},
  {id:'movers',cat:'data',kind:'list',en:'Biggest 24h moves',vi:'Biến động 24h lớn nhất',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
   d:{en:{badge:'24h',kicker:'BINANCE ALPHA',title:'Biggest moves',title2:'in 24 hours',sub:'Largest 24h price changes across all Alpha coins. Big moves can reverse fast.'},
      vi:{badge:'24 giờ',kicker:'BINANCE ALPHA',title:'Biến động lớn nhất',title2:'trong 24 giờ',sub:'Coin Alpha thay đổi giá nhiều nhất 24 giờ qua. Biến động lớn có thể đảo chiều nhanh.'}}},
@@ -162,26 +162,26 @@ const TPL=[
   d:{en:{badge:'Guide',kicker:'ALPHA POINTS',title:'Alpha points,',title2:'in 3 steps',steps:'Balance | Points from what you hold on Binance Alpha and in your Binance Wallet.\nVolume | Points from buying Alpha coins; more volume, more points.\nSpend | Each airdrop claim uses points. Check the needed points first.'},
      vi:{badge:'Hướng dẫn',kicker:'ĐIỂM ALPHA',title:'Điểm Alpha,',title2:'gói trong 3 bước',steps:'Số dư | Điểm theo tài sản bạn giữ trên Binance Alpha và ví Binance Wallet.\nVolume | Điểm theo khối lượng mua coin Alpha; mua nhiều thì điểm cao hơn.\nDùng điểm | Mỗi lần nhận airdrop sẽ trừ điểm. Xem số điểm cần trước.'}}},
  {id:'intro',cat:'brand',kind:'hero',en:'Intro / pinned',vi:'Giới thiệu / bài ghim',fmts:[...ALL,'hd'],f:F('badge','kicker','title','title2','sub','chips'),
-  d:{en:{badge:'Binance Alpha screener',kicker:'ALPHA RADAR',title:'Spot Binance Alpha setups',title2:'before the crowd.',sub:'Every Binance Alpha coin, scored on 20 criteria learned from past big pumps.',chips:'Daily Top 5, New listings, Airdrops & TGE, Pump alerts'},
-     vi:{badge:'Bảng lọc Binance Alpha',kicker:'ALPHA RADAR',title:'Săn coin Binance Alpha',title2:'trước đám đông.',sub:'Quét mọi coin Binance Alpha, chấm điểm theo 20 tiêu chí học từ các đợt pump lớn.',chips:'Top 5 mỗi ngày, Coin mới, Airdrop & TGE, Cảnh báo pump'}}},
+  d:{en:{badge:'Binance Alpha screener',kicker:'ALPHA RADAR',title:'Spot Binance Alpha setups',title2:'before the crowd.',sub:'Every Binance Alpha coin, scored on 20 criteria learned from past big pumps.',chips:'Daily Top 6, New listings, Airdrops & TGE, Pump alerts'},
+     vi:{badge:'Bảng lọc Binance Alpha',kicker:'ALPHA RADAR',title:'Săn coin Binance Alpha',title2:'trước đám đông.',sub:'Quét mọi coin Binance Alpha, chấm điểm theo 20 tiêu chí học từ các đợt pump lớn.',chips:'Top 6 mỗi ngày, Coin mới, Airdrop & TGE, Cảnh báo pump'}}},
  {id:'feature',cat:'brand',kind:'hero',en:'New feature',vi:'Tính năng mới',fmts:[...ALL,'hd'],f:F('badge','kicker','title','title2','sub','chips'),
   d:{en:{badge:'New',kicker:'NEW ON ALPHA RADAR',title:'My wallet',title2:'is live.',sub:'Paste a BNB Chain address and see your Alpha coins with risk notes. Read-only, no connect.',chips:'Read-only, No signup, Free'},
      vi:{badge:'Mới',kicker:'MỚI TRÊN ALPHA RADAR',title:'Ví của tôi',title2:'đã có.',sub:'Dán địa chỉ ví BNB Chain để xem coin Alpha bạn đang giữ kèm cảnh báo rủi ro. Chỉ xem, không cần kết nối.',chips:'Chỉ xem, Không cần đăng ký, Miễn phí'}}},
- {id:'how',cat:'brand',kind:'steps',en:'How Top 5 works',vi:'Top 5 chọn thế nào',fmts:ALL,f:F('badge','kicker','title','title2',['steps','rows','Steps: title | text','Bước: tiêu đề | nội dung']),
-  d:{en:{badge:'How it works',kicker:'ALPHA RADAR',title:'How the Top 5',title2:'is picked',steps:'Gates | On Alpha and Futures, not on Spot or Korean exchanges, no pump-and-crash, not up 50%+ in 7 days.\nScore | 0–100 from volume, rebound, momentum, signals and the 20 criteria.\nTop 5 | The five highest scores, refreshed through the day. Backtest on /formula.'},
-     vi:{badge:'Cách hoạt động',kicker:'ALPHA RADAR',title:'Top 5',title2:'được chọn thế nào',steps:'Cổng lọc | Có trên Alpha và Futures, chưa lên Spot hay sàn Hàn, chưa pump rồi sập, chưa tăng 50%+ trong 7 ngày.\nChấm điểm | 0–100 theo volume, hồi phục, đà tăng, tín hiệu và 20 tiêu chí.\nTop 5 | 5 coin điểm cao nhất, cập nhật trong ngày. Kiểm tra dữ liệu cũ ở trang công thức.'}}},
+ {id:'how',cat:'brand',kind:'steps',en:'How Top 6 works',vi:'Top 6 chọn thế nào',fmts:ALL,f:F('badge','kicker','title','title2',['steps','rows','Steps: title | text','Bước: tiêu đề | nội dung']),
+  d:{en:{badge:'How it works',kicker:'ALPHA RADAR',title:'How the Top 6',title2:'is picked',steps:'Gates | On Alpha and Futures, not on Spot or Korean exchanges, no pump-and-crash, not up 50%+ in 7 days.\nScore | 0–100 from volume, rebound, momentum, signals and the 20 criteria.\nTop 5 | The five highest scores, refreshed through the day. Backtest on /formula.'},
+     vi:{badge:'Cách hoạt động',kicker:'ALPHA RADAR',title:'Top 6',title2:'được chọn thế nào',steps:'Cổng lọc | Có trên Alpha và Futures, chưa lên Spot hay sàn Hàn, chưa pump rồi sập, chưa tăng 50%+ trong 7 ngày.\nChấm điểm | 0–100 theo volume, hồi phục, đà tăng, tín hiệu và 20 tiêu chí.\nTop 5 | 5 coin điểm cao nhất, cập nhật trong ngày. Kiểm tra dữ liệu cũ ở trang công thức.'}}},
  {id:'news',cat:'brand',kind:'steps',en:"What's new",vi:'Có gì mới',fmts:ALL,f:F('badge','kicker','title','title2',['steps','rows','Items: title | text','Mục: tiêu đề | nội dung']),
   d:{en:{badge:'Update',kicker:'ALPHA RADAR',title:"What's new",title2:'this week',steps:'One market table | All Alpha coins in one table; score filters switch to Futures coins.\nTop 5 v1.2 | Coins up more than 50% in 7 days are left out.\nPhone app | Bottom bar, side menu and Add to Home Screen.'},
      vi:{badge:'Cập nhật',kicker:'ALPHA RADAR',title:'Có gì mới',title2:'tuần này',steps:'Một bảng thị trường | Mọi coin Alpha trong một bảng; lọc theo điểm thì chuyển sang coin Futures.\nTop 5 v1.2 | Coin đã tăng hơn 50% trong 7 ngày bị loại.\nApp điện thoại | Thanh chân, menu bên và thêm vào màn hình chính.'}}},
  {id:'gm',cat:'social',kind:'big',en:'GM',vi:'GM',fmts:ALL,f:F('badge','kicker',['big','text','Big word','Chữ lớn'],['bigl','text','Line under it','Dòng bên dưới'],'sub'),
-  d:{en:{badge:'Daily',kicker:'ALPHA RADAR',big:'GM',bigl:"Today's Top 5 is live.",sub:"What's on your radar today?"},
-     vi:{badge:'Mỗi ngày',kicker:'ALPHA RADAR',big:'GM',bigl:'Top 5 hôm nay đã có.',sub:'Hôm nay bạn đang theo dõi coin nào?'}}},
+  d:{en:{badge:'Daily',kicker:'ALPHA RADAR',big:'GM',bigl:"Today's Top 6 is live.",sub:"What's on your radar today?"},
+     vi:{badge:'Mỗi ngày',kicker:'ALPHA RADAR',big:'GM',bigl:'Top 6 hôm nay đã có.',sub:'Hôm nay bạn đang theo dõi coin nào?'}}},
  {id:'milestone',cat:'social',kind:'big',en:'Milestone / number',vi:'Cột mốc / con số',fmts:ALL,f:F('badge','kicker',['big','text','Number','Con số'],['bigl','text','What it counts','Ý nghĩa con số'],'sub'),
   d:{en:{badge:'Live',kicker:'ALPHA RADAR',bigl:'Binance Alpha coins tracked live',sub:'Prices, volume and scores, updated all day.'},
      vi:{badge:'Trực tiếp',kicker:'ALPHA RADAR',bigl:'coin Binance Alpha được theo dõi trực tiếp',sub:'Giá, volume và điểm số, cập nhật cả ngày.'}}},
  {id:'tip',cat:'social',kind:'quote',en:'Tip / lesson',vi:'Mẹo / bài học',fmts:ALL,f:F('badge','kicker',['quote','area','Tip text','Nội dung mẹo'],['src','text','Source line','Dòng nguồn']),
-  d:{en:{badge:'Tip',kicker:'ALPHA TIP',quote:'A coin that already ran more than 50% in a week is not early anymore. Top 5 leaves it out on purpose.',src:'Alpha Radar formula v1.2'},
-     vi:{badge:'Mẹo',kicker:'MẸO ALPHA',quote:'Coin đã chạy hơn 50% trong một tuần thì không còn sớm nữa. Top 5 cố ý loại nó ra.',src:'Công thức Alpha Radar v1.2'}}},
+  d:{en:{badge:'Tip',kicker:'ALPHA TIP',quote:'A coin that already ran more than 50% in a week is not early anymore. Top 6 leaves it out on purpose.',src:'Alpha Radar formula v1.2'},
+     vi:{badge:'Mẹo',kicker:'MẸO ALPHA',quote:'Coin đã chạy hơn 50% trong một tuần thì không còn sớm nữa. Top 6 cố ý loại nó ra.',src:'Công thức Alpha Radar v1.2'}}},
  {id:'safety',cat:'social',kind:'quote',en:'Safety reminder',vi:'Nhắc an toàn',fmts:ALL,f:F('badge','kicker',['quote','area','Text','Nội dung'],['src','text','Source line','Dòng nguồn']),
   d:{en:{badge:'Stay safe',kicker:'SAFETY',quote:'Alpha Radar never asks for your seed phrase, private key or to connect a wallet. Anyone who does is not us.',src:'Alpha Radar · read-only'},
      vi:{badge:'An toàn',kicker:'AN TOÀN',quote:'Alpha Radar không bao giờ hỏi cụm từ khôi phục, khoá riêng hay yêu cầu kết nối ví. Ai hỏi thì không phải chúng tôi.',src:'Alpha Radar · chỉ xem'}}},
@@ -189,8 +189,8 @@ const TPL=[
   d:{en:{badge:'Poll',kicker:'YOUR TURN',title:'What do you check first on a new Alpha coin?',opts:'Volume\nHolders\nFutures listing\nThe chart'},
      vi:{badge:'Bình chọn',kicker:'ĐẾN LƯỢT BẠN',title:'Bạn xem gì đầu tiên ở một coin Alpha mới?',opts:'Volume\nSố holder\nCó Futures chưa\nBiểu đồ giá'}}},
  {id:'cover',cat:'brand',kind:'hero',en:'Profile cover',vi:'Ảnh bìa trang',fmts:['hd','og','x'],f:F('badge','kicker','title','title2','sub','chips'),
-  d:{en:{badge:'',kicker:'BUILT BY ZEROBOTS',title:'Alpha Radar',title2:'',sub:'Binance Alpha Screener',chips:'Top 5, Airdrops, EN · VI'},
-     vi:{badge:'',kicker:'ZEROBOTS PHÁT TRIỂN',title:'Alpha Radar',title2:'',sub:'Bảng lọc Binance Alpha',chips:'Top 5, Airdrop, EN · VI'}}},
+  d:{en:{badge:'',kicker:'BUILT BY ZEROBOTS',title:'Alpha Radar',title2:'',sub:'Binance Alpha Screener',chips:'Top 6, Airdrops, EN · VI'},
+     vi:{badge:'',kicker:'ZEROBOTS PHÁT TRIỂN',title:'Alpha Radar',title2:'',sub:'Bảng lọc Binance Alpha',chips:'Top 6, Airdrop, EN · VI'}}},
  {id:'listing',cat:'data',kind:'stats',en:'Futures / Spot listing',vi:'Lên Futures / Spot',fmts:ALL,f:F(['sym','text','Coin symbol (fills live data)','Mã coin (tự lấy dữ liệu)'],'badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
   d:{en:{badge:'New listing',kicker:'BINANCE FUTURES',bigl:'Listed',barl:'New listings move fast. Check liquidity first.',barr:''},vi:{badge:'Niêm yết mới',kicker:'BINANCE FUTURES',bigl:'Lên sàn lúc',barl:'Coin mới lên sàn biến động mạnh. Xem thanh khoản trước.',barr:''}}},
  {id:'risk',cat:'data',kind:'stats',acc:'#FF5A4E',en:'Risk alert',vi:'Cảnh báo rủi ro',fmts:ALL,f:F(['sym','text','Coin symbol (fills live data)','Mã coin (tự lấy dữ liệu)'],'badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
@@ -200,8 +200,8 @@ const TPL=[
  {id:'unlock',cat:'drop',kind:'stats',acc:'#F5C542',en:'Token unlock',vi:'Mở khoá token',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
   d:{en:{badge:'Unlock',kicker:'TOKEN UNLOCK',title:'${token}',sub:'Project name · chain',bigl:'Unlock date',big:'{date_unlock}',cards:'Share of supply | {pct} | of total supply\nValue | {usd} | at today\'s price\nTokens | {tokens} | \nCirculating now | {circ} | ',barl:'Unlocks can add selling pressure',barr:''},
      vi:{badge:'Mở khoá',kicker:'MỞ KHOÁ TOKEN',title:'${token}',sub:'Tên dự án · chuỗi',bigl:'Ngày mở khoá',big:'{date_unlock}',cards:'Tỉ lệ nguồn cung | {pct} | trên tổng cung\nGiá trị | {usd} | theo giá hôm nay\nSố token | {tokens} | \nĐang lưu hành | {circ} | ',barl:'Mở khoá có thể tạo áp lực bán',barr:''}}},
- {id:'weekly',cat:'data',kind:'list',en:'Top 5 result',vi:'Kết quả Top 5',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
-  d:{en:{badge:'Result',kicker:'TOP 5 TRACK RECORD',title:'How Top 5 moved',sub:'Price change since the picks were saved. Real prices, no edits.'},vi:{badge:'Kết quả',kicker:'KẾT QUẢ TOP 5',title:'Top 5 đã chạy ra sao',sub:'Giá thay đổi từ lúc lưu danh sách. Giá thật, không chỉnh sửa.'}}},
+ {id:'weekly',cat:'data',kind:'list',en:'Top 6 result',vi:'Kết quả Top 6',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:'Result',kicker:'TOP 6 TRACK RECORD',title:'How Top 6 moved',sub:'Price change since the picks were saved. Real prices, no edits.'},vi:{badge:'Kết quả',kicker:'KẾT QUẢ TOP 6',title:'Top 6 đã chạy ra sao',sub:'Giá thay đổi từ lúc lưu danh sách. Giá thật, không chỉnh sửa.'}}},
  {id:'fame',cat:'data',kind:'list',en:'Hall of fame',vi:'Bảng vàng pump',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
   d:{en:{badge:'Hall of fame',kicker:'BIGGEST PUMPS',title:'Biggest pumps',title2:'on Binance Alpha',sub:'Largest runs found in the price history of coins we track. Past moves do not repeat on cue.'},vi:{badge:'Bảng vàng',kicker:'PUMP LỚN NHẤT',title:'Những đợt pump',title2:'lớn nhất Binance Alpha',sub:'Đợt tăng lớn nhất trong lịch sử giá của các coin đang theo dõi. Quá khứ không lặp lại theo lịch.'}}},
  {id:'mcrank',cat:'data',kind:'list',en:'Market cap ranking',vi:'Xếp hạng vốn hoá',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
@@ -213,10 +213,10 @@ const TPL=[
  {id:'weekrecap',cat:'data',kind:'stats',en:'Weekly recap',vi:'Tổng kết tuần',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
   d:{en:{badge:'Weekly recap',kicker:'BINANCE ALPHA · 7 DAYS',title:'The week on Binance Alpha',sub:'Coins, volume and moves over the last 7 days.',bigl:'24h volume now'},vi:{badge:'Tổng kết tuần',kicker:'BINANCE ALPHA · 7 NGÀY',title:'Một tuần trên Binance Alpha',sub:'Số coin, volume và biến động trong 7 ngày qua.',bigl:'Volume 24h hiện tại'}}},
  {id:'scorecard',cat:'data',kind:'stats',en:'Monthly scorecard',vi:'Bảng điểm tháng',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
-  d:{en:{badge:'Scorecard',kicker:'TOP 5 SCORECARD',title:'How Top 5 scores',sub:'Backtest on past data, plus the live picks so far.',bigl:'Top 5 hit 3× within 30 days (backtest, daily)'},vi:{badge:'Bảng điểm',kicker:'BẢNG ĐIỂM TOP 5',title:'Top 5 được bao nhiêu điểm',sub:'Kiểm tra trên dữ liệu cũ, cộng kết quả thật đến nay.',bigl:'Top 5 đạt x3 trong 30 ngày (dữ liệu cũ, mỗi ngày)'}}},
+  d:{en:{badge:'Scorecard',kicker:'TOP 6 SCORECARD',title:'How Top 6 scores',sub:'Backtest on past data, plus the live picks so far.',bigl:'Top 6 hit 3× within 30 days (backtest, daily)'},vi:{badge:'Bảng điểm',kicker:'BẢNG ĐIỂM TOP 6',title:'Top 6 được bao nhiêu điểm',sub:'Kiểm tra trên dữ liệu cũ, cộng kết quả thật đến nay.',bigl:'Top 6 đạt x3 trong 30 ngày (dữ liệu cũ, mỗi ngày)'}}},
  {id:'bot',cat:'brand',kind:'checks',en:'Bot promo',vi:'Giới thiệu bot',fmts:ALL,f:F('badge','kicker','title','title2','sub',['rows','rows','Features: name | on/off','Tính năng: tên | on/off']),
-  d:{en:{badge:'Telegram bot',kicker:'@ZEROBOTSALPHABOT',title:'Alpha Radar',title2:'in your Telegram',sub:'Free. English by default, /lang for Vietnamese.',rows:'Daily Top 5 | on\nNew Alpha listings | on\nAirdrop & TGE alerts | on\nPump alerts | on\nCoin lookup: send a symbol | on\nWatchlist alerts | off'},
-     vi:{badge:'Bot Telegram',kicker:'@ZEROBOTSALPHABOT',title:'Alpha Radar',title2:'ngay trong Telegram',sub:'Miễn phí. Mặc định tiếng Anh, gõ /lang để chuyển tiếng Việt.',rows:'Top 5 mỗi ngày | on\nCoin mới lên Alpha | on\nBáo Airdrop & TGE | on\nCảnh báo pump | on\nTra coin: gửi mã coin | on\nBáo theo danh sách theo dõi | off'}}}];
+  d:{en:{badge:'Telegram bot',kicker:'@ZEROBOTSALPHABOT',title:'Alpha Radar',title2:'in your Telegram',sub:'Free. English by default, /lang for Vietnamese.',rows:'Daily Top 6 | on\nNew Alpha listings | on\nAirdrop & TGE alerts | on\nPump alerts | on\nCoin lookup: send a symbol | on\nWatchlist alerts | off'},
+     vi:{badge:'Bot Telegram',kicker:'@ZEROBOTSALPHABOT',title:'Alpha Radar',title2:'ngay trong Telegram',sub:'Miễn phí. Mặc định tiếng Anh, gõ /lang để chuyển tiếng Việt.',rows:'Top 6 mỗi ngày | on\nCoin mới lên Alpha | on\nBáo Airdrop & TGE | on\nCảnh báo pump | on\nTra coin: gửi mã coin | on\nBáo theo danh sách theo dõi | off'}}}];
 const BY=Object.fromEntries(TPL.map(t=>[t.id,t]));
 const CATS={data:['Live data','Dữ liệu trực tiếp'],drop:['Airdrop & TGE','Airdrop & TGE'],brand:['Brand & updates','Thương hiệu & cập nhật'],social:['Community','Cộng đồng']};
 
@@ -256,7 +256,7 @@ function buildLive(){
   const sc=t=>t.pot&&t.pot.s!=null?t.pot.s:t.score;
   const rowT=(t,l)=>`${t.symbol} | ${sc(t)} ${l==='vi'?'điểm':'pts'} | MC ${usd(t.mc)} · 7${l==='vi'?'N':'d'} ${pct(t.hist&&t.hist.ch7)}`;
   if(D.scan){
-    const a=(D.scan.top5||[]).map(tok).filter(Boolean),b=(D.scan.next||[]).map(tok).filter(Boolean);
+    const T6=[...new Set([...(D.scan.top5||[]),...(D.scan.next||[])])],a=T6.slice(0,6).map(tok).filter(Boolean),b=T6.slice(6,9).map(tok).filter(Boolean); // Top 6
     if(a.length)L('top5',{rows:a.map(t=>rowT(t,'en')).join('\n')},{rows:a.map(t=>rowT(t,'vi')).join('\n')});
     if(b.length)L('almost',{rows:b.map(t=>rowT(t,'en')).join('\n')},{rows:b.map(t=>rowT(t,'vi')).join('\n')});
   }
@@ -291,7 +291,7 @@ function buildLive2(){
   const dr=[...M].filter(t=>t.ch24h!=null).sort((a,b)=>a.ch24h-b.ch24h)[0];if(dr)symLive('risk',dr.symbol);
   const sqp=EX.sq&&EX.sq.daily&&EX.sq.daily.picks&&EX.sq.daily.picks[0];symLive('squeeze',sqp?sqp.sym:(s[0]&&s[0].symbol));
   symLive('criteria',LIVEV.top1||(s[0]&&s[0].symbol));symLive('holders',LIVEV.top1||(s[0]&&s[0].symbol));
-  // Top 5 result: picks saved in the oldest snapshot of the last 7 days, vs live price
+  // Top 6 result: picks saved in the oldest snapshot of the last 7 days, vs live price
   if(EX.snap&&EX.snap.rows){const t5=EX.snap.rows.filter(r=>r.t5),since=EX.snap.day;LIVEV.since=since;
     const rows=l=>t5.map(r=>{const now=(M.find(x=>x.alphaId===r.id)||{}).price;const ch=now&&r.p?(now/r.p-1)*100:null;return `${r.s} | ${pct(ch)} | ${P(l)?'từ':'from'} ${usd(r.p)} → ${usd(now)}`}).join('\n');
     if(t5.length)LIVE.weekly=bi({rows:rows('en'),title2:'since '+since},{rows:rows('vi'),title2:'từ '+since})}
@@ -306,7 +306,7 @@ function buildLive2(){
       barl:m0?(vi?'Volume 24h so với ':'24h volume vs ')+new Date(m0.at).toISOString().slice(0,10)+': '+pct((vol/m0.vol-1)*100):(vi?'Chưa đủ lịch sử để so sánh':'Not enough history to compare yet'),barr:''}};LIVE.weekrecap=bi(f('en'),f('vi'))}
   const V12=EX.res&&EX.res.v12test;if(V12){const t5=EX.snap&&EX.snap.rows?EX.snap.rows.filter(r=>r.t5):[];const chs=t5.map(r=>{const now=(M.find(x=>x.alphaId===r.id)||{}).price;return now&&r.p?(now/r.p-1)*100:null}).filter(v=>v!=null);
     const avg=chs.length?chs.reduce((a,b)=>a+b,0)/chs.length:null;
-    const f=l=>{const vi=P(l);return{big:V12.allDaily.y3+'%',cards:`${vi?'Mỗi tuần (dữ liệu cũ)':'Weekly (backtest)'} | ${V12.allWeekly.y3}% | ${vi?'đạt x3 trong 30 ngày':'hit 3× in 30 days'}\n${vi?'Mỗi tháng (dữ liệu cũ)':'Monthly (backtest)'} | ${V12.allMonthly.y3}% | ${vi?'đạt x3 trong 30 ngày':'hit 3× in 30 days'}\n${vi?'Chọn ngẫu nhiên':'Random pick'} | ${EX.res.base?EX.res.base.y3+'%':'—'} | ${vi?'để so sánh':'for comparison'}\n${vi?'Top 5 thật đến nay':'Live Top 5 so far'} | ${avg==null?'—':pct(avg)} | ${EX.snap?(vi?'TB từ ':'avg since ')+EX.snap.day:''}`,
+    const f=l=>{const vi=P(l);return{big:V12.allDaily.y3+'%',cards:`${vi?'Mỗi tuần (dữ liệu cũ)':'Weekly (backtest)'} | ${V12.allWeekly.y3}% | ${vi?'đạt x3 trong 30 ngày':'hit 3× in 30 days'}\n${vi?'Mỗi tháng (dữ liệu cũ)':'Monthly (backtest)'} | ${V12.allMonthly.y3}% | ${vi?'đạt x3 trong 30 ngày':'hit 3× in 30 days'}\n${vi?'Chọn ngẫu nhiên':'Random pick'} | ${EX.res.base?EX.res.base.y3+'%':'—'} | ${vi?'để so sánh':'for comparison'}\n${vi?'Top 6 thật đến nay':'Live Top 6 so far'} | ${avg==null?'—':pct(avg)} | ${EX.snap?(vi?'TB từ ':'avg since ')+EX.snap.day:''}`,
       barl:vi?'Công thức v1.2 · chi tiết ở trang công thức':'Formula v1.2 · details on /formula',barr:''}};LIVE.scorecard=bi(f('en'),f('vi'))}
 }
 const SYMT={listing:1,risk:1,squeeze:1,criteria:1,holders:1};
@@ -541,8 +541,8 @@ function capGen(l){
   const C=cells(g('cards')).map(r=>`${r[0]}: ${r[1]}${r[2]?' ('+r[2]+')':''}`).join('\n');
   const st=cells(g('steps')).map((r,i)=>`${i+1}. ${r[0]}: ${r[1]||''}`).join('\n');
   const t={
-   top5:vi?`Top 5 hôm nay trên Alpha Radar:\n\n${rows}\n\nChấm điểm từ dữ liệu Binance Alpha. Coin đã tăng hơn 50% trong 7 ngày bị loại.\n\n${NFA}`:`Today's Top 5 on Alpha Radar:\n\n${rows}\n\nScored on Binance Alpha data. Coins already up more than 50% in 7 days are left out.\n\n${NFA}`,
-   almost:vi?`Sắp vào Top 5 hôm nay:\n\n${rows}\n\nXếp ngay sau Top 5 theo điểm.\n\n${NFA}`:`Close to Top 5 today:\n\n${rows}\n\nNext in line by score.\n\n${NFA}`,
+   top5:vi?`Top 6 hôm nay trên Alpha Radar:\n\n${rows}\n\nChấm điểm từ dữ liệu Binance Alpha. Coin đã tăng hơn 50% trong 7 ngày bị loại.\n\n${NFA}`:`Today's Top 6 on Alpha Radar:\n\n${rows}\n\nScored on Binance Alpha data. Coins already up more than 50% in 7 days are left out.\n\n${NFA}`,
+   almost:vi?`Sắp vào Top 6 hôm nay:\n\n${rows}\n\nXếp ngay sau Top 6 theo điểm.\n\n${NFA}`:`Close to Top 6 today:\n\n${rows}\n\nNext in line by score.\n\n${NFA}`,
    movers:vi?`Biến động 24h lớn nhất trên Binance Alpha:\n\n${rows}\n\nBiến động lớn có thể đảo chiều rất nhanh.\n\n${NFA}`:`Biggest 24h moves on Binance Alpha:\n\n${rows}\n\nMoves this big can reverse fast.\n\n${NFA}`,
    listings:vi?`Coin mới lên Binance Alpha:\n\n${rows}\n\nTự tìm hiểu kỹ trước khi giao dịch.`:`New on Binance Alpha:\n\n${rows}\n\nDo your own research before you trade.`,
    recap:vi?`${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${NFA}`:`${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${NFA}`,

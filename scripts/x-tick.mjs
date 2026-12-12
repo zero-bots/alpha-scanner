@@ -29,7 +29,7 @@ export async function plan(now, st, src) {
     else for (const t of fresh) posts.push({ key: 'new:' + t.alphaId, sym: t.symbol, text: P.newListing(t, bySym.get(t.alphaId)) });
   }
   st.known = [...new Set([...(st.known || []), ...ids])];
-  // 2. Top 5 at 02:00 UTC (09:00 Vietnam): daily, plus weekly on Monday and monthly on the 1st
+  // 2. Top 6 at 02:00 UTC (09:00 Vietnam): daily, plus weekly on Monday and monthly on the 1st
   const top = scan.top5.map((id) => bySym.get(id)).filter(Boolean);
   if (h >= 2 && top.length) {
     posts.push({ key: 'daily:' + day, text: P.top5('daily', top) });

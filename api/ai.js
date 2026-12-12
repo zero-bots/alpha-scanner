@@ -1,4 +1,4 @@
-// AI notes for the Top 5 (EN + VI) from Claude. Env: ANTHROPIC_API_KEY. Without it: { ai: false } and the page shows rule-based text.
+// AI notes for the Top 6 (EN + VI) from Claude. Env: ANTHROPIC_API_KEY. Without it: { ai: false } and the page shows rule-based text.
 import Anthropic from '@anthropic-ai/sdk';
 const AKEY = process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KE; // the Vercel variable may be named ANTHROPIC_API_KE
 

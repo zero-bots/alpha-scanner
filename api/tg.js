@@ -9,12 +9,12 @@ const T = {
   en: {
     pick: 'Choose your language:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha Screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).\n📢 Auto news channel: @BNBAlphaRadar',
-    help: 'Commands:\n/token SYMBOL – quick look-up of one coin (or just type STAR)\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/watch STAR – message me when it moves ±20%\n/alert STAR >0.05 – one-time price alert\n/sub weekly | airdrop | brk | fund | kol | mul – reports and signal channels\n/list – what I saved · /stop – delete it all\n/lang – change language\n/help – this list',
+    help: 'Commands:\n/token SYMBOL – quick look-up of one coin (or just type STAR)\n/top6 – Top 6 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/watch STAR – message me when it moves ±20%\n/alert STAR >0.05 – one-time price alert\n/sub weekly | airdrop | brk | fund | kol | mul – reports and signal channels\n/list – what I saved · /stop – delete it all\n/lang – change language\n/help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
     usage: 'Send a symbol, e.g. /token MYX or just MYX',
     suggest: (l) => `Did you mean: ${l}?`, fdv: 'FDV', liq: 'Liquidity', oi: 'OI', fund: 'Funding', fromAth: 'from ATH', web: '🔎 View on web',
     down: 'Data is not available right now. Try again in a few minutes.',
-    top5: 'Top 5 potential (scoring formula, not a price forecast):',
+    top5: 'Top 6 potential (scoring formula, not a price forecast):',
     pot: 'potential', total: 'total', core: 'Core 10', strict: 'Strict 10', price: 'Price', mc: 'Market cap',
     pumps: (p, d) => `Pumps (+100% ≤ 7 days): ${p} · Dumps (−50% ≤ 7 days): ${d}`,
     more: 'Details & live chart', site: 'Open the screener', live: 'live', holders: 'Holders', top10: 'top 10 hold',
@@ -28,12 +28,12 @@ const T = {
   vi: {
     pick: 'Chọn ngôn ngữ:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – công cụ lọc coin Binance Alpha.\nMình chấm mọi coin có cả Binance Alpha và Futures theo 20 tiêu chí (10 tiêu chí gốc + 10 tiêu chí khắt khe học từ các đợt pump Alpha trước đây).\n📢 Kênh tin tự động: @BNBAlphaRadar',
-    help: 'Lệnh:\n/token MÃ – tra cứu nhanh 1 coin (hoặc gõ luôn STAR)\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump và coin mới lên Futures\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR >0.05 – báo giá 1 lần\n/sub weekly | airdrop | brk | fund | kol | mul – báo cáo và kênh tín hiệu\n/list – xem đã lưu gì · /stop – xoá hết\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
+    help: 'Lệnh:\n/token MÃ – tra cứu nhanh 1 coin (hoặc gõ luôn STAR)\n/top6 – Top 6 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump và coin mới lên Futures\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR >0.05 – báo giá 1 lần\n/sub weekly | airdrop | brk | fund | kol | mul – báo cáo và kênh tín hiệu\n/list – xem đã lưu gì · /stop – xoá hết\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
     notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
     usage: 'Gửi mã coin, ví dụ /token MYX hoặc gõ luôn MYX',
     suggest: (l) => `Có phải bạn tìm: ${l}?`, fdv: 'FDV', liq: 'Thanh khoản', oi: 'OI', fund: 'Funding', fromAth: 'so với ATH', web: '🔎 Xem trên web',
     down: 'Chưa lấy được dữ liệu. Thử lại sau ít phút.',
-    top5: 'Top 5 tiềm năng (công thức chấm điểm, không phải dự báo giá):',
+    top5: 'Top 6 tiềm năng (công thức chấm điểm, không phải dự báo giá):',
     pot: 'tiềm năng', total: 'tổng', core: 'Gốc 10', strict: 'Khắt khe 10', price: 'Giá', mc: 'Vốn hoá',
     pumps: (p, d) => `Pump (+100% ≤ 7 ngày): ${p} · Dump (−50% ≤ 7 ngày): ${d}`,
     more: 'Chi tiết & biểu đồ realtime', site: 'Mở bảng giá', live: 'realtime', holders: 'Holder', top10: 'top 10 giữ',
@@ -90,7 +90,7 @@ async function run(chat, l, text) {
   const [cmd0, ...args] = text.trim().split(/\s+/);
   let cmd = cmd0.toLowerCase().replace(/@.*$/, '');
   // shortcuts: "STAR", "$STAR" or "/star" all mean /coin STAR
-  const KNOWN = ['/start', '/lang', '/criteria', '/airdrops', '/top5', '/coin', '/token', '/alerts', '/help', '/watch', '/unwatch', '/alert', '/sub', '/unsub', '/list', '/stop'];
+  const KNOWN = ['/start', '/lang', '/criteria', '/airdrops', '/top5', '/top6', '/coin', '/token', '/alerts', '/help', '/watch', '/unwatch', '/alert', '/sub', '/unsub', '/list', '/stop'];
   if (cmd === '/token') cmd = '/coin';
   if (!args.length && /^(\/|\$)?[a-z0-9]{1,15}$/.test(cmd) && !KNOWN.includes(cmd) && (cmd[0] !== '/' || cmd.length > 1)) { args.push(cmd.replace(/^[/$]/, '')); cmd = '/coin'; }
   const L = T[l];
@@ -114,6 +114,7 @@ async function run(chat, l, text) {
     const stat = t.priced ? (vi ? `\n\n${t.below}% trong ${t.priced} airdrop đang dưới giá claim.` : `\n\n${t.below}% of ${t.priced} airdrops trade below the claim price.`) : '';
     return send(chat, l, `${head}\n\n<b>${vi ? '5 airdrop gần nhất' : 'Last 5 airdrops'}</b>\n${last}${stat}\n\n${siteLink(l, '&v=tge')}`);
   }
+  if (cmd === '/top6') cmd = '/top5'; // Top 6 since 13/12; /top5 kept for old links
   if (cmd === '/top5' || cmd === '/coin' || cmd === '/alerts') {
     const d = await data();
     if (!d) return send(chat, l, L.down);
