@@ -1,5 +1,6 @@
 // Per-coin share image (1200x630) for links like alpha.zerobots.network/c/MYX. Numbers come from /api/scan.
 import { ImageResponse } from '@vercel/og';
+import { dropCard, dropFonts } from '../lib/dropcard.mjs';
 
 const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network';
 const h = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children } });
@@ -7,6 +8,14 @@ const usd = (v) => (v == null ? '—' : v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` :
 const pct = (v) => (v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`);
 
 export async function GET(request) {
+  const q = new URL(request.url).searchParams;
+  if (q.get('drop')) { // airdrop card for /drop posts: /api/og?drop=1&k=new|claim&l=en|vi&s=SYM&t=ms&ty=fcfs|fixed[&n&p&a&sl&pr&lg]
+    const num = (k) => (q.get(k) == null || !isFinite(+q.get(k)) ? null : +q.get(k));
+    const lg = q.get('lg'), d = { kind: q.get('k') === 'claim' ? 'claim' : 'new', lang: q.get('l') === 'vi' ? 'vi' : 'en', sym: String(q.get('s') || '').slice(0, 20), name: (q.get('n') || '').slice(0, 40) || null,
+      t: num('t'), type: q.get('ty'), pts: num('p'), amt: num('a'), slots: num('sl'), price: num('pr'), logo: lg && /^https:\/\/[\w.-]+\.(bnbstatic|binance)\.com\//.test(lg) ? lg : null };
+    if (!d.sym || !d.t) return new Response('bad drop', { status: 400 });
+    return new ImageResponse(dropCard(d), { width: 1200, height: 675, fonts: await dropFonts(), headers: { 'Cache-Control': 'public, s-maxage=300' } });
+  }
   const sym = String(new URL(request.url).searchParams.get('t') || '').toUpperCase().slice(0, 20);
   let t = null;
   try { const d = await fetch(SITE + '/api/scan').then((r) => r.json()); t = d.tokens.find((x) => x.symbol.toUpperCase() === sym); } catch (e) { /* fall through to the generic card */ }
