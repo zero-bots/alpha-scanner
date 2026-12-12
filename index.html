@@ -4,257 +4,314 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZeroBots Alpha Scanner · Lọc coin Binance Alpha theo 10 tiêu chí</title>
-<meta name="description" content="Xếp hạng coin Binance Alpha theo 10 tiêu chí, Top 5 tiềm năng, bộ lọc chi tiết và lịch sử pump/dump. Dữ liệu thật từ API công khai. Nghiên cứu, không phải lời khuyên đầu tư.">
+<meta name="description" content="Bảng giá realtime coin Binance Alpha, chấm 10 tiêu chí, Top 5 tiềm năng, bộ lọc chi tiết và lịch sử pump/dump. Dữ liệu thật từ API công khai. Nghiên cứu, không phải lời khuyên đầu tư.">
 <meta name="theme-color" content="#0A0C0F">
 <meta property="og:title" content="ZeroBots Alpha Scanner">
-<meta property="og:description" content="Coin Binance Alpha nào đạt đủ 10 tiêu chí? Top 5 tiềm năng + lịch sử pump/dump, dữ liệu thật.">
+<meta property="og:description" content="Coin Binance Alpha nào đạt đủ 10 tiêu chí? Giá realtime, Top 5 tiềm năng, lịch sử pump/dump, dữ liệu thật.">
 <meta property="og:image" content="https://zerobots.network/og-image.png">
 <link rel="icon" href="https://zerobots.network/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script>(function(){try{var t=localStorage.getItem('zb.alpha.theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Silkscreen:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('zb.alpha.theme')||'dark';document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <style>
-:root{--track:#1B2029;--bg:#0A0C0F;--card:#0E1116;--card2:#12161c;--line:#1E242D;--ink:#F2F4F7;--mute:#9AA3B0;--dim:#7C8592;--lime:#C6FF3D;--coral:#FF6B5A;--grn:#3ddc84;--yel:#ffc94d;--pillbg:#1B2029;--pill:#c9ced6;--grid:rgba(255,255,255,.03);color-scheme:dark}
-html[data-theme="light"]{--track:#e7e9ef;--bg:#f6f7f9;--card:#ffffff;--card2:#f2f4f6;--line:#e4e8ed;--ink:#060809;--mute:#3b424c;--dim:#525962;--lime:#6fa300;--grn:#1f9d55;--yel:#b7791f;--coral:#e0483a;--pillbg:#e7e9ef;--pill:#1f2329;--grid:rgba(0,0,0,.027);color-scheme:light}
-*{box-sizing:border-box}
+/* Tokens and background copied from zerobots.network (app/globals.css + theme-light.css) */
+:root{--track:#1B2029;--bg:#0A0C0F;--card:#0E1116;--card2:#11151B;--line:#1E242D;--line2:#2A313C;--ink:#F2F4F7;--mute:#9AA3B0;--dim:#7C8592;--lime:#C6FF3D;--coral:#FF6B5A;--grn:#3ddc84;--yel:#ffc94d;--grid:#ffffff08;--hd:#000b;--rowh:#ffffff06;color-scheme:dark}
+html[data-theme="light"]{--track:#e7e9ef;--bg:#f6f7f9;--card:#ffffff;--card2:#f2f4f6;--line:#e4e8ed;--line2:#dbdfe6;--ink:#060809;--mute:#3b424c;--dim:#525962;--lime:#6fa300;--grn:#1f9d55;--yel:#b7791f;--coral:#e0483a;--grid:#00000007;--hd:#ffffffbb;--rowh:#00000005;color-scheme:light}
+*{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%;
-background:radial-gradient(900px 600px at 85% 10%,rgba(198,255,61,.12),transparent 60%) fixed,radial-gradient(700px 500px at 10% 60%,rgba(198,255,61,.063),transparent 60%),linear-gradient(var(--grid) 1px,transparent 0) 0 0/56px 56px,linear-gradient(90deg,var(--grid) 1px,transparent 0) 0 0/56px 56px,var(--bg)}
-a{color:var(--lime);text-decoration:none}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;margin:0}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px}
-/* header */
-.hd{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
-.hd .wrap{display:flex;align-items:center;gap:10px;height:60px}
-.zlogo{height:22px;width:auto}.lg-l{display:none}html[data-theme="light"] .lg-d{display:none}html[data-theme="light"] .lg-l{display:block}
-.hd .pill{margin-left:6px}
-.hd .sp{flex:1}
-.tbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--pillbg);color:var(--pill);white-space:nowrap}
-.pill.ok{background:rgba(198,255,61,.133);color:var(--lime)}.pill.bad{background:rgba(255,107,90,.133);color:var(--coral)}.pill.warn{background:rgba(255,201,77,.15);color:var(--yel)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--lime);color:#000;font:700 14px Inter,sans-serif;border:0;white-space:nowrap;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.sm{height:36px;padding:0 14px;font-size:13px}
+body{background:radial-gradient(900px 600px at 85% 10%,#c6ff3d1f,transparent 60%),radial-gradient(700px 500px at 10% 60%,#c6ff3d10,transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/56px 56px,var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.mute{color:var(--mute)}
+.wrap{width:min(1200px,100% - 2*clamp(20px,4vw,64px));margin:0 auto}
+.brand{font-family:Silkscreen,monospace;font-weight:700;letter-spacing:.06em}
+/* header (same behaviour as main site: transparent → solid on scroll) */
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:var(--hd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;height:68px;gap:12px}
+.zlogo{height:24px;width:auto;display:block}.lg-l{display:none}html[data-theme="light"] .lg-d{display:none}html[data-theme="light"] .lg-l{display:block}
+header nav{display:flex;gap:28px;margin:0 auto;font-size:14px;color:var(--mute);font-weight:500}
+header nav a:hover{color:var(--ink)}
+.tbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-size:16px}
+.live{display:inline-flex;align-items:center;gap:7px;font:500 12px 'JetBrains Mono',monospace;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.live.on i{background:var(--grn);box-shadow:0 0 0 0 #3ddc8488;animation:pulse 1.6s infinite}.live.on{color:var(--ink)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #3ddc8400}100%{box-shadow:0 0 0 0 #3ddc8400}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--lime);color:#000;font:700 15px Inter,sans-serif;border:0;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{height:38px;padding:0 16px;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--track);color:var(--mute);white-space:nowrap}
+.pill.ok{background:#c6ff3d22;color:var(--lime)}.pill.bad{background:#ff6b5a22;color:var(--coral)}.pill.warn{background:#ffc94d22;color:var(--yel)}
 /* hero */
-.hero{position:relative;padding:38px 0 18px}
-.hero h1{font-size:clamp(34px,7vw,58px);max-width:640px}
+.hero{position:relative;padding:128px 0 26px;display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,66px)}
 .hero h1 em{font-style:normal;color:var(--lime)}
-.hero p{color:var(--mute);max-width:560px;margin:14px 0 18px;font-size:16px}
+.hero p{color:var(--mute);max-width:600px;margin:16px 0 24px;font-size:18px}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.o3d{position:absolute;pointer-events:none;z-index:-1}
-.o3d img{display:block;width:100%;height:auto;animation:bob3 7s ease-in-out infinite;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(198,255,61,.13))}
-.o3d.a{right:-10px;top:24px;width:170px}.o3d.b{right:150px;top:150px;width:80px}.o3d.b img{animation-delay:-2.5s}
-@media(max-width:700px){.o3d.a{width:110px;right:-14px;top:8px;opacity:.55}.o3d.b{display:none}}
-@keyframes bob3{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(3deg)}}
-@keyframes hlUp{0%{opacity:0;transform:translateY(12px)}}
-@keyframes hlRing{0%,100%{opacity:.12;transform:scale(1)}50%{opacity:.4;transform:scale(1.08);box-shadow:0 0 18px 2px rgba(198,255,61,.33)}}
-@keyframes mq{100%{transform:translateX(-50%)}}
-@keyframes shimmer{100%{background-position:-200% 0}}
-.rv{animation:hlUp .6s ease both}
+.stage{position:relative;height:300px}
+.float{position:absolute;animation:bob 6s ease-in-out infinite}
+.float img{display:block;width:100%;filter:drop-shadow(0 0 24px #c6ff3d55) drop-shadow(0 20px 40px #000)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+.chipf{border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 20px 50px #000c;background:var(--card);border:1px solid var(--line2)}
 /* ticker */
-.mq{display:flex;overflow:hidden;margin:6px 0 18px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.mq-row{display:flex;width:max-content;animation:mq 40s linear infinite}
-.mq-row span{margin-right:10px}
-.warn{background:rgba(255,201,77,.08);border:1px solid rgba(255,201,77,.35);color:var(--ink);border-radius:18px;padding:12px 14px;font-size:13.5px;margin-bottom:18px}
+.mq{display:flex;overflow:hidden;margin:8px 0 28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-row{display:flex;width:max-content;animation:mq 50s linear infinite}
+.mq:hover .mq-row{animation-play-state:paused}
+.mq-row>span{margin-right:28px;font:500 13px 'JetBrains Mono',monospace;color:var(--mute);white-space:nowrap}.mq-row b{color:var(--ink);font-weight:500;margin-right:6px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* cards with lime glow (main site .bx) */
+.bx{position:relative;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:20px;overflow:hidden}
+.bx::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-60%;height:90%;background:radial-gradient(closest-side,#c6ff3d2a,transparent);pointer-events:none}
+.bx.coral::after{background:radial-gradient(closest-side,#ff6b5a2a,transparent)}
+.warn{background:#ffc94d10;border:1px solid #ffc94d44;border-radius:18px;padding:12px 16px;font-size:14px;margin-bottom:18px}
 .warn b{color:var(--yel)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
-.stat .n{font:700 28px "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat .n{font:700 40px 'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1}
 .stat .n.l{color:var(--lime)}
-.stat .t{font-size:12px;color:var(--mute);line-height:1.3}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;position:relative;overflow:hidden}
-.sec{margin:28px 0 12px;display:flex;align-items:end;gap:10px;flex-wrap:wrap}
-.sec h2{font-size:28px}
-.sec p{margin:0;color:var(--mute);font-size:13.5px;flex-basis:100%}
+.stat .t{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+section{padding:70px 0 0}
+.sh{font-size:clamp(32px,4.5vw,52px)}
+.sub{color:var(--mute);font-size:16px;margin-top:10px;max-width:760px}
+.shrow{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 /* top 5 */
-.top5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-@media(max-width:860px){.top5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.top5>*{scroll-snap-align:start}}
-.t5{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;position:relative;cursor:pointer;transition:transform .2s,border-color .2s}
-.t5:hover{transform:translateY(-3px);border-color:var(--lime)}
-.t5 .no{position:absolute;top:12px;right:14px;font:700 34px "Space Grotesk";color:var(--track)}
-.t5 .ic{width:40px;height:40px}
-.t5 .s{font:700 20px "Space Grotesk";margin-top:8px}
-.t5 .ps{display:flex;align-items:baseline;gap:6px;margin:6px 0}
-.t5 .ps b{font:700 30px "Space Grotesk";color:var(--lime)}
-.t5 ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;color:var(--mute)}
-.t5 .ring{position:absolute;inset:-1px;border-radius:22px;border:1px solid var(--lime);animation:hlRing 3s ease-in-out infinite;pointer-events:none}
-/* filters */
-.fl{display:none;margin-bottom:12px}.fl.on{display:block}
-.fl h3{font-size:15px;margin:14px 0 8px;font-family:Inter;letter-spacing:0}
-.fl h3:first-child{margin-top:0}
-.cks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-@media(max-width:600px){.cks{grid-template-columns:1fr}}
-.ck{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px;cursor:pointer}
-.ck input{accent-color:var(--lime);width:17px;height:17px}
-.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media(max-width:600px){.rg{grid-template-columns:1fr 1fr}}
-.rg label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
-.in,select.in{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 10px;font:14px Inter;width:100%}
-.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px Inter;cursor:pointer}
+.top5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.t5{display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.t5:hover{transform:translateY(-5px);border-color:#2E3A1F;box-shadow:0 20px 40px -20px #c6ff3d40}
+.t5 .no{position:absolute;top:12px;right:16px;font:700 40px 'Space Grotesk';color:var(--track);line-height:1}
+.t5 .ic{width:44px;height:44px}
+.t5 .s{font:700 22px 'Space Grotesk';margin-top:6px}
+.t5 .pr{font:500 14px 'JetBrains Mono',monospace}
+.t5 .ps{display:flex;align-items:baseline;gap:6px}
+.t5 .ps b{font:700 34px 'Space Grotesk';color:var(--lime)}
+.t5 ul{margin:4px 0 0;padding-left:16px;font-size:12.5px;color:var(--mute)}
+.t5 .ring{position:absolute;inset:-1px;border-radius:24px;border:1px solid var(--lime);animation:ring 3s ease-in-out infinite;pointer-events:none}
+@keyframes ring{0%,100%{opacity:.15}50%{opacity:.6;box-shadow:0 0 22px 2px #c6ff3d44}}
+/* screener toolbar */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px Inter}
 .chip.on{background:var(--lime);color:#000;border-color:var(--lime)}
-.bar .q{flex:1;min-width:130px;border-radius:999px}
-.cnt{font-size:12.5px;color:var(--mute);margin:0 0 8px}
-/* list */
-.list{display:flex;flex-direction:column;gap:8px}
-.tk{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:hlUp .5s ease both}
-.tk>.top{display:grid;grid-template-columns:26px 36px 1fr auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
-.rk{color:var(--dim);font-weight:700;text-align:center;font-size:13px}
-.ic{width:36px;height:36px;border-radius:50%;background:var(--track)}
-.nm{min-width:0}.nm .s{font-weight:800}.nm .s small{color:var(--mute);font-weight:500;margin-left:6px;font-size:12px}
-.nm .m{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc{text-align:right}.sc b{font:700 20px "Space Grotesk"}.sc small{display:block;font-size:10.5px;color:var(--mute);font-weight:600}
-.sc .pt{font-size:11px;color:var(--lime);font-weight:700}
-.dots{display:flex;gap:3px;padding:0 14px 12px 86px}
-@media(max-width:480px){.dots{padding-left:14px}}
-.dot{flex:1;max-width:26px;height:6px;border-radius:3px;background:var(--track)}
-.dot.pass{background:var(--grn)}.dot.fail{background:var(--coral)}.dot.unk{background:var(--yel)}
-.det{display:none;border-top:1px solid var(--line);padding:14px;font-size:13.5px}
-.tk.open .det{display:block}
-.cm{background:var(--card2);border-left:3px solid var(--lime);padding:9px 11px;border-radius:8px;margin-bottom:10px}
-table.cks2{width:100%;border-collapse:collapse;margin-bottom:10px}
-table.cks2 td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.in,select.in{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:14px Inter;width:100%}
+.bar .q{flex:1;min-width:150px;border-radius:999px;width:auto}
+.cnt{font:500 12.5px 'JetBrains Mono',monospace;color:var(--mute);margin:0 0 10px}
+.fl{display:none;margin-bottom:14px}.fl.on{display:block}
+.fl h3{font:700 14px Inter;letter-spacing:0;margin:16px 0 8px}.fl h3:first-child{margin-top:0}
+.cks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ck{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px;cursor:pointer;position:relative;z-index:1}
+.ck input{accent-color:var(--lime);width:17px;height:17px}
+.rg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative;z-index:1}
+.rg label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+/* screener table (DEX-screener style) */
+.tbl{border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:auto;max-height:min(78vh,900px);position:relative}
+table.sc{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:1080px}
+.sc th{position:sticky;top:0;z-index:3;background:var(--card2);color:var(--dim);font:600 11px Inter;text-transform:uppercase;letter-spacing:.06em;text-align:right;padding:12px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.sc th:hover{color:var(--ink)}.sc th.act{color:var(--lime)}
+.sc th.act::after{content:" ↓"}.sc th.act.asc::after{content:" ↑"}
+.sc td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:13px}
+.sc th:nth-child(-n+2),.sc td:nth-child(-n+2){text-align:left}
+.sc th:nth-child(1),.sc td:nth-child(1){position:sticky;left:0;z-index:2;width:44px;color:var(--dim)}
+.sc th:nth-child(2),.sc td:nth-child(2){position:sticky;left:44px;z-index:2;box-shadow:1px 0 0 var(--line)}
+.sc th:nth-child(1),.sc th:nth-child(2){z-index:4}
+.sc td:nth-child(1),.sc td:nth-child(2){background:var(--card)}
+.sc tr.r{cursor:pointer;animation:rowin .45s ease both}
+.sc tr.r:hover td{background:var(--card2)}
+.sc tr.r.open td{background:var(--card2)}
+@keyframes rowin{from{opacity:0;transform:translateY(6px)}}
+.tok{display:flex;align-items:center;gap:10px;font-family:Inter}
+.tok .ic{width:28px;height:28px;flex:none}
+.tok b{font-weight:700}.tok small{display:block;color:var(--dim);font-size:11px;font-weight:500;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.ic{border-radius:50%;background:var(--track);display:inline-grid;place-items:center;overflow:hidden;position:relative;flex:none}.ic::before{content:attr(data-l);font:700 13px 'Space Grotesk';color:var(--mute)}.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.up{color:var(--grn)}.dn{color:var(--coral)}
+.px{display:inline-block;border-radius:6px;padding:1px 4px;margin:-1px -4px}
+.px.fu{animation:fu .9s ease}.px.fd{animation:fd .9s ease}
+@keyframes fu{0%{background:#3ddc8455;color:var(--grn)}}@keyframes fd{0%{background:#ff6b5a55;color:var(--coral)}}
+.bars{display:inline-flex;gap:2px;vertical-align:middle;margin-right:8px}
+.bars i{width:5px;height:14px;border-radius:2px;background:var(--track)}
+.bars i.pass{background:var(--grn)}.bars i.fail{background:var(--coral)}.bars i.unk{background:var(--yel)}
+.potc{display:inline-block;min-width:44px;text-align:center;border-radius:8px;padding:2px 8px;font-weight:500;background:#c6ff3d1a;color:var(--lime)}
+.potc.lo{background:var(--track);color:var(--mute)}
+tr.dr td{padding:0;background:var(--card2);text-align:left;font-family:Inter;white-space:normal;position:static}
+.det{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;padding:18px;font-size:13.5px;max-width:calc(100vw - 2*clamp(20px,4vw,64px) - 4px);position:sticky;left:0}
+.det h3{font-size:16px;margin:0 0 8px}
+.cm{background:var(--card);border-left:3px solid var(--lime);padding:10px 12px;border-radius:8px;margin-bottom:12px;color:var(--mute)}
+table.cks2{width:100%;border-collapse:collapse}
+table.cks2 td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-family:Inter;white-space:normal}
 table.cks2 td:first-child{width:22px}
 .st{font-weight:800}.st.pass{color:var(--grn)}.st.fail{color:var(--coral)}.st.unk{color:var(--yel)}
-.ev{display:flex;flex-direction:column;gap:3px;margin:4px 0 10px}
-.ev span{font-size:12.5px}.up{color:var(--grn)}.dn{color:var(--coral)}
+.ev{display:flex;flex-direction:column;gap:3px;margin:4px 0 12px;font:12.5px 'JetBrains Mono',monospace}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kv span{display:block;font-size:11px;color:var(--dim)}.kv b{font:500 13px 'JetBrains Mono',monospace}
 .lk{display:flex;gap:8px;flex-wrap:wrap}
-svg.sp{width:100%;height:64px;display:block;margin:6px 0 10px}
-.det h3{font-size:15px;margin:12px 0 4px}
-.skel{height:64px;border-radius:20px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+svg.ch{width:100%;height:150px;display:block;margin:4px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.skel{height:56px;border-radius:16px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;margin:8px}
+@keyframes shimmer{to{background-position:-200% 0}}
 details.box{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px}
-details.box>summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}
+details.box>summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none}
 details.box>summary::-webkit-details-marker{display:none}
 details.box>summary::after{content:"+";float:right;color:var(--mute);font-size:18px;line-height:1}
 details.box[open]>summary::after{content:"−"}
-details.box .in2{padding:0 16px 14px;font-size:14px}
+details.box .in2{padding:0 18px 16px;font-size:14px}
 ol.crit{margin:0;padding-left:22px}ol.crit li{margin:6px 0}ol.crit small{color:var(--mute);display:block}
-footer{color:var(--mute);font-size:12.5px;margin:34px 0 40px;border-top:1px solid var(--line);padding-top:16px}
-code{font-size:12px;color:var(--mute);word-break:break-all}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:70px;font-size:12.5px;color:var(--dim)}
+footer a{color:var(--lime)}
+code{font:12px 'JetBrains Mono',monospace;color:var(--mute);word-break:break-all}
+/* scroll reveal (main site .sr) */
+.sr{opacity:0;filter:blur(10px);transform:translateY(32px) scale(.98);transition:opacity .8s cubic-bezier(.2,.7,.2,1),filter .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.sr.vis{opacity:1;filter:none;transform:none}
+@media(max-width:1000px){.top5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.top5>*{scroll-snap-align:start}.rg{grid-template-columns:repeat(3,1fr)}.cks{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){header nav{display:none}header .sp{flex:1}.hero{grid-template-columns:1fr;padding-top:104px}.stage{display:none}.hero p{font-size:16px}.stats{grid-template-columns:1fr 1fr}.det{grid-template-columns:1fr}section{padding-top:56px}}
+@media(max-width:560px){.rg,.cks{grid-template-columns:1fr 1fr}.stat .n{font-size:30px}.kv{grid-template-columns:1fr 1fr}.sc th:nth-child(1),.sc td:nth-child(1){width:34px;padding-left:8px;padding-right:4px}.sc th:nth-child(2),.sc td:nth-child(2){left:34px}.tok small{display:none}.live{padding:6px 9px}header .pill.ok{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sr{opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
-<header class="hd"><div class="wrap">
+<header id="hd"><div class="wrap">
   <a href="https://zerobots.network" aria-label="ZeroBots"><img class="zlogo lg-d" src="https://zerobots.network/logo.svg" alt="ZeroBots"><img class="zlogo lg-l" src="https://zerobots.network/logo-light.svg" alt="ZeroBots"></a>
   <span class="pill ok">Alpha Scanner</span>
+  <nav><a href="#top5">Top 5</a><a href="#rank">Bảng giá</a><a href="#how">Cách chấm</a><a href="https://zerobots.network">ZeroBots ↗</a></nav>
   <span class="sp"></span>
+  <span class="live" id="live" title="Giá lấy realtime từ Binance Futures"><i></i><span>Đang kết nối</span></span>
   <button class="tbtn" id="theme" aria-label="Đổi giao diện sáng/tối">◐</button>
 </div></header>
 
 <main class="wrap">
-  <section class="hero">
-    <div class="o3d a"><img src="https://zerobots.network/3d/coin.webp" alt=""></div>
-    <div class="o3d b"><img src="https://zerobots.network/3d/flame.webp" alt=""></div>
-    <span class="pill ok rv">● Dữ liệu thật · tự cập nhật 15 phút/lần</span>
-    <h1 class="rv" style="margin-top:14px">Săn coin <em>Binance Alpha</em> theo 10 tiêu chí</h1>
-    <p class="rv">Quét toàn bộ coin trên Binance Alpha, chấm 10 tiêu chí, chọn Top 5 tiềm năng và soi lịch sử pump/dump của từng coin. Mọi con số đều có nguồn.</p>
-    <div class="cta rv"><a class="btn" href="#top5">Xem Top 5</a><a class="btn ghost" href="#rank">Bảng xếp hạng</a></div>
+  <section class="hero" style="padding-top:128px">
+    <div>
+      <span class="pill ok">● Giá realtime · chấm điểm tự cập nhật 15 phút/lần</span>
+      <h1 style="margin-top:16px">Săn coin <em>Binance Alpha</em> theo 10 tiêu chí</h1>
+      <p>Bảng giá chạy realtime cho mọi coin có cả Binance Alpha và Futures. Chấm 10 tiêu chí, chọn Top 5 tiềm năng, lọc theo ý bạn và soi lịch sử pump/dump. Mọi con số đều có nguồn.</p>
+      <div class="cta"><a class="btn" href="#top5">Xem Top 5 →</a><a class="btn ghost" href="#rank">Mở bảng giá</a></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="float" style="right:20px;top:10px;width:170px;--r:-6deg"><img src="https://zerobots.network/3d/coin.webp" alt=""></div>
+      <div class="float" style="left:10px;top:150px;width:90px;--r:8deg;animation-delay:-2.5s"><img src="https://zerobots.network/3d/flame.webp" alt=""></div>
+      <div class="float chipf" style="left:40px;top:40px;--r:-4deg;animation-delay:-1s"><span class="up">▲</span> <span id="fchip1">Top 5</span></div>
+      <div class="float chipf" style="right:10px;top:220px;--r:4deg;animation-delay:-3.5s"><span style="color:var(--lime)">10</span> tiêu chí</div>
+    </div>
   </section>
 
   <div class="mq" id="mq" hidden><div class="mq-row" id="mqr"></div></div>
 
   <div class="warn">⚠️ <b>Chỉ để nghiên cứu, không phải lời khuyên đầu tư.</b> 10 tiêu chí chỉ là yếu tố khiến giá <i>dễ được đẩy</i>, không đảm bảo coin sẽ tăng. Coin vốn hoá nhỏ, ít ví giữ cũng dễ bị xả rất mạnh. "Top 5 tiềm năng" là kết quả của một công thức chấm điểm công khai, không phải dự báo giá.</div>
 
-  <div class="stats" id="stats">
-    <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
-  </div>
+  <div class="stats" id="stats"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 
-  <div class="sec" id="top5"><h2>Top 5 tiềm năng</h2><span class="pill warn">Không phải dự báo giá</span><p>Xếp theo "Điểm tiềm năng" 0–100 (cách tính ở cuối trang). Chỉ chọn coin chưa lên Spot và chưa lên sàn Hàn, có đủ dữ liệu giá. Chạm vào để xem chi tiết.</p></div>
-  <div class="top5" id="t5"><div class="skel" style="height:200px"></div><div class="skel" style="height:200px"></div><div class="skel" style="height:200px"></div></div>
+  <section id="top5">
+    <div class="shrow sr"><div><h2 class="sh">Top 5 tiềm năng</h2><p class="sub">Xếp theo "Điểm tiềm năng" 0–100 (cách tính ở cuối trang). Chỉ chọn coin chưa lên Spot, chưa lên sàn Hàn, có đủ dữ liệu giá. Chạm để xem chi tiết.</p></div><span class="pill warn">Không phải dự báo giá</span></div>
+    <div class="top5" id="t5"><div class="skel" style="height:220px"></div><div class="skel" style="height:220px"></div><div class="skel" style="height:220px"></div></div>
+  </section>
 
-  <div class="sec" id="rank"><h2>Bảng xếp hạng</h2><p>Chỉ xét coin có cả Binance Alpha và Binance Futures. Mỗi vạch màu là một tiêu chí: <span class="st pass">xanh đạt</span>, <span class="st fail">đỏ không đạt</span>, <span class="st unk">vàng chưa rõ</span>.</p></div>
+  <section id="rank">
+    <div class="shrow sr"><div><h2 class="sh">Bảng giá & xếp hạng</h2><p class="sub">Giá và % 24h chạy realtime từ Binance Futures. Bấm tiêu đề cột để sắp xếp, bấm dòng để xem chi tiết. Vạch màu: <span class="st pass">xanh đạt</span>, <span class="st fail">đỏ không đạt</span>, <span class="st unk">vàng chưa rõ</span>.</p></div></div>
 
-  <div class="bar" id="quick">
-    <button class="chip on" data-min="0">Tất cả</button>
-    <button class="chip" data-min="10">Đủ 10</button>
-    <button class="chip" data-min="8">≥ 8</button>
-    <button class="chip" data-min="6">≥ 6</button>
-    <button class="chip" id="fbtn">⚙ Bộ lọc chi tiết</button>
-    <input class="in q" id="q" placeholder="Tìm mã coin…" autocomplete="off">
-  </div>
-
-  <div class="card fl" id="fl">
-    <h3>Bắt buộc đạt các tiêu chí</h3>
-    <div class="cks" id="must"></div>
-    <h3>Khoảng số liệu</h3>
-    <div class="rg">
-      <label>Vốn hoá từ ($M)<input class="in" type="number" inputmode="decimal" id="mcMin" placeholder="0"></label>
-      <label>Vốn hoá đến ($M)<input class="in" type="number" inputmode="decimal" id="mcMax" placeholder="∞"></label>
-      <label>Volume/vốn hoá tối thiểu (%)<input class="in" type="number" inputmode="decimal" id="vmMin" placeholder="0"></label>
-      <label>Top 10 ví giữ tối thiểu (%)<input class="in" type="number" inputmode="decimal" id="t10Min" placeholder="0"></label>
-      <label>Cách đỉnh ít nhất (%)<input class="in" type="number" inputmode="decimal" id="athMin" placeholder="0"></label>
-      <label>Số lần pump tối đa<input class="in" type="number" inputmode="numeric" id="pMax" placeholder="∞"></label>
-      <label>Tuổi trên Alpha tối thiểu (ngày)<input class="in" type="number" inputmode="numeric" id="ageMin" placeholder="0"></label>
-      <label>Chuỗi<select class="in" id="chain"><option value="">Tất cả</option></select></label>
-      <label>Sắp xếp theo<select class="in" id="sort">
-        <option value="score">Số tiêu chí đạt</option><option value="pot">Điểm tiềm năng</option><option value="vm">Volume/vốn hoá</option>
-        <option value="mcA">Vốn hoá nhỏ → lớn</option><option value="mcD">Vốn hoá lớn → nhỏ</option><option value="ch">Tăng giá 24h</option>
-        <option value="ath">Cách đỉnh xa nhất</option><option value="rec">Hồi từ đáy 30 ngày</option><option value="new">Mới list nhất</option>
-      </select></label>
+    <div class="bar" id="quick">
+      <button class="chip on" data-min="0">Tất cả</button>
+      <button class="chip" data-min="10">Đủ 10</button>
+      <button class="chip" data-min="8">≥ 8</button>
+      <button class="chip" data-min="6">≥ 6</button>
+      <button class="chip" id="fbtn">⚙ Bộ lọc chi tiết</button>
+      <input class="in q" id="q" placeholder="Tìm mã coin…" autocomplete="off">
     </div>
-    <div class="bar" style="margin:14px 0 0"><button class="btn sm" id="fapply">Áp dụng</button><button class="btn sm ghost" id="freset">Xoá lọc</button></div>
-  </div>
 
-  <p class="cnt" id="cnt"></p>
-  <div class="list" id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-
-  <div class="sec"><h2>Cách chấm</h2></div>
-  <details class="box" open>
-    <summary>10 tiêu chí</summary>
-    <div class="in2"><ol class="crit">
-      <li>Có trên Binance Alpha <small>Đang giao dịch trên Binance Alpha (không tính coin đã gỡ).</small></li>
-      <li>Có trên Binance Futures <small>Có hợp đồng vĩnh cửu USDT đang giao dịch.</small></li>
-      <li>Chưa có trên Binance Spot <small>Không có cặp Spot nào đang giao dịch.</small></li>
-      <li>Chưa có trên sàn Hàn Quốc <small>Không có trên Upbit, Bithumb, Coinone, Korbit (so theo mã coin).</small></li>
-      <li>Chưa pump lần nào từ khi list <small>"Pump" = giá tăng từ 100% trở lên trong 7 ngày (đáy ngày → đỉnh ngày), bỏ qua ngày list đầu tiên.</small></li>
-      <li>Vốn hoá $20M – $100M <small>Vốn hoá lưu hành theo Binance Alpha.</small></li>
-      <li>Volume 24h ≥ 50% vốn hoá <small>Volume on-chain 24h theo Binance Alpha chia cho vốn hoá. Volume Futures hiển thị riêng để tham khảo.</small></li>
-      <li>Đồ thị có dấu hiệu hồi <small>Giá cao hơn đáy 30 ngày từ 20% trở lên, nằm trên trung bình 7 ngày, đáy đã qua ít nhất 2 ngày.</small></li>
-      <li>Sắp tới không có đợt mở khoá <small>Chưa có nguồn lịch unlock công khai miễn phí, nên dùng tỉ lệ lưu hành/tổng cung: từ 90% = đạt; dưới 50% = không đạt; ở giữa = "?" cần tự xem lịch unlock.</small></li>
-      <li>Token tập trung ở ít ví lớn <small>Top 10 ví giữ từ 50% tổng cung (số liệu Binance Alpha, có thể gồm ví quỹ, ví khoá, pool thanh khoản).</small></li>
-    </ol><p style="color:var(--mute);margin:10px 0 0">Bộ tiêu chí tham khảo từ một bài chia sẻ trên X về săn coin Binance Alpha.</p></div>
-  </details>
-  <details class="box">
-    <summary>Điểm tiềm năng (Top 5) tính thế nào?</summary>
-    <div class="in2">
-      <p style="margin-top:0">Điểm 0–100, cộng từ 6 phần, chỉ dùng số liệu trên trang:</p>
-      <ul style="padding-left:18px;margin:0">
-        <li><b>40 điểm</b>: số tiêu chí đạt (mỗi tiêu chí 4 điểm).</li>
-        <li><b>15 điểm</b>: volume/vốn hoá (đạt tối đa khi volume ≥ 100% vốn hoá).</li>
-        <li><b>15 điểm</b>: đà hồi (mức hồi từ đáy 30 ngày, tối đa khi +60%), chỉ tính khi giá trên trung bình 7 ngày.</li>
-        <li><b>10 điểm</b>: dư địa so với đỉnh (cách đỉnh càng xa càng nhiều điểm, tối đa khi −80%).</li>
-        <li><b>10 điểm</b>: ít rủi ro unlock (theo tỉ lệ lưu hành).</li>
-        <li><b>10 điểm</b>: độ tập trung top 10 ví (tối đa khi ≥ 80%).</li>
-      </ul>
-      <p style="margin-bottom:0;color:var(--mute)">Điều kiện vào Top 5: chưa có Spot, chưa có sàn Hàn, có dữ liệu giá ít nhất 14 ngày, vốn hoá dưới $300M. Đây là công thức sàng lọc, không biết trước tương lai.</p>
+    <div class="bx fl" id="fl">
+      <h3>Bắt buộc đạt các tiêu chí</h3>
+      <div class="cks" id="must"></div>
+      <h3>Khoảng số liệu</h3>
+      <div class="rg">
+        <label>Vốn hoá từ ($M)<input class="in" type="number" inputmode="decimal" id="mcMin" placeholder="0"></label>
+        <label>Vốn hoá đến ($M)<input class="in" type="number" inputmode="decimal" id="mcMax" placeholder="∞"></label>
+        <label>Vol/vốn hoá tối thiểu (%)<input class="in" type="number" inputmode="decimal" id="vmMin" placeholder="0"></label>
+        <label>Top 10 ví giữ tối thiểu (%)<input class="in" type="number" inputmode="decimal" id="t10Min" placeholder="0"></label>
+        <label>Cách đỉnh ít nhất (%)<input class="in" type="number" inputmode="decimal" id="athMin" placeholder="0"></label>
+        <label>Số lần pump tối đa<input class="in" type="number" inputmode="numeric" id="pMax" placeholder="∞"></label>
+        <label>Tuổi trên Alpha tối thiểu (ngày)<input class="in" type="number" inputmode="numeric" id="ageMin" placeholder="0"></label>
+        <label>Chuỗi<select class="in" id="chain"><option value="">Tất cả</option></select></label>
+        <label>Sắp xếp theo<select class="in" id="sort">
+          <option value="score">Số tiêu chí đạt</option><option value="pot">Điểm tiềm năng</option><option value="vm">Volume/vốn hoá</option>
+          <option value="mcA">Vốn hoá nhỏ → lớn</option><option value="mcD">Vốn hoá lớn → nhỏ</option><option value="ch">Tăng giá 24h</option>
+          <option value="ath">Cách đỉnh xa nhất</option><option value="rec">Hồi từ đáy 30 ngày</option><option value="new">Mới list nhất</option>
+        </select></label>
+      </div>
+      <div class="bar" style="margin:14px 0 0;position:relative;z-index:1"><button class="btn sm" id="fapply">Áp dụng</button><button class="btn sm ghost" id="freset">Xoá lọc</button></div>
     </div>
-  </details>
-  <details class="box">
-    <summary>Nguồn dữ liệu</summary>
-    <div class="in2" id="srcs">Đang tải…</div>
-  </details>
 
-  <footer>
-    <div id="upd"></div>
-    <div style="margin-top:6px">Một công cụ miễn phí của <a href="https://zerobots.network">ZeroBots</a> · Mã nguồn: <a href="https://github.com/zero-bots/alpha-scanner">GitHub</a> · Liên hệ: <a href="mailto:contact@zerobots.network">contact@zerobots.network</a></div>
-    <div style="margin-top:6px">Mọi con số lấy trực tiếp từ API công khai, không chỉnh sửa, có thể trễ tới 15 phút. Không phải lời khuyên đầu tư.</div>
-  </footer>
+    <p class="cnt" id="cnt"></p>
+    <div class="tbl"><table class="sc">
+      <thead><tr id="th">
+        <th data-k="score">#</th><th data-k="sym">Token</th><th data-k="price">Giá</th><th data-k="ch">24h</th><th data-k="ch7">7N</th><th data-k="ch30">30N</th>
+        <th data-k="vol">Vol 24h</th><th data-k="mcD">Vốn hoá</th><th data-k="vm">Vol/MC</th><th data-k="t10">Top10</th><th data-k="pumps">Pump</th><th data-k="score">Tiêu chí</th><th data-k="pot">Điểm</th>
+      </tr></thead>
+      <tbody id="list"><tr><td colspan="13"><div class="skel"></div><div class="skel"></div><div class="skel"></div></td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section id="how">
+    <div class="shrow sr"><h2 class="sh">Cách chấm</h2></div>
+    <details class="box" open>
+      <summary>10 tiêu chí</summary>
+      <div class="in2"><ol class="crit">
+        <li>Có trên Binance Alpha <small>Đang giao dịch trên Binance Alpha (không tính coin đã gỡ).</small></li>
+        <li>Có trên Binance Futures <small>Có hợp đồng vĩnh cửu USDT đang giao dịch.</small></li>
+        <li>Chưa có trên Binance Spot <small>Không có cặp Spot nào đang giao dịch.</small></li>
+        <li>Chưa có trên sàn Hàn Quốc <small>Không có trên Upbit, Bithumb, Coinone, Korbit (so theo mã coin).</small></li>
+        <li>Chưa pump lần nào từ khi list <small>"Pump" = giá tăng từ 100% trở lên trong 7 ngày (đáy ngày → đỉnh ngày), bỏ qua ngày list đầu tiên.</small></li>
+        <li>Vốn hoá $20M – $100M <small>Vốn hoá lưu hành theo Binance Alpha.</small></li>
+        <li>Volume 24h ≥ 50% vốn hoá <small>Volume on-chain 24h theo Binance Alpha chia cho vốn hoá. Volume Futures hiển thị riêng để tham khảo.</small></li>
+        <li>Đồ thị có dấu hiệu hồi <small>Giá cao hơn đáy 30 ngày từ 20% trở lên, nằm trên trung bình 7 ngày, đáy đã qua ít nhất 2 ngày.</small></li>
+        <li>Sắp tới không có đợt mở khoá <small>Chưa có nguồn lịch unlock công khai miễn phí, nên dùng tỉ lệ lưu hành/tổng cung: từ 90% = đạt; dưới 50% = không đạt; ở giữa = "?" cần tự xem lịch unlock.</small></li>
+        <li>Token tập trung ở ít ví lớn <small>Top 10 ví giữ từ 50% tổng cung (số liệu Binance Alpha, có thể gồm ví quỹ, ví khoá, pool thanh khoản).</small></li>
+      </ol><p class="mute" style="margin-top:10px">Bộ tiêu chí tham khảo từ một bài chia sẻ trên X về săn coin Binance Alpha.</p></div>
+    </details>
+    <details class="box">
+      <summary>Điểm tiềm năng (Top 5) tính thế nào?</summary>
+      <div class="in2">
+        <p>Điểm 0–100, cộng từ 6 phần, chỉ dùng số liệu trên trang:</p>
+        <ul style="padding-left:18px;margin:6px 0">
+          <li><b>40 điểm</b>: số tiêu chí đạt (mỗi tiêu chí 4 điểm).</li>
+          <li><b>15 điểm</b>: volume/vốn hoá (đạt tối đa khi volume ≥ 100% vốn hoá).</li>
+          <li><b>15 điểm</b>: đà hồi (mức hồi từ đáy 30 ngày, tối đa khi +60%), chỉ tính khi giá trên trung bình 7 ngày.</li>
+          <li><b>10 điểm</b>: dư địa so với đỉnh (cách đỉnh càng xa càng nhiều điểm, tối đa khi −80%).</li>
+          <li><b>10 điểm</b>: ít rủi ro unlock (theo tỉ lệ lưu hành).</li>
+          <li><b>10 điểm</b>: độ tập trung top 10 ví (tối đa khi ≥ 80%).</li>
+        </ul>
+        <p class="mute">Điều kiện vào Top 5: chưa có Spot, chưa có sàn Hàn, có dữ liệu giá ít nhất 14 ngày, vốn hoá dưới $300M. Đây là công thức sàng lọc, không biết trước tương lai. Giá realtime chỉ để xem, điểm và tiêu chí tính theo lần quét gần nhất.</p>
+      </div>
+    </details>
+    <details class="box">
+      <summary>Nguồn dữ liệu</summary>
+      <div class="in2" id="srcs">Đang tải…</div>
+    </details>
+  </section>
 </main>
+
+<footer><div class="wrap">
+  <div id="upd"></div>
+  <div style="margin-top:6px">Một công cụ miễn phí của <a href="https://zerobots.network" class="brand">ZEROBOTS</a> · Mã nguồn: <a href="https://github.com/zero-bots/alpha-scanner">GitHub</a> · Liên hệ: <a href="mailto:contact@zerobots.network">contact@zerobots.network</a></div>
+  <div style="margin-top:6px">Giá realtime: Binance Futures (<code>wss://fstream.binance.com/market</code>). Tiêu chí và điểm: API công khai, có thể trễ tới 15 phút. Không phải lời khuyên đầu tư.</div>
+</div></footer>
 
 <script>
 const CN=['Có trên Binance Alpha','Có trên Binance Futures','Chưa có Binance Spot','Chưa có sàn Hàn Quốc','Chưa pump lần nào','Vốn hoá $20M–$100M','Volume ≥ 50% vốn hoá','Đồ thị có dấu hiệu hồi','Không sắp mở khoá','Tập trung ở ít ví lớn'];
 const SRC_NAMES={alphaList:'Binance Alpha – danh sách token',alphaKlines:'Binance Alpha – nến ngày',alphaTokenInfo:'Binance Alpha – thông tin holder',futuresInfo:'Binance Futures – danh sách hợp đồng',futuresTicker:'Binance Futures – volume 24h',futuresKlines:'Binance Futures – nến ngày (khi Alpha không có nến)',spotInfo:'Binance Spot – danh sách cặp',spotInfoAlt:'Binance Spot – bản sao',upbit:'Upbit',bithumb:'Bithumb',coinone:'Coinone',korbit:'Korbit'};
 const EXPL={'56':'https://bscscan.com/token/','1':'https://etherscan.io/token/','8453':'https://basescan.org/token/','CT_501':'https://solscan.io/token/','42161':'https://arbiscan.io/token/'};
-let DATA=null,MIN=0,Q='',F=null;
+let DATA=null,MIN=0,Q='',F=null,SORT='score',ASC=false;
+const BYFUT={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd=v=>v==null?'—':v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(0)+'K':'$'+v.toFixed(0);
-const px=v=>v==null?'—':v>=1?'$'+v.toFixed(3):'$'+v.toPrecision(3);
+const SUB='₀₁₂₃₄₅₆₇₈₉';
+// DEX-screener style price: $0.0₄7177 = 0.00007177
+const px=v=>{if(v==null||!isFinite(v))return'—';if(v>=1)return'$'+v.toLocaleString('en-US',{maximumFractionDigits:v>=100?2:4});if(v>=0.001)return'$'+v.toPrecision(4);const z=Math.floor(-Math.log10(v));return'$0.0'+String(z).split('').map(d=>SUB[d]).join('')+Math.round(v*10**(z+4))};
+const pct=v=>v==null||!isFinite(v)?'<span class="mute">—</span>':`<span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${(+v).toFixed(2)}%</span>`;
 const dt=t=>{const d=new Date(t);return d.getUTCDate()+'/'+(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 const sgn=v=>(v>=0?'+':'')+v;
+const lp=t=>t.lp??t.price;                       // live price if we have one
+const lmc=t=>t.mc==null?null:t.lp&&t.price?t.mc*t.lp/t.price:t.mc;
+const lch=t=>t.lch??t.ch24h;
+const ico=t=>`<span class="ic" data-l="${esc((t.symbol||'?')[0])}">${t.icon?`<img loading="lazy" src="/api/icon?u=${encodeURIComponent(t.icon)}" alt="" onerror="this.remove()">`:''}</span>`;
+const futMult=s=>/^1000000/.test(s)?1e6:/^(1000|1M)/.test(s)?1e3:1;
 
 // Potential score: transparent formula, see "Điểm tiềm năng" section.
 function potential(t){
@@ -277,30 +334,56 @@ function reasons(t){
   if(t.top10!=null)r.push(`Top 10 ví giữ ${t.top10.toFixed(0)}%`);
   return r.slice(0,4);
 }
-function spark(a){if(!a||a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),w=300,h=64;const pts=a.map((v,i)=>(i/(a.length-1)*w).toFixed(1)+','+(h-4-(mx===mn?.5:(v-mn)/(mx-mn))*(h-8)).toFixed(1)).join(' ');const up=a[a.length-1]>=a[0];const c=up?'var(--grn)':'var(--coral)';return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`}
+function chart(a){
+  if(!a||a.length<2)return'';
+  const mn=Math.min(...a),mx=Math.max(...a),w=600,h=150;
+  const P=a.map((v,i)=>[i/(a.length-1)*w,h-10-(mx===mn?.5:(v-mn)/(mx-mn))*(h-24)]);
+  const line=P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const c=a[a.length-1]>=a[0]?'var(--grn)':'var(--coral)';
+  return `<svg class="ch" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#g)" points="0,${h} ${line} ${w},${h}"/><polyline fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" points="${line}"/></svg>`;
+}
 function detail(t){
   const c=Object.values(t.checks),h=t.hist;
   const ev=h?[...h.pumps.map(p=>({...p,k:'up'})),...h.dumps.map(p=>({...p,k:'dn'}))].sort((a,b)=>b.from-a.from):[];
   const links=[];
-  if(t.futSyms[0])links.push(`<a class="btn sm ghost" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">Futures</a>`);
+  if(t.futSyms[0])links.push(`<a class="btn sm" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">Futures ↗</a>`);
   if(EXPL[t.chainId])links.push(`<a class="btn sm ghost" href="${EXPL[t.chainId]}${esc(t.contract)}" target="_blank" rel="noopener">Hợp đồng</a>`);
   links.push(`<a class="btn sm ghost" href="https://tokenomist.ai/search?q=${encodeURIComponent(t.ticker)}" target="_blank" rel="noopener">Lịch unlock</a>`);
   const P=t.pot;
-  return `<div class="cm">${esc(t.comment)}</div>
-    ${h&&h.spark?`<div style="color:var(--mute);font-size:12px">Giá ${h.spark.length} ngày gần nhất (${esc(t.histSrc)})</div>`+spark(h.spark):''}
-    <table class="cks2">${c.map((x,k)=>`<tr><td class="st ${x.s}">${x.s==='pass'?'✓':x.s==='fail'?'✗':'?'}</td><td>${k+1}. ${esc(CN[k])}<br><span style="color:var(--mute)">${esc(x.v)}</span></td></tr>`).join('')}</table>
-    <div style="font-size:12.5px;color:var(--mute);margin-bottom:6px">Điểm tiềm năng <b style="color:var(--lime)">${P.s}/100</b> = tiêu chí ${P.p.crit.toFixed(0)} + volume ${P.p.vol.toFixed(0)} + đà hồi ${P.p.rec.toFixed(0)} + dư địa ${P.p.room.toFixed(0)} + unlock ${P.p.unl.toFixed(0)} + tập trung ${P.p.conc.toFixed(0)}</div>
+  return `<div class="det"><div>
+    <div class="cm">${esc(t.comment)}</div>
+    ${h&&h.spark?`<div class="mute" style="font-size:12px">Giá ${h.spark.length} ngày gần nhất (${esc(t.histSrc)})</div>`+chart(h.spark):''}
+    <div class="kv">
+      <div><span>Giá</span><b>${px(lp(t))}</b></div><div><span>Đỉnh</span><b>${h?px(h.ath.price):'—'}</b></div><div><span>Cách đỉnh</span><b>${h?h.fromAth+'%':'—'}</b></div>
+      <div><span>Vol Futures 24h</span><b>${usd(t.futVol24h)}</b></div><div><span>Thanh khoản</span><b>${usd(t.liquidity)}</b></div><div><span>Holder</span><b>${t.holders!=null?t.holders.toLocaleString('vi-VN'):'—'}</b></div>
+      <div><span>FDV</span><b>${usd(t.fdv)}</b></div><div><span>Lưu hành</span><b>${t.circRatio!=null?Math.round(t.circRatio*100)+'%':'—'}</b></div><div><span>List</span><b>${t.listingTime?dt(t.listingTime):'—'}</b></div>
+    </div>
     <h3>Lịch sử pump / dump (${ev.length})</h3>
-    <div class="ev">${ev.length?ev.map(e=>`<span class="${e.k}">${e.k==='up'?'▲ Pump':'▼ Dump'} ${sgn(e.pct)}% · ${dt(e.from)} → ${dt(e.to)} (${e.days} ngày) · ${px(e.k==='up'?e.low:e.high)} → ${px(e.k==='up'?e.high:e.low)}</span>`).join(''):'<span style="color:var(--mute)">Chưa có lần nào vượt ngưỡng (+100% hoặc −50% trong 7 ngày).</span>'}</div>
-    <div style="font-size:12.5px;color:var(--mute);margin-bottom:10px">Giá ${px(t.price)} · Đỉnh ${h?px(h.ath.price)+' ('+dt(h.ath.t)+')':'—'} · Volume Futures 24h ${usd(t.futVol24h)} · Holder ${t.holders!=null?t.holders.toLocaleString('vi-VN'):'—'} · Thanh khoản ${usd(t.liquidity)} · List ${t.listingTime?dt(t.listingTime):'—'}</div>
-    <div class="lk">${links.join('')}</div>`;
+    <div class="ev">${ev.length?ev.map(e=>`<span class="${e.k}">${e.k==='up'?'▲ Pump':'▼ Dump'} ${sgn(e.pct)}% · ${dt(e.from)} → ${dt(e.to)} (${e.days} ngày) · ${px(e.k==='up'?e.low:e.high)} → ${px(e.k==='up'?e.high:e.low)}</span>`).join(''):'<span class="mute">Chưa có lần nào vượt ngưỡng (+100% hoặc −50% trong 7 ngày).</span>'}</div>
+    <div class="lk">${links.join('')}</div>
+  </div><div>
+    <h3>10 tiêu chí · ${t.score}/10</h3>
+    <table class="cks2">${c.map((x,k)=>`<tr><td class="st ${x.s}">${x.s==='pass'?'✓':x.s==='fail'?'✗':'?'}</td><td>${k+1}. ${esc(CN[k])}<br><span class="mute">${esc(x.v)}</span></td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:12.5px;margin-top:10px">Điểm tiềm năng <b style="color:var(--lime)">${P.s}/100</b> = tiêu chí ${P.p.crit.toFixed(0)} + volume ${P.p.vol.toFixed(0)} + đà hồi ${P.p.rec.toFixed(0)} + dư địa ${P.p.room.toFixed(0)} + unlock ${P.p.unl.toFixed(0)} + tập trung ${P.p.conc.toFixed(0)}</p>
+  </div></div>`;
 }
 function row(t,i){
-  return `<div class="tk" id="tk-${esc(t.alphaId)}" style="animation-delay:${Math.min(i,12)*30}ms"><div class="top"><div class="rk">${i+1}</div><img class="ic" loading="lazy" src="${esc(t.icon)}" alt="" onerror="this.style.visibility='hidden'"><div class="nm"><div class="s">${esc(t.symbol)}<small>${esc(t.chain)}</small></div><div class="m">MC ${usd(t.mc)} · Vol ${usd(t.vol24h)} · ${t.ch24h!=null?sgn(t.ch24h)+'%':'—'} 24h</div></div><div class="sc"><b>${t.score}/10</b><small>tiêu chí</small><span class="pt">${t.pot.s} điểm</span></div></div>
-  <div class="dots">${Object.values(t.checks).map((x,k)=>`<div class="dot ${x.s}" title="${esc(CN[k])}"></div>`).join('')}</div>
-  <div class="det"></div></div>`;
+  const h=t.hist,id=esc(t.alphaId);
+  return `<tr class="r" data-id="${id}" style="animation-delay:${Math.min(i,15)*25}ms">
+    <td>${i+1}</td>
+    <td><div class="tok">${ico(t)}<div><b>${esc(t.symbol)}</b><small>${esc(t.chain)} · ${esc(t.name)}</small></div></div></td>
+    <td><span class="px" data-p="${id}">${px(lp(t))}</span></td>
+    <td data-c="${id}">${pct(lch(t))}</td>
+    <td>${pct(h&&h.ch7)}</td><td>${pct(h&&h.ch30)}</td>
+    <td>${usd(t.vol24h)}</td><td data-m="${id}">${usd(lmc(t))}</td>
+    <td>${t.volToMc!=null?Math.round(t.volToMc*100)+'%':'—'}</td>
+    <td>${t.top10!=null?t.top10.toFixed(0)+'%':'—'}</td>
+    <td>${h?h.pumps.length:'—'}</td>
+    <td><span class="bars">${Object.values(t.checks).map((x,k)=>`<i class="${x.s}" title="${esc(CN[k])}"></i>`).join('')}</span>${t.score}/10</td>
+    <td><span class="potc ${t.pot.s<50?'lo':''}">${t.pot.s}</span></td>
+  </tr>`;
 }
-const SORTS={score:(a,b)=>b.score-a.score||(b.volToMc||0)-(a.volToMc||0),pot:(a,b)=>b.pot.s-a.pot.s,vm:(a,b)=>(b.volToMc||0)-(a.volToMc||0),mcA:(a,b)=>(a.mc||0)-(b.mc||0),mcD:(a,b)=>(b.mc||0)-(a.mc||0),ch:(a,b)=>(b.ch24h||0)-(a.ch24h||0),ath:(a,b)=>(a.hist?a.hist.fromAth:0)-(b.hist?b.hist.fromAth:0),rec:(a,b)=>(b.hist?b.hist.fromLow30:-1e9)-(a.hist?a.hist.fromLow30:-1e9),new:(a,b)=>(b.listingTime||0)-(a.listingTime||0)};
+const KEY={score:t=>t.score*1e3+(t.volToMc||0),pot:t=>t.pot.s,vm:t=>t.volToMc||0,mcA:t=>-(t.mc||0),mcD:t=>t.mc||0,ch:t=>lch(t)??-1e9,ch7:t=>t.hist?t.hist.ch7:-1e9,ch30:t=>t.hist?t.hist.ch30:-1e9,ath:t=>t.hist?-t.hist.fromAth:-1e9,rec:t=>t.hist?t.hist.fromLow30:-1e9,new:t=>t.listingTime||0,price:t=>lp(t)||0,vol:t=>t.vol24h||0,t10:t=>t.top10??-1,pumps:t=>t.hist?t.hist.pumps.length:-1,sym:t=>t.symbol};
 function pass(t){
   if(t.score<MIN)return false;
   if(Q&&!(t.symbol.toUpperCase().includes(Q)||t.name.toUpperCase().includes(Q)))return false;
@@ -320,44 +403,89 @@ function pass(t){
 }
 function render(){
   if(!DATA)return;
-  const sorter=SORTS[(F&&F.sort)||'score'];
-  const L=DATA.tokens.filter(pass).slice().sort(sorter);
+  const k=KEY[SORT]||KEY.score,d=ASC?1:-1;
+  const L=DATA.tokens.filter(pass).sort((a,b)=>{const x=k(a),y=k(b);return (x>y?1:x<y?-1:0)*(SORT==='sym'?-d:d)});
   $('#cnt').textContent=`${L.length} / ${DATA.tokens.length} coin khớp bộ lọc`;
-  $('#list').innerHTML=L.length?L.map(row).join(''):'<div class="card" style="text-align:center;color:var(--mute)">Không có coin nào khớp bộ lọc. Thử nới điều kiện.</div>';
+  $('#list').innerHTML=L.length?L.map(row).join(''):'<tr><td colspan="13" style="text-align:center;padding:30px" class="mute">Không có coin nào khớp bộ lọc. Thử nới điều kiện.</td></tr>';
+  document.querySelectorAll('#th th').forEach(th=>{th.classList.toggle('act',th.dataset.k===SORT&&th.cellIndex!==0);th.classList.toggle('asc',ASC)});
 }
 function top5(){
   const C=DATA.tokens.filter(t=>t.checks.c3.s==='pass'&&t.checks.c4.s==='pass'&&t.hist&&t.hist.days>=14&&(t.mc||0)<3e8).sort((a,b)=>b.pot.s-a.pot.s).slice(0,5);
-  $('#t5').innerHTML=C.length?C.map((t,i)=>`<div class="t5 rv" style="animation-delay:${i*80}ms" data-id="${esc(t.alphaId)}">${i===0?'<div class="ring"></div>':''}<div class="no">#${i+1}</div><img class="ic" src="${esc(t.icon)}" alt="" onerror="this.style.visibility='hidden'"><div class="s">${esc(t.symbol)}</div><div style="font-size:12px;color:var(--mute)">${esc(t.chain)} · MC ${usd(t.mc)}</div><div class="ps"><b>${t.pot.s}</b><span style="color:var(--mute);font-size:12px">/100 điểm</span></div><ul>${reasons(t).map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`).join(''):'<div class="card">Chưa có coin nào đủ điều kiện vào Top 5.</div>';
+  $('#t5').innerHTML=C.length?C.map((t,i)=>`<div class="bx t5 sr" style="transition-delay:${i*80}ms" data-id="${esc(t.alphaId)}">${i===0?'<div class="ring"></div>':''}<div class="no">#${i+1}</div>${ico(t)}<div class="s">${esc(t.symbol)}</div><div class="pr"><span class="px" data-p="${esc(t.alphaId)}">${px(lp(t))}</span> <span data-c="${esc(t.alphaId)}">${pct(lch(t))}</span></div><div style="font-size:12px" class="mute">${esc(t.chain)} · MC ${usd(t.mc)}</div><div class="ps"><b>${t.pot.s}</b><span class="mute" style="font-size:12px">/100 điểm</span></div><ul>${reasons(t).map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`).join(''):'<div class="bx">Chưa có coin nào đủ điều kiện vào Top 5.</div>';
+  if(C[0])$('#fchip1').textContent='#1 '+C[0].symbol;
+  reveal();
 }
 function head(){
   const c=DATA.counts;
   const n8=DATA.tokens.filter(t=>t.score>=8).length;
-  $('#stats').innerHTML=[[c.alphaLive,'coin đang có trên Binance Alpha'],[c.onFutures,'coin có cả Alpha và Futures'],[c.full,'coin đạt đủ 10/10',1],[n8,'coin đạt từ 8/10']].map(([n,l,h])=>`<div class="stat rv"><div class="n ${h?'l':''}">${n}</div><div class="t">${l}</div></div>`).join('');
+  $('#stats').innerHTML=[[c.alphaLive,'coin đang có trên Binance Alpha'],[c.onFutures,'coin có cả Alpha và Futures'],[c.full,'coin đạt đủ 10/10',1],[n8,'coin đạt từ 8/10']].map(([n,l,h],i)=>`<div class="bx stat sr" style="transition-delay:${i*70}ms"><div class="n ${h?'l':''}">${n}</div><div class="t">${l}</div></div>`).join('');
   const d=new Date(DATA.updatedAt);
-  $('#upd').textContent='Cập nhật: '+d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (giờ VN)'+(DATA._snapshot?' · bản lưu':'');
-  $('#srcs').innerHTML='<ul style="margin:0;padding-left:18px">'+Object.entries(DATA.sources).map(([k,u])=>`<li>${esc(SRC_NAMES[k]||k)}: <code>${esc(u)}</code>${DATA.status[k]?` <span style="color:var(--mute)">(${esc(DATA.status[k])})</span>`:''}</li>`).join('')+'</ul>';
+  $('#upd').textContent='Lần quét gần nhất: '+d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (giờ VN)'+(DATA._snapshot?' · bản lưu':'');
+  $('#srcs').innerHTML='<ul style="margin:0;padding-left:18px">'+Object.entries(DATA.sources).map(([k,u])=>`<li>${esc(SRC_NAMES[k]||k)}: <code>${esc(u)}</code>${DATA.status[k]?` <span class="mute">(${esc(DATA.status[k])})</span>`:''}</li>`).join('')+'<li>Giá realtime: <code>wss://fstream.binance.com/market/ws/!miniTicker@arr</code></li></ul>';
   const chains=[...new Set(DATA.tokens.map(t=>t.chain))].sort();
   $('#chain').innerHTML='<option value="">Tất cả</option>'+chains.map(x=>`<option>${esc(x)}</option>`).join('');
-  const T=DATA.tokens.filter(t=>t.ch24h!=null).slice().sort((a,b)=>Math.abs(b.ch24h)-Math.abs(a.ch24h)).slice(0,14);
-  if(T.length){const s=T.map(t=>`<span class="pill ${t.ch24h>=0?'ok':'bad'}">${esc(t.symbol)} ${sgn(t.ch24h)}%</span>`).join('');$('#mqr').innerHTML=s+s;$('#mq').hidden=false}
+  ticker();
+}
+function ticker(){
+  const T=DATA.tokens.filter(t=>lch(t)!=null).slice().sort((a,b)=>Math.abs(lch(b))-Math.abs(lch(a))).slice(0,16);
+  if(!T.length)return;
+  const s=T.map(t=>`<span><b>${esc(t.symbol)}</b><span class="px" data-p="${esc(t.alphaId)}">${px(lp(t))}</span> <span data-c="${esc(t.alphaId)}">${pct(lch(t))}</span></span>`).join('');
+  $('#mqr').innerHTML=s+s;$('#mq').hidden=false;
+}
+// ---- realtime prices: Binance Futures mini-ticker stream (all symbols, ~1/s) ----
+function tick(arr){
+  for(const m of arr){
+    const t=BYFUT[m.s];if(!t)continue;
+    const p=+m.c/futMult(m.s),o=+m.o;
+    const prev=lp(t);t.lp=p;t.lch=o?(+m.c/o-1)*100:t.lch;
+    const id=CSS.escape(t.alphaId);
+    document.querySelectorAll(`[data-p="${id}"]`).forEach(el=>{el.innerHTML=px(p);if(p!==prev){el.classList.remove('fu','fd');void el.offsetWidth;el.classList.add(p>prev?'fu':'fd')}});
+    document.querySelectorAll(`[data-c="${id}"]`).forEach(el=>el.innerHTML=pct(t.lch));
+    document.querySelectorAll(`[data-m="${id}"]`).forEach(el=>el.textContent=usd(lmc(t)));
+  }
+}
+function setLive(on,txt){$('#live').classList.toggle('on',on);$('#live span').textContent=txt}
+let wsTries=0,pollT=null;
+function connect(){
+  let ws;try{ws=new WebSocket('wss://fstream.binance.com/market/ws/!miniTicker@arr')}catch(e){return poll()}
+  const dog=setTimeout(()=>ws.close(),8000); // open but silent → treat as failed
+  ws.onmessage=e=>{if(wsTries>=0){clearTimeout(dog);wsTries=-1;setLive(true,'LIVE')}try{tick(JSON.parse(e.data))}catch(_){}};
+  ws.onclose=()=>{clearTimeout(dog);setLive(false,'Mất kết nối');if(wsTries<0)wsTries=0;if(++wsTries>3)return poll();setTimeout(connect,2000*wsTries)};
+}
+// Fallback if WebSockets are blocked: REST every 10s.
+function poll(){
+  if(pollT)return;
+  const run=async()=>{try{const r=await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr');const j=await r.json();tick(j.map(x=>({s:x.symbol,c:x.lastPrice,o:x.openPrice})));setLive(true,'LIVE 10s')}catch(e){setLive(false,'Giá trễ')}};
+  run();pollT=setInterval(run,10000);
 }
 async function load(){
   for(const u of ['/api/scan','/data/snapshot.json']){
     try{const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();if(!j.tokens)throw 0;DATA=j;if(u.includes('snapshot'))DATA._snapshot=1;
-      for(const t of DATA.tokens)t.pot=potential(t);
-      head();top5();render();return}catch(e){}
+      for(const t of DATA.tokens){t.pot=potential(t);for(const s of t.futSyms||[])BYFUT[s]=t}
+      head();top5();render();reveal();connect();return}catch(e){}
   }
-  $('#list').innerHTML='<div class="card" style="text-align:center">Không tải được dữ liệu. Thử lại sau ít phút.</div>';
+  $('#list').innerHTML='<tr><td colspan="13" style="text-align:center;padding:30px">Không tải được dữ liệu. Thử lại sau ít phút.</td></tr>';
 }
+// scroll reveal + solid header, same feel as zerobots.network
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+function reveal(){document.querySelectorAll('.sr:not(.vis)').forEach(el=>io.observe(el))}
+const onScroll=()=>$('#hd').classList.toggle('solid',scrollY>20);addEventListener('scroll',onScroll,{passive:true});onScroll();
 // UI wiring
 $('#must').innerHTML=CN.map((n,k)=>`<label class="ck"><input type="checkbox" value="${k}">${k+1}. ${esc(n)}</label>`).join('');
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.id==='fbtn'){$('#fl').classList.toggle('on');b.classList.toggle('on');return}document.querySelectorAll('#quick .chip[data-min]').forEach(x=>x.classList.remove('on'));b.classList.add('on');MIN=+b.dataset.min;render()});
 $('#q').addEventListener('input',e=>{Q=e.target.value.trim().toUpperCase();render()});
 const nv=id=>{const v=$(id).value;return v===''?null:+v};
-$('#fapply').addEventListener('click',()=>{F={must:[...document.querySelectorAll('#must input:checked')].map(x=>+x.value),mcMin:nv('#mcMin'),mcMax:nv('#mcMax'),vmMin:nv('#vmMin'),t10Min:nv('#t10Min'),athMin:nv('#athMin'),pMax:nv('#pMax'),ageMin:nv('#ageMin'),chain:$('#chain').value,sort:$('#sort').value};render();$('#cnt').scrollIntoView({behavior:'smooth',block:'start'})});
-$('#freset').addEventListener('click',()=>{document.querySelectorAll('#fl input').forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});$('#chain').value='';$('#sort').value='score';F=null;render()});
-$('#list').addEventListener('click',e=>{const t=e.target.closest('.top');if(!t)return;const el=t.parentElement;const id=el.id.slice(3);const tk=DATA.tokens.find(x=>x.alphaId===id);if(!el.classList.contains('open')&&tk)el.querySelector('.det').innerHTML=detail(tk);el.classList.toggle('open')});
-$('#t5').addEventListener('click',e=>{const c=e.target.closest('.t5');if(!c)return;MIN=0;Q='';F=null;$('#q').value='';render();const el=document.getElementById('tk-'+c.dataset.id);if(el){const tk=DATA.tokens.find(x=>x.alphaId===c.dataset.id);el.querySelector('.det').innerHTML=detail(tk);el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#fapply').addEventListener('click',()=>{F={must:[...document.querySelectorAll('#must input:checked')].map(x=>+x.value),mcMin:nv('#mcMin'),mcMax:nv('#mcMax'),vmMin:nv('#vmMin'),t10Min:nv('#t10Min'),athMin:nv('#athMin'),pMax:nv('#pMax'),ageMin:nv('#ageMin'),chain:$('#chain').value};SORT=$('#sort').value;ASC=false;render();$('#cnt').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#freset').addEventListener('click',()=>{document.querySelectorAll('#fl input').forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});$('#chain').value='';$('#sort').value='score';F=null;SORT='score';ASC=false;render()});
+$('#th').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(SORT===k)ASC=!ASC;else{SORT=k;ASC=false}render()});
+function openRow(tr){
+  const nx=tr.nextElementSibling;
+  if(nx&&nx.classList.contains('dr')){nx.remove();tr.classList.remove('open');return}
+  const t=DATA.tokens.find(x=>x.alphaId===tr.dataset.id);if(!t)return;
+  tr.insertAdjacentHTML('afterend',`<tr class="dr"><td colspan="13">${detail(t)}</td></tr>`);tr.classList.add('open');
+}
+$('#list').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.r');if(tr)openRow(tr)});
+$('#t5').addEventListener('click',e=>{const c=e.target.closest('.t5');if(!c)return;MIN=0;Q='';F=null;$('#q').value='';render();const tr=document.querySelector(`tr.r[data-id="${CSS.escape(c.dataset.id)}"]`);if(tr){openRow(tr);tr.scrollIntoView({behavior:'smooth',block:'center'})}});
 $('#theme').addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('zb.alpha.theme',n)}catch(e){}});
 load();
 </script>
