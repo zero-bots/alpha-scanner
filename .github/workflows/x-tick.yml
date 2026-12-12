@@ -1,0 +1,33 @@
+# @BNBAlphaRadar feed: every 10 minutes, compose posts from live data.
+# X_POST_MODE repo variable: dry (default, nothing is sent to X) or live.
+name: x-tick
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: x-tick
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/x-tick.mjs
+        env:
+          X_POST_MODE: ${{ vars.X_POST_MODE || 'dry' }}
+          X_MAX_POSTS_PER_DAY: ${{ vars.X_MAX_POSTS_PER_DAY || '8' }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      - name: Save state
+        run: |
+          git config user.name zero-bots
+          git config user.email zero-bots@users.noreply.github.com
+          git add x
+          git diff --cached --quiet || (git commit -m "x-tick state [skip ci]" && git push)
