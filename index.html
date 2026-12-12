@@ -551,6 +551,30 @@ table.mkt .tok{display:flex;align-items:center;gap:10px}table.mkt .tk1 small{dis
 .tbl:has(.pnt){container-type:inline-size}
 @container (max-width:900px){.pnt th:nth-child(n+7),.pnt td:nth-child(n+7){display:none}}
 @container (max-width:560px){.pnt th:nth-child(n+4),.pnt td:nth-child(n+4){display:none}.pnt .tok small{display:none}}
+
+/* footer v2 */
+main section[id]{scroll-margin-top:76px}
+footer.ft2{border-top:1px solid var(--line);padding:40px 0 28px;margin-top:70px;font-size:13.5px;color:var(--dim)}
+.ft2 .wrap{width:auto;max-width:none}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1.5fr 1.2fr;gap:32px}
+.ft2 h4{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+.ftag{color:var(--ink);font-weight:600;margin-top:6px}.fdesc{margin:10px 0 14px;line-height:1.6;max-width:340px}
+.fby{display:flex;align-items:center;gap:8px;font-size:12px}.fby img{height:14px;width:auto}
+.flinks{list-style:none;padding:0;margin:0;display:grid;gap:10px}.flinks a{color:var(--dim);text-decoration:none}.flinks a:hover{color:var(--lime)}
+.fcom{display:grid;gap:14px}.fgrp{display:grid;gap:8px}.fgrp>small{font:600 11px 'JetBrains Mono',monospace;color:var(--dim)}
+.fsoc{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:13px}.fsoc small{display:block;color:var(--dim);font-size:11.5px}
+.fico{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);color:var(--ink);flex:none;transition:.15s}
+.fsoc:hover .fico{background:var(--lime);border-color:var(--lime);color:#000}
+.fsrc{margin:0 0 10px;line-height:1.6}
+.fdis{margin:32px 0 0;border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:8px;background:var(--card2,#ffffff06);padding:14px 18px}
+.fdis summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:13.5px}.fdis p{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--ink);opacity:.78}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px}
+.fpills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fpills i{font-style:normal;font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2)}
+.fbtn{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:8px;height:30px;min-width:34px;padding:0 8px;font:600 12px 'JetBrains Mono',monospace;cursor:pointer}.fbtn:hover{border-color:var(--lime);color:var(--lime)}
+.t5dis{margin:-6px 0 12px;font-size:12.5px}
+@media(max-width:1100px){.fcols{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fcols{grid-template-columns:1fr;gap:26px}footer.ft2{padding-bottom:96px}
+ .fgrp{display:flex;align-items:center;gap:10px}.fgrp>small{min-width:84px}.fsoc>span:last-child{display:none}.fico{width:40px;height:40px}.fbot{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -573,6 +597,7 @@ table.mkt .tok{display:flex;align-items:center;gap:10px}table.mkt .tk1 small{dis
   <div class="mstats" id="mstats"></div>
   <section id="top5">
     <div class="sechd"><h2 data-i="top5H"></h2><span class="mute" data-i="notForecast"></span></div>
+    <p class="t5dis mute" id="t5dis"></p>
     <div class="top5" id="t5"><div class="skel" style="height:220px"></div><div class="skel" style="height:220px"></div><div class="skel" style="height:220px"></div></div>
   </section>
 
@@ -701,10 +726,16 @@ table.mkt .tok{display:flex;align-items:center;gap:10px}table.mkt .tk1 small{dis
     <details class="box"><summary data-i="srcH"></summary><div class="in2" id="srcs"></div></details>
     </div>
   </section>
-<footer><div class="wrap fgrid">
-  <div><div class="wm" style="font-size:18px">ALPHA&nbsp;RADAR</div><div style="margin-top:8px"><span data-i="footBy"></span> <span class="brand" style="color:var(--ink)">ZEROBOTS</span></div><div style="margin-top:6px">contact@zerobots.network</div></div>
-  <div><div id="upd"></div><div style="margin-top:6px" data-i="footNote"></div></div>
-</div><div class="wrap" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© 2026 ZeroBots · <a href="https://github.com/zero-bots/alpha-scanner" target="_blank" rel="noopener">GitHub</a> · <a href="https://t.me/BNBAlphaRadar" target="_blank" rel="noopener">Telegram @BNBAlphaRadar</a></span><span data-i="footNfa"></span></div></footer></main>
+<footer class="ft2" id="foot"><div class="wrap">
+  <div class="fcols">
+    <div class="fc1"><div class="wm" style="font-size:18px">ALPHA&nbsp;RADAR</div><div class="ftag">Binance Alpha Screener</div><p class="fdesc" id="fDesc"></p><div class="fby"><span id="fBy"></span> <img class="zlogo lg-d" src="/brand/zb-logo.svg" alt="ZeroBots" height="14"><img class="zlogo lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots" height="14"></div></div>
+    <div><h4 id="fHP"></h4><ul class="flinks" id="fProd"></ul></div>
+    <div><h4 id="fHC"></h4><div class="fcom" id="fCom"></div></div>
+    <div><h4 id="fHD"></h4><p class="fsrc" id="fSrc"></p><p class="fsrc" id="fRef"></p><p class="fsrc"><span id="upd"></span></p></div>
+  </div>
+  <details class="fdis" open><summary id="fDisT"></summary><p id="fDis"></p></details>
+  <div class="fbot"><span id="fCopy"></span><span class="fpills"><i id="fP1"></i><i id="fP2"></i><i id="fP3"></i><button type="button" class="fbtn" id="fLang"></button><button type="button" class="fbtn" id="fTop" aria-label="Back to top">↑</button></span></div>
+</div></footer></main>
 </div>
 <nav class="tabs" id="tabs"><a href="#rank"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-i="navTable"></span></a><a href="#top5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8M16 6h3a3 3 0 0 1-3 4M8 6H5a3 3 0 0 0 3 4"/></svg><span>Top 5</span></a><a href="#pumps"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg><span data-i="tabPumps"></span></a><a href="#news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-i="tabNews"></span></a><button type="button" id="moreTab"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-i="tabMore"></span></button></nav>
 <div class="scrim" id="scrim"></div>
@@ -744,7 +775,7 @@ en:{
   lngBtn:'EN',lngTip:'Tiếng Việt',themeTip:'Light / dark',
   stats:['coins live on Binance Alpha','coins on both Alpha and Futures','coins passing ≥ 8 of strict 10','coins scoring ≥ 14/20'],
   match:(a,b)=>`${a} / ${b} coins match`,none:'No coin matches. Try loosening the filters.',loadErr:'Could not load data. Try again in a few minutes.',noTop5:'No coin qualifies for the Top 5 yet.',
-  updated:d=>'Latest scan: '+d+' (UTC+7)',saved:' · saved copy',pts:'/100 pts',
+  updated:d=>'Last updated '+d+' (local time)',saved:' · saved copy',pts:'/100 pts',
   watch:'☆ Watch',watching:'★ Watching',share:'🔗 Share',compare:'+ Compare',inCmp:'✓ In compare',cmpMax:'Compare holds up to 3 coins',copied:'Link copied',
   futures:'Futures ↗',contract:'Contract',unlock:'Unlock schedule',
   kv:{fv7:'Futures vol 7d avg · /MC',onv:'On-chain vol 24h',mcr:'MC rank (Alpha)',mcfdv:'MC / FDV',price:'Price',ath:'ATH',fromAth:'Below ATH',futVol:'Futures vol 24h',liq:'Liquidity',holders:'Holders',fdv:'FDV',circ:'Circulating',listed:'Listed',oi:'Open interest',funding:'Funding',ls:'Long/short',smart:'Smart money',kol:'KOL holders',kolPct:'KOL hold',bn:'Binance users'},
@@ -844,7 +875,7 @@ vi:{
   lngBtn:'VI',lngTip:'English',themeTip:'Đổi giao diện sáng/tối',
   stats:['coin đang có trên Binance Alpha','coin có cả Alpha và Futures','coin đạt ≥ 8/10 tiêu chí khắt khe','coin đạt ≥ 14/20 điểm'],
   match:(a,b)=>`${a} / ${b} coin khớp bộ lọc`,none:'Không có coin nào khớp bộ lọc. Thử nới điều kiện.',loadErr:'Không tải được dữ liệu. Thử lại sau ít phút.',noTop5:'Chưa có coin nào đủ điều kiện vào Top 5.',
-  updated:d=>'Lần quét gần nhất: '+d+' (giờ VN)',saved:' · bản lưu',pts:'/100 điểm',
+  updated:d=>'Cập nhật lúc '+d+' (giờ máy bạn)',saved:' · bản lưu',pts:'/100 điểm',
   watch:'☆ Theo dõi',watching:'★ Đang theo dõi',share:'🔗 Chia sẻ',compare:'+ So sánh',inCmp:'✓ Đang so sánh',cmpMax:'Chỉ so sánh tối đa 3 coin',copied:'Đã sao chép link',
   futures:'Futures ↗',contract:'Hợp đồng',unlock:'Lịch unlock',
   kv:{fv7:'Vol Futures TB 7N · /MC',onv:'Vol on-chain 24h',mcr:'Hạng vốn hoá (Alpha)',mcfdv:'Vốn hoá / FDV',price:'Giá',ath:'Đỉnh',fromAth:'Cách đỉnh',futVol:'Vol Futures 24h',liq:'Thanh khoản',holders:'Holder',fdv:'FDV',circ:'Lưu hành',listed:'Ngày list',oi:'Open interest',funding:'Funding',ls:'Long/short',smart:'Smart money',kol:'Ví KOL',kolPct:'KOL giữ',bn:'Người dùng Binance'},
@@ -1545,7 +1576,7 @@ function head(){
   const n=[c.alphaLive,c.onFutures,T.filter(t=>t.strictScore>=8).length,T.filter(t=>t.total>=14).length];
   $('#stats').innerHTML=n.map((x,i)=>`<div class="bx stat sr vis"><div class="n ${i>1?'l':''}">${nf(x)}</div><div class="t">${V.stats[i]}</div></div>`).join('');
   const d=new Date(DATA.updatedAt);
-  $('#upd').textContent=V.updated(d.toLocaleString(LOC(),{timeZone:'Asia/Ho_Chi_Minh'}))+(DATA._snapshot?V.saved:'');
+  $('#upd').textContent=V.updated(d.toLocaleString(LOC(),{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}))+(DATA._snapshot?V.saved:'');
   $('#srcs').innerHTML='<ul style="margin:0;padding-left:18px">'+Object.entries(DATA.sources).map(([k,u])=>`<li>${esc(V.srcNames[k]||k)}: <code>${esc(u)}</code>${DATA.status[k]?` <span class="mute">(${esc(DATA.status[k])})</span>`:''}</li>`).join('')+`<li>${V.liveSrc}: <code>${esc(DATA.sources.alphaList||'')}</code> (10 s)</li></ul>`;
   const chains=[...new Set(T.map(t=>t.chain))].sort();
   $('#chain').innerHTML=`<option value="">${V.chAll}</option>`+chains.map(x=>`<option>${esc(x)}</option>`).join('');
@@ -1903,6 +1934,39 @@ function mkDraw(){
   if(e.target.closest('#mkMore')){MKS.n+=100;return mkDraw()}
   if(r){const id=r.dataset.mk;if(DATA&&byId(id))return openCoin(id);const t=MK.find(x=>x.alphaId===id);if(t&&t.contract)window.open('https://dexscreener.com/search?q='+encodeURIComponent(t.contract),'_blank','noopener')}})}
 if(MK.length)setTimeout(mkDraw,0);
+// ---- Footer ----
+const FIC={x:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
+ tg:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>',
+ bot:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'};
+function footDraw(){
+  const T=(id,en,vi)=>{const e=$('#'+id);if(e)e.textContent=VI(en,vi)};
+  T('fDesc','Live data for every Binance Alpha coin: 20-criteria scores, Top 5, pump history.','Dữ liệu trực tiếp cho mọi coin Binance Alpha: điểm 20 tiêu chí, Top 5, lịch sử pump.');
+  T('fBy','Built by','Phát triển bởi');T('fHP','Product','Sản phẩm');T('fHC','Community','Cộng đồng');T('fHD','Data','Dữ liệu');
+  $('#fProd').innerHTML=[['all','Screener','Bảng coin'],['top5','Top 5','Top 5'],['pumps','Pump history','Lịch sử pump'],['tge','TGE / Airdrop','TGE / Airdrop'],['apts','Alpha points calculator','Máy tính điểm Alpha']].map(([k,en,vi])=>`<li><a href="#${k}" data-fgo="${k}">${VI(en,vi)}</a></li>`).join('')+`<li><a href="https://t.me/ZeroBotsAlphaBot" target="_blank" rel="noopener">${VI('Telegram bot','Bot Telegram')}</a></li>`;
+  const G=(t,a)=>`<div class="fgrp"><small>${t}</small>${a.map(([ic,lb,h,u])=>`<a class="fsoc" href="${u}" target="_blank" rel="noopener"><span class="fico">${FIC[ic]}</span><span>${lb}<small>${h}</small></span></a>`).join('')}</div>`;
+  $('#fCom').innerHTML=G('Alpha Radar',[['x','X','@BNBAlphaRadar','https://x.com/BNBAlphaRadar'],['tg',VI('Telegram channel','Kênh Telegram'),'@BNBAlphaRadar','https://t.me/BNBAlphaRadar'],['bot','Bot','@ZeroBotsAlphaBot','https://t.me/ZeroBotsAlphaBot']])
+    +G('ZeroBots',[['x','X','@zero_bots','https://x.com/zero_bots'],['tg','Telegram','@zerobots_news','https://t.me/zerobots_news'],['chat',VI('Group chat','Nhóm chat'),'@zerobots_chat','https://t.me/zerobots_chat']]);
+  T('fSrc','Data sources: Binance Alpha, Binance Futures, Binance Spot, Upbit, Bithumb, Coinone, Korbit','Nguồn dữ liệu: Binance Alpha, Binance Futures, Binance Spot, Upbit, Bithumb, Coinone, Korbit');
+  T('fRef','Prices refresh every 10s · Scores every 15 min','Giá cập nhật mỗi 10 giây · Điểm mỗi 15 phút');
+  T('fDisT','Disclaimer','Miễn trừ trách nhiệm');
+  T('fDis','Alpha Radar is an information tool only. Nothing on this site or in our Telegram/X channels is financial, investment, legal or tax advice, or a recommendation to buy, sell or hold any asset. Scores, Top 5 lists and AI notes are generated automatically from public market data and may be delayed, incomplete or wrong. Past pumps do not predict future prices. Crypto assets are highly volatile and you can lose all of your money. Alpha Radar and ZeroBots have not issued and do not sell any token; any token or airdrop claiming to be ours is a scam. We are not affiliated with Binance. Always do your own research (DYOR) and make your own decisions.',
+    'Alpha Radar chỉ là công cụ cung cấp thông tin. Mọi nội dung trên website và kênh Telegram/X không phải là lời khuyên tài chính, đầu tư, pháp lý hay thuế, cũng không phải khuyến nghị mua, bán hay nắm giữ bất kỳ tài sản nào. Điểm số, Top 5 và nhận xét AI được tạo tự động từ dữ liệu thị trường công khai, có thể chậm, thiếu hoặc sai. Coin từng pump không có nghĩa sẽ tăng tiếp. Tài sản crypto biến động rất mạnh, bạn có thể mất toàn bộ số tiền. Alpha Radar và ZeroBots không phát hành và không bán bất kỳ token nào; mọi token hay airdrop mạo danh chúng tôi đều là lừa đảo. Chúng tôi không liên kết với Binance. Hãy tự nghiên cứu (DYOR) và tự đưa ra quyết định.');
+  T('fCopy','© 2026 Alpha Radar · Built by ZeroBots','© 2026 Alpha Radar · Phát triển bởi ZeroBots');
+  T('fP1','Not financial advice','Không phải lời khuyên đầu tư');T('fP2','No token issued','Không phát hành token');T('fP3','Not affiliated with Binance','Không liên kết với Binance');
+  $('#fLang').textContent=LANG==='en'?'VI':'EN';$('#fLang').setAttribute('aria-label',VI('Switch to Vietnamese','Chuyển sang tiếng Anh'));
+  const sd=$('#t5dis');if(sd)sd.textContent=VI('Information only · Not financial advice · DYOR','Chỉ để tham khảo · Không phải lời khuyên đầu tư · Tự nghiên cứu');
+}
+$('#foot').addEventListener('click',e=>{
+  const g=e.target.closest('[data-fgo]');
+  if(g){e.preventDefault();let k=g.dataset.fgo;closeDp(false);if(k==='tge')return navGo('tge');if(DROPV)navGo('all');if(k==='all'){navGo('all');k='rank'}
+    const el=document.getElementById(k==='all'?'rank':k);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#fLang'))return $('#lng').click();
+  if(e.target.closest('#fTop'))return scrollTo({top:0,behavior:'smooth'});
+  // installed app: open social links in the system browser, not inside the app window
+  const a=e.target.closest('a[target=_blank]');if(a&&matchMedia('(display-mode: standalone)').matches){e.preventDefault();window.open(a.href,'_blank','noopener')}});
+$('#lng').addEventListener('click',footDraw);
+footDraw();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 $('#t5').addEventListener('click',e=>{const c=e.target.closest('.t5');if(!c)return;
   const n=e.target.closest('.t5nm');if(n){if(!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(c.dataset.id)}return}

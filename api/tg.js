@@ -21,7 +21,7 @@ const T = {
     pumping: 'Pumping now (24h ≥ +30% or 7d ≥ +80%):', newFut: 'Listed on Binance Futures in the last 7 days:', nothing: 'none right now',
     alertNote: 'Live check when you ask. For push alerts: /watch, /alert, /sub.',
     critCore: 'Core 10', critStrict: 'Strict 10 (today\'s values, a pattern, not proof)',
-    disclaimer: 'Research only, not financial advice.',
+    disclaimer: 'Information only · Not financial advice · DYOR · No token issued.',
     CN: ['On Binance Alpha', 'On Binance Futures', 'Not on Binance Spot', 'Not on a Korean exchange', 'No pump-and-crash', 'Market cap $10M–$100M', 'Futures volume (7d avg) ≥ 50% of MC', '≥ 30% above 30d low, above 7d avg', 'No big unlock ahead', 'Top 10 wallets ≥ 50%'],
     SN: ['Futures listed ≤ 365 days ago', 'Within 50% of ATH', 'Top 10 holders ≥ 80%', 'Liquidity ≤ 5% of MC', 'Open interest ≥ 20% of MC', 'Funding ≤ 0.005%', 'Futures volume ≥ 100% of MC', 'Long/short accounts ≤ 1.2', '30-day return > +50%', 'Holders ≥ 10,000'],
   },
@@ -40,7 +40,7 @@ const T = {
     pumping: 'Đang pump (24h ≥ +30% hoặc 7 ngày ≥ +80%):', newFut: 'Mới lên Binance Futures trong 7 ngày:', nothing: 'hiện chưa có',
     alertNote: 'Kiểm tra realtime khi bạn hỏi. Muốn được báo tự động: /watch, /alert, /sub.',
     critCore: '10 tiêu chí gốc', critStrict: '10 tiêu chí khắt khe (số liệu hôm nay, là khuôn mẫu, không phải bằng chứng)',
-    disclaimer: 'Chỉ để nghiên cứu, không phải lời khuyên đầu tư.',
+    disclaimer: 'Chỉ để tham khảo · Không phải lời khuyên đầu tư · Tự nghiên cứu · Không phát hành token.',
     CN: ['Có trên Binance Alpha', 'Có trên Binance Futures', 'Chưa có Binance Spot', 'Chưa có sàn Hàn Quốc', 'Chưa pump rồi sập', 'Vốn hoá $10M–$100M', 'Volume Futures (TB 7 ngày) ≥ 50% vốn hoá', 'Cao hơn đáy 30 ngày ≥ 30%, trên TB 7 ngày', 'Không sắp mở khoá lớn', 'Top 10 ví ≥ 50%'],
     SN: ['Lên Futures ≤ 365 ngày', 'Cách đỉnh không quá 50%', 'Top 10 holder ≥ 80%', 'Thanh khoản ≤ 5% vốn hoá', 'Open interest ≥ 20% vốn hoá', 'Funding ≤ 0,005%', 'Volume Futures ≥ 100% vốn hoá', 'Tỉ lệ long/short ≤ 1,2', 'Tăng > 50% trong 30 ngày', 'Holder ≥ 10.000'],
   },
@@ -155,7 +155,7 @@ async function run(chat, l, text) {
       `\n<b>${L.strict} · ${t.strictScore}/10</b>\n${strict}`,
     ].filter(Boolean).join('\n'), { reply_markup: { inline_keyboard: [[{ text: L.web, url: `${SITE}/t/${encodeURIComponent(t.symbol)}?lang=${l}` }]] } });
   }
-  return send(chat, l, `${L.welcome}\n\n${L.help}\n\n<a href="${siteLink(l)}">${L.site}</a>`);
+  return send(chat, l, `${L.welcome}\n\n${L.help}\n\n<a href="${siteLink(l)}">${L.site}</a>\n\n<i>${L.disclaimer}</i>`);
 }
 
 async function subs(chat, l, cmd, args) {
