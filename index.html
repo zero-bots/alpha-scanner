@@ -620,6 +620,28 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 .mkpa{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:1100px){.mkpg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){.mkpg{grid-template-columns:1fr!important}.mktool{flex-wrap:wrap}.mksel{min-width:0;flex:1}.mktool .mkq{flex:1 1 100%;max-width:none}}
+.apcard{padding:24px!important}
+.apg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px!important;align-items:stretch}
+.aph{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 15px Inter}.aph i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--lime);color:#000;font:700 12px 'JetBrains Mono',monospace;font-style:normal}
+.apin{display:block!important}
+.apin .apf{display:grid!important;grid-template-columns:minmax(0,1fr) 150px;grid-template-rows:auto auto;column-gap:16px;row-gap:2px;align-items:center;padding:12px 0!important;border:0!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;min-height:64px}
+.apin .apf:last-child{border-bottom:0!important}
+.apin .apl{grid-column:1;grid-row:1}.apin .apf small{grid-column:1;grid-row:2;flex:none}
+.apin .apf .in,.apin .apseg{grid-column:2;grid-row:1/3;height:40px;text-align:right}
+.apin .apseg button{padding:0}
+.apres{display:flex;flex-direction:column;border-radius:16px;background:var(--card2,#ffffff08);border:1px solid var(--line);padding:16px 20px}
+.apo{display:flex!important;flex-direction:column;gap:16px!important;flex:1}
+.apday small,.apgl span{font-size:13px;color:var(--dim)}
+.apday>b{display:block;font:700 48px/1.05 'Space Grotesk';color:var(--grn,#1a9b54);margin:2px 0 8px}
+.apsum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim)}.apsum>span:not(:nth-child(2)){padding:4px 10px;border-radius:999px;border:1px solid var(--line)}.apsum b{color:var(--ink)}
+.apo>.apday,.apo>.apgoal{border:0;border-radius:0;background:none;padding:0}.apo>.apgoal{padding-top:16px;border-top:1px solid var(--line)}.apgl b{white-space:nowrap}.apgl b small{display:inline;font-weight:600}.apfoot{align-items:center!important}
+.apgl{display:flex;justify-content:space-between;align-items:baseline}.apgl b{font:700 22px 'Space Grotesk'}.apgl small{font-size:14px;color:var(--dim)}
+.apbar{display:block;height:8px;border-radius:4px;background:var(--track,#8882);margin:10px 0;overflow:hidden}.apbar>i{display:block;height:100%;border-radius:4px;background:var(--yel,#f0a020)}.apbar>i.ok{background:var(--grn,#1a9b54)}
+.apgoal p{margin:0;font-size:13.5px;line-height:1.5}
+.apfx{margin:16px 0 8px!important}
+#apMulL{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}#apMulL small{color:var(--dim);font-size:12.5px;margin-right:4px}
+.apchip{padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--ink);text-decoration:none}.apchip:hover{border-color:var(--lime)}
+@media(max-width:860px){.apg{grid-template-columns:1fr!important}.apcard{padding:16px!important}.apres{padding:16px}.apin .apf{grid-template-columns:minmax(0,1fr) 130px}}
 </style>
 </head>
 <body>
@@ -746,13 +768,13 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
   <section id="apts">
     <div class="shrow sr"><div><h2 class="sh" data-i="aptH"></h2><p class="sub" data-i="aptSub"></p></div></div>
     <div class="bx apcard"><div class="apg">
-      <div class="apin">
+      <div class="apin"><h3 class="aph"><i>1</i><span id="apStep1"></span></h3>
         <label class="apf"><span class="apl" id="apLBal"></span><small class="mute" id="apHBal"></small><input class="in" id="apBal" type="number" inputmode="decimal" min="0" value="1000"></label>
         <label class="apf"><span class="apl" id="apLVol"></span><small class="mute" id="apHVol"></small><input class="in" id="apVol" type="number" inputmode="decimal" min="0" value="1024"></label>
         <div class="apf"><span class="apl" id="apLMul"></span><small class="mute" id="apHMul"></small><div class="apseg" id="apSeg" role="radiogroup"><button type="button" data-m="1" role="radio">×1</button><button type="button" data-m="2" role="radio">×2</button><button type="button" data-m="4" role="radio">×4</button></div><input type="hidden" id="apMul" value="1"></div>
         <label class="apf"><span class="apl" id="apLGoal"></span><small class="mute" id="apHGoal"></small><input class="in" id="apGoal" type="number" inputmode="numeric" min="0" value="200"></label>
       </div>
-      <div class="apo" id="apOut"></div>
+      <div class="apres"><h3 class="aph"><i>2</i><span id="apStep2"></span></h3><div class="apo" id="apOut"></div></div>
     </div>
     <p class="apfx mute" id="apFx"></p>
     <div class="apfoot"><details class="aphow"><summary id="apHowS"></summary><div id="apHow"></div></details><button type="button" class="btn sm ghost" id="apReset"></button></div>
@@ -1842,19 +1864,22 @@ const apBalPts=b=>b>=1e5?4:b>=1e4?3:b>=1e3?2:b>=100?1:0,apVolPts=v=>v>=2?Math.fl
 function apCalc(){const b=+$('#apBal').value||0,v=+$('#apVol').value||0,m=+$('#apMul').value||1,g=+$('#apGoal').value||0;
   store.set('zb.ap',{b:$('#apBal').value,v:$('#apVol').value,m,g:$('#apGoal').value});
   const T=(id,en,vi)=>{const e=$('#'+id);if(e)e.textContent=VI(en,vi)};
-  T('apLBal','Balance','Số dư');T('apHBal','Tokens you hold in Binance Alpha + wallet, in $','Tổng tài sản trong Binance Wallet, tính bằng $');
-  T('apLVol','Daily volume','Khối lượng mua mỗi ngày');T('apHVol','Alpha tokens you buy per day, in $','Số $ bạn mua token Alpha mỗi ngày');
-  T('apLMul','Multiplier','Hệ số token');T('apHMul','×2 / ×4 tokens count your volume 2 or 4 times','Token ×2 / ×4 tính khối lượng gấp 2 hoặc 4 lần');
-  T('apLGoal','Target points (15 days)','Mục tiêu điểm (15 ngày)');T('apHGoal','The airdrop threshold you aim for','Ngưỡng điểm airdrop bạn muốn đạt');
+  T('apLBal','Balance','Số dư');T('apHBal','Total in your Binance Wallet','Tổng tiền trong Binance Wallet');T('apStep1','Your numbers','Bạn nhập');T('apStep2','Your points','Kết quả');
+  T('apLVol','Daily volume','Khối lượng mua mỗi ngày');T('apHVol','Alpha tokens bought per day','Số $ mua token Alpha mỗi ngày');
+  T('apLMul','Multiplier','Hệ số token');T('apHMul','×2 / ×4 tokens count volume 2–4 times','Token ×2 / ×4 nhân khối lượng lên');
+  T('apLGoal','Target points (15 days)','Mục tiêu điểm (15 ngày)');T('apHGoal','Points needed for the airdrop','Số điểm airdrop yêu cầu');
   T('apHowS','How it is calculated','Cách tính');T('apReset','Reset','Đặt lại');
   document.querySelectorAll('#apSeg button').forEach(x=>{const on=+x.dataset.m===m;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
   const bp=apBalPts(b),vp=apVolPts(v*m),day=bp+vp,need=Math.max(0,Math.ceil(g/15)-bp),nv=need>0?2**need/m:0;
-  $('#apOut').innerHTML=`<div class="apt"><small>${VI('Points per day','Điểm mỗi ngày')}</small><b class="up">${day}</b><span class="mute">${VI(`balance ${bp} + volume ${vp}`,`số dư ${bp} + khối lượng ${vp}`)}</span></div>
-    <div class="apt"><small>${VI('Points in 15 days','Điểm sau 15 ngày')}</small><b>${day*15}</b><span class="mute">${g?(day*15>=g?VI('target reached ✓','đạt mục tiêu ✓'):VI(`${g-day*15} short of ${g}`,`còn thiếu ${g-day*15} so với ${g}`)):'—'}</span></div>
-    <div class="apt"><small>${VI('Daily volume for the target','Khối lượng/ngày để đạt mục tiêu')}</small><b>${g?usd(nv):'—'}</b><span class="mute">${g?VI(`${Math.ceil(g/15)} points a day`,`cần ${Math.ceil(g/15)} điểm mỗi ngày`):''}</span></div>`;
+  const tot=day*15,pc=g?Math.min(100,tot/g*100):0,ok=g&&tot>=g;
+  $('#apOut').innerHTML=`<div class="apday"><small>${VI('Points per day','Điểm mỗi ngày')}</small><b>${day}</b>
+      <div class="apsum"><span>${VI('Balance','Số dư')} <b>${bp}</b></span><span>+</span><span>${VI('Volume','Khối lượng')} <b>${vp}</b></span></div></div>
+    <div class="apgoal"><div class="apgl"><span>${VI('After 15 days','Sau 15 ngày')}</span><b>${tot}${g?` <small>/ ${g}</small>`:''}</b></div>
+      ${g?`<i class="apbar"><i style="width:${pc.toFixed(1)}%" class="${ok?'ok':''}"></i></i>
+      <p class="${ok?'up':''}">${ok?VI('Enough for the target ✓','Đủ điểm mục tiêu ✓'):VI(`Short ${g-tot} points. To reach ${g}: buy about <b>${usd(nv)}</b> a day (${Math.ceil(g/15)} points/day).`,`Còn thiếu ${g-tot} điểm. Muốn đạt ${g}: mua khoảng <b>${usd(nv)}</b> mỗi ngày (${Math.ceil(g/15)} điểm/ngày).`)}</p>`:''}</div>`;
   $('#apFx').textContent=VI('Points a day = balance points + volume points (each doubling of volume adds 1). Binance counts the last 15 days.','Điểm mỗi ngày = điểm số dư + điểm khối lượng (khối lượng gấp đôi thì thêm 1 điểm). Binance cộng điểm của 15 ngày gần nhất.');
   $('#apHow').innerHTML=`<table class="evt"><thead><tr><th>${VI('Balance','Số dư')}</th><th>${VI('Points','Điểm')}</th><th>${VI('Daily volume','Khối lượng/ngày')}</th><th>${VI('Points','Điểm')}</th></tr></thead><tbody>${[[100,1,2,1],[1e3,2,4,2],[1e4,3,8,3],[1e5,4,1024,10]].map(r=>`<tr><td>≥ ${usd(r[0])}</td><td>${r[1]}</td><td>${usd(r[2])}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="mute" style="font-size:12.5px;margin:8px 0 0">${VI('Source: Binance Alpha Points rules. Volume on ×2/×4 tokens is multiplied before the doubling rule.','Nguồn: quy định Binance Alpha Points. Khối lượng ở token ×2/×4 được nhân trước khi tính.')}</p>`;
-  const ml=DATA?DATA.tokens.filter(t=>t.mulPoint>1).sort((a,b)=>b.mulPoint-a.mulPoint):[];$('#apMulL').innerHTML=ml.length?`${VI('Multiplier tokens now','Token đang có hệ số')}: `+ml.map(t=>`<a href="${coinURL(t)}">${esc(t.symbol)} ×${t.mulPoint}</a>`).join(' · '):''}
+  const ml=DATA?DATA.tokens.filter(t=>t.mulPoint>1).sort((a,b)=>b.mulPoint-a.mulPoint):[];$('#apMulL').innerHTML=ml.length?`<small>${VI('Multiplier tokens now','Token đang có hệ số')}</small>`+ml.map(t=>`<a class="apchip" href="${coinURL(t)}">${esc(t.symbol)} <b>×${t.mulPoint}</b></a>`).join(''):''}
 {const c=store.get('zb.ap',null);if(c){if(c.b!=null)$('#apBal').value=c.b;if(c.v!=null)$('#apVol').value=c.v;if(c.m)$('#apMul').value=c.m;if(c.g!=null)$('#apGoal').value=c.g}}
 for(const id of ['apBal','apVol','apGoal'])$('#'+id).addEventListener('input',apCalc);
 $('#apSeg').addEventListener('click',e=>{const x=e.target.closest('[data-m]');if(x){$('#apMul').value=x.dataset.m;apCalc()}});
