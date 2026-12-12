@@ -5,9 +5,10 @@ import manual from '../data/airdrops-manual.json' with { type: 'json' };
 
 const LIST = 'https://www.binance.com/bapi/defi/v1/public/wallet-direct/buw/wallet/cex/alpha/all/token/list';
 const KL = 'https://www.binance.com/bapi/defi/v1/public/alpha-trade/klines';
-const H = { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) };
+// a fresh timeout per request: one created at load time is already aborted on a warm instance, which failed every call
+const H = () => ({ headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) });
 const SNAP = 'https://raw.githubusercontent.com/zero-bots/alpha-scanner/main/data/airdrops.json';
-const get = (u) => fetch(u, H).then((r) => r.json()).then((j) => (Array.isArray(j.data) ? j.data : [])).catch(() => []);
+const get = (u) => fetch(u, H()).then((r) => r.json()).then((j) => (Array.isArray(j.data) ? j.data : [])).catch(() => []);
 
 async function pool(items, n, fn) {
   const out = new Array(items.length); let i = 0;
