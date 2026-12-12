@@ -144,9 +144,11 @@ async function run(chat, l, text) {
 }
 
 import setup from '../lib/tgsetup.mjs';
+import channel from '../lib/tgchannel.mjs';
 
 export default async function handler(req, res) {
   if (req.query && req.query.setup) return setup(req, res); // /api/tg-setup rewrite (Hobby plan: 12 functions max)
+  if (req.query && req.query.channel) return channel(req, res); // /api/tg-channel rewrite
   const secret = process.env.TG_WEBHOOK_SECRET;
   if (req.method !== 'POST' || !secret || !process.env.TG_BOT_TOKEN || req.headers['x-telegram-bot-api-secret-token'] !== secret) {
     return res.status(401).end();

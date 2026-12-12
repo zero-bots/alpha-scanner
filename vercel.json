@@ -16,6 +16,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/tg-channel",
+      "destination": "/api/tg?channel=1"
+    },
+    {
       "source": "/api/tg-setup",
       "destination": "/api/tg?setup=1"
     },
