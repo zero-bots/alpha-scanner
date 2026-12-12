@@ -392,7 +392,7 @@ en:{
   paperH:'Paper portfolio',paperSub:'Practice picks with no money: tap "Paper buy" in a coin. Saved in this browser only.',paperCols:['Coin','Entry','Date','Now','P&L',''],paperNone:'No paper trades yet.',paperBuy:'📝 Paper buy',paperAdded:'Added to paper portfolio',
   droppedH:'Signals tested and dropped',droppedBody:'<p>Measured by ZeroBots on 10 big Alpha pumps; these did not separate winners well, so they are not criteria:</p><ul style="padding-left:18px;margin:6px 0"><li>Bollinger squeeze before the pump: only 2 of 9.</li><li>BTC over the 14 days before: anywhere from −18% to +11%.</li><li>7-day volume above 2x the 30-day average: 5 of 9.</li><li>Days from Futures listing to the pump: 1 to 334.</li></ul>',
   lDev:'Max dev holding (%)',lBs:'Max bundler + sniper (%)',botLike:'Average trade under $50: many tiny trades, often bots or point farming',
-  bHot:'Hot on Binance Alpha',bMul:'Points multiplier on Binance Alpha: volume is discounted for criterion 7 (farm volume)',bFund:h=>`Funding every ${h}h (faster than usual 8h)`,bDelist:'Delist watch: Binance flags (offsell / hidden from CEX)',
+  bHot:'Hot on Binance Alpha',bMul:'Points multiplier on Binance Alpha: volume is discounted for criterion 7 (farm volume)',bFund:h=>`Funding every ${h}h (faster than the usual 4–8h)`,bDelist:'Delist watch: Binance flags (offsell / hidden from CEX)',
   mktH:'Market',depth:'Futures book ±2%',avgTrade:'Average trade',oi30:'Open interest, 30 days',thin:'thin book',
   riskH:'Contract risk',rMint:'Mintable',rBlack:'Blacklist',rOwner:'Owner can change balances',rTax:'Buy / sell tax',rNone:'No contract data for this chain.',yes:'yes',no:'no',paid:'Paid promo on DexScreener',noPaid:'No paid DexScreener promo.',
   whoH:'Who holds it',hTop10:'Top 10 wallets',hDev:'Developer',hInsider:'Insiders',hSniper:'Snipers',hBundler:'Bundlers',hBn:'Binance Wallet users',hNew:'New wallets',hAll:'All holders',hCex:'Exchange wallets',cexNone:'none in labelled wallets',wallets:n=>`${n} wallets`,bsWarn:v=>`Bundlers + snipers hold ${v}`,
@@ -466,7 +466,7 @@ vi:{
   paperH:'Danh mục giả lập',paperSub:'Tập chọn coin không tốn tiền: bấm "Mua giả lập" trong một coin. Chỉ lưu trên trình duyệt này.',paperCols:['Coin','Giá vào','Ngày','Hiện tại','Lãi/lỗ',''],paperNone:'Chưa có lệnh giả lập.',paperBuy:'📝 Mua giả lập',paperAdded:'Đã thêm vào danh mục giả lập',
   droppedH:'Tín hiệu đã thử và bỏ',droppedBody:'<p>ZeroBots đo trên 10 đợt pump Alpha lớn; các tín hiệu này không phân biệt được coin thắng nên không dùng làm tiêu chí:</p><ul style="padding-left:18px;margin:6px 0"><li>Dải Bollinger thắt lại trước khi pump: chỉ 2/9.</li><li>BTC 14 ngày trước đó: từ −18% đến +11%.</li><li>Volume 7 ngày cao hơn 2 lần trung bình 30 ngày: 5/9.</li><li>Số ngày từ khi lên Futures đến lúc pump: 1 đến 334.</li></ul>',
   lDev:'Dev giữ tối đa (%)',lBs:'Bundler + sniper tối đa (%)',botLike:'Lệnh trung bình dưới $50: nhiều lệnh rất nhỏ, thường là bot hoặc cày điểm',
-  bHot:'Đang hot trên Binance Alpha',bMul:'Hệ số điểm trên Binance Alpha: volume bị chia lại cho tiêu chí 7 (volume cày điểm)',bFund:h=>`Funding mỗi ${h} giờ (nhanh hơn 8 giờ thông thường)`,bDelist:'Theo dõi gỡ niêm yết: Binance gắn cờ (offsell / ẩn khỏi sàn)',
+  bHot:'Đang hot trên Binance Alpha',bMul:'Hệ số điểm trên Binance Alpha: volume bị chia lại cho tiêu chí 7 (volume cày điểm)',bFund:h=>`Funding mỗi ${h} giờ (nhanh hơn mức 4–8 giờ thông thường)`,bDelist:'Theo dõi gỡ niêm yết: Binance gắn cờ (offsell / ẩn khỏi sàn)',
   mktH:'Thị trường',depth:'Sổ lệnh Futures ±2%',avgTrade:'Lệnh trung bình',oi30:'Open interest 30 ngày',thin:'sổ lệnh mỏng',
   riskH:'Rủi ro hợp đồng',rMint:'Có thể mint thêm',rBlack:'Có blacklist',rOwner:'Owner đổi được số dư',rTax:'Thuế mua / bán',rNone:'Không có dữ liệu hợp đồng cho chuỗi này.',yes:'có',no:'không',paid:'Có quảng cáo trả phí trên DexScreener',noPaid:'Không có quảng cáo trả phí trên DexScreener.',
   whoH:'Ai đang giữ',hTop10:'Top 10 ví',hDev:'Developer',hInsider:'Người trong',hSniper:'Sniper',hBundler:'Bundler',hBn:'Người dùng Binance Wallet',hNew:'Ví mới',hAll:'Tổng holder',hCex:'Ví sàn',cexNone:'không có trong ví đã gắn nhãn',wallets:n=>`${n} ví`,bsWarn:v=>`Bundler + sniper giữ ${v}`,
@@ -664,7 +664,7 @@ function detail(t){
   const ck=(s,i,name,txt)=>`<tr><td class="st ${s}">${s==='pass'?'✓':s==='fail'?'✗':'?'}</td><td>${i}. ${esc(name)}<br><span class="mute">${esc(txt)}</span></td></tr>`;
   return `<div class="det"><div>
     <div class="acts"><button class="btn sm ghost" data-act="watch">${WL.has(t.alphaId)?V.watching:V.watch}</button><button class="btn sm ghost" data-act="share">${V.share}</button><button class="btn sm ghost" data-act="cmp">${CMP.includes(t.alphaId)?V.inCmp:V.compare}</button><button class="btn sm ghost" data-act="paper">${V.paperBuy}</button></div>
-    ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<8&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
+    ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<4&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
     <div class="cm">${esc(comment(t))}${aiNote(t)}</div>
     ${t.futSyms[0]?`<div class="mute" style="font-size:12px">${V.candles} ${esc(t.futSyms[0])}</div><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv.toUpperCase()}</button>`).join('')}</div><svg class="cc" id="ccsvg" viewBox="0 0 600 240"></svg>`:''}
     <div class="kv k4">
@@ -690,7 +690,7 @@ function detail(t){
 const badges=t=>{const V=L(),b=[];
   if(t.hotTag)b.push(`<span class="bdg r" title="${esc(V.bHot)}">HOT</span>`);
   if(t.mulPoint>1)b.push(`<span class="bdg l" title="${esc(V.bMul)}">x${t.mulPoint}</span>`);
-  if(t.fundingHours&&t.fundingHours<8)b.push(`<span class="bdg y" title="${esc(V.bFund(t.fundingHours))}">${t.fundingHours}h</span>`);
+  if(t.fundingHours&&t.fundingHours<4)b.push(`<span class="bdg y" title="${esc(V.bFund(t.fundingHours))}">${t.fundingHours}h</span>`);
   if(t.delistWatch)b.push(`<span class="bdg r" title="${esc(V.bDelist)}">⚠</span>`);
   return b.join('')};
 const bars=(arr,names)=>`<span class="bars">${arr.map((s,k)=>`<i class="${s}" title="${esc(names[k])}"></i>`).join('')}</span>`;
