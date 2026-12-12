@@ -9,9 +9,10 @@ const T = {
   en: {
     pick: 'Choose your language:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha Screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).',
-    help: 'Commands:\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/lang – change language\n/help – this list',
+    help: 'Commands:\n/token SYMBOL – quick look-up of one coin (or just type STAR)\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/lang – change language\n/help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
-    usage: 'Send a symbol, e.g. /coin MYX',
+    usage: 'Send a symbol, e.g. /token MYX or just MYX',
+    suggest: (l) => `Did you mean: ${l}?`, fdv: 'FDV', liq: 'Liquidity', oi: 'OI', fund: 'Funding', fromAth: 'from ATH', web: '🔎 View on web',
     down: 'Data is not available right now. Try again in a few minutes.',
     top5: 'Top 5 potential (scoring formula, not a price forecast):',
     pot: 'potential', total: 'total', core: 'Core 10', strict: 'Strict 10', price: 'Price', mc: 'Market cap',
@@ -27,9 +28,10 @@ const T = {
   vi: {
     pick: 'Chọn ngôn ngữ:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – công cụ lọc coin Binance Alpha.\nMình chấm mọi coin có cả Binance Alpha và Futures theo 20 tiêu chí (10 tiêu chí gốc + 10 tiêu chí khắt khe học từ các đợt pump Alpha trước đây).',
-    help: 'Lệnh:\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump và coin mới lên Futures\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
+    help: 'Lệnh:\n/token MÃ – tra cứu nhanh 1 coin (hoặc gõ luôn STAR)\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump và coin mới lên Futures\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
     notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
-    usage: 'Gửi mã coin, ví dụ /coin MYX',
+    usage: 'Gửi mã coin, ví dụ /token MYX hoặc gõ luôn MYX',
+    suggest: (l) => `Có phải bạn tìm: ${l}?`, fdv: 'FDV', liq: 'Thanh khoản', oi: 'OI', fund: 'Funding', fromAth: 'so với ATH', web: '🔎 Xem trên web',
     down: 'Chưa lấy được dữ liệu. Thử lại sau ít phút.',
     top5: 'Top 5 tiềm năng (công thức chấm điểm, không phải dự báo giá):',
     pot: 'tiềm năng', total: 'tổng', core: 'Gốc 10', strict: 'Khắt khe 10', price: 'Giá', mc: 'Vốn hoá',
@@ -80,11 +82,17 @@ async function data() {
   return null;
 }
 
+const pc = (l, v) => (v == null || !isFinite(v) ? '—' : `${v >= 0 ? '+' : ''}${nf(l, v, 1)}%`);
+const lev = (a, b) => { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const t = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = t; } } return m[b.length]; };
 const siteLink = (l, q = '') => `${SITE}/?lang=${l}${q}`;
 
 async function run(chat, l, text) {
   const [cmd0, ...args] = text.trim().split(/\s+/);
-  const cmd = cmd0.toLowerCase().replace(/@.*$/, '');
+  let cmd = cmd0.toLowerCase().replace(/@.*$/, '');
+  // shortcuts: "STAR", "$STAR" or "/star" all mean /coin STAR
+  const KNOWN = ['/start', '/lang', '/criteria', '/airdrops', '/top5', '/coin', '/token', '/alerts', '/help'];
+  if (cmd === '/token') cmd = '/coin';
+  if (!args.length && /^(\/|\$)?[a-z0-9]{1,15}$/.test(cmd) && !KNOWN.includes(cmd) && (cmd[0] !== '/' || cmd.length > 1)) { args.push(cmd.replace(/^[/$]/, '')); cmd = '/coin'; }
   const L = T[l];
   if (cmd === '/start') return askLang(chat);
   if (cmd === '/lang') return askLang(chat);
@@ -125,20 +133,25 @@ async function run(chat, l, text) {
     const q = (args[0] || '').replace(/^\$/, '').toUpperCase();
     if (!q) return send(chat, l, L.usage);
     const t = d.tokens.find((x) => x.symbol.toUpperCase() === q || x.ticker === q);
-    if (!t) return send(chat, l, esc(L.notFound(q)));
+    if (!t) { // closest symbols: same prefix first, then edit distance <= 2
+      const near = d.tokens.map((x) => x.symbol).map((sym) => ({ sym, d: sym.toUpperCase().startsWith(q.slice(0, 2)) ? 0 : lev(sym.toUpperCase(), q) })).filter((x) => x.d <= 2).sort((a, b) => a.d - b.d).slice(0, 4).map((x) => '/token ' + esc(x.sym));
+      return send(chat, l, esc(L.notFound(q)) + (near.length ? '\n' + L.suggest(near.join(', ')) : ''));
+    }
     const h = t.hist;
     const core = L.CN.map((n, i) => `${mark(t.checks['c' + (i + 1)].s)} ${n}`).join('\n');
     const strict = L.SN.map((n, i) => `${mark(t.strict[i].s)} ${n}`).join('\n');
     return send(chat, l, [
       `<b>${esc(t.symbol)}</b> · ${esc(t.name)} (${esc(t.chain)})`,
       (() => { const lv = liveOf(t); return `${L.price} ${price(l, lv ? lv.p : t.price)}${lv ? ` (${L.live}, ${lv.ch >= 0 ? '+' : ''}${nf(l, lv.ch, 1)}% 24h)` : ''} · ${L.mc} ${usd(l, t.mc)}`; })(),
+      `${L.fdv} ${usd(l, t.fdv)} · ${L.liq} ${usd(l, t.liquidity)}`,
+      `24h ${pc(l, t.ch24h)} · 7d ${pc(l, h && h.ch7)}${h && h.fromAth != null ? ` · ${pc(l, h.fromAth)} ${L.fromAth}` : ''}`,
+      `Futures ✅${t.oiUsd ? ` · ${L.oi} ${usd(l, t.oiUsd)}` : ''}${t.funding != null ? ` · ${L.fund} ${nf(l, t.funding * 100, 4)}%` : ''}`,
       `${L.holders} ${t.holders != null ? nf(l, t.holders) : '—'}${t.top10 != null ? ` · ${L.top10} ${nf(l, t.top10, 1)}%` : ''}`,
       `<b>${t.total}/20</b> ${L.total} · ${L.pot} <b>${t.pot.s}/100</b>`,
       h ? L.pumps(h.pumps.length, h.dumps.length) : '',
       `\n<b>${L.core} · ${t.score}/10</b>\n${core}`,
       `\n<b>${L.strict} · ${t.strictScore}/10</b>\n${strict}`,
-      `\n<a href="${`${SITE}/t/${encodeURIComponent(t.symbol)}?lang=${l}`}">${L.more}</a>`,
-    ].filter(Boolean).join('\n'));
+    ].filter(Boolean).join('\n'), { reply_markup: { inline_keyboard: [[{ text: L.web, url: `${SITE}/t/${encodeURIComponent(t.symbol)}?lang=${l}` }]] } });
   }
   return send(chat, l, `${L.welcome}\n\n${L.help}\n\n<a href="${siteLink(l)}">${L.site}</a>`);
 }
