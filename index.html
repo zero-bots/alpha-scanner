@@ -104,7 +104,7 @@ section{padding:70px 0 0}
 .an{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--red,#ff5a5f);color:#fff;font:700 11px/1 Inter;margin-left:5px;vertical-align:1px;cursor:help}
 body.dense .sc td{padding-top:6px;padding-bottom:6px;font-size:12.5px}body.dense .sc .tok small{display:none}
 .empty{text-align:center;padding:34px 12px}.empty .chip{margin-top:12px}
-@media(max-width:767px){#colbtn{display:none}#quick{top:56px}}
+@media(max-width:767px){#colbtn{display:none}#quick{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}#quick::-webkit-scrollbar{display:none}#quick>*{flex:none}#quick .q{width:170px}}
 .stp{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 12px}.stp input{width:2.1em;text-align:center;background:transparent;border:0;color:inherit;font:inherit;padding:0}.stp input:focus{outline:none}.stp button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:700 15px Inter;line-height:1;touch-action:manipulation}
 .chip{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px Inter}
 .chip.on{background:var(--lime);color:#000;border-color:var(--lime)}
