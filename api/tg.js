@@ -8,7 +8,7 @@ const LANGS = new Map();
 const T = {
   en: {
     pick: 'Choose your language:',
-    welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).',
+    welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha Screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).',
     help: 'Commands:\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/lang – change language\n/help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
     usage: 'Send a symbol, e.g. /coin MYX',
