@@ -373,7 +373,6 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 .dtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 0 14px;position:sticky;top:56px;z-index:4;background:var(--bg)}.dtabs::-webkit-scrollbar{display:none}
 .dtabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 14px Inter,sans-serif;padding:10px 10px 9px;cursor:pointer}.dtabs button.on{color:var(--ink);border-bottom-color:var(--lime)}
 .tp{display:none}.tp.on{display:block}.tp>*{margin-bottom:14px}
-@media(min-width:901px){.dtabs [data-tab="cr"],.tp[data-tp="cr"]{display:none!important}}
 @media(max-width:900px){.crr{display:none}}
 .mr,.scc,.mp,.mstats,.qs,.flh{display:none}
 @media(max-width:767px){
@@ -743,6 +742,12 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 .cc::after{width:min(300px,40%)!important;height:48px!important;opacity:.075!important}
 .ohlc{position:absolute;left:8px;top:6px;z-index:4;display:flex;flex-wrap:wrap;gap:4px 10px;font:500 11px 'JetBrains Mono',monospace;color:var(--dim);pointer-events:none;max-width:calc(100% - 90px)}.ohlc b{color:var(--ink);font-weight:600}.ohlc b.up{color:var(--grn)}.ohlc b.dn{color:var(--coral)}
 @media(max-width:560px){.ohlc span:nth-child(n+5){display:none}}
+.dhd .dgr{grid-column:1/-1;display:flex!important;flex-wrap:wrap;gap:10px 0!important;padding:12px 0 0;border-top:1px solid var(--line)}
+.dhd .dgr>div{background:none!important;border:0!important;border-radius:0!important;padding:0 22px!important;border-left:1px solid var(--line)!important;flex:0 1 auto}
+.dhd .dgr>div:first-child{padding-left:0!important;border-left:0!important}
+.dhd .dgr b{font-size:16px}
+@media(max-width:640px){.dhd .dgr{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 0!important}.dhd .dgr>div{padding:0 8px!important}.dhd .dgr>div:nth-child(4n+1){padding-left:0!important;border-left:0!important}.dhd .dgr b{font-size:13px}}
+.crr .scs .hr{grid-template-columns:auto 1fr 0}.crr .panel+.panel{margin-top:12px}
 </style>
 </head>
 <body>
@@ -1296,12 +1301,14 @@ function holdBars(H,cex){const rows=HG().filter(([k])=>H[k]!=null);
   const bar=(l,v,ex,warn)=>`<div class="hbr${warn!=null&&v>=warn?' hw':''}"><div class="hbl"><b>${l}</b><span>${nf(v,v<10?2:1)}%</span></div><i><i style="width:${Math.min(100,v).toFixed(1)}%"></i></i><small>${ex}</small></div>`;
   return `<div class="hbs">${rows.map(([k,l,ex,w])=>bar(l,H[k],ex,w)).join('')}${cex!=null?bar(VI('Exchange wallets (labelled, at least)','Ví sàn (đã gắn nhãn, tối thiểu)'),cex,VI('Coins on CEX hot wallets: ready to be sold or traded.','Token nằm ở ví sàn: sẵn sàng để bán hoặc giao dịch.'),null):''}</div>
   <p class="mute hbn">${VI('Estimated by Binance from on-chain data, % of total supply. Groups overlap, so they do not add up to 100%. Orange = above the usual risk level.','Ước tính của Binance từ dữ liệu on-chain, tính theo % tổng cung. Các nhóm có thể trùng nhau nên cộng lại không bằng 100%. Màu cam = cao hơn mức rủi ro thường gặp.')}</p>`}
-async function loadHolders(m){const el=$('#holdBox');if(!el)return;el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')}</h4><span class="mute">…</span></div>`;
+async function loadHolders(m){const B=[...document.querySelectorAll('#dp [data-holdbox]')];if(!B.length)return;const el={set innerHTML(v){B.forEach(b=>b.innerHTML=v)}};el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')}</h4><span class="mute">…</span></div>`;
   if(!m.chainId||!m.contract){el.innerHTML='';return}
   try{const H=await fetch(`/api/holders?info=1&chainId=${encodeURIComponent(m.chainId)}&ca=${encodeURIComponent(m.contract)}`).then(r=>{if(!r.ok)throw 0;return r.json()});
     if($('#dp').dataset.for!==m.alphaId)return;el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')} <small class="mute">· ${nf(H.holders??m.holders)} holder</small></h4>${holdBars(H,null)}</div>`}
   catch(_){el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')}</h4><p class="mute">${VI('Binance did not answer, try again in a minute.','Binance chưa trả lời, thử lại sau một phút.')}</p></div>`}}
-function holdPanel(t){if(t.lite)return '<div id="holdBox"></div>';
+// right column on wide screens: the holder groups as bars (lite coins load them from /api/holders)
+function holdSide(t){if(t.lite)return '<div data-holdbox></div>';return `<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')} <small class="mute">· ${t.holders!=null?nf(t.holders):'—'} holder</small></h4>${holdBars({...(t.hold||{}),top10HoldersPercentage:t.top10},null)}<button type="button" class="btn sm ghost" data-tab="ho" style="margin-top:8px">${VI('All holder data','Toàn bộ dữ liệu holder')} →</button></div>`}
+function holdPanel(t){if(t.lite)return '<div data-holdbox></div>';
   const V=L(),H=t.hold||{},n0=v=>v==null?'—':nf(v),r=(l,a,b='')=>`<span>${l}</span><span>${a}</span><span class="mute">${b}</span>`;
   const bs=H.bundlerHoldingPercent==null&&H.sniperHoldingPercent==null?null:(H.bundlerHoldingPercent||0)+(H.sniperHoldingPercent||0);
   return `<div class="panel"><h4>${VI('Distribution','Phân bổ')}</h4>${holdBars({...H,top10HoldersPercentage:t.top10},null)}</div><div class="panel"><h4>${V.whoH}</h4><div class="hr">
@@ -1606,7 +1613,7 @@ function detail(t){
     </div>
     <div class="tp${DTAB==='fu'?' on':''}" data-tp="fu">${t.futSyms[0]?`<p><a class="flk" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">${VI('View on Binance Futures','Xem trên Binance Futures')} ↗</a></p>`:''}${futPanel(t)||NOFUT()}</div>
     <div class="tp${DTAB==='sf'?' on':''}" data-tp="sf"><div class="panel" id="riskp"><h4>${V.riskH}</h4><span class="mute">${V.loading}</span></div>${riskTool(t)}</div>
-  </div><div class="crr">${crit}</div></div>`;
+  </div><div class="crr">${holdSide(t)}${t.lite?'':`<div class="panel scs"><h4>${VI('Score','Điểm')} <b class="lm">${t.total}</b><span class="mute">/20</span></h4><div class="hr"><span>Core 10</span><span>${t.score}/10</span><span></span><span>Strict 10</span><span>${t.strictScore}/10</span><span></span></div>${V.potLine(P.s,P.p)}<button type="button" class="btn sm ghost" data-tab="cr" style="margin-top:8px">${VI('See all 20 criteria','Xem đủ 20 tiêu chí')} →</button></div>`}</div></div>`;
 }
 const badges=t=>{const V=L(),b=[];
   if(pumped(t))b.push(`<span class="bdg r" title="${esc(V.bPumped)}">${V.pumpedTag}</span>`);
@@ -2197,7 +2204,7 @@ function openById(id,keep,nav){
   if(dp.dataset.for===id&&!dp.hidden)return;
   let t=DATA&&byId(id);if(!t){const m=MK.find(x=>x.alphaId===id);if(!m)return;t=liteTok(m)} // one template for every coin; coins without Futures get neutral notes in the Futures/score slots
   document.querySelectorAll('tr.r.open').forEach(x=>x.classList.remove('open'));
-  const h=t.hist,V=L();if(DTAB==='cr'&&innerWidth>900)DTAB='ov';
+  const h=t.hist,V=L();
   const card=(l,v,x='')=>`<div><small>${l}</small><b${x}>${v}</b></div>`;
   dp.innerHTML=`<div class="dph dhd"><div class="dhl">
       <div class="dtn"><button type="button" class="ib" id="dpb" aria-label="Back">←</button>${ico(t)}<div class="dnm"><h1>${esc(t.symbol)}<span class="q">/USDT</span><button type="button" class="stb" data-act="star" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button><button type="button" class="shb" data-act="share" aria-label="${esc(V.share)}" title="${esc(V.share)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></h1><div class="sub">${esc(t.name||'')} · ${esc(t.chain)} ${anBadge(t)}${badges(t)}</div><div class="dlk" id="dlinks">${t.contract?`<button type="button" class="lcp" data-copy="${esc(t.contract)}" title="${esc(VI('Copy contract','Copy hợp đồng'))}">${esc(t.contract.slice(0,6)+'…'+t.contract.slice(-4))} ⧉</button>${EXPL[t.chainId]?`<a href="${EXPL[t.chainId]}${esc(t.contract)}" target="_blank" rel="noopener">${VI('Explorer','Explorer')} ↗</a>`:''}`:''}<span id="dsoc"></span></div></div></div>
@@ -2205,7 +2212,7 @@ function openById(id,keep,nav){
     </div>
     <div class="dgr">
       ${card(VI('24h high','Cao 24h'),px(t.hi24),' id="dhHi"')}${card(VI('24h low','Thấp 24h'),px(t.lo24),' id="dhLo"')}${card(VI('24h volume','KL 24h'),usd(t.volRaw??t.vol24h))}${card(V.kv.liq,usd(t.liquidity))}
-      ${card('MC',usd(lmc(t)),` data-m="${esc(t.alphaId)}"`)}${card('FDV',usd(t.fdv))}${card(V.kv.holders,t.holders!=null?nf(t.holders):'—')}${card(esc(V.cols[25]),t.lite?'—':`${t.total}<span class="mute">/20</span>`,' class="lm"')}
+      ${card('MC',usd(lmc(t)),` data-m="${esc(t.alphaId)}"`)}${card('FDV',usd(t.fdv))}${card(V.kv.holders,t.holders!=null?nf(t.holders):'—')}${t.lite?'':card(esc(V.cols[25]),`${t.total}<span class="mute">/20</span>`,' class="lm"')}
     </div></div>${detail(t)}`;
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
   const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';
@@ -2264,7 +2271,7 @@ function chartClick(e){ // timeframe / MA / fullscreen buttons, in the page or f
 document.body.addEventListener('click',e=>{if(e.target.closest('body>#ccw'))chartClick(e)});
 $('#dp').addEventListener('click',e=>{if(e.target.closest('#ccw')&&chartClick(e)){e.stopPropagation();return}
   if(e.target.closest('#dpx')||e.target.closest('#dpb'))return closeDp();
-  const tb=e.target.closest('[data-tab]');if(tb){DTAB=tb.dataset.tab;document.querySelectorAll('#dtabs [data-tab]').forEach(b=>b.classList.toggle('on',b===tb));document.querySelectorAll('#dp .tp').forEach(x=>x.classList.toggle('on',x.dataset.tp===DTAB));return}
+  const tb=e.target.closest('[data-tab]');if(tb){DTAB=tb.dataset.tab;document.querySelectorAll('#dtabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===DTAB));if(!tb.closest('#dtabs'))$('#dtabs').scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#dp .tp').forEach(x=>x.classList.toggle('on',x.dataset.tp===DTAB));return}
   const ivb=e.target.closest('.iv button');if(ivb){const t=byId(ivb.closest('.dr').dataset.for);if(t)loadCandles(t,ivb.dataset.iv);return}
   const act=e.target.closest('[data-act]');if(act){const id=act.closest('.dr').dataset.for,t=byId(id),V=L();
     if(act.dataset.act==='share')copy(coinURL(t));
