@@ -3,7 +3,9 @@
 const URL_ = 'https://www.binance.com/bapi/defi/v1/public/wallet-direct/buw/wallet/cex/alpha/all/token/list';
 const num = (x) => (x === null || x === undefined || x === '' ? null : Number(x));
 
-export const pick = (x) => ({ alphaId: x.alphaId, price: num(x.price), mc: num(x.marketCap), fdv: num(x.fdv), liquidity: num(x.liquidity), volRaw: num(x.volume24h), ch24h: num(x.percentChange24h), holders: num(x.holders), hi24: num(x.priceHigh24h), lo24: num(x.priceLow24h) });
+export const pick = (x) => ({ alphaId: x.alphaId, price: num(x.price), mc: num(x.marketCap), fdv: num(x.fdv), liquidity: num(x.liquidity), volRaw: num(x.volume24h), ch24h: num(x.percentChange24h), holders: num(x.holders), hi24: num(x.priceHigh24h), lo24: num(x.priceLow24h),
+  // identity fields for the full market table (every listed Alpha token, Futures or not)
+  symbol: x.symbol, name: x.name, chain: x.chainName, icon: x.iconUrl || null, contract: x.contractAddress || null, listingTime: num(x.listingTime), trades: num(x.count24h), hot: !!x.hotTag, mul: num(x.mulPoint), cex: !!x.listingCex });
 
 import newsHandler from '../lib/news.mjs';
 
