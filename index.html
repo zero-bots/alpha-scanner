@@ -578,6 +578,10 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
     <div class="shrow sr"><div><h2 class="sh" data-i="heatH"></h2><p class="sub" data-i="heatSub"></p></div></div>
     <div class="hm" id="hm" role="list"></div>
   </section>
+  <section id="t5log">
+    <div class="shrow sr"><div><h2 class="sh" data-i="t5lH"></h2><p class="sub" data-i="t5lSub"></p></div></div>
+    <div class="bx" id="t5l"></div>
+  </section>
   <section id="pumps">
     <div class="shrow sr"><div><h2 class="sh" data-i="pumpsH"></h2><p class="sub" data-i="pumpsSub"></p></div></div>
     <div class="pgrid">
@@ -706,6 +710,7 @@ en:{
   navPumps:'Pump history',pumpsH:'Pump history',pumpsSub:'Hall of fame: every coin here whose price went from a daily low to at least 5x within 30 days since listing (daily candles). Tap a row for details.',
   nowH:'Pumping now',nowNote:'24h ≥ +30% or 7 days ≥ +80%, live prices.',nowNone:'Nothing right now.',
   fameCols:['Coin','Multiple','Low → peak','Start · to peak','After Futures','Since peak','S1 · S2 · C5'],restNa:'others n/a',
+  t5lH:'Top 5 track record',t5lSub:'Every coin that was in the daily Top 5, price on that day vs now. Recorded once a day from 12/12/26, so the list grows each day. Past results do not predict future prices.',
   heatH:'Alpha heatmap',heatSub:'Tile size = market cap, colour = 24h change (Binance Alpha). Tap a tile to open the coin.',
   aptH:'Alpha points calculator',aptSub:'Daily points from your balance and trading volume, and the volume you need for a 15-day target.',aptBal:'Alpha balance (USD)',aptVol:'Volume today (USD)',aptMul:'Token multiplier',aptGoal:'15-day target (points)',aptNote:'Binance published rules: balance $100 = 1 pt, $1K = 2, $10K = 3, $100K = 4; volume $2 = 1 pt and +1 pt each time it doubles. Multiplier tokens count volume ×2 or ×4. Binance can change the rules; check the Alpha Points page before you trade.',apB:'Balance pts',apV:'Volume pts',apD:'Points / day',apN:v=>`Volume / day for the target`,
   paperH:'Paper portfolio',paperSub:'Practice picks with no money: tap "Paper buy" in a coin. Saved in this browser only.',paperCols:['Coin','Entry','Date','Now','P&L',''],paperNone:'No paper trades yet.',paperBuy:'📝 Paper buy',paperAdded:'Added to paper portfolio',
@@ -805,6 +810,7 @@ vi:{
   navPumps:'Lịch sử pump',pumpsH:'Lịch sử pump',pumpsSub:'Bảng vàng: mọi coin ở đây từng tăng từ đáy ngày lên ít nhất 5 lần trong 30 ngày kể từ khi list (nến ngày). Bấm dòng để xem chi tiết.',
   nowH:'Đang pump',nowNote:'24h ≥ +30% hoặc 7 ngày ≥ +80%, giá realtime.',nowNone:'Hiện chưa có.',
   fameCols:['Coin','Số lần','Đáy → đỉnh','Bắt đầu · tới đỉnh','Sau Futures','Từ đỉnh','S1 · S2 · C5'],restNa:'còn lại n/a',
+  t5lH:'Nhật ký Top 5',t5lSub:'Mọi coin từng vào Top 5 mỗi ngày, giá hôm đó so với bây giờ. Ghi mỗi ngày từ 12/12/26 nên danh sách dài dần. Kết quả cũ không dự báo giá sau này.',
   heatH:'Bản đồ nhiệt Alpha',heatSub:'Ô to = vốn hoá lớn, màu = % 24h (Binance Alpha). Bấm vào ô để mở coin.',
   aptH:'Máy tính điểm Alpha',aptSub:'Điểm mỗi ngày từ số dư và volume giao dịch, và volume cần để đạt mục tiêu 15 ngày.',aptBal:'Số dư Alpha (USD)',aptVol:'Volume hôm nay (USD)',aptMul:'Hệ số token',aptGoal:'Mục tiêu 15 ngày (điểm)',aptNote:'Theo quy tắc Binance công bố: số dư $100 = 1 điểm, $1K = 2, $10K = 3, $100K = 4; volume $2 = 1 điểm, mỗi lần gấp đôi thêm 1 điểm. Token có hệ số tính volume ×2 hoặc ×4. Binance có thể đổi quy tắc, hãy xem trang Alpha Points trước khi giao dịch.',apB:'Điểm số dư',apV:'Điểm volume',apD:'Điểm / ngày',apN:v=>`Volume / ngày cho mục tiêu`,
   paperH:'Danh mục giả lập',paperSub:'Tập chọn coin không tốn tiền: bấm "Mua giả lập" trong một coin. Chỉ lưu trên trình duyệt này.',paperCols:['Coin','Giá vào','Ngày','Hiện tại','Lãi/lỗ',''],paperNone:'Chưa có lệnh giả lập.',paperBuy:'📝 Mua giả lập',paperAdded:'Đã thêm vào danh mục giả lập',
@@ -1114,6 +1120,13 @@ function heat(){const el=$('#hm');if(!el||!DATA)return;const W=el.clientWidth,H=
   lay(T,0,0,W,H);
   const col=c=>{if(c==null)return'var(--card2)';const k=Math.min(1,Math.abs(c)/20);return c>=0?`rgba(46,204,113,${.18+.62*k})`:`rgba(255,107,90,${.18+.62*k})`};
   el.innerHTML=out.map(([t,x,y,w,h])=>`<a role="listitem" href="${coinURL(t)}" data-id="${esc(t.alphaId)}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col(lch(t))}" title="${esc(t.symbol)} ${pct(lch(t)).replace(/<[^>]+>/g,'')} · MC ${usd(t.mc)}">${w>44&&h>26?`<b>${esc(t.symbol)}</b>${h>44?`<span>${pct(lch(t))}</span>`:''}`:''}</a>`).join('')}
+function t5log(){const el=$('#t5l');if(!el||!SERIES||!DATA)return;const R=[];
+  for(const id in SERIES){const t=byId(id);for(const x of SERIES[id])if(x[3]&&x[2])R.push({t,id,d:x[0],p:x[2]})}
+  R.sort((a,b)=>b.d.localeCompare(a.d)||(a.t&&b.t?b.t.total-a.t.total:0));
+  const rows=R.slice(0,60).map(r=>{const now=r.t?lp(r.t):null,ch=now!=null?(now/r.p-1)*100:null;return `<tr><td>${r.d.split('-').reverse().join('/').replace(/\/(\d\d)(\d\d)$/,'/$2')}</td><td>${r.t?`<a href="${coinURL(r.t)}" data-id="${esc(r.id)}">${esc(r.t.symbol)}</a>`:'—'}</td><td>${px(r.p)}</td><td>${now!=null?px(now):'—'}</td><td>${pct(ch)}</td></tr>`}).join('');
+  const days=[...new Set(R.map(r=>r.d))],avg=d=>{const a=R.filter(r=>r.d===d&&r.t).map(r=>(lp(r.t)/r.p-1)*100);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+  el.innerHTML=R.length?`<div class="mute sgn" style="margin:0 0 8px">${VI(`${days.length} day(s) recorded · average change of each day's Top 5 since then: `,`${days.length} ngày đã ghi · % thay đổi trung bình của Top 5 mỗi ngày tới nay: `)}${days.slice(0,7).map(d=>`${d.slice(8)}/${d.slice(5,7)} ${pct(avg(d))}`).join(' · ')}</div><table class="evt"><thead><tr><th>${VI('Day','Ngày')}</th><th>Coin</th><th>${VI('Price then','Giá hôm đó')}</th><th>${VI('Now','Bây giờ')}</th><th>%</th></tr></thead><tbody>${rows}</tbody></table>`:`<span class="mute">—</span>`}
+$('#t5l').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 addEventListener('resize',()=>{clearTimeout(heat.t);heat.t=setTimeout(heat,200)});
 $('#hm').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 function fameTable(){
@@ -1558,7 +1571,7 @@ async function loadHist(){try{
   const [idx,ser]=await Promise.all([fetch(HURL+'index.json').then(r=>r.json()),fetch(HURL+'series.json').then(r=>r.json())]);SERIES=ser;
   const today=new Date().toISOString().slice(0,10),d=(idx.days||[]).filter(x=>x<today).pop();
   if(d){const j=await fetch(HURL+d+'.json').then(r=>r.json());PREV={day:d,m:Object.fromEntries(j.rows.map(r=>[r.id,r]))}}
-  render();try{apCalc()}catch(_){}const e=$('#shH'),t=e&&byId(e.dataset.id);if(t)e.innerHTML=scoreHist(t)}catch(_){}}
+  render();t5log();try{apCalc()}catch(_){}const e=$('#shH'),t=e&&byId(e.dataset.id);if(t)e.innerHTML=scoreHist(t)}catch(_){}}
 const smUp=t=>{const o=PREV&&PREV.m[t.alphaId],n=t.hold?.smartMoneyHolders??t.smartMoneyHolders;return o&&o.sm!=null&&n!=null?n-o.sm:null};
 const devDn=t=>{const o=PREV&&PREV.m[t.alphaId],n=t.hold?.devHoldingPercent;return o&&o.dev!=null&&n!=null?n-o.dev:null};
 function scoreHist(t){const a=SERIES&&SERIES[t.alphaId];if(!a||!a.length)return `<span class="mute">${VI('Recording started 12/12/26: one point a day.','Bắt đầu ghi từ 12/12/26, mỗi ngày 1 điểm.')}</span>`;
