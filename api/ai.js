@@ -1,5 +1,6 @@
 // AI notes for the Top 5 (EN + VI) from Claude. Env: ANTHROPIC_API_KEY. Without it: { ai: false } and the page shows rule-based text.
 import Anthropic from '@anthropic-ai/sdk';
+const AKEY = process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KE; // the Vercel variable may be named ANTHROPIC_API_KE
 
 const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network';
 const MAX_PER_DAY = 30;
@@ -30,7 +31,7 @@ export const compact = (t) => ({
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  if (!process.env.ANTHROPIC_API_KEY) { res.setHeader('Cache-Control', 'public, s-maxage=600'); return res.status(200).json({ ai: false }); }
+  if (!AKEY) { res.setHeader('Cache-Control', 'public, s-maxage=600'); return res.status(200).json({ ai: false }); }
   const today = new Date().toISOString().slice(0, 10);
   if (day !== today) { day = today; calls = 0; }
   if (calls >= MAX_PER_DAY) { res.setHeader('Cache-Control', 'public, s-maxage=600'); return res.status(200).json({ ai: false, reason: 'daily cap' }); }
@@ -38,7 +39,7 @@ export default async function handler(req, res) {
     const d = await fetch(SITE + '/api/scan').then((r) => r.json());
     const top = (d.top5 || []).map((id) => d.tokens.find((t) => t.alphaId === id)).filter(Boolean);
     calls++;
-    const client = new Anthropic();
+    const client = new Anthropic({ apiKey: AKEY });
     const r = await client.messages.create({
       model: 'claude-haiku-5-5',
       max_tokens: 2000,

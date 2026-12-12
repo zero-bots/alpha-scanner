@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fapi.binance.com" crossorigin><link rel="preconnect" href="https://fstream.binance.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Silkscreen:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('zb.alpha.theme')||'dark';document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <style>
@@ -96,6 +96,15 @@ section{padding:70px 0 0}
 @keyframes ring{0%,100%{opacity:.15}50%{opacity:.6;box-shadow:0 0 22px 2px #c6ff3d44}}
 /* screener toolbar */
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#quick{position:sticky;top:60px;z-index:9;padding:8px 0;margin-bottom:4px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.scr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:2px 0;-webkit-mask:linear-gradient(90deg,#000 92%,transparent)}.scr::-webkit-scrollbar{display:none}
+.scr .chip{flex:none;font-size:12.5px;padding:6px 12px}.scr .chip.sv{border-style:dashed}.scr .chip .x{margin-left:6px;opacity:.6}
+.ask{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}.ask .in{flex:1;min-width:220px}.ask small{flex-basis:100%}
+.colp{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;margin-bottom:12px}.colp.on{display:grid}
+.an{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--red,#ff5a5f);color:#fff;font:700 11px/1 Inter;margin-left:5px;vertical-align:1px;cursor:help}
+body.dense .sc td{padding-top:6px;padding-bottom:6px;font-size:12.5px}body.dense .sc .tok small{display:none}
+.empty{text-align:center;padding:34px 12px}.empty .chip{margin-top:12px}
+@media(max-width:767px){#colbtn{display:none}#quick{top:56px}}
 .stp{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 12px}.stp input{width:2.1em;text-align:center;background:transparent;border:0;color:inherit;font:inherit;padding:0}.stp input:focus{outline:none}.stp button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:700 15px Inter;line-height:1;touch-action:manipulation}
 .chip{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px Inter}
 .chip.on{background:var(--lime);color:#000;border-color:var(--lime)}
@@ -275,10 +284,16 @@ svg.spk{width:100%;height:46px;display:block}
       <button class="chip" id="npbtn" data-i="chNp"></button>
       <button class="chip" id="wlbtn" data-i="chWl"></button>
       <button class="chip" id="fbtn" data-i="chFilters"></button>
+      <button class="chip" id="colbtn" data-i="chCols"></button>
+      <button class="chip" id="dens" data-i="chDense"></button>
+      <button class="chip" id="savebtn" data-i="chSave"></button>
       <button class="chip" id="share" data-i="chShare"></button>
       <input class="in q" id="q" autocomplete="off" data-ip="qPh">
     </div>
 
+    <div class="scr" id="scr" role="toolbar"></div>
+    <form class="ask" id="ask" autocomplete="off"><input class="in" id="askq" maxlength="200" data-ip="askPh"><button class="chip on" data-i="askBtn"></button><small class="mute" id="askMsg"></small></form>
+    <div class="bx colp" id="colp"></div>
     <div class="bx fl" id="fl">
       <h3 data-i="fMust"></h3>
       <div class="cks" id="must"></div>
@@ -438,6 +453,12 @@ en:{
   riskH:'Contract risk',rMint:'Mintable',rBlack:'Blacklist',rOwner:'Owner can change balances',rTax:'Buy / sell tax',rNone:'No contract data for this chain.',yes:'yes',no:'no',paid:'Paid promo on DexScreener',noPaid:'No paid DexScreener promo.',
   whoH:'Who holds it',hTop10:'Top 10 wallets',hDev:'Developer',hInsider:'Insiders',hSniper:'Snipers',hBundler:'Bundlers',hBn:'Binance Wallet users',hNew:'New wallets',hAll:'All holders',hCex:'Exchange wallets',cexNone:'none in labelled wallets',wallets:n=>`${n} wallets`,bsWarn:v=>`Bundlers + snipers hold ${v}`,
   aiLbl:'AI (Claude)',aiUpd:'updated',
+  chCols:'▦ Columns',chDense:'↕ Compact',chSave:'＋ Save view',saveAsk:'Name this view:',saved2:'View saved',
+  askPh:'Ask: "under 50M, OI rising, not pumped"',askBtn:'Ask AI',askWait:'Thinking…',askOff:'AI filter is not available right now.',askLimit:'Daily limit reached (20 questions).',askNone:'Could not turn that into a filter. Try other words.',
+  reset:'Reset all filters',wlMove:(s,a,b)=>`${s}: score ${a} → ${b}`,ago:s=>`${s}s ago`,
+  an:['1h volume > 3× the hourly average','Price moved > 15% in 1h','Futures vs on-chain price gap > 3%','Funding beyond ±0.1%','Open interest +30% in 24h','One-sided 1h flow (buys > 70% or < 30%)','New wallets hold > 10%','Liquidity −20% since the last scan'],
+  scr:{liqBig:['Biggest LP','Most on-chain liquidity first'],liqSmall:['Smallest LP','Least on-chain liquidity first: easy to move, hard to exit'],thin:['Thin LP','Liquidity under 2% of market cap'],deep:['Deep LP','Liquidity over 10% of market cap'],anom:['⚠ Anomalies','Any unusual signal: volume spike, 1h move > 15%, price gap, extreme funding, OI jump, one-sided flow, new wallets, liquidity drop'],newA:['New on Alpha','Listed on Binance Alpha in the last 7 days'],newF:['New on Futures','Perpetual contract launched in the last 30 days'],tge:['TGE / Airdrop','Recent Binance Wallet TGE or airdrop coins'],squeeze:['Squeeze?','Funding below −0.05% and open interest rising: shorts are crowded'],whale:['Whale-held','Top 10 wallets hold over 80%'],dist:['Distributed','Top 10 wallets hold under 40%'],float:['Low float','Under 30% of supply circulating: unlock risk'],traded:['Most traded','Highest Futures volume (7d average) vs market cap'],smart:['Smart money in','Smart-money wallets hold it'],g1:['Gainers 1h','Biggest rise in the last hour'],l1:['Losers 1h','Biggest drop in the last hour'],g24:['Gainers 24h','Biggest rise in 24 hours'],l24:['Losers 24h','Biggest drop in 24 hours'],g7:['Gainers 7d','Biggest rise in 7 days'],l7:['Losers 7d','Biggest drop in 7 days'],never:['Never pumped','No 5× run in the price history'],top5:['Top 5','The five coins in today\'s Top 5']},
+  colTips:['Rank in the current sort','Coin, chain and badges','Live price (Binance Futures when available)','Price change over 24 hours','Price change over 7 days','Price change over 30 days','On-chain volume in 24 hours','Market cap = price × circulating supply','Rank by market cap among live Alpha coins','Fully diluted value = price × max supply','Market cap ÷ FDV: low means many tokens still locked','24h volume ÷ market cap','Futures open interest ÷ market cap','Futures funding rate per interval','Share held by the 10 largest wallets','Share held by the dev wallet','Average trade size on Binance Alpha','Binance Alpha score','Open interest change in 24 hours','Open interest change in 3 days','Futures price vs on-chain price','Similarity to past big pumps','Number of past 5× runs','Core criteria passed (of 10)','Strict criteria passed (of 10)','Total criteria passed (of 20)','Potential score (0–100)'],
   chNp:'No pump-and-crash',chMc:'Top by market cap',lMcr:'Max MC rank (#)',
   btH:'Backtest: chance of a 3x within 30 days',btSub:(c,d,t)=>`${d} coin-days of Binance Futures daily candles from ${c} coins on this page (run ${t}). Only price-based rules can be tested; criteria 1–4 use today's status.`,
   btBase:'Any day (base rate)',btOld:'Old core rules',btNew:'New core rules',btNewAth:'New core + within 50% of ATH',btN:n=>`${n} days`,btCoins:n=>`${n} coins`,
@@ -529,6 +550,12 @@ vi:{
   riskH:'Rủi ro hợp đồng',rMint:'Có thể mint thêm',rBlack:'Có blacklist',rOwner:'Owner đổi được số dư',rTax:'Thuế mua / bán',rNone:'Không có dữ liệu hợp đồng cho chuỗi này.',yes:'có',no:'không',paid:'Có quảng cáo trả phí trên DexScreener',noPaid:'Không có quảng cáo trả phí trên DexScreener.',
   whoH:'Ai đang giữ',hTop10:'Top 10 ví',hDev:'Developer',hInsider:'Người trong',hSniper:'Sniper',hBundler:'Bundler',hBn:'Người dùng Binance Wallet',hNew:'Ví mới',hAll:'Tổng holder',hCex:'Ví sàn',cexNone:'không có trong ví đã gắn nhãn',wallets:n=>`${n} ví`,bsWarn:v=>`Bundler + sniper giữ ${v}`,
   aiLbl:'AI (Claude)',aiUpd:'cập nhật',
+  chCols:'▦ Cột',chDense:'↕ Gọn',chSave:'＋ Lưu bộ lọc',saveAsk:'Đặt tên bộ lọc:',saved2:'Đã lưu bộ lọc',
+  askPh:'Hỏi: "dưới 50M, OI tăng, chưa pump"',askBtn:'Hỏi AI',askWait:'Đang xử lý…',askOff:'Bộ lọc AI tạm thời không dùng được.',askLimit:'Hết lượt hôm nay (20 câu).',askNone:'Chưa hiểu yêu cầu. Thử nói cách khác.',
+  reset:'Xoá hết bộ lọc',wlMove:(s,a,b)=>`${s}: điểm ${a} → ${b}`,ago:s=>`${s}s trước`,
+  an:['Volume 1h > 3 lần trung bình mỗi giờ','Giá chạy > 15% trong 1h','Lệch giá Futures và on-chain > 3%','Funding vượt ±0,1%','OI tăng 30% trong 24h','Dòng tiền 1h lệch một phía (mua > 70% hoặc < 30%)','Ví mới giữ > 10%','Thanh khoản giảm 20% so với lần quét trước'],
+  scr:{liqBig:['LP lớn nhất','Thanh khoản on-chain nhiều nhất trước'],liqSmall:['LP nhỏ nhất','Thanh khoản ít nhất trước: dễ đẩy giá, khó thoát'],thin:['LP mỏng','Thanh khoản dưới 2% vốn hoá'],deep:['LP dày','Thanh khoản trên 10% vốn hoá'],anom:['⚠ Bất thường','Có tín hiệu lạ: volume đột biến, giá chạy > 15%/1h, lệch giá, funding cực đoan, OI tăng mạnh, dòng tiền một phía, ví mới, thanh khoản giảm'],newA:['Mới lên Alpha','Lên Binance Alpha trong 7 ngày'],newF:['Mới lên Futures','Có hợp đồng Futures trong 30 ngày'],tge:['TGE / Airdrop','Coin TGE hoặc airdrop gần đây của Binance Wallet'],squeeze:['Squeeze?','Funding dưới −0,05% và OI đang tăng: phe short đông'],whale:['Cá voi giữ','Top 10 ví giữ trên 80%'],dist:['Phân tán','Top 10 ví giữ dưới 40%'],float:['Lưu hành ít','Dưới 30% nguồn cung đang lưu hành: rủi ro mở khoá'],traded:['Giao dịch nhiều','Volume Futures (TB 7 ngày) cao nhất so với vốn hoá'],smart:['Smart money','Có ví smart money đang giữ'],g1:['Tăng 1h','Tăng mạnh nhất 1 giờ qua'],l1:['Giảm 1h','Giảm mạnh nhất 1 giờ qua'],g24:['Tăng 24h','Tăng mạnh nhất 24 giờ'],l24:['Giảm 24h','Giảm mạnh nhất 24 giờ'],g7:['Tăng 7N','Tăng mạnh nhất 7 ngày'],l7:['Giảm 7N','Giảm mạnh nhất 7 ngày'],never:['Chưa từng pump','Chưa từng tăng 5 lần trong lịch sử giá'],top5:['Top 5','5 coin trong Top 5 hôm nay']},
+  colTips:['Thứ tự theo cách sắp xếp hiện tại','Coin, chuỗi và nhãn','Giá realtime (Binance Futures nếu có)','% giá trong 24 giờ','% giá trong 7 ngày','% giá trong 30 ngày','Volume on-chain 24 giờ','Vốn hoá = giá × nguồn cung lưu hành','Hạng vốn hoá trong các coin Alpha','FDV = giá × tổng cung tối đa','Vốn hoá ÷ FDV: thấp là còn nhiều token bị khoá','Volume 24h ÷ vốn hoá','Open interest Futures ÷ vốn hoá','Funding Futures mỗi kỳ','Phần trăm 10 ví lớn nhất giữ','Phần trăm ví dev giữ','Giá trị lệnh trung bình trên Binance Alpha','Điểm Binance Alpha','OI thay đổi trong 24 giờ','OI thay đổi trong 3 ngày','Giá Futures so với giá on-chain','Độ giống các coin từng pump mạnh','Số lần từng tăng 5 lần','Số tiêu chí gốc đạt (trên 10)','Số tiêu chí khắt khe đạt (trên 10)','Tổng tiêu chí đạt (trên 20)','Điểm tiềm năng (0–100)'],
   chNp:'Chưa pump rồi sập',chMc:'Top theo vốn hoá',lMcr:'Hạng vốn hoá tối đa (#)',
   btH:'Backtest: xác suất tăng 3 lần trong 30 ngày',btSub:(c,d,t)=>`${d} ngày-coin từ nến ngày Binance Futures của ${c} coin trên trang (chạy ${t}). Chỉ kiểm tra được các tiêu chí dựa trên giá; tiêu chí 1–4 dùng trạng thái hôm nay.`,
   btBase:'Ngày bất kỳ (mức nền)',btOld:'Tiêu chí gốc cũ',btNew:'Tiêu chí gốc mới',btNewAth:'Gốc mới + cách đỉnh ≤ 50%',btN:n=>`${n} ngày`,btCoins:n=>`${n} coin`,
@@ -554,7 +581,7 @@ const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JS
 let LANG=['en','vi'].includes(QS.get('lang'))?QS.get('lang'):store.get('zb.lang','en')==='vi'?'vi':'en';
 const L=()=>I18N[LANG],LOC=()=>LANG==='vi'?'vi-VN':'en-US';
 const NUMK=['mcMin','mcMax','vmMin','t10Min','athMin','pMax','ageMin','holdMin','potMin','devMax','bsMax','fundMax','oi3Min','likeMin','mcRankMax'];
-const blankF=()=>({min:0,q:'',wl:0,np:0,must:[],smust:[],chain:'',...Object.fromEntries(NUMK.map(k=>[k,null]))});
+const blankF=()=>({min:0,q:'',wl:0,np:0,scr:'',must:[],smust:[],chain:'',...Object.fromEntries(NUMK.map(k=>[k,null]))});
 let DATA=null,F=blankF(),SORT='total',ASC=false,CMP=[],CH=null,OPEN=null;
 const WL=new Set(store.get('zb.watch',[]));
 const BYFUT={};
@@ -859,11 +886,12 @@ const badges=t=>{const V=L(),b=[];
   if(KRNEW.has(t.alphaId))b.push(`<span class="bdg l" title="${esc(V.bKr)}">KR new</span>`);
   return b.join('')};
 const bars=(arr,names)=>`<span class="bars">${arr.map((s,k)=>`<i class="${s}" title="${esc(names[k])}"></i>`).join('')}</span>`;
+const anBadge=t=>{const a=anom(t);return a.length?`<span class="an" title="${esc(a.map(i=>L().an[i]).join(' · '))}">!</span>`:''};
 function row(t,i){
   const h=t.hist,id=esc(t.alphaId),V=L(),oi=ratio(t.oiUsd,t.mc);
   return `<tr class="r" data-id="${id}" style="animation-delay:${Math.min(i,15)*25}ms">
     <td>${i+1}</td>
-    <td><div class="tok"><button class="star ${WL.has(t.alphaId)?'on':''}" data-star="${id}" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button>${ico(t)}<div><b>${esc(t.symbol)}</b>${badges(t)}<small>${esc(t.chain)} · ${esc(t.name)}</small></div></div></td>
+    <td><div class="tok"><button class="star ${WL.has(t.alphaId)?'on':''}" data-star="${id}" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button>${ico(t)}<div><b>${esc(t.symbol)}</b>${anBadge(t)}${badges(t)}<small>${esc(t.chain)} · ${esc(t.name)}</small></div></div></td>
     <td><span class="px" data-p="${id}">${px(lp(t))}</span></td>
     <td data-c="${id}">${pct(lch(t))}</td>
     <td>${pct(h&&h.ch7)}</td><td>${pct(h&&h.ch30)}</td>
@@ -886,9 +914,47 @@ function row(t,i){
     <td><span class="potc ${t.pot.s<50?'lo':''}">${t.pot.s}</span></td>
   </tr>`;
 }
-const KEY={total:t=>t.total*1e3+t.pot.s,score:t=>t.score*1e3+t.total,strict:t=>t.strictScore*1e3+t.total,pot:t=>t.pot.s,vm:t=>t.volToMc||0,oi:t=>ratio(t.oiUsd,t.mc)??-1,fund:t=>t.funding??-1e9,mcA:t=>-(t.mc||0),mcD:t=>t.mc||0,ch:t=>lch(t)??-1e9,ch7:t=>t.hist?t.hist.ch7:-1e9,ch30:t=>t.hist?t.hist.ch30:-1e9,ath:t=>t.hist?-t.hist.fromAth:-1e9,rec:t=>t.hist?t.hist.fromLow30:-1e9,new:t=>t.listingTime||0,price:t=>lp(t)||0,vol:t=>t.vol24h||0,t10:t=>t.top10??-1,dev:t=>t.hold&&t.hold.devHoldingPercent!=null?-t.hold.devHoldingPercent:-1e9,avg:t=>t.avgTrade??-1,ascore:t=>t.alphaScore??-1,mcr:t=>t.mcRank?-t.mcRank:-1e9,fdv:t=>t.fdv||0,mcfdv:t=>t.mc&&t.fdv?t.mc/t.fdv:-1,oi1:t=>t.oiCh1d??-1e9,oi3:t=>t.oiCh3d??-1e9,gap:t=>t.gap==null?-1:Math.abs(t.gap),like:t=>t.like?t.like.score:-1,pumps:t=>t.hist?t.hist.pumps.length:-1,sym:t=>t.symbol};
+const KEY={total:t=>t.total*1e3+t.pot.s,score:t=>t.score*1e3+t.total,strict:t=>t.strictScore*1e3+t.total,pot:t=>t.pot.s,vm:t=>t.volToMc||0,oi:t=>ratio(t.oiUsd,t.mc)??-1,fund:t=>t.funding??-1e9,mcA:t=>-(t.mc||0),mcD:t=>t.mc||0,ch:t=>lch(t)??-1e9,ch7:t=>t.hist?t.hist.ch7:-1e9,ch30:t=>t.hist?t.hist.ch30:-1e9,ath:t=>t.hist?-t.hist.fromAth:-1e9,rec:t=>t.hist?t.hist.fromLow30:-1e9,new:t=>t.listingTime||0,price:t=>lp(t)||0,vol:t=>t.vol24h||0,t10:t=>t.top10??-1,dev:t=>t.hold&&t.hold.devHoldingPercent!=null?-t.hold.devHoldingPercent:-1e9,avg:t=>t.avgTrade??-1,ascore:t=>t.alphaScore??-1,mcr:t=>t.mcRank?-t.mcRank:-1e9,fdv:t=>t.fdv||0,mcfdv:t=>t.mc&&t.fdv?t.mc/t.fdv:-1,oi1:t=>t.oiCh1d??-1e9,oi3:t=>t.oiCh3d??-1e9,gap:t=>t.gap==null?-1:Math.abs(t.gap),like:t=>t.like?t.like.score:-1,pumps:t=>t.hist?t.hist.pumps.length:-1,sym:t=>t.symbol,liq:t=>t.liquidity||0,newF:t=>t.futOnboard||0,fvm:t=>t.futVol7ToMc??-1,sm:t=>t.smartMoneyHolders??-1,ch1h:t=>t.ch1h??-1e9};
 const COLK=['total','sym','price','ch','ch7','ch30','vol','mcD','mcr','fdv','mcfdv','vm','oi','fund','t10','dev','avg','ascore','oi1','oi3','gap','like','pumps','score','strict','total','pot'];const HM=new Set([9,10,15,16,17,18,19,20,21]);
+const DAY=864e5;
+const fl=(t,k)=>t.flow&&t.flow[k];
+const vSpike=t=>{const a=fl(t,'1h'),d=fl(t,'24h');return a&&d&&d.buy+d.sell>0?(a.buy+a.sell)/((d.buy+d.sell)/24):null};
+const bShare=t=>{const a=fl(t,'1h');return a&&a.buy+a.sell>0?a.buy/(a.buy+a.sell):null};
+const liqMc=t=>t.liquidity&&t.mc?t.liquidity/t.mc:null;
+let LIQ0={},TGES=new Set();
+function anom(t){
+  const r=[],b=bShare(t),l0=LIQ0[t.alphaId];
+  [vSpike(t)>3,Math.abs(t.ch1h??0)>15,Math.abs(t.gap??0)>3,Math.abs(t.funding??0)>.001,(t.oiCh1d??0)>30,b!=null&&(b>.7||b<.3),(t.hold?.newWalletHoldingPercent??0)>10,!!(l0&&t.liquidity&&t.liquidity<l0*.8)].forEach((x,i)=>x&&r.push(i));
+  return r;
+}
+// one-tap screens: f = keep, s/a = sort key and ascending
+const SCR={liqBig:{s:'liq'},liqSmall:{f:t=>t.liquidity>0,s:'liq',a:1},thin:{f:t=>liqMc(t)!=null&&liqMc(t)<.02},deep:{f:t=>liqMc(t)>.1},
+  anom:{f:t=>anom(t).length>0},newA:{f:t=>t.listingTime>Date.now()-7*DAY,s:'new'},newF:{f:t=>t.futOnboard>Date.now()-30*DAY,s:'newF'},tge:{f:t=>TGES.has(t.symbol)},
+  squeeze:{f:t=>t.funding!=null&&t.funding<-.0005&&t.oiCh1d>0,s:'fund',a:1},whale:{f:t=>t.top10>80},dist:{f:t=>t.top10!=null&&t.top10<40},
+  float:{f:t=>t.circRatio!=null&&t.circRatio<.3},traded:{f:t=>t.futVol7ToMc!=null,s:'fvm'},smart:{f:t=>t.smartMoneyHolders>0,s:'sm'},
+  g1:{f:t=>t.ch1h!=null,s:'ch1h'},l1:{f:t=>t.ch1h!=null,s:'ch1h',a:1},g24:{f:t=>lch(t)!=null,s:'ch'},l24:{f:t=>lch(t)!=null,s:'ch',a:1},
+  g7:{f:t=>!!t.hist,s:'ch7'},l7:{f:t=>!!t.hist,s:'ch7',a:1},never:{f:t=>pumped(t)===false},top5:{f:t=>(DATA.top5||[]).includes(t.alphaId)}};
+function scrBar(){
+  const V=L(),sv=store.get('zb.views',[]);
+  $('#scr').innerHTML=Object.keys(SCR).map(k=>`<button class="chip ${F.scr===k?'on':''}" data-scr="${k}" title="${esc(V.scr[k][1])}">${esc(V.scr[k][0])}</button>`).join('')+
+    sv.map((v,i)=>`<button class="chip sv" data-view="${i}" title="${esc(v.n)}">★ ${esc(v.n)}<span class="x" data-del="${i}" aria-label="Delete">✕</span></button>`).join('');
+}
+function setScr(k){
+  const S=SCR[k];F.scr=F.scr===k?'':k;
+  if(F.scr&&S.s){SORT=S.s;ASC=!!S.a}else if(!F.scr&&SCR[k].s){SORT='total';ASC=false}
+  scrBar();render();
+}
+// column picker: # and Token always on; choice kept in the browser
+const COLDEF=[0,1,2,3,4,7,11,13,25,26];
+let COLS=new Set(store.get('zb.cols',COLDEF));
+function colCSS(){
+  const hide=[...Array(27).keys()].filter(i=>i>1&&!COLS.has(i));
+  let st=$('#colcss');if(!st){st=document.createElement('style');st.id='colcss';document.head.appendChild(st)}
+  st.textContent=`@media(min-width:768px){${hide.map(i=>`.sc tr>*:nth-child(${i+1})`).join(',')||'.x'}{display:none}table.sc{min-width:${Math.max(720,(27-hide.length)*96)}px}}`;
+  $('#colp').innerHTML=L().cols.map((c,i)=>i<2?'':`<label class="ck"><input type="checkbox" value="${i}" ${COLS.has(i)?'checked':''}>${esc(c)}</label>`).join('')+`<button class="chip" type="button" id="coldef">↺</button>`;
+}
 function pass(t){
+  if(F.scr&&SCR[F.scr]&&SCR[F.scr].f&&!SCR[F.scr].f(t))return false;
   if(t.total<F.min)return false;
   if(F.wl&&!WL.has(t.alphaId))return false;
   if(F.np&&pumped(t)!==false)return false;
@@ -920,7 +986,7 @@ function render(){
   const k=KEY[SORT]||KEY.total,d=ASC?1:-1;
   const R=DATA.tokens.filter(pass).sort((a,b)=>{const x=k(a),y=k(b);return (x>y?1:x<y?-1:0)*(SORT==='sym'?-d:d)});
   $('#cnt').textContent=L().match(R.length,DATA.tokens.length);
-  $('#list').innerHTML=R.length?R.map(row).join(''):`<tr><td colspan="27" style="text-align:center;padding:30px" class="mute">${L().none}</td></tr>`;
+  $('#list').innerHTML=R.length?R.map(row).join(''):`<tr><td colspan="27" class="empty mute">${L().none}<br><button class="chip on" data-reset>${L().reset}</button></td></tr>`;
   document.querySelectorAll('#th th').forEach(th=>{th.classList.toggle('act',th.dataset.k===SORT&&th.cellIndex!==0);th.classList.toggle('asc',ASC)});
   document.querySelectorAll('#quick .chip[data-min]').forEach(x=>x.classList.toggle('on',+x.dataset.min===F.min));
   $('#minc').classList.toggle('on',F.min>0);if(document.activeElement!==$('#minIn'))$('#minIn').value=F.min;
@@ -969,6 +1035,7 @@ function toggleCmp(id){
 
 // ---- realtime prices: Binance Futures mini-ticker stream (all symbols, ~1/s) ----
 function tick(arr){
+  LASTT=Date.now();
   for(const m of arr){
     const t=BYFUT[m.s];if(!t)continue;
     const p=+m.c/futMult(m.s),o=+m.o;
@@ -1002,7 +1069,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=V[e.dataset.i]);
   document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=V[e.dataset.ip]);
   $('#tgb').textContent=V.tgBub;$('#lng').innerHTML=V.lngBtn;$('#lng').title=$('#lng').ariaLabel=V.lngTip;$('#theme').title=$('#theme').ariaLabel=V.themeTip;$('#live').title=V.liveTip;
-  $('#th').innerHTML=V.cols.map((c,i)=>`<th data-k="${COLK[i]}" class="${HM.has(i)?'hm':''}">${c}</th>`).join('');
+  $('#th').innerHTML=V.cols.map((c,i)=>`<th data-k="${COLK[i]}" class="${HM.has(i)?'hm':''}" title="${esc(V.colTips[i])}">${c}</th>`).join('');scrBar();colCSS();
   const ck=(id,names,sel,pre)=>$(id).innerHTML=names.map((n,k)=>`<label class="ck"><input type="checkbox" value="${k}" ${sel.includes(k)?'checked':''}>${pre}${k+1}. ${esc(n)}</label>`).join('');
   ck('#must',V.CN,F.must,'');ck('#smust',V.SN,F.smust,'S');
   $('#sort').innerHTML=Object.entries(V.sorts).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('#sort').value=KEY[SORT]&&V.sorts[SORT]?SORT:'total';
@@ -1016,7 +1083,7 @@ $('#lng').addEventListener('click',()=>{LANG=LANG==='en'?'vi':'en';store.set('zb
 // ---- filters in the URL (Share view) ----
 function readURL(){
   const g=k=>QS.get(k);
-  F.min=g('min')!=null?Math.max(0,Math.min(20,+g('min')||0)):store.get('zb.min',0);if(g('q'))F.q=g('q').toUpperCase();if(g('wl'))F.wl=1;if(g('np'))F.np=1;if(g('chain'))F.chain=g('chain');
+  F.min=g('min')!=null?Math.max(0,Math.min(20,+g('min')||0)):store.get('zb.min',0);if(g('q'))F.q=g('q').toUpperCase();if(g('wl'))F.wl=1;if(g('np'))F.np=1;if(g('chain'))F.chain=g('chain');if(SCR[g('s')])F.scr=g('s');
   const ids=(k,n)=>(g(k)||'').split('.').map(Number).filter(x=>x>=1&&x<=n).map(x=>x-1);
   F.must=ids('must',10);F.smust=ids('smust',10);
   for(const k of NUMK)if(g(k)!=null&&g(k)!==''&&isFinite(+g(k)))F[k]=+g(k);
@@ -1026,7 +1093,7 @@ function readURL(){
 }
 function viewURL(){
   const u=new URLSearchParams();
-  if(F.min)u.set('min',F.min);if(F.q)u.set('q',F.q);if(F.wl)u.set('wl',1);if(F.np)u.set('np',1);
+  if(F.min)u.set('min',F.min);if(F.q)u.set('q',F.q);if(F.wl)u.set('wl',1);if(F.np)u.set('np',1);if(F.scr)u.set('s',F.scr);
   if(F.must.length)u.set('must',F.must.map(k=>k+1).join('.'));if(F.smust.length)u.set('smust',F.smust.map(k=>k+1).join('.'));
   for(const k of NUMK)if(F[k]!=null)u.set(k,F[k]);if(F.chain)u.set('chain',F.chain);
   if(SORT!=='total')u.set('sort',SORT);if(ASC)u.set('asc',1);u.set('lang',LANG);
@@ -1034,16 +1101,44 @@ function viewURL(){
 }
 const coinURL=t=>`${location.origin}${location.pathname}?t=${encodeURIComponent(t.symbol)}&lang=${LANG}`;
 
+let BOOTED=false;
+function useData(j,cached){
+  const old=DATA?Object.fromEntries(DATA.tokens.map(t=>[t.alphaId,t])):{};
+  for(const t of j.tokens){const o=old[t.alphaId];if(o&&o.lp!=null){t.lp=o.lp;t.lch=o.lch}}
+  DATA=j;if(cached)DATA._snapshot=1;
+  for(const k in BYFUT)delete BYFUT[k];
+  for(const t of DATA.tokens)for(const s of t.futSyms||[])BYFUT[s]=t;
+  TGES=new Set((DATA.tge||[]).map(x=>x.symbol));
+  // liquidity at the previous scan, for the "liquidity −20%" anomaly
+  const L0=store.get('zb.liq',null);
+  if(!cached){if(!L0||L0.u!==DATA.updatedAt){LIQ0=L0?L0.m:{};store.set('zb.liq',{u:DATA.updatedAt,m:Object.fromEntries(DATA.tokens.map(t=>[t.alphaId,t.liquidity])),p:LIQ0})}else LIQ0=L0.p||{}}
+  CMP=CMP.filter(id=>byId(id));
+  if(!BOOTED){BOOTED=true;
+    head();top5();render();fameTable();pumpingNow();paperTable();tgeTable();sinceTable();liqDraw();reveal();connect();loadBT();loadAI();loadNews();liqFeed();krDiff();setInterval(()=>{pumpingNow();paperTable()},10000);
+    const want=QS.get('t');if(want){const t=DATA.tokens.find(x=>x.symbol.toUpperCase()===want.toUpperCase()||x.alphaId===want);if(t)openCoin(t.alphaId)}
+  }else{head();top5();render();fameTable();pumpingNow();tgeTable();sinceTable()}
+}
+// Watchlist: tell the user when a watched coin's score moved by 3 or more since their last visit.
+function wlAlerts(){
+  const last=store.get('zb.wls',{}),now={},msg=[];
+  for(const id of WL){const t=byId(id);if(!t)continue;now[id]=t.total;if(last[id]!=null&&Math.abs(t.total-last[id])>=3)msg.push(L().wlMove(t.symbol,last[id],t.total))}
+  store.set('zb.wls',now);if(msg.length){const e=$('#toast');toast(msg.join(' · '));clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),8000)}
+}
+const okData=j=>j&&j.tokens&&j.tokens[0]&&j.tokens[0].strict;
+async function fetchScan(){const r=await fetch('/api/scan');if(!r.ok)throw 0;const j=await r.json();if(!okData(j))throw 0;return j}
 async function load(){
-  for(const u of ['/api/scan','/data/snapshot.json']){
-    try{const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();if(!j.tokens||!j.tokens[0]||!j.tokens[0].strict)throw 0;DATA=j;if(u.includes('snapshot'))DATA._snapshot=1;
-      for(const t of DATA.tokens)for(const s of t.futSyms||[])BYFUT[s]=t;
-      CMP=CMP.filter(id=>byId(id));
-      head();top5();render();fameTable();pumpingNow();paperTable();tgeTable();sinceTable();liqDraw();reveal();connect();loadBT();loadAI();loadNews();liqFeed();krDiff();setInterval(()=>{pumpingNow();paperTable()},10000);
-      const want=QS.get('t');if(want){const t=DATA.tokens.find(x=>x.symbol.toUpperCase()===want.toUpperCase()||x.alphaId===want);if(t)openCoin(t.alphaId)}
-      return}catch(e){}
+  const c=store.get('zb.data',null);
+  if(okData(c))useData(c,true);                         // instant first paint from the last visit
+  try{const j=await fetchScan();useData(j,false);wlAlerts();try{localStorage.setItem('zb.data',JSON.stringify(j))}catch(_){}}
+  catch(e){
+    if(!DATA){try{const r=await fetch('/data/snapshot.json');const j=await r.json();if(okData(j))useData(j,true)}catch(_){}}
+    if(!DATA)$('#list').innerHTML=`<tr><td colspan="27" class="empty">${L().loadErr}</td></tr>`;
   }
-  $('#list').innerHTML=`<tr><td colspan="27" style="text-align:center;padding:30px">${L().loadErr}</td></tr>`;
+  // keep it fresh while the tab is visible: light list every 60 s, full scan every 5 min
+  setInterval(async()=>{if(document.hidden||!DATA)return;try{const j=await fetch('/api/list').then(r=>r.json());const m=Object.fromEntries((j.tokens||[]).map(x=>[x.alphaId,x]));
+    for(const t of DATA.tokens){const x=m[t.alphaId];if(!x)continue;for(const k of ['mc','fdv','liquidity','holders','volRaw'])if(x[k]!=null)t[k]=x[k];if(t.lp==null&&x.price!=null){t.price=x.price;t.ch24h=x.ch24h}}
+    if(!/INPUT|SELECT/.test(document.activeElement.tagName))render()}catch(_){}},60000);
+  setInterval(async()=>{if(document.hidden)return;try{useData(await fetchScan(),false)}catch(_){}},300000);
 }
 // scroll reveal + solid header, same feel as zerobots.network
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -1051,6 +1146,37 @@ function reveal(){document.querySelectorAll('.sr:not(.vis)').forEach(el=>io.obse
 const onScroll=()=>$('#hd').classList.toggle('solid',scrollY>20);addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // ---- UI wiring ----
+$('#scr').addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]');if(d){const sv=store.get('zb.views',[]);sv.splice(+d.dataset.del,1);store.set('zb.views',sv);return scrBar()}
+  const v=e.target.closest('[data-view]');if(v){const sv=store.get('zb.views',[])[+v.dataset.view];if(sv)location.search='?'+sv.q;return}
+  const b=e.target.closest('[data-scr]');if(b)setScr(b.dataset.scr)});
+$('#colp').addEventListener('change',e=>{const i=+e.target.value;e.target.checked?COLS.add(i):COLS.delete(i);store.set('zb.cols',[...COLS]);colCSS()});
+$('#colp').addEventListener('click',e=>{if(e.target.id==='coldef'){COLS=new Set(COLDEF);store.set('zb.cols',COLDEF);colCSS()}});
+if(store.get('zb.dense',false)){document.body.classList.add('dense');$('#dens').classList.add('on')}
+function resetAll(){F=blankF();SORT='total';ASC=false;store.set('zb.min',0);$('#q').value='';document.querySelectorAll('#fl input').forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});$('#chain').value='';$('#sort').value='total';scrBar();render()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll()});
+document.addEventListener('keydown',e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==='/'&&!typing){e.preventDefault();$('#q').focus();$('#q').scrollIntoView({block:'center'})}
+  if(e.key==='Escape'){const tr=document.querySelector('tr.r.open');if(tr)openRow(tr);$('#fl').classList.remove('on');$('#fbtn').classList.remove('on');$('#colp').classList.remove('on');$('#colbtn').classList.remove('on');if(typing)document.activeElement.blur()}
+});
+$('#ask').addEventListener('submit',async e=>{
+  e.preventDefault();const q=$('#askq').value.trim(),V=L(),m=$('#askMsg');if(q.length<2)return;m.textContent=V.askWait;
+  try{
+    const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q})});
+    if(r.status===429){m.textContent=V.askLimit;return}
+    const j=await r.json();if(!j.ai){m.textContent=V.askOff;return}
+    const f=j.f||{};if(!Object.keys(f).length){m.textContent=V.askNone;return}
+    const q0=F.q,wl=F.wl;F=blankF();F.q=q0;F.wl=wl;SORT='total';ASC=false;
+    for(const k of NUMK)if(typeof f[k]==='number')F[k]=f[k];
+    if(Number.isInteger(f.min))F.min=f.min;if(f.np)F.np=1;if(['BSC','Ethereum','Solana','Base'].includes(f.chain))F.chain=f.chain;
+    if(SCR[f.scr]){F.scr=f.scr;if(SCR[f.scr].s){SORT=SCR[f.scr].s;ASC=!!SCR[f.scr].a}}
+    if(KEY[f.sort]){SORT=f.sort;ASC=!!f.asc}
+    for(const k of NUMK)$('#'+k).value=F[k]??'';$('#chain').value=F.chain;
+    m.textContent=j.note||'';scrBar();render();
+  }catch(_){m.textContent=V.askOff}
+});
+let LASTT=0;setInterval(()=>{if(LASTT&&liveState.startsWith('live'))$('#live span').textContent=L()[liveState]+' · '+L().ago(Math.round((Date.now()-LASTT)/1000))},1000);
 const fadeHint=()=>{const t=$('#tbl');t.parentNode.classList.toggle('fr',t.scrollWidth-t.clientWidth-t.scrollLeft>4)};
 $('#tbl').addEventListener('scroll',fadeHint,{passive:true});addEventListener('resize',fadeHint);new ResizeObserver(fadeHint).observe($('#tbl'));
 $('#tg').href='https://t.me/'+TG_BOT;setTimeout(()=>{$('#tg').classList.add('hint');setTimeout(()=>$('#tg').classList.remove('hint'),4500)},1800);
@@ -1062,13 +1188,16 @@ $('#quick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
   if(b.id==='fbtn'){$('#fl').classList.toggle('on');b.classList.toggle('on');return}
   if(b.id==='share')return copy(viewURL());
   if(b.id==='wlbtn'){F.wl=F.wl?0:1;return render()}
+  if(b.id==='colbtn'){$('#colp').classList.toggle('on');b.classList.toggle('on');return}
+  if(b.id==='dens'){const on=document.body.classList.toggle('dense');store.set('zb.dense',on);b.classList.toggle('on',on);return}
+  if(b.id==='savebtn'){const n=(prompt(L().saveAsk)||'').trim().slice(0,30);if(!n)return;const sv=store.get('zb.views',[]);sv.push({n,q:viewURL().split('?')[1]});store.set('zb.views',sv.slice(-12));scrBar();return toast(L().saved2)}
   if(b.id==='npbtn'){F.np=F.np?0:1;return render()}
   if(b.id==='mcbtn'){SORT=SORT==='mcr'?'total':'mcr';ASC=false;$('#sort').value=SORT==='mcr'?'mcD':'total';return render()}
   setMin(b.dataset.min)});
-$('#q').addEventListener('input',e=>{F.q=e.target.value.trim().toUpperCase();render()});
+let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=e.target.value.trim().toUpperCase();render()},150)});
 const nv=id=>{const v=$(id).value;return v===''||!isFinite(+v)?null:+v};
 $('#fapply').addEventListener('click',()=>{F.must=[...document.querySelectorAll('#must input:checked')].map(x=>+x.value);F.smust=[...document.querySelectorAll('#smust input:checked')].map(x=>+x.value);for(const k of NUMK)F[k]=nv('#'+k);F.chain=$('#chain').value;SORT=$('#sort').value;ASC=false;render();$('#cnt').scrollIntoView({behavior:'smooth',block:'start'})});
-$('#freset').addEventListener('click',()=>{document.querySelectorAll('#fl input').forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});$('#chain').value='';$('#sort').value='total';const q=F.q,wl=F.wl,np=F.np;F=blankF();F.q=q;F.wl=wl;F.np=np;SORT='total';ASC=false;render()});
+$('#freset').addEventListener('click',()=>{document.querySelectorAll('#fl input').forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});$('#chain').value='';$('#sort').value='total';const q=F.q,wl=F.wl,np=F.np;F=blankF();F.q=q;F.wl=wl;F.np=np;SORT='total';ASC=false;scrBar();render()});
 $('#th').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(SORT===k)ASC=!ASC;else{SORT=k;ASC=false}render()});
 function openRow(tr,keep){
   const nx=tr.nextElementSibling;
