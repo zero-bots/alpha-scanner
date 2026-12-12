@@ -8,7 +8,9 @@ export default async function handler(req, res) {
     if (!r.ok) return res.status(404).end();
     const b = Buffer.from(await r.arrayBuffer());
     const type = sniff(b);
-    if (!type || b.length > 512 * 1024) return res.status(415).end();
+    if (!type || b.length > 3 * 1024 * 1024) return res.status(415).end(); // some Binance logos are 1.5 MB PNGs
+    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+    res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Content-Type', type);
     res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, immutable');
     res.status(200).send(b);
