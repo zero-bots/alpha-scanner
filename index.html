@@ -1437,7 +1437,7 @@ function anom(t){
 // one-tap screens: f = keep, s/a = sort key and ascending
 const brk7=t=>{const h=t.hist;return !!(h&&h.hi7&&h.qv7avg&&lp(t)>h.hi7&&(t.volRaw??0)>=2*h.qv7avg)};
 const SCR={smUp:{f:t=>smUp(t)>0,s:'smUp'},devDn:{f:t=>devDn(t)<0,s:'devDn',a:1},kol:{f:t=>(t.hold?.kolHolders??t.kolHolders)>0,s:'kol'},mul:{f:t=>t.mulPoint>1,s:'mul'},brk:{f:brk7,s:'ch'},fundX:{f:t=>t.funding!=null&&Math.abs(t.funding)>=.0005,s:'fabs'},liqBig:{s:'liq'},liqSmall:{f:t=>t.liquidity>0,s:'liq',a:1},thin:{f:t=>liqMc(t)!=null&&liqMc(t)<.02},deep:{f:t=>liqMc(t)>.1},
-  anom:{f:t=>anom(t).length>0},newA:{f:t=>t.listingTime>Date.now()-7*DAY,s:'new'},newF:{f:t=>t.futOnboard>Date.now()-30*DAY,s:'newF'},tge:{f:t=>TGES.has(t.symbol)},
+  anom:{f:t=>anom(t).length>0},newA:{f:t=>t.listingTime>Date.now()-7*DAY,s:'new'},newF:{f:t=>t.futOnboard>0,s:'newF'},tge:{f:t=>TGES.has(t.symbol)},
   squeeze:{f:t=>t.funding!=null&&t.funding<-.0005&&t.oiCh1d>0,s:'fund',a:1},whale:{f:t=>t.top10>80},dist:{f:t=>t.top10!=null&&t.top10<40},
   float:{f:t=>t.circRatio!=null&&t.circRatio<.3},traded:{f:t=>t.futVol7ToMc!=null,s:'fvm'},smart:{f:t=>t.smartMoneyHolders>0,s:'sm'},
   g1:{f:t=>t.ch1h!=null,s:'ch1h'},l1:{f:t=>t.ch1h!=null,s:'ch1h',a:1},g24:{f:t=>lch(t)!=null,s:'ch'},l24:{f:t=>lch(t)!=null,s:'ch',a:1},
@@ -1754,7 +1754,10 @@ function navClick(e){
   const d=e.target.closest('[data-del]');if(d){const sv=store.get('zb.views',[]);sv.splice(+d.dataset.del,1);store.set('zb.views',sv);return scrBar()}
   const v=e.target.closest('[data-view]');if(v){const sv=store.get('zb.views',[])[+v.dataset.view];if(sv)location.search='?'+sv.q;return}
   if(e.target.closest('[data-more]'))return document.body.classList.add('sideo');
-  const b=e.target.closest('[data-nav]');if(b)navGo(b.dataset.nav)}
+  const b=e.target.closest('[data-nav]');if(!b)return;const k=b.dataset.nav;closeDp(false);
+  // views live in different sections: jump to the one that changed so every button visibly does something
+  if(k==='newA'){if(DROPV)navGo('all');Object.assign(MKS,{tab:'nw',ch:'All',k:'listingTime',a:0,n:50});mkDraw();document.body.classList.remove('sideo');return $('#mkt').scrollIntoView({behavior:'smooth'})}
+  navGo(k);if(k!=='tge')$(k==='top5'?'#top5':'#rank').scrollIntoView({behavior:'smooth'})}
 $('#side').addEventListener('click',navClick);
 $('#dtab').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(b){DT=b.dataset.dt;drawDrops()}});
 $('#dmon').addEventListener('change',drawDrops);$('#dq').addEventListener('input',drawDrops);
@@ -1917,7 +1920,7 @@ function tgLinks(){const i=document.querySelector('[data-tgp]');if(!i)return;con
 document.addEventListener('input',e=>{if(e.target.matches('[data-tgp]'))tgLinks()});document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.tga'))tgLinks()},true);
 // ---- Market table: every listed Binance Alpha token (from /api/list), Binance-Alpha-style filters ----
 let MK=store.get('zb.mk',[]),MKS={tab:'gain',ch:'BSC',q:'',k:'ch24h',a:0,n:50,mcMin:'',mcMax:'',volMin:'',liqMin:'',ageMax:''};
-const MKT={gain:['Gainers','Tăng mạnh'],lose:['Losers','Giảm mạnh'],vol:['Volume','Khối lượng'],nw:['New','Mới niêm yết'],hot:['Trending','Đang hot'],mul:['×2 / ×4','×2 / ×4']};
+const MKT={gain:['Gainers','Tăng mạnh'],lose:['Losers','Giảm mạnh'],vol:['Volume','Khối lượng'],nw:['New (90 d)','Mới niêm yết (90 ngày)'],hot:['Trending','Đang hot'],mul:['×2 / ×4','×2 / ×4']};
 const MKC=[['ch24h','24h %'],['price',null],['volRaw','Vol 24h'],['mc','MC'],['liquidity',null],['holders','Holder'],['trades',null],['listingTime',null],['score',null]];
 function mkSet(rows){const T=rows.filter(x=>x.symbol);if(!T.length)return;MK=T;try{store.set('zb.mk',T.slice(0,500))}catch(_){}mkDraw()}
 function mkDraw(){
@@ -1932,7 +1935,7 @@ function mkDraw(){
   if(!$('#mkR').dataset.on){$('#mkR').dataset.on=1;$('#mkR').innerHTML=[['mcMin','MC ≥ $'],['mcMax','MC ≤ $'],['volMin','Vol ≥ $'],['liqMin',VI('Liq ≥ $','TK ≥ $')],['ageMax',VI('Age ≤ days','Tuổi ≤ ngày')]].map(([k,l])=>`<label><span>${l}</span><input class="in" type="number" min="0" inputmode="decimal" data-mkr="${k}"></label>`).join('')}
   const q=S.q.trim().toUpperCase();
   let R=MK.filter(t=>(S.ch==='All'||t.chain===S.ch)&&(!q||t.symbol.toUpperCase().includes(q)||(t.name||'').toUpperCase().includes(q))
-    &&(S.tab!=='hot'||t.hot)&&(S.tab!=='mul'||t.mul>1)&&(S.tab!=='nw'||t.listingTime>now-30*DAY)
+    &&(S.tab!=='hot'||t.hot)&&(S.tab!=='mul'||t.mul>1)&&(S.tab!=='nw'||t.listingTime>now-90*DAY)
     &&(t.mc??0)>=n(S.mcMin,0)&&(S.mcMax===''||(t.mc??0)<=+S.mcMax)&&(t.volRaw??0)>=n(S.volMin,0)&&(t.liquidity??0)>=n(S.liqMin,0)&&(S.ageMax===''||(t.listingTime&&t.listingTime>=now-S.ageMax*DAY)));
   const scoreOf=t=>{const d=DATA&&byId(t.alphaId);return d?d.total:null};
   const k=S.k,d=S.a?1:-1,val=t=>k==='score'?scoreOf(t):t[k];
