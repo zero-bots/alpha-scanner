@@ -24,3 +24,13 @@
 4. Khung skeleton (khối xám) khi đang tải, thay cho hiệu ứng mờ.
 5. Biểu đồ thêm đường MA7/MA30 và nút toàn màn hình.
 6. Nút Telegram nổi nhỏ lại trên điện thoại (đang che 1 phần bảng).
+
+## Đợt 2 (12/12, đã làm cả 6 đề xuất)
+1. Trang token chia tab: Tổng quan · Tiêu chí · Dữ liệu · Holders · Futures · An toàn.
+2. Điện thoại: mỗi coin một thẻ kiểu DEX Screener (avatar, điểm /20, giá, %, MC, LIQ, VOL).
+3. Bộ lọc điện thoại mở dạng bảng trượt từ dưới lên; thêm ô Sắp xếp và 2 ô số (Vol 24h Alpha, số token).
+4. Bỏ hiệu ứng mờ khi tải.
+5. Biểu đồ: MA7/MA30 bật/tắt, nút toàn màn hình, logo chìm; hàng hiệu suất 24h/7/30/90/180 ngày/1 năm; khối Cao/Thấp/KL 24h kiểu Binance.
+6. Nút Telegram nhỏ lại, tự ẩn khi đang cuộn.
+Thêm: avatar ở đầu trang token hiển thị đúng; avatar chữ có màu riêng khi thiếu ảnh; header không còn tràn ở 768–1100px.
+Ảnh: qa/v2-phone.png, qa/v2-desktop.png. Ý tưởng: qa/Y_TUONG.md
