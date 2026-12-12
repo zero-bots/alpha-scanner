@@ -2,6 +2,7 @@
 // before / during / after, tests which pre-pump signals raise the odds (lift), then backtests a Top 5 walk-forward.
 // Input: research/.cache (collect.mjs). Output: research/results.json. Run: node research/analyze.mjs
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { feat, RULES, gate, scoreOf, siteScore } from './model.mjs';
 
 const C = new URL('./.cache/', import.meta.url), DAY = 864e5, H = 30;
 const scan = JSON.parse(readFileSync(new URL('scan.json', C)));
@@ -26,36 +27,6 @@ function load(t) {
 const coins = scan.tokens.map(load).filter(Boolean);
 
 // ---- features at day i, using only days ≤ i -------------------------------------------------------------
-function feat(x, i) {
-  const d = x.d; if (i < 60) return null;
-  const c = d[i].c, w30 = d.slice(i - 29, i + 1), w7 = d.slice(i - 6, i + 1), prev = d.slice(i - 59, i - 29);
-  const ath = Math.max(...d.slice(0, i + 1).map((z) => z.h)), low30 = Math.min(...w30.map((z) => z.l)), hi30 = Math.max(...w30.map((z) => z.h));
-  const athIdx = d.findIndex((z) => z.h === ath);
-  const vol7 = avg(w7.map((z) => z.qv)), volPrev = avg(prev.map((z) => z.qv));
-  const fr7 = w7.map((z) => z.fr).filter((v) => v != null), fr14 = d.slice(i - 13, i + 1).map((z) => z.fr).filter((v) => v != null);
-  const av7 = w7.map((z) => z.av).filter((v) => v != null);
-  let test = false; for (let j = i - 29; j <= i; j++) if (d[j].h / d[j - 1].c >= 1.3) test = true;
-  const mc = x.circ ? c * x.circ : null;
-  return {
-    age: i, // days since the Futures listing (first candle)
-    dd: c / ath - 1, // drawdown from ATH
-    sinceAth: i - athIdx,
-    range30: hi30 / low30, // how wide the last 30 days were
-    up30: c / low30 - 1, // bounce off the 30-day low
-    aboveSma7: c > avg(w7.map((z) => z.c)),
-    volRatio: volPrev ? vol7 / volPrev : null, // last 7d volume vs the 30 days before that
-    fr7: fr7.length ? avg(fr7) : null,
-    negShare14: fr14.length ? fr14.filter((v) => v < 0).length / fr14.length : null,
-    futSpot: av7.length && avg(av7) > 0 ? vol7 / avg(av7) : null, // futures volume ÷ Alpha (spot) volume
-    sitePrice: (() => { const cl = (v, a, b) => Math.max(a, Math.min(b, v)); const ch30 = (c / d[i - 30].c - 1) * 100;
-      return (mc ? cl(vol7 / mc, 0, 1) * 20 : 0) + (c > avg(w7.map((z) => z.c)) ? cl((c / low30 - 1), 0, 1) * 20 : 0) + cl(ch30 / 100, 0, 1) * 15; })(),
-    crashed: (() => { let peak = 0; for (let k = 1; k <= i; k++) for (let j = Math.max(0, k - 30); j < k; j++) if (d[j].l > 0 && d[k].h / d[j].l >= 5) peak = Math.max(peak, d[k].h); return peak > 0 && c < peak * 0.4; })(),
-    test,
-    phase: c >= low30 * 2 && c >= hi30 * 0.8 ? 'squeeze' : hi30 / low30 >= 2.5 && c <= hi30 * 0.7 ? 'distribution' : test ? 'test' : 'washout',
-    mc,
-    volMc: mc ? vol7 / mc : null,
-  };
-}
 const fwd = (d, i) => { if (i + H >= d.length) return null; return Math.max(...d.slice(i + 1, i + 1 + H).map((z) => z.h)) / d[i].c; };
 
 // ---- 1. pump events (≥5x from a low to a high within 30 days) -------------------------------------------
@@ -88,22 +59,6 @@ for (const x of coins) {
 }
 
 // ---- 2. lift of each pre-pump signal over every coin-day --------------------------------------------------
-const RULES = {
-  deepWashout: (f) => f.dd <= -0.6,
-  flatBase: (f) => f.range30 <= 1.8,
-  volDry: (f) => f.volRatio != null && f.volRatio < 0.7,
-  volWake: (f) => f.volRatio != null && f.volRatio >= 1.5,
-  fundNeg: (f) => f.fr7 != null && f.fr7 < 0,
-  fundDeepNeg: (f) => f.fr7 != null && f.fr7 <= -0.0003,
-  shortsCrowded: (f) => f.negShare14 != null && f.negShare14 >= 0.6,
-  youngPerp: (f) => f.age <= 120,
-  futLed: (f) => f.futSpot != null && f.futSpot >= 10,
-  breakout: (f) => f.aboveSma7 && f.up30 >= 0.3,
-  testPump: (f) => f.test,
-  smallMc: (f) => f.mc != null && f.mc <= 60e6,
-  midMc: (f) => f.mc != null && f.mc > 10e6 && f.mc <= 150e6,
-  hotVol: (f) => f.volMc != null && f.volMc >= 0.5,
-};
 const rows = [];
 for (const x of coins) for (let i = 60; i < x.d.length; i++) { const y = fwd(x.d, i); if (y == null) continue; const f = feat(x, i); rows.push({ sym: x.t.symbol, k: x.d[i].k, f, y3: y >= 3, y5: y >= 5, y2: y >= 2 }); }
 const rate0 = null;
@@ -122,21 +77,20 @@ const train = rows.filter((r) => r.k < split), test = rows.filter((r) => r.k >= 
 const tb = rate(train, 'y3');
 const W = {};
 for (const [n, fn] of Object.entries(RULES)) { const a = train.filter((r) => fn(r.f)); const l = a.length >= 150 ? rate(a, 'y3') / tb : 1; W[n] = l > 1.15 ? r2(Math.log(l), 3) : 0; }
-const score = (f) => Object.entries(RULES).reduce((s, [n, fn]) => s + (W[n] && fn(f) ? W[n] : 0), 0);
-const gate = (f) => f.phase !== 'distribution' && f.phase !== 'squeeze' && f.mc != null && f.mc >= 3e6 && f.mc <= 300e6;
+const score = (f) => scoreOf(f, W);
 function topN(set, every, g = () => true) {
   const byDay = new Map(); for (const r of set) { if (!byDay.has(r.k)) byDay.set(r.k, []); byDay.get(r.k).push(r); }
   const days = [...byDay.keys()].sort((a, b) => a - b).filter((k, i) => i % every === 0);
   const picks = days.flatMap((k) => byDay.get(k).map((r) => ({ ...r, s: score(r.f) })).filter((r) => r.s > 0 && g(r.f)).sort((a, b) => b.s - a.s).slice(0, 5));
   return { days: days.length, picks: picks.length, y3: r2(rate(picks, 'y3') * 100, 1), y5: r2(rate(picks, 'y5') * 100, 1), y2: r2(rate(picks, 'y2') * 100, 1), base3: r2(rate(set, 'y3') * 100, 1), base5: r2(rate(set, 'y5') * 100, 1) };
 }
-function topSite(set, every) {
+function topSite(set, every, g = (f) => !f.crashed && f.mc != null && f.mc < 3e8) {
   const byDay = new Map(); for (const r of set) { if (!byDay.has(r.k)) byDay.set(r.k, []); byDay.get(r.k).push(r); }
   const days = [...byDay.keys()].sort((a, b) => a - b).filter((k, i) => i % every === 0);
-  const picks = days.flatMap((k) => byDay.get(k).filter((r) => !r.f.crashed && r.f.mc != null && r.f.mc < 3e8).sort((a, b) => b.f.sitePrice - a.f.sitePrice).slice(0, 5));
+  const picks = days.flatMap((k) => byDay.get(k).filter((r) => g(r.f)).sort((a, b) => siteScore(b.f) - siteScore(a.f)).slice(0, 5));
   return { days: days.length, picks: picks.length, y2: r2(rate(picks, 'y2') * 100, 1), y3: r2(rate(picks, 'y3') * 100, 1), y5: r2(rate(picks, 'y5') * 100, 1) };
 }
-const siteFormula = { allDaily: topSite(rows, 1), allWeekly: topSite(rows, 7), allMonthly: topSite(rows, 30), from: new Date(Math.min(...rows.map((r) => r.k)) * DAY).toISOString().slice(0, 10), to: new Date(Math.max(...rows.map((r) => r.k)) * DAY).toISOString().slice(0, 10) };
+const siteFormula = { testDaily: topSite(test, 1), testWeekly: topSite(test, 7), testDailyGated: topSite(test, 1, gate), allDailyGated: topSite(rows, 1, gate), allWeeklyGated: topSite(rows, 7, gate), allMonthlyGated: topSite(rows, 30, gate), allDaily: topSite(rows, 1), allWeekly: topSite(rows, 7), allMonthly: topSite(rows, 30), from: new Date(Math.min(...rows.map((r) => r.k)) * DAY).toISOString().slice(0, 10), to: new Date(Math.max(...rows.map((r) => r.k)) * DAY).toISOString().slice(0, 10) };
 const backtest = { split: new Date(split * DAY).toISOString().slice(0, 10), testFrom: new Date((split + H) * DAY).toISOString().slice(0, 10), daily: topN(test, 1), weekly: topN(test, 7), monthly: topN(test, 30), dailyGated: topN(test, 1, gate), weeklyGated: topN(test, 7, gate), monthlyGated: topN(test, 30, gate), dailyGatedAll: topN(rows, 1, gate) };
 
 // ---- 4. today's holder / float / liquidity: coins that pumped ≥5x vs coins that never did ----------------

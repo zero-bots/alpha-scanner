@@ -17,9 +17,11 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/snap.mjs
+      - name: Squeeze Top 5 (daily, weekly on Mondays, monthly on the 1st)
+        run: node research/squeeze-daily.mjs
       - name: Save
         run: |
           git config user.name zero-bots
           git config user.email zero-bots@users.noreply.github.com
-          git add data/hist; if [ -f data/airdrops.json ]; then git add data/airdrops.json; fi
+          git add data/hist; if [ -f data/squeeze.json ]; then git add data/squeeze.json; fi; if [ -f data/airdrops.json ]; then git add data/airdrops.json; fi
           git diff --cached --quiet || (git commit -m "daily snapshot [skip ci]" && git pull --rebase -q && git push)

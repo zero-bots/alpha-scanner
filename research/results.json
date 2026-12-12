@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T16:25:11.205Z",
+ "at": "2026-12-12T16:32:55.615Z",
  "coins": 134,
  "rows": 50913,
  "base": {
@@ -2859,6 +2859,48 @@
   }
  },
  "siteFormula": {
+  "testDaily": {
+   "days": 177,
+   "picks": 885,
+   "y2": 27,
+   "y3": 15.7,
+   "y5": 7.7
+  },
+  "testWeekly": {
+   "days": 26,
+   "picks": 130,
+   "y2": 31.5,
+   "y3": 16.9,
+   "y5": 6.2
+  },
+  "testDailyGated": {
+   "days": 177,
+   "picks": 885,
+   "y2": 18.1,
+   "y3": 9.5,
+   "y5": 3.5
+  },
+  "allDailyGated": {
+   "days": 1228,
+   "picks": 3489,
+   "y2": 19.2,
+   "y3": 8.1,
+   "y5": 2.5
+  },
+  "allWeeklyGated": {
+   "days": 176,
+   "picks": 502,
+   "y2": 19.7,
+   "y3": 7.8,
+   "y5": 2.4
+  },
+  "allMonthlyGated": {
+   "days": 41,
+   "picks": 115,
+   "y2": 15.7,
+   "y3": 7,
+   "y5": 2.6
+  },
   "allDaily": {
    "days": 1228,
    "picks": 4242,
@@ -2932,25 +2974,25 @@
   "dailyGated": {
    "days": 177,
    "picks": 885,
-   "y3": 8.4,
-   "y5": 4.9,
-   "y2": 19.4,
+   "y3": 7.1,
+   "y5": 3.8,
+   "y2": 12.8,
    "base3": 6.3,
    "base5": 2.7
   },
   "weeklyGated": {
    "days": 26,
    "picks": 130,
-   "y3": 6.9,
-   "y5": 3.1,
-   "y2": 20,
+   "y3": 9.2,
+   "y5": 4.6,
+   "y2": 16.9,
    "base3": 6.3,
    "base5": 2.7
   },
   "monthlyGated": {
    "days": 6,
    "picks": 30,
-   "y3": 3.3,
+   "y3": 10,
    "y5": 3.3,
    "y2": 13.3,
    "base3": 6.3,
@@ -2958,10 +3000,10 @@
   },
   "dailyGatedAll": {
    "days": 1228,
-   "picks": 3489,
-   "y3": 8.6,
-   "y5": 3.2,
-   "y2": 19.5,
+   "picks": 3444,
+   "y3": 8.5,
+   "y5": 2.6,
+   "y2": 18.9,
    "base3": 6.3,
    "base5": 2.5
   }
@@ -2997,63 +3039,6 @@
   }
  },
  "today": [
-  {
-   "sym": "RIVER",
-   "s": 1.88,
-   "gated": true,
-   "phase": "test",
-   "why": [
-    "volWake",
-    "breakout",
-    "testPump",
-    "smallMc",
-    "midMc",
-    "hotVol"
-   ],
-   "dd": -99,
-   "fr7": 0.0029,
-   "mc": 43662444,
-   "top10": 82.013321052682,
-   "circ": 0.4525917448471536
-  },
-  {
-   "sym": "SKYAI",
-   "s": 1.88,
-   "gated": true,
-   "phase": "test",
-   "why": [
-    "volWake",
-    "breakout",
-    "testPump",
-    "smallMc",
-    "midMc",
-    "hotVol"
-   ],
-   "dd": -94,
-   "fr7": 0.0085,
-   "mc": 48500000,
-   "top10": 50.82584730931586,
-   "circ": 0.9983841014814482
-  },
-  {
-   "sym": "FHE",
-   "s": 1.88,
-   "gated": true,
-   "phase": "test",
-   "why": [
-    "volWake",
-    "breakout",
-    "testPump",
-    "smallMc",
-    "midMc",
-    "hotVol"
-   ],
-   "dd": -95,
-   "fr7": 0.0051,
-   "mc": 11346834,
-   "top10": 82.12928260921198,
-   "circ": 0.7552496915840139
-  },
   {
    "sym": "FIGHT",
    "s": 1.71,
@@ -3091,59 +3076,6 @@
    "circ": 0.987831356322708
   },
   {
-   "sym": "MYX",
-   "s": 1.58,
-   "gated": true,
-   "phase": "test",
-   "why": [
-    "volWake",
-    "breakout",
-    "testPump",
-    "smallMc",
-    "midMc"
-   ],
-   "dd": -100,
-   "fr7": 0.005,
-   "mc": 14587723,
-   "top10": 87.27808461326121,
-   "circ": 0.9999999993470322
-  },
-  {
-   "sym": "jellyjelly",
-   "s": 1.58,
-   "gated": true,
-   "phase": "test",
-   "why": [
-    "volWake",
-    "breakout",
-    "testPump",
-    "smallMc",
-    "midMc"
-   ],
-   "dd": -91,
-   "fr7": 0.0126,
-   "mc": 54539951,
-   "top10": 83.58283365303662,
-   "circ": 0.9999668784592456
-  },
-  {
-   "sym": "GUA",
-   "s": 1.43,
-   "gated": true,
-   "phase": "test",
-   "why": [
-    "volWake",
-    "breakout",
-    "testPump",
-    "smallMc"
-   ],
-   "dd": -98,
-   "fr7": 0.0175,
-   "mc": 4711250,
-   "top10": 93.53940834114107,
-   "circ": 0.99249999672878
-  },
-  {
    "sym": "TAKE",
    "s": 1.25,
    "gated": true,
@@ -3159,40 +3091,6 @@
    "mc": 18767092,
    "top10": 85.7532745806079,
    "circ": 0.25900265768222613
-  },
-  {
-   "sym": "NAORIS",
-   "s": 1.25,
-   "gated": true,
-   "phase": "test",
-   "why": [
-    "volWake",
-    "testPump",
-    "smallMc",
-    "midMc"
-   ],
-   "dd": -85,
-   "fr7": 0.0057,
-   "mc": 13403954,
-   "top10": 86.21583988241514,
-   "circ": 0.02587122042089991
-  },
-  {
-   "sym": "ESPORTS",
-   "s": 1.22,
-   "gated": true,
-   "phase": "test",
-   "why": [
-    "breakout",
-    "testPump",
-    "smallMc",
-    "hotVol"
-   ],
-   "dd": -99,
-   "fr7": 0.0282,
-   "mc": 7036121,
-   "top10": 83.14841516746058,
-   "circ": 0.9999993423627935
   },
   {
    "sym": "ZEST",
@@ -3212,23 +3110,6 @@
    "circ": 0.9999999997859815
   },
   {
-   "sym": "BSB",
-   "s": 1.17,
-   "gated": true,
-   "phase": "washout",
-   "why": [
-    "volWake",
-    "breakout",
-    "smallMc",
-    "midMc"
-   ],
-   "dd": -98,
-   "fr7": 0.0052,
-   "mc": 16143968,
-   "top10": 91.71979000421823,
-   "circ": 0.0593351098118355
-  },
-  {
    "sym": "SQD",
    "s": 1.14,
    "gated": true,
@@ -3246,7 +3127,7 @@
    "circ": 0.04471484800020372
   },
   {
-   "sym": "COAI",
+   "sym": "XAN",
    "s": 1.07,
    "gated": true,
    "phase": "test",
@@ -3256,11 +3137,155 @@
     "smallMc",
     "midMc"
    ],
+   "dd": -96,
+   "fr7": 0.0092,
+   "mc": 22915000,
+   "top10": 62.88973323940284,
+   "circ": 0.008235682953074771
+  },
+  {
+   "sym": "TRIA",
+   "s": 0.92,
+   "gated": true,
+   "phase": "test",
+   "why": [
+    "breakout",
+    "testPump",
+    "smallMc"
+   ],
+   "dd": -95,
+   "fr7": 0.0124,
+   "mc": 6924435,
+   "top10": 95.97403856537225,
+   "circ": 0.0845434170741508
+  },
+  {
+   "sym": "swarms",
+   "s": 0.92,
+   "gated": true,
+   "phase": "test",
+   "why": [
+    "breakout",
+    "testPump",
+    "smallMc"
+   ],
    "dd": -99,
-   "fr7": 0.005,
-   "mc": 34968018,
-   "top10": 92.9462386,
-   "circ": 0.9999999951301485
+   "fr7": 0.0148,
+   "mc": 6590900,
+   "top10": 66.79649561124978,
+   "circ": 0.9999829260227108
+  },
+  {
+   "sym": "STABLE",
+   "s": 0.92,
+   "gated": true,
+   "phase": "test",
+   "why": [
+    "volWake",
+    "testPump"
+   ],
+   "dd": -82,
+   "fr7": -0.0216,
+   "mc": 243900000,
+   "top10": 92.37043747515504,
+   "circ": 0.007137457546466796
+  },
+  {
+   "sym": "CT",
+   "s": 0.91,
+   "gated": true,
+   "phase": "washout",
+   "why": [
+    "youngPerp",
+    "breakout",
+    "smallMc",
+    "midMc"
+   ],
+   "dd": -77,
+   "fr7": 0.0079,
+   "mc": 27593700,
+   "top10": 91.31845403245755,
+   "circ": 0.034185420219854705
+  },
+  {
+   "sym": "哈基米",
+   "s": 0.91,
+   "gated": true,
+   "phase": "washout",
+   "why": [
+    "youngPerp",
+    "breakout",
+    "smallMc",
+    "midMc"
+   ],
+   "dd": -87,
+   "fr7": 0.0228,
+   "mc": 11580000,
+   "top10": 71.07336909822077,
+   "circ": 0.9999964636547705
+  },
+  {
+   "sym": "WET",
+   "s": 0.89,
+   "gated": true,
+   "phase": "test",
+   "why": [
+    "testPump",
+    "smallMc",
+    "hotVol"
+   ],
+   "dd": -91,
+   "fr7": 0.001,
+   "mc": 5383738,
+   "top10": 95.41150616725628,
+   "circ": 0.9999996936339299
+  },
+  {
+   "sym": "Mog",
+   "s": 0.84,
+   "gated": true,
+   "phase": "washout",
+   "why": [
+    "volWake",
+    "smallMc",
+    "midMc"
+   ],
+   "dd": -99,
+   "fr7": 0.0037,
+   "mc": 17145914,
+   "top10": 56.278249447497736,
+   "circ": 0.8567878367494882
+  },
+  {
+   "sym": "ARX",
+   "s": 0.74,
+   "gated": true,
+   "phase": "test",
+   "why": [
+    "testPump",
+    "smallMc",
+    "midMc"
+   ],
+   "dd": -64,
+   "fr7": 0.0185,
+   "mc": 33538314,
+   "top10": 91.58243299099271,
+   "circ": 0.015344146929040157
+  },
+  {
+   "sym": "CAP",
+   "s": 0.74,
+   "gated": true,
+   "phase": "test",
+   "why": [
+    "breakout",
+    "testPump"
+   ],
+   "dd": -13,
+   "fr7": 0.0221,
+   "mc": 199399200,
+   "top10": 97.2655538214565,
+   "circ": 0.0195177978197678
   }
  ]
 }

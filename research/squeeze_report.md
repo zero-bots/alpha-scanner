@@ -121,17 +121,17 @@ Phần chấm từ giá (55/100 điểm) kiểm tra lại được trên dữ li
 | Top 5 mỗi tuần | 608 | 23% | 10.9% | 5.3% |
 | Top 5 mỗi tháng | 140 | 24.3% | 11.4% | 5% |
 
-**Đề xuất v1.1 (chưa áp dụng, chờ bạn duyệt)**: cộng điểm cho "volume thức dậy", "có nhịp test" và "Futures mới list". Mình đã thử bằng cách học trọng số trên nửa đầu dữ liệu, rồi kiểm tra trên nửa sau (từ 2026-05-20). Kết quả Top 5 mỗi ngày: x3 **14.4%**, x5 **8.4%**, trong khi ngẫu nhiên giai đoạn đó là 6.3% và 2.7%. Khi thêm quy tắc "không lấy coin đang squeeze / phân phối", kết quả giảm còn x3 8.4%, x5 4.9%.
+**Đề xuất v1.1 (chưa áp dụng, chờ bạn duyệt)**: cộng điểm cho "volume thức dậy", "có nhịp test" và "Futures mới list". Mình đã thử bằng cách học trọng số trên nửa đầu dữ liệu, rồi kiểm tra trên nửa sau (từ 2026-05-20). Kết quả Top 5 mỗi ngày: x3 **14.4%**, x5 **8.4%**, trong khi ngẫu nhiên giai đoạn đó là 6.3% và 2.7%. Khi thêm quy tắc "không lấy coin đang squeeze / phân phối", kết quả giảm còn x3 7.1%, x5 3.8%.
 
 ## 6. Top 5 hôm nay theo bộ lọc nghiên cứu (giai đoạn 1–2, vốn hoá $3M–$300M)
 
 | # | Coin | Điểm | Giai đoạn | Từ ATH | Funding 7 ngày | Vốn hoá | Top 10 | Lưu hành | Lý do |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | RIVER | 1.88 | test | -99% | 0.0029% | $43.7M | 82% | 45% | volWake, breakout, testPump, smallMc, midMc, hotVol |
-| 2 | SKYAI | 1.88 | test | -94% | 0.0085% | $48.5M | 51% | 100% | volWake, breakout, testPump, smallMc, midMc, hotVol |
-| 3 | FHE | 1.88 | test | -95% | 0.0051% | $11.3M | 82% | 76% | volWake, breakout, testPump, smallMc, midMc, hotVol |
-| 4 | FIGHT | 1.71 | test | -27% | 0.0691% | $88.2M | 91% | 11% | volWake, breakout, testPump, midMc, hotVol |
-| 5 | B2 | 1.58 | test | -82% | 0.02% | $26.4M | 84% | 99% | volWake, breakout, testPump, smallMc, midMc |
+| 1 | FIGHT | 1.71 | test | -27% | 0.0691% | $88.2M | 91% | 11% | volWake, breakout, testPump, midMc, hotVol |
+| 2 | B2 | 1.58 | test | -82% | 0.02% | $26.4M | 84% | 99% | volWake, breakout, testPump, smallMc, midMc |
+| 3 | TAKE | 1.25 | test | -91% | 0.0125% | $18.8M | 86% | 26% | volWake, testPump, smallMc, midMc |
+| 4 | ZEST | 1.17 | washout | -67% | 0.0256% | $16.8M | 96% | 100% | volWake, breakout, smallMc, midMc |
+| 5 | SQD | 1.14 | washout | -97% | 0.0159% | $11.0M | 69% | 4% | volWake, smallMc, midMc, hotVol |
 
 ## Giới hạn (đọc kỹ)
 
