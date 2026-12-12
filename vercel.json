@@ -29,7 +29,7 @@
     },
     {
       "source": "/t/:sym",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
