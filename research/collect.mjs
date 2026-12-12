@@ -18,8 +18,8 @@ for (const t of scan.tokens) {
   if (!s) continue;
   try {
     const fk = await get(`https://fapi.binance.com/fapi/v1/klines?symbol=${s}&interval=1d&limit=1500`);
-    let fund = [], start = 0;
-    for (let p = 0; p < 10; p++) { // paginate funding history (1000 per page)
+    let fund = [], start = Array.isArray(fk) && fk.length ? fk[0][0] : 0; // startTime=0 is ignored by Binance (returns only the latest page)
+    for (let p = 0; p < 40; p++) { // paginate funding history (1000 per page)
       const page = await get(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${s}&limit=1000&startTime=${start}`);
       if (!Array.isArray(page) || !page.length) break;
       fund = fund.concat(page.map((x) => [x.fundingTime, +x.fundingRate]));
