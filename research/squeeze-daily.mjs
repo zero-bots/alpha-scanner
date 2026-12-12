@@ -5,7 +5,7 @@
 // Daily list: every run. Weekly list: set on Mondays (UTC). Monthly list: set on the 1st. Each list keeps its pick-day price
 // so the page can show how the picks did. Output: data/squeeze.json. Run: node research/squeeze-daily.mjs
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { feat, RULES, gate, siteScore } from './model.mjs';
+import { feat, RULES, gate, siteScore, v11Score } from './model.mjs';
 
 const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network', DAY = 864e5;
 const OUT = new URL('../data/squeeze.json', import.meta.url);
@@ -30,7 +30,7 @@ for (const t of scan.tokens) {
   if (!f) continue;
   const sig = Object.fromEntries(['volWake', 'testPump', 'breakout', 'hotVol', 'youngPerp'].map((n) => [n, !!RULES[n](f)]));
   rows.push({ sym: t.symbol, alphaId: t.alphaId, icon: t.icon, chain: t.chain, price: d[d.length - 1].c, mc: Math.round(f.mc), phase: f.phase, gate: gate(f),
-    s: siteScore(f), sp: f.sp, sig, crashed: f.crashed, dd: +(f.dd * 100).toFixed(1), up30: +(f.up30 * 100).toFixed(1), volRatio: f.volRatio == null ? null : +f.volRatio.toFixed(2), age: f.age });
+    s: v11Score(f), sp: { ...f.sp, sig: Math.round((v11Score(f) - siteScore(f)) * 10) / 10 }, sig, crashed: f.crashed, dd: +(f.dd * 100).toFixed(1), up30: +(f.up30 * 100).toFixed(1), volRatio: f.volRatio == null ? null : +f.volRatio.toFixed(2), age: f.age });
 }
 if (rows.length < 20) throw new Error('too few coins: ' + rows.length);
 // ties: higher 30-day bounce first, then symbol, so the order never depends on API order
@@ -40,8 +40,8 @@ const pick = (p) => ({ day, picks: p.map((r) => ({ ...r, p0: r.price })) });
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT)) : {};
 const dow = new Date(today * DAY).getUTCDay(), dom = new Date(today * DAY).getUTCDate();
 const out = {
-  v: '1.0', at: new Date().toISOString(), day, coins: rows.length, passGate: rows.filter((r) => r.gate).length,
-  lift: Object.fromEntries(['volWake', 'testPump', 'breakout', 'hotVol', 'youngPerp'].map((n) => [n, R.lift[n]])), base: R.base, bt: { d: R.siteFormula.allDailyGated, w: R.siteFormula.allWeeklyGated, m: R.siteFormula.allMonthlyGated, from: R.siteFormula.from, to: R.siteFormula.to },
+  v: '1.1', at: new Date().toISOString(), day, coins: rows.length, passGate: rows.filter((r) => r.gate).length,
+  lift: Object.fromEntries(['volWake', 'testPump', 'breakout', 'hotVol', 'youngPerp'].map((n) => [n, R.lift[n]])), base: R.base, bt: { d: R.v11test.allDailyGated, w: R.v11test.allWeeklyGated, m: R.v11test.allMonthlyGated, from: R.siteFormula.from, to: R.siteFormula.to },
   daily: pick(top),
   rank: rows.filter((r) => r.gate && r.s > 0).sort((a, b) => b.s - a.s || b.up30 - a.up30 || a.sym.localeCompare(b.sym)), // all coins that pass the gate, for per-chain Top 5
   weekly: !prev.weekly || dow === 1 && prev.weekly.day !== day ? pick(top) : prev.weekly,

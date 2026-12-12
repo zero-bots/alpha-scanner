@@ -2,7 +2,7 @@
 // before / during / after, tests which pre-pump signals raise the odds (lift), then backtests a Top 5 walk-forward.
 // Input: research/.cache (collect.mjs). Output: research/results.json. Run: node research/analyze.mjs
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { feat, RULES, gate, scoreOf, siteScore } from './model.mjs';
+import { feat, RULES, gate, scoreOf, siteScore, v11Score } from './model.mjs';
 
 const C = new URL('./.cache/', import.meta.url), DAY = 864e5, H = 30;
 const scan = JSON.parse(readFileSync(new URL('scan.json', C)));
@@ -90,6 +90,15 @@ function topSite(set, every, g = (f) => !f.crashed && f.mc != null && f.mc < 3e8
   const picks = days.flatMap((k) => byDay.get(k).filter((r) => g(r.f)).sort((a, b) => siteScore(b.f) - siteScore(a.f)).slice(0, 5));
   return { days: days.length, picks: picks.length, y2: r2(rate(picks, 'y2') * 100, 1), y3: r2(rate(picks, 'y3') * 100, 1), y5: r2(rate(picks, 'y5') * 100, 1) };
 }
+// v1.1 candidate: price score + 5 points each for volume waking up, a test pump and a young Futures listing
+const v11 = v11Score;
+function topBy(set, every, sc, g = (f) => !f.crashed && f.mc != null && f.mc < 3e8) {
+  const byDay = new Map(); for (const r of set) { if (!byDay.has(r.k)) byDay.set(r.k, []); byDay.get(r.k).push(r); }
+  const days = [...byDay.keys()].sort((a, b) => a - b).filter((k, i) => i % every === 0);
+  const picks = days.flatMap((k) => byDay.get(k).filter((r) => g(r.f)).sort((a, b) => sc(b.f) - sc(a.f)).slice(0, 5));
+  return { days: days.length, picks: picks.length, y2: r2(rate(picks, 'y2') * 100, 1), y3: r2(rate(picks, 'y3') * 100, 1), y5: r2(rate(picks, 'y5') * 100, 1) };
+}
+const v11test = { allDaily: topBy(rows, 1, v11), allWeekly: topBy(rows, 7, v11), allMonthly: topBy(rows, 30, v11), testDaily: topBy(test, 1, v11), allDailyGated: topBy(rows, 1, v11, gate), allWeeklyGated: topBy(rows, 7, v11, gate), allMonthlyGated: topBy(rows, 30, v11, gate) };
 const siteFormula = { testDaily: topSite(test, 1), testWeekly: topSite(test, 7), testDailyGated: topSite(test, 1, gate), allDailyGated: topSite(rows, 1, gate), allWeeklyGated: topSite(rows, 7, gate), allMonthlyGated: topSite(rows, 30, gate), allDaily: topSite(rows, 1), allWeekly: topSite(rows, 7), allMonthly: topSite(rows, 30), from: new Date(Math.min(...rows.map((r) => r.k)) * DAY).toISOString().slice(0, 10), to: new Date(Math.max(...rows.map((r) => r.k)) * DAY).toISOString().slice(0, 10) };
 const backtest = { split: new Date(split * DAY).toISOString().slice(0, 10), testFrom: new Date((split + H) * DAY).toISOString().slice(0, 10), daily: topN(test, 1), weekly: topN(test, 7), monthly: topN(test, 30), dailyGated: topN(test, 1, gate), weeklyGated: topN(test, 7, gate), monthlyGated: topN(test, 30, gate), dailyGatedAll: topN(rows, 1, gate) };
 
@@ -105,10 +114,11 @@ const cross = {
 // ---- 5. today's ranking ----------------------------------------------------------------------------------
 const today = coins.map((x) => { const i = x.d.length - 1, f = feat(x, i); if (!f) return null; const gated = gate(f); const why = Object.keys(RULES).filter((n) => W[n] && RULES[n](f)); return { sym: x.t.symbol, s: r2(score(f)), gated, phase: f.phase, why, dd: r2(f.dd * 100, 0), fr7: f.fr7 != null ? r2(f.fr7 * 100, 4) : null, mc: f.mc ? Math.round(f.mc) : null, top10: x.t.top10, circ: x.t.circRatio }; }).filter(Boolean).sort((a, b) => b.gated - a.gated || b.s - a.s);
 
-const out = { at: new Date().toISOString(), coins: coins.length, rows: rows.length, base: { y2: r2(base.y2 * 100, 1), y3: r2(base.y3 * 100, 1), y5: r2(base.y5 * 100, 1) }, events, lift, phases, siteFormula, weights: W, backtest, cross, today: today.slice(0, 15) };
+const out = { at: new Date().toISOString(), coins: coins.length, rows: rows.length, base: { y2: r2(base.y2 * 100, 1), y3: r2(base.y3 * 100, 1), y5: r2(base.y5 * 100, 1) }, events, lift, phases, siteFormula, v11test, weights: W, backtest, cross, today: today.slice(0, 15) };
 writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify(out, null, 1));
 console.log(JSON.stringify({ coins: out.coins, rows: out.rows, base: out.base, events: events.length, cases: events.filter((e) => e.case).length, weights: W, backtest, cross }, null, 1));
 console.log('lift', JSON.stringify(lift));
 console.log('phases', JSON.stringify(phases));
 console.log('site', JSON.stringify(siteFormula));
+console.log('v11', JSON.stringify(v11test));
 console.log('today', today.slice(0, 8).map((t) => `${t.sym}:${t.s}`).join(' '));

@@ -53,4 +53,6 @@ export const RULES = {
 };
 export const gate = (f) => !f.crashed && f.phase !== 'distribution' && f.phase !== 'squeeze' && f.mc != null && f.mc >= 3e6 && f.mc <= 300e6;
 export const siteScore = (f) => Math.round((f.sp.vol + f.sp.rec + f.sp.mom) * 10) / 10;
+// formula v1.1: price score + 5 points each for volume waking up, a test pump and a Futures listing ≤ 120 days old (max 70)
+export const v11Score = (f) => Math.round((siteScore(f) + 5 * (!!RULES.volWake(f) + !!RULES.testPump(f) + !!RULES.youngPerp(f))) * 10) / 10;
 export const scoreOf = (f, W) => Object.entries(RULES).reduce((s, [n, fn]) => s + (W[n] && fn(f) ? W[n] : 0), 0);

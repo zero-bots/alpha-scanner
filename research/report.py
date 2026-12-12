@@ -153,12 +153,13 @@ Binance chỉ cho số holder, lưu hành và thanh khoản **hiện tại**, kh
 
 ## 5. Công thức đang chạy trên web và kết quả kiểm tra
 
-Web hiện chấm **điểm tiềm năng 0–100**:
-- Tiêu chí 30
+Web chấm **điểm tiềm năng 0–100** (công thức v1.1, áp dụng từ 12/12/2026):
+- Tiêu chí 20
 - Volume Futures / vốn hoá 20
 - Bật khỏi đáy 20
 - Đà 30 ngày 15
-- Top 10 ví 10
+- Dấu hiệu 15 (volume thức dậy, nhịp test, Futures mới list: mỗi cái 5)
+- Top 10 ví 5
 - Lưu hành 5
 
 Cổng bắt buộc:
@@ -167,7 +168,7 @@ Cổng bắt buộc:
 - Có ≥ 14 ngày giá
 - Vốn hoá < $300M
 
-Phần chấm từ giá (55/100 điểm) kiểm tra lại được trên dữ liệu cũ từ {S['from']} đến {S['to']}:
+Phần chấm từ giá của v1.0 (55/100 điểm) kiểm tra lại được trên dữ liệu cũ từ {S['from']} đến {S['to']}:
 
 ![](chart_backtest.png)
 
@@ -178,7 +179,9 @@ Phần chấm từ giá (55/100 điểm) kiểm tra lại được trên dữ li
 | Top 5 mỗi tuần | {S['allWeekly']['picks']:,} | {S['allWeekly']['y2']}% | {S['allWeekly']['y3']}% | {S['allWeekly']['y5']}% |
 | Top 5 mỗi tháng | {S['allMonthly']['picks']:,} | {S['allMonthly']['y2']}% | {S['allMonthly']['y3']}% | {S['allMonthly']['y5']}% |
 
-**Đề xuất v1.1 (chưa áp dụng, chờ bạn duyệt)**: cộng điểm cho "volume thức dậy", "có nhịp test" và "Futures mới list". Mình đã thử bằng cách học trọng số trên nửa đầu dữ liệu, rồi kiểm tra trên nửa sau (từ {B['testFrom']}). Kết quả Top 5 mỗi ngày: x3 **{B['daily']['y3']}%**, x5 **{B['daily']['y5']}%**, trong khi ngẫu nhiên giai đoạn đó là {B['daily']['base3']}% và {B['daily']['base5']}%. Khi thêm quy tắc "không lấy coin đang squeeze / phân phối", kết quả giảm còn x3 {B['dailyGated']['y3']}%, x5 {B['dailyGated']['y5']}%.
+**v1.1 (đã áp dụng)**: cùng cách kiểm tra, phần giá + dấu hiệu (70/100 điểm) cho Top 5 mỗi ngày x3 **{R['v11test']['allDaily']['y3']}%** (v1.0: {S['allDaily']['y3']}%), mỗi tuần {R['v11test']['allWeekly']['y3']}% (v1.0: {S['allWeekly']['y3']}%), mỗi tháng {R['v11test']['allMonthly']['y3']}% (v1.0: {S['allMonthly']['y3']}%, mẫu nhỏ).
+
+Cách mình chọn 3 dấu hiệu: cộng điểm cho "volume thức dậy", "có nhịp test" và "Futures mới list". Mình đã thử bằng cách học trọng số trên nửa đầu dữ liệu, rồi kiểm tra trên nửa sau (từ {B['testFrom']}). Kết quả Top 5 mỗi ngày: x3 **{B['daily']['y3']}%**, x5 **{B['daily']['y5']}%**, trong khi ngẫu nhiên giai đoạn đó là {B['daily']['base3']}% và {B['daily']['base5']}%. Khi thêm quy tắc "không lấy coin đang squeeze / phân phối", kết quả giảm còn x3 {B['dailyGated']['y3']}%, x5 {B['dailyGated']['y5']}%.
 
 ## 6. Top 5 hôm nay theo bộ lọc nghiên cứu (giai đoạn 1–2, vốn hoá $3M–$300M)
 
