@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-13 (studio 2)
+- Studio: 12 new templates (Futures listing, risk alert in red, squeeze watch, token unlock in gold, Top 5 result, hall of fame, market cap ranking, 20-criteria check, holder breakdown, weekly recap, monthly scorecard, bot promo). Live data where the site has it.
+- Shared values: `name = value` lines fill `{name}` in every text box and both post texts.
+- Red warning while a number is still a sample, a blank "—" or an unfilled `{placeholder}`, in either language.
+- Post text: X in English with X's weighted count (Vietnamese letters and emoji count 2, links 23), Telegram in Vietnamese. Both end with "#BinanceAlpha · NFA".
+- Footer: Brand kit and Image studio buttons. Fixed a 320px sideways scroll from the score filter button.
+
 ## 2026-12-13 (studio)
 - Studio BNB Alpha Radar (/studio): 20 image templates (live Top 5, almost Top 5, 24h moves, new listings, market recap, coin spotlight, airdrop, claim, TGE, guides, intro, feature, updates, GM, milestone, tip, safety, poll, cover) in 7 sizes, English or Vietnamese, with theme, background, colour, text size, alignment and show/hide settings, editable text, PNG download and post text to copy. Linked from the menu and footer.
 - Brand kit: avatar made from the app icon.

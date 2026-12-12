@@ -49,7 +49,8 @@ h1{font:700 26px/1.15 'Space Grotesk',Inter,sans-serif;margin:14px 0 4px}
 .fld textarea{min-height:110px;resize:vertical;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
 .fld .h{font-size:11px;color:var(--mute);margin-top:3px}
 .fld .live{font-size:10px;font-weight:700;color:var(--lime);margin-left:6px;letter-spacing:.04em}
-#cap{min-height:170px;resize:vertical}
+#cap,.cap{min-height:170px;resize:vertical;width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px}
+#warn{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:rgba(255,90,78,.12);border:1px solid #FF5A4E;color:#FF8A80;font-size:12px;font-weight:600}html[data-theme=light] #warn{color:#B42318}#warn[hidden]{display:none}
 input[type=range]{width:100%;accent-color:#C6FF3D}
 input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:2px;cursor:pointer}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px -4px 12px;padding:0 4px;flex-wrap:wrap}
@@ -79,6 +80,7 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
       <span class="sp"></span>
       <span class="info mute" id="info"></span>
     </div>
+    <div id="warn" role="status" hidden></div>
   </section>
   <aside class="pane ctl" aria-label="Settings">
     <div class="tabs" role="tablist" id="tabs"></div>
@@ -188,7 +190,33 @@ const TPL=[
      vi:{badge:'Bình chọn',kicker:'ĐẾN LƯỢT BẠN',title:'Bạn xem gì đầu tiên ở một coin Alpha mới?',opts:'Volume\nSố holder\nCó Futures chưa\nBiểu đồ giá'}}},
  {id:'cover',cat:'brand',kind:'hero',en:'Profile cover',vi:'Ảnh bìa trang',fmts:['hd','og','x'],f:F('badge','kicker','title','title2','sub','chips'),
   d:{en:{badge:'',kicker:'BUILT BY ZEROBOTS',title:'Alpha Radar',title2:'',sub:'Binance Alpha Screener',chips:'Top 5, Airdrops, EN · VI'},
-     vi:{badge:'',kicker:'ZEROBOTS PHÁT TRIỂN',title:'Alpha Radar',title2:'',sub:'Bảng lọc Binance Alpha',chips:'Top 5, Airdrop, EN · VI'}}}];
+     vi:{badge:'',kicker:'ZEROBOTS PHÁT TRIỂN',title:'Alpha Radar',title2:'',sub:'Bảng lọc Binance Alpha',chips:'Top 5, Airdrop, EN · VI'}}},
+ {id:'listing',cat:'data',kind:'stats',en:'Futures / Spot listing',vi:'Lên Futures / Spot',fmts:ALL,f:F(['sym','text','Coin symbol (fills live data)','Mã coin (tự lấy dữ liệu)'],'badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'New listing',kicker:'BINANCE FUTURES',bigl:'Listed',barl:'New listings move fast. Check liquidity first.',barr:''},vi:{badge:'Niêm yết mới',kicker:'BINANCE FUTURES',bigl:'Lên sàn lúc',barl:'Coin mới lên sàn biến động mạnh. Xem thanh khoản trước.',barr:''}}},
+ {id:'risk',cat:'data',kind:'stats',acc:'#FF5A4E',en:'Risk alert',vi:'Cảnh báo rủi ro',fmts:ALL,f:F(['sym','text','Coin symbol (fills live data)','Mã coin (tự lấy dữ liệu)'],'badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'Risk alert',kicker:'RISK ALERT',bigl:'24h change',barl:'Check before you trade',barr:''},vi:{badge:'Cảnh báo',kicker:'CẢNH BÁO RỦI RO',bigl:'Thay đổi 24h',barl:'Kiểm tra kỹ trước khi giao dịch',barr:''}}},
+ {id:'squeeze',cat:'data',kind:'stats',en:'Squeeze watch',vi:'Theo dõi squeeze',fmts:ALL,f:F(['sym','text','Coin symbol (fills live data)','Mã coin (tự lấy dữ liệu)'],'badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'Squeeze watch',kicker:'FUTURES DATA',bigl:'Squeeze score'},vi:{badge:'Theo dõi squeeze',kicker:'DỮ LIỆU FUTURES',bigl:'Điểm squeeze'}}},
+ {id:'unlock',cat:'drop',kind:'stats',acc:'#F5C542',en:'Token unlock',vi:'Mở khoá token',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'Unlock',kicker:'TOKEN UNLOCK',title:'${token}',sub:'Project name · chain',bigl:'Unlock date',big:'{date_unlock}',cards:'Share of supply | {pct} | of total supply\nValue | {usd} | at today\'s price\nTokens | {tokens} | \nCirculating now | {circ} | ',barl:'Unlocks can add selling pressure',barr:''},
+     vi:{badge:'Mở khoá',kicker:'MỞ KHOÁ TOKEN',title:'${token}',sub:'Tên dự án · chuỗi',bigl:'Ngày mở khoá',big:'{date_unlock}',cards:'Tỉ lệ nguồn cung | {pct} | trên tổng cung\nGiá trị | {usd} | theo giá hôm nay\nSố token | {tokens} | \nĐang lưu hành | {circ} | ',barl:'Mở khoá có thể tạo áp lực bán',barr:''}}},
+ {id:'weekly',cat:'data',kind:'list',en:'Top 5 result',vi:'Kết quả Top 5',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:'Result',kicker:'TOP 5 TRACK RECORD',title:'How Top 5 moved',sub:'Price change since the picks were saved. Real prices, no edits.'},vi:{badge:'Kết quả',kicker:'KẾT QUẢ TOP 5',title:'Top 5 đã chạy ra sao',sub:'Giá thay đổi từ lúc lưu danh sách. Giá thật, không chỉnh sửa.'}}},
+ {id:'fame',cat:'data',kind:'list',en:'Hall of fame',vi:'Bảng vàng pump',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:'Hall of fame',kicker:'BIGGEST PUMPS',title:'Biggest pumps',title2:'on Binance Alpha',sub:'Largest runs found in the price history of coins we track. Past moves do not repeat on cue.'},vi:{badge:'Bảng vàng',kicker:'PUMP LỚN NHẤT',title:'Những đợt pump',title2:'lớn nhất Binance Alpha',sub:'Đợt tăng lớn nhất trong lịch sử giá của các coin đang theo dõi. Quá khứ không lặp lại theo lịch.'}}},
+ {id:'mcrank',cat:'data',kind:'list',en:'Market cap ranking',vi:'Xếp hạng vốn hoá',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:'MC ranking',kicker:'BINANCE ALPHA',title:'Largest Alpha coins',title2:'by market cap',sub:'Market cap from live Binance Alpha prices.'},vi:{badge:'Xếp hạng vốn hoá',kicker:'BINANCE ALPHA',title:'Coin Alpha lớn nhất',title2:'theo vốn hoá',sub:'Vốn hoá tính theo giá Binance Alpha trực tiếp.'}}},
+ {id:'criteria',cat:'data',kind:'checks',en:'20-criteria check',vi:'Chấm 20 tiêu chí',fmts:ALL,f:F(['sym','text','Coin symbol (fills live data)','Mã coin (tự lấy dữ liệu)'],'badge','kicker','title','sub',['rows','rows','Checks: name | pass/fail','Tiêu chí: tên | pass/fail']),
+  d:{en:{badge:'20 criteria',kicker:'CRITERIA CHECK'},vi:{badge:'20 tiêu chí',kicker:'CHẤM TIÊU CHÍ'}}},
+ {id:'holders',cat:'data',kind:'bars',en:'Holder breakdown',vi:'Phân bổ holder',fmts:ALL,f:F(['sym','text','Coin symbol (fills live data)','Mã coin (tự lấy dữ liệu)'],'badge','kicker','title','sub',['rows','rows','Bars: label | percent','Thanh: nhãn | phần trăm']),
+  d:{en:{badge:'Holders',kicker:'WHO HOLDS IT'},vi:{badge:'Holder',kicker:'AI ĐANG GIỮ'}}},
+ {id:'weekrecap',cat:'data',kind:'stats',en:'Weekly recap',vi:'Tổng kết tuần',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'Weekly recap',kicker:'BINANCE ALPHA · 7 DAYS',title:'The week on Binance Alpha',sub:'Coins, volume and moves over the last 7 days.',bigl:'24h volume now'},vi:{badge:'Tổng kết tuần',kicker:'BINANCE ALPHA · 7 NGÀY',title:'Một tuần trên Binance Alpha',sub:'Số coin, volume và biến động trong 7 ngày qua.',bigl:'Volume 24h hiện tại'}}},
+ {id:'scorecard',cat:'data',kind:'stats',en:'Monthly scorecard',vi:'Bảng điểm tháng',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'Scorecard',kicker:'TOP 5 SCORECARD',title:'How Top 5 scores',sub:'Backtest on past data, plus the live picks so far.',bigl:'Top 5 hit 3× within 30 days (backtest, daily)'},vi:{badge:'Bảng điểm',kicker:'BẢNG ĐIỂM TOP 5',title:'Top 5 được bao nhiêu điểm',sub:'Kiểm tra trên dữ liệu cũ, cộng kết quả thật đến nay.',bigl:'Top 5 đạt x3 trong 30 ngày (dữ liệu cũ, mỗi ngày)'}}},
+ {id:'bot',cat:'brand',kind:'checks',en:'Bot promo',vi:'Giới thiệu bot',fmts:ALL,f:F('badge','kicker','title','title2','sub',['rows','rows','Features: name | on/off','Tính năng: tên | on/off']),
+  d:{en:{badge:'Telegram bot',kicker:'@ZEROBOTSALPHABOT',title:'Alpha Radar',title2:'in your Telegram',sub:'Free. English by default, /lang for Vietnamese.',rows:'Daily Top 5 | on\nNew Alpha listings | on\nAirdrop & TGE alerts | on\nPump alerts | on\nCoin lookup: send a symbol | on\nWatchlist alerts | off'},
+     vi:{badge:'Bot Telegram',kicker:'@ZEROBOTSALPHABOT',title:'Alpha Radar',title2:'ngay trong Telegram',sub:'Miễn phí. Mặc định tiếng Anh, gõ /lang để chuyển tiếng Việt.',rows:'Top 5 mỗi ngày | on\nCoin mới lên Alpha | on\nBáo Airdrop & TGE | on\nCảnh báo pump | on\nTra coin: gửi mã coin | on\nBáo theo danh sách theo dõi | off'}}}];
 const BY=Object.fromEntries(TPL.map(t=>[t.id,t]));
 const CATS={data:['Live data','Dữ liệu trực tiếp'],drop:['Airdrop & TGE','Airdrop & TGE'],brand:['Brand & updates','Thương hiệu & cập nhật'],social:['Community','Cộng đồng']};
 
@@ -199,10 +227,12 @@ const S=Object.assign({tpl:'top5',fmt:'x',lang:UI,theme:'dark',bg:'grid',acc:'',
 const V=saved.v||{};      // user edits: V[tpl.lang][field]
 const CAP=saved.c||{};    // user-edited captions: CAP[tpl.lang]
 let LIVE={};              // live defaults: LIVE[tpl][lang][field]
-let D=null,ICON={};
-const save=()=>{clearTimeout(save.h);save.h=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({s:S,v:V,c:CAP}))}catch(e){}},300)};
+let D=null,ICON={},LIVEV={},VARS=saved.vars||'',EX={};
+const save=()=>{clearTimeout(save.h);save.h=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({s:S,v:V,c:CAP,vars:VARS}))}catch(e){}},300)};
 const vk=()=>S.tpl+'.'+S.lang;
-function get(k,tid=S.tpl,l=S.lang){const u=V[tid+'.'+l];if(u&&u[k]!=null)return u[k];const lv=LIVE[tid]&&LIVE[tid][l];if(lv&&lv[k]!=null)return lv[k];const d=BY[tid].d[l];return d&&d[k]!=null?d[k]:''}
+function getRaw(k,tid=S.tpl,l=S.lang){const u=V[tid+'.'+l];if(u&&u[k]!=null)return u[k];const lv=LIVE[tid]&&LIVE[tid][l];if(lv&&lv[k]!=null)return lv[k];const d=BY[tid].d[l];return d&&d[k]!=null?d[k]:''}
+function vars(tid=S.tpl,l=S.lang){const o={date:dstr(l),...(LIVEV||{})};for(const ln of lines(VARS))if(/^[\w.]+\s*=/.test(ln)){const i=ln.indexOf('=');o[ln.slice(0,i).trim()]=ln.slice(i+1).trim()}return o}
+function get(k,tid=S.tpl,l=S.lang,depth=0){const v=getRaw(k,tid,l);if(depth>2||!/\{[\w.]+\}/.test(v))return v;const o=vars(tid,l);return String(v).replace(/\{([\w.]+)\}/g,(m,n)=>o[n]!=null?o[n]:BY[tid].f.some(f=>f[0]===n)&&n!==k?get(n,tid,l,depth+1):m)}
 const isLive=(k)=>{const lv=LIVE[S.tpl]&&LIVE[S.tpl][S.lang];const u=V[vk()];return !!(lv&&lv[k]!=null&&!(u&&u[k]!=null))};
 const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const cells=s=>lines(s).map(x=>x.split('|').map(y=>y.trim()));
@@ -213,6 +243,9 @@ async function loadData(){
   const j=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
   const [scan,list,drops]=await Promise.all([j('/api/scan').catch(()=>null),j('/api/list').catch(()=>null),j('/data/airdrops.json').catch(()=>null)]);
   D={scan,list:list&&list.tokens||[],drops,at:Date.now()};
+  const [sq,hidx,res]=await Promise.all([j('/data/squeeze.json').catch(()=>null),j('/data/hist/index.json').catch(()=>null),j('/research/results.json').catch(()=>null)]);
+  let snap=null;if(hidx&&hidx.days&&hidx.days.length){const wk=new Date(Date.now()-7*864e5).toISOString().slice(0,10),day=hidx.days.filter(d=>d>=wk).sort()[0]||hidx.days.sort().slice(-1)[0];snap=await j('/data/hist/'+day+'.json').catch(()=>null)}
+  EX={sq,hidx,res,snap};
   for(const t of [...D.list,...(scan&&scan.tokens||[])])if(t.icon&&t.symbol)ICON[t.symbol.toUpperCase()]=t.icon;
   buildLive();info();render();
 }
@@ -240,7 +273,7 @@ function buildLive(){
     L('recap',{big:usd(vol),cards:`Coins | ${M.length} | listed on Alpha\nUp 24h | ${up} | coins\nDown 24h | ${dn} | coins\nTop mover | ${top?top.symbol:'—'} | ${top?pct(top.ch24h):''}`,barl:`Most coins on ${c1?c1[0]:'—'}`,barr:c1?c1[1]+' coins':''},
                {big:usd(vol),cards:`Số coin | ${M.length} | đang niêm yết\nTăng 24h | ${up} | coin\nGiảm 24h | ${dn} | coin\nTăng mạnh nhất | ${top?top.symbol:'—'} | ${top?pct(top.ch24h):''}`,barl:`Nhiều coin nhất trên ${c1?c1[0]:'—'}`,barr:c1?c1[1]+' coin':''});
     L('milestone',{big:String(M.length)},{big:String(M.length)});
-    coinLive();
+    coinLive();buildLive2();
   }
   const R=D.drops&&D.drops.rows||[];
   const pick=k=>{const up=(D.drops&&D.drops.upcoming||[]).filter(x=>!k||x.kind===k);const r=R.filter(x=>x.kind===k).sort((a,b)=>b.t-a.t);return up[0]||r.find(x=>x.points!=null)||r[0]};
@@ -249,6 +282,53 @@ function buildLive(){
   const a=pick('airdrop');if(a){L('drop',dropF(a,'en'),dropF(a,'vi'));L('claim',dropF(a,'en',1),dropF(a,'vi',1))}
   const g=pick('tge');if(g){const f=l=>{const vi=l==='vi';return{title:'$'+g.sym,sub:`${g.name||''}${g.chain?' · '+g.chain:''}`,big:g.t?new Date(g.t).toISOString().slice(11,16)+' UTC':'—',
     cards:`${vi?'Ngày':'Date'} | ${g.t?new Date(g.t).toISOString().slice(0,10):'—'} | UTC\n${vi?'Giá hiện tại':'Price now'} | ${g.now!=null?usd(g.now):'—'} | \n${vi?'Đỉnh':'High'} | ${g.ath!=null?usd(g.ath):'—'} | ${g.athX?g.athX+'×':''}\n${vi?'Vốn hoá':'Market cap'} | ${usd(g.mc)} | `,barl:vi?'Giá thay đổi rất nhanh quanh giờ TGE':'Prices move fast around TGE',barr:''}};L('tge',f('en'),f('vi'))}
+}
+function buildLive2(){
+  const s=D.scan&&D.scan.tokens||[],M=D.list,P=l=>l==='vi',bi=(en,vi)=>({en,vi});
+  LIVEV={coins:String(M.length||''),top1:D.scan&&D.scan.top5&&tok(D.scan.top5[0])?tok(D.scan.top5[0]).symbol:''};
+  const fl=[...s].filter(t=>t.futOnboard).sort((a,b)=>b.futOnboard-a.futOnboard)[0];
+  if(fl)symLive('listing',fl.symbol);
+  const dr=[...M].filter(t=>t.ch24h!=null).sort((a,b)=>a.ch24h-b.ch24h)[0];if(dr)symLive('risk',dr.symbol);
+  const sqp=EX.sq&&EX.sq.daily&&EX.sq.daily.picks&&EX.sq.daily.picks[0];symLive('squeeze',sqp?sqp.sym:(s[0]&&s[0].symbol));
+  symLive('criteria',LIVEV.top1||(s[0]&&s[0].symbol));symLive('holders',LIVEV.top1||(s[0]&&s[0].symbol));
+  // Top 5 result: picks saved in the oldest snapshot of the last 7 days, vs live price
+  if(EX.snap&&EX.snap.rows){const t5=EX.snap.rows.filter(r=>r.t5),since=EX.snap.day;LIVEV.since=since;
+    const rows=l=>t5.map(r=>{const now=(M.find(x=>x.alphaId===r.id)||{}).price;const ch=now&&r.p?(now/r.p-1)*100:null;return `${r.s} | ${pct(ch)} | ${P(l)?'từ':'from'} ${usd(r.p)} → ${usd(now)}`}).join('\n');
+    if(t5.length)LIVE.weekly=bi({rows:rows('en'),title2:'since '+since},{rows:rows('vi'),title2:'từ '+since})}
+  // Hall of fame: largest recorded pump per coin
+  const pm=s.map(t=>{const b=(t.hist&&t.hist.pumps||[]).slice().sort((a,c)=>c.pct-a.pct)[0];return b&&{t,b}}).filter(Boolean).sort((a,c)=>c.b.pct-a.b.pct).slice(0,5);
+  if(pm.length){const r=l=>pm.map(({t,b})=>`${t.symbol} | +${Math.round(b.pct)}% | ${b.days} ${P(l)?'ngày':'days'} · ${new Date(b.from).toISOString().slice(0,7)}`).join('\n');LIVE.fame=bi({rows:r('en')},{rows:r('vi')})}
+  const mc=[...M].filter(t=>t.mc).sort((a,b)=>b.mc-a.mc).slice(0,5);
+  if(mc.length){const r=l=>mc.map(t=>`${t.symbol} | ${usd(t.mc)} | ${t.chain||''} · 24h ${pct(t.ch24h)}`).join('\n');LIVE.mcrank=bi({rows:r('en')},{rows:r('vi')})}
+  if(M.length){const vol=M.reduce((a,t)=>a+(t.volRaw||0),0),nw=M.filter(t=>t.listingTime>Date.now()-7*864e5).length,h7=s.filter(t=>t.hist&&t.hist.ch7!=null),up=h7.filter(t=>t.hist.ch7>0).length,best=[...h7].sort((a,b)=>b.hist.ch7-a.hist.ch7)[0];
+    const m0=EX.hidx&&EX.hidx.mkt&&Object.values(EX.hidx.mkt).sort((a,b)=>a.at-b.at)[0];
+    const f=l=>{const vi=P(l);return{big:usd(vol),cards:`${vi?'Coin mới 7 ngày':'New coins, 7d'} | ${nw} | ${vi?'lên Alpha':'listed on Alpha'}\n${vi?'Coin Futures tăng 7 ngày':'Futures coins up, 7d'} | ${up} / ${h7.length} | \n${vi?'Tăng mạnh nhất 7 ngày':'Best 7d move'} | ${best?best.symbol:'—'} | ${best?pct(best.hist.ch7):''}\n${vi?'Tổng số coin':'Coins listed'} | ${M.length} | ${m0?(vi?'so với ':'vs ')+m0.n+(vi?' ngày ':' on ')+new Date(m0.at).toISOString().slice(0,10):''}`,
+      barl:m0?(vi?'Volume 24h so với ':'24h volume vs ')+new Date(m0.at).toISOString().slice(0,10)+': '+pct((vol/m0.vol-1)*100):(vi?'Chưa đủ lịch sử để so sánh':'Not enough history to compare yet'),barr:''}};LIVE.weekrecap=bi(f('en'),f('vi'))}
+  const V12=EX.res&&EX.res.v12test;if(V12){const t5=EX.snap&&EX.snap.rows?EX.snap.rows.filter(r=>r.t5):[];const chs=t5.map(r=>{const now=(M.find(x=>x.alphaId===r.id)||{}).price;return now&&r.p?(now/r.p-1)*100:null}).filter(v=>v!=null);
+    const avg=chs.length?chs.reduce((a,b)=>a+b,0)/chs.length:null;
+    const f=l=>{const vi=P(l);return{big:V12.allDaily.y3+'%',cards:`${vi?'Mỗi tuần (dữ liệu cũ)':'Weekly (backtest)'} | ${V12.allWeekly.y3}% | ${vi?'đạt x3 trong 30 ngày':'hit 3× in 30 days'}\n${vi?'Mỗi tháng (dữ liệu cũ)':'Monthly (backtest)'} | ${V12.allMonthly.y3}% | ${vi?'đạt x3 trong 30 ngày':'hit 3× in 30 days'}\n${vi?'Chọn ngẫu nhiên':'Random pick'} | ${EX.res.base?EX.res.base.y3+'%':'—'} | ${vi?'để so sánh':'for comparison'}\n${vi?'Top 5 thật đến nay':'Live Top 5 so far'} | ${avg==null?'—':pct(avg)} | ${EX.snap?(vi?'TB từ ':'avg since ')+EX.snap.day:''}`,
+      barl:vi?'Công thức v1.2 · chi tiết ở trang công thức':'Formula v1.2 · details on /formula',barr:''}};LIVE.scorecard=bi(f('en'),f('vi'))}
+}
+const SYMT={listing:1,risk:1,squeeze:1,criteria:1,holders:1};
+const CN={en:['On Binance Alpha','On Binance Futures','Not on Binance Spot','Not on a Korean exchange','No pump-and-crash','MC $10M–$100M','Futures vol ≥ 50% of MC','Off 30d low, above 7d avg','No big unlock ahead','Held by a few big wallets','Futures ≤ 365 days old','Within 50% of ATH','Top 10 holders ≥ 80%','Liquidity ≤ 5% of MC','OI ≥ 20% of MC','Funding ≤ 0.005%','Futures vol ≥ 100% of MC','Long/short ≤ 1.2','30d return > +50%','Holders ≥ 10,000'],
+ vi:['Có trên Binance Alpha','Có trên Binance Futures','Chưa có Binance Spot','Chưa có sàn Hàn','Chưa pump rồi sập','Vốn hoá $10M–$100M','Vol Futures ≥ 50% vốn hoá','Trên đáy 30 ngày, trên TB 7 ngày','Không sắp mở khoá lớn','Tập trung ở ít ví lớn','Futures ≤ 365 ngày','Cách đỉnh ≤ 50%','Top 10 holder ≥ 80%','Thanh khoản ≤ 5% vốn hoá','OI ≥ 20% vốn hoá','Funding ≤ 0,005%','Vol Futures ≥ 100% vốn hoá','Long/short ≤ 1,2','Tăng > 50% trong 30 ngày','Holder ≥ 10.000']};
+function symLive(id,want){
+  if(!D)return;const u=V[id+'.en'],w=((u&&u.sym)||(V[id+'.vi']&&V[id+'.vi'].sym)||want||'').toUpperCase().replace('$','');
+  const s=D.scan&&D.scan.tokens||[],M=D.list;const st=s.find(x=>x.symbol.toUpperCase()===w),t=M.find(x=>x.symbol.toUpperCase()===w)||st;if(!t)return;
+  const P=l=>l==='vi';let f;
+  if(id==='listing')f=l=>({sym:t.symbol,title:'$'+t.symbol,sub:st&&st.futSyms&&st.futSyms[0]?st.futSyms[0]+(P(l)?' hợp đồng vĩnh cửu':' perpetual'):(t.name||''),big:st&&st.futOnboard?new Date(st.futOnboard).toISOString().slice(0,10):'—',
+    cards:`${P(l)?'Giá':'Price'} | ${usd(t.price)} | \n${P(l)?'Vốn hoá':'Market cap'} | ${usd(t.mc)} | \nFunding | ${st&&st.funding!=null?(st.funding*100).toFixed(4)+'%':'—'} | \nOpen interest | ${usd(st&&st.oiUsd)} | `,barr:st&&st.futOnboard?new Date(st.futOnboard).toISOString().slice(11,16)+' UTC':''});
+  if(id==='risk')f=l=>({sym:t.symbol,title:'$'+t.symbol,sub:P(l)?`Giảm ${pct(t.ch24h)} trong 24 giờ`:`Down ${pct(t.ch24h)} in 24 hours`,big:pct(t.ch24h),
+    cards:`${P(l)?'Giá':'Price'} | ${usd(t.price)} | \n${P(l)?'Vốn hoá':'Market cap'} | ${usd(t.mc)} | \nVol 24h | ${usd(t.volRaw||t.vol24h)} | \n${P(l)?'Thanh khoản':'Liquidity'} | ${usd(t.liquidity)} | `});
+  if(id==='squeeze'){if(!st)return;const sq=EX.sq&&EX.sq.daily&&EX.sq.daily.picks.find(x=>x.alphaId===st.alphaId);
+    f=l=>({sym:st.symbol,title:'$'+st.symbol,sub:`${st.name||''} · ${st.chain||''}`,big:sq?String(sq.s):'—',
+    cards:`Funding | ${st.funding!=null?(st.funding*100).toFixed(4)+'%':'—'} | ${P(l)?'mỗi kỳ':'per period'}\nOI / MC | ${st.oiUsd&&st.mc?Math.round(st.oiUsd/st.mc*100)+'%':'—'} | OI ${usd(st.oiUsd)}\n${P(l)?'Vol Futures 7N / MC':'Futures vol 7d / MC'} | ${st.futVol7ToMc!=null?Math.round(st.futVol7ToMc*100)+'%':'—'} | \nLong / short | ${st.lsRatio!=null?st.lsRatio:'—'} | ${P(l)?'tài khoản':'accounts'}`,
+    barl:sq?(P(l)?'Giai đoạn: ':'Phase: ')+sq.phase:(P(l)?'Chưa vào danh sách squeeze hôm nay':'Not on today\'s squeeze list'),barr:''})}
+  if(id==='criteria'){if(!st||!st.checks)return;const sc=[...Array(10)].map((_,k)=>st.checks['c'+(k+1)]&&st.checks['c'+(k+1)].s),ss=(st.strict||[]).map(x=>x.s);
+    f=l=>({sym:st.symbol,title:'$'+st.symbol,sub:(P(l)?'Đạt ':'Passes ')+((st.score||0)+(st.strictScore||0))+'/20 '+(P(l)?'tiêu chí':'criteria'),rows:CN[l].map((n,k)=>`${n} | ${(k<10?sc[k]:ss[k-10])||'?'}`).join('\n')})}
+  if(id==='holders'){if(!st)return;const h=st.hold||{},b=(n,v)=>v==null?null:`${n} | ${(+v).toFixed(1)}%`;
+    f=l=>({sym:st.symbol,title:'$'+st.symbol,sub:`${nf(st.holders)} ${P(l)?'người nắm giữ':'holders'} · ${st.chain||''}`,rows:[b(P(l)?'Top 10 holder':'Top 10 holders',st.top10),b(P(l)?'Lưu hành / tổng cung':'Circulating / total',st.circRatio!=null?st.circRatio*100:null),b(P(l)?'Ví bundler':'Bundler wallets',h.bundlerHoldingPercent),b(P(l)?'Người dùng Binance':'Binance users',h.bnHoldingPercent),b('KOL',st.kolHoldingPercent),b('Dev',h.devHoldingPercent),b('Insider',h.insiderHoldingPercent)].filter(Boolean).join('\n')})}
+  if(f)LIVE[id]={en:f('en'),vi:f('vi')};
 }
 function coinLive(){
   if(!D||!D.list.length)return;const want=(get('sym','coin','en')||'').toUpperCase().replace('$','');
@@ -276,7 +356,7 @@ function fit(c,text,wgt,size,fam,w,maxLines,min){let s=size;for(;s>min;s*=0.94){
 function ellip(c,t,w){t=String(t);if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
 function hue(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%360;return h}
 
-function theme(){const t={...THEMES[S.theme]};if(S.acc){t.acc=S.acc;t.fill=S.acc;t.fillInk=lum(S.acc)>0.5?'#0B0D10':'#FFFFFF'}return t}
+function theme(){const t={...THEMES[S.theme]};const ta=BY[S.tpl]&&BY[S.tpl].acc;if(ta&&!S.acc&&S.theme!=='lime'){t.acc=ta;t.fill=ta;t.fillInk='#0B0D10'}if(S.acc){t.acc=S.acc;t.fill=S.acc;t.fillInk=lum(S.acc)>0.5?'#0B0D10':'#FFFFFF'}return t}
 function lum(h){const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*g+.0722*b}
 function alpha(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
 
@@ -391,7 +471,23 @@ function pollPanel(c,b,th,U){
     const d=rh*.62;c.beginPath();c.arc(b.x+rh/2,y+rh/2,d/2,0,Math.PI*2);c.fillStyle=th.fill;c.fill();font(c,700,d*.5,MO);c.fillStyle=th.fillInk;c.textAlign='center';c.fillText('ABCDEF'[i],b.x+rh/2,y+rh/2+d*.18);
     c.textAlign='left';font(c,600,rh*.32,SG);c.fillStyle=th.ink;c.fillText(ellip(c,o,b.w-rh*1.4),b.x+rh*1.05,y+rh*.6);y+=rh+gap});
 }
-const PANEL={list:listPanel,stats:statsPanel,steps:stepsPanel,big:bigPanel,quote:quotePanel,poll:pollPanel};
+function checksPanel(c,b,th,U){
+  const R=cells(get('rows')).filter(r=>S.tpl!=='bot'||!/^off$/i.test(r[1]||'')).slice(0,20);if(!R.length)return;const two=R.length>8;const cols=two?(b.w>55*U?2:1):1;const per=Math.ceil(R.length/cols);
+  const gap=.8*U,rh=Math.min((b.h-gap*(per-1))/per,two?6*U:8*U),cw=(b.w-2*U*(cols-1))/cols;const tot=per*rh+(per-1)*gap;const y0=b.y+(b.center?(b.h-tot)/2:0);
+  R.forEach(([n='',st=''],i)=>{const col=Math.floor(i/per),x=b.x+col*(cw+2*U),y=y0+(i%per)*(rh+gap);const ok=/^(pass|on|yes|✓)$/i.test(st),bad=/^(fail|no|✗)$/i.test(st);
+    rr(c,x,y,cw,rh,rh*.25);c.fillStyle=th.card;c.fill();c.strokeStyle=th.line;c.lineWidth=Math.max(1,U*.12);c.stroke();
+    const d=rh*.58;rr(c,x+rh*.22,y+(rh-d)/2,d,d,d*.3);c.fillStyle=ok?th.fill:bad?'rgba(255,90,78,.18)':alpha(th.mute,.2);c.fill();
+    font(c,700,d*.62,IN);c.fillStyle=ok?th.fillInk:bad?'#FF5A4E':th.mute;c.textAlign='center';c.fillText(ok?'✓':bad?'✗':'?',x+rh*.22+d/2,y+rh/2+d*.22);
+    c.textAlign='left';font(c,600,rh*(two?.33:.32),IN);c.fillStyle=th.ink;c.fillText(ellip(c,n,cw-rh*1.2),x+rh*.22+d+rh*.3,y+rh*.62)});
+}
+function barsPanel(c,b,th,U){
+  const R=cells(get('rows')).slice(0,8);if(!R.length)return;const gap=1.6*U,rh=Math.min((b.h-gap*(R.length-1))/R.length,9*U);const tot=R.length*rh+(R.length-1)*gap;let y=b.y+(b.center?(b.h-tot)/2:0);
+  R.forEach(([n='',v=''])=>{const p=Math.max(0,Math.min(100,parseFloat(String(v).replace(',','.'))||0));
+    font(c,600,rh*.3,IN);c.fillStyle=th.ink;c.textAlign='left';c.fillText(ellip(c,n,b.w*.7),b.x,y+rh*.32);font(c,700,rh*.32,MO);c.fillStyle=th.acc;c.textAlign='right';c.fillText(isNaN(parseFloat(v))?'—':p.toFixed(1)+'%',b.x+b.w,y+rh*.32);c.textAlign='left';
+    const by=y+rh*.48,bh=rh*.36;rr(c,b.x,by,b.w,bh,bh/2);c.fillStyle=th.card;c.fill();c.strokeStyle=th.line;c.lineWidth=Math.max(1,U*.12);c.stroke();
+    if(p>0){rr(c,b.x,by,Math.max(bh,b.w*p/100),bh,bh/2);c.fillStyle=th.fill;c.fill()}y+=rh+gap});
+}
+const PANEL={checks:checksPanel,bars:barsPanel,list:listPanel,stats:statsPanel,steps:stepsPanel,big:bigPanel,quote:quotePanel,poll:pollPanel};
 
 function draw(c,W,H){
   const th=theme(),Ub=Math.sqrt(W*H)/120,U=Ub*S.scale/100,P=6.5*Ub,tp=BY[S.tpl],L=S.lang;
@@ -434,8 +530,8 @@ let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(
 
 // ---------- captions (post text) ----------
 const TAGS='#BinanceAlpha #BNBChain';
-function capGen(){
-  const l=S.lang,vi=l==='vi',g=k=>get(k),R=cells(g('rows')),NFA=vi?'Chỉ để tham khảo, không phải lời khuyên đầu tư.':'Info only, not financial advice.';
+function capGen(l){
+  const vi=l==='vi',g=k=>get(k,S.tpl,l),R=cells(g('rows')),NFA='';
   const rows=R.map((r,i)=>`${i+1}. $${(r[0]||'').replace('$','')} · ${r[1]||''}`).join('\n');
   const C=cells(g('cards')).map(r=>`${r[0]}: ${r[1]}${r[2]?' ('+r[2]+')':''}`).join('\n');
   const st=cells(g('steps')).map((r,i)=>`${i+1}. ${r[0]}: ${r[1]||''}`).join('\n');
@@ -459,10 +555,29 @@ function capGen(){
    tip:`${g('quote')}\n\n${g('src')?'— '+g('src'):''}`,
    safety:`${g('quote')}`,
    poll:`${g('title')}\n\n${lines(g('opts')).map((o,i)=>'ABCDEF'[i]+') '+o).join('\n')}\n\n${vi?'Trả lời bên dưới.':'Reply below.'}`,
-   cover:`${g('title')} · ${g('sub')}`}[S.tpl]||'';
-  return (t.trim()+(S.tags?'\n\n'+TAGS:'')).replace(/\n{3,}/g,'\n\n');
+   cover:`${g('title')} · ${g('sub')}`,
+   listing:vi?`Niêm yết mới: ${g('title')}\n${g('sub')}\n\n${g('bigl')}: ${g('big')} ${g('barr')}\n${C}`:`New listing: ${g('title')}\n${g('sub')}\n\n${g('bigl')}: ${g('big')} ${g('barr')}\n${C}`,
+   risk:vi?`Cảnh báo rủi ro: ${g('title')}\n${g('sub')}\n\n${C}\n\n${g('barl')}.`:`Risk alert: ${g('title')}\n${g('sub')}\n\n${C}\n\n${g('barl')}.`,
+   squeeze:vi?`Theo dõi squeeze: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n${g('barl')}`:`Squeeze watch: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n${g('barl')}`,
+   unlock:vi?`Mở khoá token: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${g('barl')}.`:`Token unlock: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${g('barl')}.`,
+   weekly:`${g('title')} ${g('title2')}\n\n${rows}\n\n${g('sub')}`,
+   fame:`${g('title')} ${g('title2')}\n\n${rows}\n\n${g('sub')}`,
+   mcrank:`${g('title')} ${g('title2')}\n\n${rows}`,
+   criteria:`${g('title')}: ${g('sub')}\n\n${cells(g('rows')).map(r=>(/pass/i.test(r[1])?'✅ ':'❌ ')+r[0]).join('\n')}`,
+   holders:`${g('title')} · ${g('sub')}\n\n${cells(g('rows')).map(r=>r[0]+': '+r[1]).join('\n')}`,
+   weekrecap:`${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n${g('barl')}`,
+   scorecard:`${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${g('barl')}`,
+   bot:`${g('title')} ${g('title2')}\n${g('sub')}\n\n${cells(g('rows')).filter(r=>!/^off$/i.test(r[1]||'')).map(r=>'✅ '+r[0]).join('\n')}\n\nTelegram: @ZeroBotsAlphaBot`}[S.tpl]||'';
+  return (t.replace(/[ \t]+\n/g,'\n').trim()+'\n\n#BinanceAlpha · NFA').replace(/\n{3,}/g,'\n\n');
 }
-function caption(){const el=$('#cap');if(!el)return;const own=CAP[vk()];const v=own!=null?own:capGen();if(document.activeElement!==el)el.value=v;const n=[...el.value].length;$('#capn').textContent=`${n} / 280`+(n>280?T(' · long for X',' · dài so với X'):'');$('#capn').style.color=n>280?'#FF6B5A':''}
+// X counts weighted: URLs 23, emoji 2, characters outside basic Latin ranges 2 (Vietnamese letters U+1E00–1EFF included)
+function xlen(t){let n=0;t=String(t).replace(/https?:\/\/\S+/g,()=>{n+=23;return ''});for(const ch of t){const c=ch.codePointAt(0);n+=(c<=0x10FF||(c>=0x2000&&c<=0x200D)||(c>=0x2010&&c<=0x201F)||(c>=0x2032&&c<=0x2037))?1:2}return n}
+function caption(){for(const [k,l] of [['x','en'],['tg','vi']]){const el=$('#cap-'+k);if(!el)continue;const own=CAP[S.tpl+'.'+k];const v=own!=null?own:capGen(l);if(document.activeElement!==el)el.value=v;
+  if(k==='x'){const n=xlen(el.value);$('#capn-x').textContent=`${n} / 280 ${T('(X weighted count)','(đếm theo cách của X)')}`+(n>280?T(' · too long for one post',' · quá dài cho 1 bài'):'');$('#capn-x').style.color=n>280?'#FF6B5A':''}
+  else $('#capn-tg').textContent=[...el.value].length+' '+T('characters','ký tự')}warn()}
+// red warning while any number on the image is still a blank "—" or an unfilled {placeholder}
+function warn(){const el=$('#warn');if(!el)return;const tp=BY[S.tpl],bad=[];for(const l of ['en','vi'])for(const [k,,en,vi] of tp.f){const v=get(k,S.tpl,l);if(/\{[\w.]+\}/.test(v)||(/^(big|cards|rows)$/.test(k)&&/(^|\|)\s*—\s*(\||$)|^—$/m.test(v)))bad.push(T(en,vi).split(':')[0]+' ('+l.toUpperCase()+')')}
+  el.hidden=!bad.length;el.textContent=T('Sample or missing numbers still in place: ','Còn số mẫu hoặc chưa điền: ')+bad.join(', ')+T('. Fill them in before posting.','. Hãy điền số thật trước khi đăng.')}
 
 // ---------- UI ----------
 function gal(){
@@ -472,6 +587,7 @@ function textTab(){
   const tp=BY[S.tpl];
   $('#tp-text').innerHTML=`<h3>${T('Text on the image','Chữ trên ảnh')} · ${esc(T(tp.en,tp.vi))}</h3>`+tp.f.map(([k,ty,en,vi])=>{const v=get(k),id='f-'+k,lv=isLive(k)?`<span class="live">${T('LIVE','DỮ LIỆU THẬT')}</span>`:'';
     return `<div class="fld"><label for="${id}">${esc(T(en,vi))}${lv}</label>${ty==='text'?`<input type="text" id="${id}" data-k="${k}" value="${esc(v)}">`:`<textarea id="${id}" data-k="${k}" spellcheck="false">${esc(v)}</textarea>${ty==='rows'||ty==='cards'?`<div class="h">${T('One per line. Use | between parts.','Mỗi dòng một mục. Dùng | để tách các phần.')}</div>`:''}`}</div>`}).join('')
+    +`<div class="fld"><label for="vars">${T('Shared values','Giá trị dùng chung')}</label><textarea id="vars" spellcheck="false" placeholder="price = $0.0273">${esc(VARS)}</textarea><div class="h">${T('One per line: name = value. Write {name} in any text box or the post text and it fills in everywhere. Built in: {date} {coins} {top1} {since}, and any field of this template, e.g. {title}.','Mỗi dòng: tên = giá trị. Gõ {tên} vào bất kỳ ô chữ nào là tự điền ở mọi chỗ, cả trong bài đăng. Có sẵn: {date} {coins} {top1} {since}, và mọi ô của mẫu này, ví dụ {title}.')}</div></div>`
     +`<div class="bar"><button class="btn" type="button" id="reset">${T('Reset text','Về chữ mặc định')}</button><button class="btn" type="button" id="refresh">${T('Refresh live data','Tải lại dữ liệu')}</button></div>`;
 }
 function seg(name,opts,cur,dis){return `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v,l])=>`<button type="button" data-s="${name}" data-v="${v}" aria-pressed="${String(cur)===String(v)}"${dis&&dis(v)?' disabled':''}>${esc(l)}</button>`).join('')}</div>`}
@@ -487,10 +603,12 @@ function styleTab(){
   <h3>${T('Show on the image','Hiện trên ảnh')}</h3><div class="tg">${tg('logo','Logo + name','Logo + tên')}${tg('built','"By ZeroBots"','"Bởi ZeroBots"')}${tg('badge','Corner tag','Nhãn góc')}${tg('icons','Coin logos','Logo coin')}${tg('url','Website','Địa chỉ web')}${tg('date','Date','Ngày')}${tg('nfa','"Not financial advice"','"Không phải lời khuyên"')}</div>`;
 }
 function postTab(){
-  $('#tp-post').innerHTML=`<h3>${T('Post text','Nội dung bài đăng')} (${S.lang==='vi'?'Tiếng Việt':'English'})</h3>
-  <textarea id="cap" aria-label="${T('Post text','Nội dung bài đăng')}"></textarea><div class="row"><span class="info mute" id="capn"></span></div>
-  <div class="tg"><label><input type="checkbox" data-c="tags"${S.tags?' checked':''}>${T('Add hashtags','Thêm hashtag')}</label></div>
-  <div class="bar"><button class="btn pri" type="button" id="capc">${T('Copy text','Chép nội dung')}</button><button class="btn" type="button" id="capr">${T('Write again from the image','Viết lại theo ảnh')}</button></div>
+  $('#tp-post').innerHTML=`<h3>X · English</h3>
+  <textarea id="cap-x" class="cap" data-cap="x" aria-label="X post text"></textarea><div class="row"><span class="info mute" id="capn-x"></span></div>
+  <div class="bar"><button class="btn pri" type="button" data-capc="x">${T('Copy X text','Chép bài X')}</button><button class="btn" type="button" data-capr="x">${T('Write again','Viết lại')}</button></div>
+  <h3 style="margin-top:18px">Telegram · Tiếng Việt</h3>
+  <textarea id="cap-tg" class="cap" data-cap="tg" aria-label="Telegram post text"></textarea><div class="row"><span class="info mute" id="capn-tg"></span></div>
+  <div class="bar"><button class="btn pri" type="button" data-capc="tg">${T('Copy Telegram text','Chép bài Telegram')}</button><button class="btn" type="button" data-capr="tg">${T('Write again','Viết lại')}</button></div>
   <p class="mute info">${T('The text follows what is on the image. Edit it freely; your edit is kept for this template and language.','Nội dung tự viết theo chữ trên ảnh. Bạn sửa thoải mái; bản sửa được giữ cho mẫu và ngôn ngữ này.')}</p>`;
   caption();
 }
@@ -510,16 +628,16 @@ function pickTpl(id){S.tpl=id;const tp=BY[id];if(!tp.fmts.includes(S.fmt))S.fmt=
 
 $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)pickTpl(b.dataset.t)});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;save();tabs()});
-$('#tp-text').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;(V[vk()]=V[vk()]||{})[k]=e.target.value;if(S.tpl==='coin'&&k==='sym'){(V['coin.'+(S.lang==='vi'?'en':'vi')]=V['coin.'+(S.lang==='vi'?'en':'vi')]||{}).sym=e.target.value;for(const l of ['en','vi']){const u=V['coin.'+l];for(const f of ['title','sub','big','cards','barl','barr'])if(u)delete u[f]}coinLive();textTab();$('#f-sym').focus();const i=$('#f-sym');i.setSelectionRange(i.value.length,i.value.length)}save();render()});
+$('#tp-text').addEventListener('input',e=>{if(e.target.id==='vars'){VARS=e.target.value;save();render();return}const k=e.target.dataset.k;if(!k)return;
+  if(SYMT[S.tpl]&&k==='sym'){for(const l of ['en','vi']){const u=V[S.tpl+'.'+l]=V[S.tpl+'.'+l]||{};u.sym=e.target.value;for(const f of ['title','sub','big','cards','barl','barr','rows'])delete u[f]}symLive(S.tpl);textTab();const i=$('#f-sym');i.focus();i.setSelectionRange(i.value.length,i.value.length);save();render();return}(V[vk()]=V[vk()]||{})[k]=e.target.value;if(S.tpl==='coin'&&k==='sym'){(V['coin.'+(S.lang==='vi'?'en':'vi')]=V['coin.'+(S.lang==='vi'?'en':'vi')]||{}).sym=e.target.value;for(const l of ['en','vi']){const u=V['coin.'+l];for(const f of ['title','sub','big','cards','barl','barr'])if(u)delete u[f]}coinLive();textTab();$('#f-sym').focus();const i=$('#f-sym');i.setSelectionRange(i.value.length,i.value.length)}save();render()});
 $('#tp-text').addEventListener('click',e=>{if(e.target.id==='reset'){delete V[vk()];if(S.tpl==='coin')coinLive();save();textTab();render();toast(T('Text reset','Đã về chữ mặc định'))}if(e.target.id==='refresh')loadData().then(()=>{textTab();toast(T('Data updated','Đã cập nhật dữ liệu'))})});
 function onS(e){const b=e.target.closest('[data-s]');if(b&&!b.disabled){S[b.dataset.s]=b.dataset.v;if(b.dataset.s==='theme')S.acc='';save();styleTab();if(b.dataset.s==='lang'){textTab();postTab()}render();return}
   const c=e.target.closest('[data-c]');if(c){S[c.dataset.c]=c.checked?1:0;save();render()}}
 $('#tp-style').addEventListener('click',onS);$('#tp-style').addEventListener('change',e=>{if(e.target.dataset.c)onS(e)});
 $('#tp-style').addEventListener('input',e=>{if(e.target.id==='acc'){S.acc=e.target.value;save();render()}if(e.target.id==='scale'){S.scale=+e.target.value;$('#scv').textContent=S.scale+'%';save();render()}});
 $('#tp-style').addEventListener('click',e=>{if(e.target.id==='accr'){S.acc='';save();styleTab();render()}});
-$('#tp-post').addEventListener('input',e=>{if(e.target.id==='cap'){CAP[vk()]=e.target.value;save();caption()}});
-$('#tp-post').addEventListener('change',e=>{if(e.target.dataset.c==='tags'){S.tags=e.target.checked?1:0;save();caption()}});
-$('#tp-post').addEventListener('click',e=>{if(e.target.id==='capr'){delete CAP[vk()];save();$('#cap').value=capGen();caption()}if(e.target.id==='capc')copyText($('#cap').value)});
+$('#tp-post').addEventListener('input',e=>{const k=e.target.dataset.cap;if(k){CAP[S.tpl+'.'+k]=e.target.value;save();caption()}});
+$('#tp-post').addEventListener('click',e=>{const r=e.target.dataset.capr,c=e.target.dataset.capc;if(r){delete CAP[S.tpl+'.'+r];save();$('#cap-'+r).value=capGen(r==='x'?'en':'vi');caption()}if(c)copyText($('#cap-'+c).value)});
 function copyText(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T('Text copied','Đã chép nội dung')),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();toast(T('Text copied','Đã chép nội dung'))})}
 const fname=f=>`alpha-radar-${S.tpl}-${f}-${S.lang}.png`;
 function blobOf(f){return new Promise(res=>{const c=document.createElement('canvas'),F=FMT[f];c.width=F.w;c.height=F.h;draw(c.getContext('2d'),F.w,F.h);c.toBlob(res,'image/png')})}
@@ -536,7 +654,7 @@ if(!BY[S.tpl])S.tpl='top5';if(!BY[S.tpl].fmts.includes(S.fmt))S.fmt=BY[S.tpl].fm
 img(LOGO);all();
 Promise.all(['700 40px "Space Grotesk"','600 40px "Space Grotesk"','400 20px Inter','600 20px Inter','700 20px Inter','700 20px "JetBrains Mono"','500 20px "JetBrains Mono"'].map(f=>document.fonts.load(f).catch(()=>0))).then(render);
 loadData().then(()=>textTab());
-window.__studio={S,TPL,FMT,render,blobOf};
+window.__studio={S,TPL,FMT,render,blobOf,xlen};
 })();
 </script>
 </body>
