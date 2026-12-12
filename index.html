@@ -728,6 +728,14 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 @media(max-width:640px){.top5>.t5{flex-basis:240px}}
 .aud{margin:0 0 6px}.audh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.audh .y{color:#f0b90b}.audl{list-style:none;padding:0;margin:6px 0;font-size:13px;columns:2 220px}.audl li{margin:2px 0;break-inside:avoid}.audl .y{color:#d9a400}.aud details summary{cursor:pointer;font-size:12.5px}
 .dlk{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px;font-size:12.5px}.dlk a{color:var(--mute);text-decoration:none}.dlk a:hover{color:var(--lime)}.dlk .lcp{all:unset;cursor:pointer;font:500 12px 'JetBrains Mono',monospace;color:var(--mute);padding:2px 8px;border:1px solid var(--line2);border-radius:8px}.dlk .lcp:hover{color:var(--ink)}#dsoc{display:contents}
+.mkmore{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;font-size:13px}
+.ft2 .fcols{gap:20px 40px!important;padding-bottom:16px!important}.ft2 .fdesc{max-width:36ch}
+.fdis3{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0;padding:0}.fdis3 summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer;font-size:13px;color:var(--mute)}.fdis3 summary::-webkit-details-marker{display:none}
+.fdis3 .pl{margin-left:auto;width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:8px;transition:transform .2s}.fdis3[open] .pl{transform:rotate(45deg)}.fdis3 .fdg{padding-bottom:10px}.fdis3 summary:hover{color:var(--ink)}
+@media(max-width:700px){.howg{grid-template-columns:1fr!important}}
+.hmv{display:inline-flex;gap:4px;margin-right:8px}.hmv button{border:1px solid var(--line2);background:transparent;color:var(--mute);border-radius:999px;padding:5px 12px;font:500 12.5px Inter;cursor:pointer}.hmv button.on{background:var(--lime);color:#000;border-color:var(--lime)}
+.hmg{position:absolute;border:1px solid var(--line2);border-radius:6px;pointer-events:none}.hmg span{position:absolute;left:6px;top:1px;font-size:11px;color:var(--mute);font-weight:600}
+@media(max-width:640px){.hmv{order:3;width:100%;margin:8px 0 0}}
 </style>
 </head>
 <body>
@@ -761,7 +769,7 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
     <div class="mkchips" id="mkChips"></div>
     <div class="mkp" id="mkP" hidden><div class="mkpg" id="mkPg"></div><div class="mkpa"><button type="button" class="btn sm ghost" id="mkReset"></button><button type="button" class="btn sm" id="mkApply"></button></div></div>
     <div class="bx" style="padding:0"><div class="tbl" style="border:0"><table class="mkt"><thead><tr id="mkHd"></tr></thead><tbody id="mkB"><tr><td class="mute" style="padding:18px">…</td></tr></tbody></table></div></div>
-    <div class="mkmore"><button type="button" class="btn sm ghost" id="mkMore" hidden></button></div>
+    <div class="mkmore"><span class="mute" id="mkShow"></span><button type="button" class="btn sm ghost" id="mkMore" hidden></button></div>
   </section>
 
   <section id="rank">
@@ -833,7 +841,7 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
     <div id="sqzB"><div class="skel" style="height:220px"></div></div>
   </section>
   <section id="heat">
-    <div class="shrow sr"><div><h2 class="sh" data-i="heatH"></h2><p class="sub" data-i="heatSub"></p></div><button type="button" class="btn sm ghost" id="hmShare" style="margin-left:auto"></button></div>
+    <div class="shrow sr"><div><h2 class="sh" data-i="heatH"></h2><p class="sub" data-i="heatSub"></p></div><div class="seg hmv" id="hmV" role="group" style="margin-left:auto"></div><button type="button" class="btn sm ghost" id="hmShare"></button></div>
     <div class="hm" id="hm" role="list"></div>
   </section>
   <section id="t5log">
@@ -881,14 +889,14 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
   <section id="how">
     <div class="shrow sr"><h2 class="sh" data-i="howH"></h2></div>
     <div class="howg">
-    <details class="box wide" open><summary data-i="core10"></summary><div class="in2"><ol class="crit" id="critC"></ol><p class="note" data-i="coreSrc"></p></div></details>
-    <details class="box wide" open><summary data-i="strict10"></summary><div class="in2"><p data-i="strictIntro"></p><ol class="crit" id="critS" style="margin-top:10px"></ol><p class="note" data-i="strictNote"></p></div></details>
-    <div class="box wide" id="btcard" style="padding:14px 16px"></div>
+    <details class="box"><summary data-i="core10"></summary><div class="in2"><ol class="crit" id="critC"></ol><p class="note" data-i="coreSrc"></p></div></details>
+    <details class="box"><summary data-i="strict10"></summary><div class="in2"><p data-i="strictIntro"></p><ol class="crit" id="critS" style="margin-top:10px"></ol><p class="note" data-i="strictNote"></p></div></details>
     <details class="box"><summary data-i="potH"></summary><div class="in2" data-i="potBody"></div></details>
     <details class="box"><summary data-i="droppedH"></summary><div class="in2" data-i="droppedBody"></div></details>
     <details class="box"><summary data-i="srcH"></summary><div class="in2" id="srcs"></div></details>
-    <details class="box wide" id="faq"><summary id="faqH"></summary><div class="in2" id="faqB"></div></details>
+    <details class="box" id="faq"><summary id="faqH"></summary><div class="in2" id="faqB"></div></details>
     </div>
+    <div class="box" id="btcard" style="padding:14px 16px;margin-top:12px"></div>
   </section>
 <footer class="ft2" id="foot"><div class="wrap">
   <div class="fcols">
@@ -897,7 +905,7 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
     <div><h4 id="fHC"></h4><div class="fcom" id="fCom"></div></div>
     <div><h4 id="fHD"></h4><p class="fsrc" id="fSrc"></p><p class="fsrc" id="fRef"></p><p class="fsrc"><span id="upd"></span></p><p class="fsrc"><a href="/api/health" target="_blank" rel="noopener" id="fHealth"></a></p></div>
   </div>
-  <section class="fdis2" id="disclaimer" aria-labelledby="fDisT"><div class="fdh"><h4 id="fDisT"></h4><p id="fDisL"></p></div><div class="fdg" id="fDisG"></div><p class="fdx" id="fDis"></p></section>
+  <details class="fdis3" id="disclaimer"><summary><span id="fDisS"></span><span class="pl" aria-hidden="true">+</span></summary><div class="fdg" id="fDisG"></div><p class="fdx" id="fDis"></p></details>
   <div class="fbot"><span id="fCopy"></span><span class="fpills"><button type="button" class="fbtn" id="fCvd" aria-pressed="false"></button><button type="button" class="fbtn" id="fLang"></button><button type="button" class="fbtn" id="fTop" aria-label="Back to top">↑</button></span></div>
 </div></footer></main>
 </div>
@@ -1303,7 +1311,7 @@ async function loadExtras(t){
     const c=j.contract,yn=v=>v==null?'<span class="mute">n/a</span>':v?`<span class="dn">${V.yes}</span>`:`<span class="up">${V.no}</span>`,tx=v=>v==null?'<span class="mute">n/a</span>':pc(v*100,1);
     let h=`<h4>${V.riskH}</h4>`;
     if(j.links&&j.links.length&&isOpen(id)){const N={website:'Website',x:'X',twitter:'X',telegram:'Telegram',discord:'Discord',docs:'Docs',whitepaper:'Docs',github:'GitHub',medium:'Medium'};const e=$('#dsoc');if(e)e.innerHTML=j.links.filter(l=>N[l.label]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${N[l.label]} ↗</a>`).join('')}
-    if(j.audit){const A=j.audit,lv={LOW:['up',VI('Low risk','Rủi ro thấp')],MEDIUM:['y',VI('Medium risk','Rủi ro trung bình')],HIGH:['dn',VI('High risk','Rủi ro cao')]}[A.level]||['mute',A.level||'—'],hits=A.groups.flatMap(g=>g.items.filter(i=>i.hit)),ok=A.groups.flatMap(g=>g.items.filter(i=>!i.hit));
+    if(j.audit){const A=j.audit,lv={LOW:['up',VI('Low risk','Rủi ro thấp')],MID:['y',VI('Medium risk','Rủi ro trung bình')],MEDIUM:['y',VI('Medium risk','Rủi ro trung bình')],HIGH:['dn',VI('High risk','Rủi ro cao')]}[A.level]||['mute',A.level||'—'],hits=A.groups.flatMap(g=>g.items.filter(i=>i.hit)),ok=A.groups.flatMap(g=>g.items.filter(i=>!i.hit));
       h+=`<div class="aud"><div class="audh"><b>Binance Wallet audit</b><span class="${lv[0]}">● ${lv[1]}</span><span class="mute">${VI('Tax','Thuế')} ${A.buyTax!=null?pc(A.buyTax*100,1):'—'} / ${A.sellTax!=null?pc(A.sellTax*100,1):'—'}</span></div>
       ${hits.length?`<ul class="audl">${hits.map(i=>`<li class="${i.type==='RISK'?'dn':'y'}" title="${esc(i.desc||'')}">⚠ ${esc(i.title)}</li>`).join('')}</ul>`:`<p class="up" style="margin:6px 0">✓ ${VI('No risk item flagged','Không có mục rủi ro nào')}</p>`}
       ${ok.length?`<details><summary class="mute">${VI(`${ok.length} checks passed`,`${ok.length} mục đạt`)}</summary><ul class="audl">${ok.map(i=>`<li title="${esc(i.desc||'')}">✓ ${esc(i.title)}</li>`).join('')}</ul></details>`:''}
@@ -1418,31 +1426,43 @@ async function loadAI(){try{const j=await fetch('/api/ai').then(r=>r.json());if(
 
 // ---- pump history: hall of fame + pumping now ----
 // heatmap: binary treemap (split the sorted list where the halves' sums meet), size = market cap
-function heat(){const el=$('#hm');if(!el||!DATA)return;const W=el.clientWidth,H=Math.max(320,Math.min(560,W*.55));el.style.height=H+'px';
-  const T=DATA.tokens.filter(t=>t.mc>0).sort((a,b)=>b.mc-a.mc).slice(0,80),out=[];
-  const lay=(a,x,y,w,h)=>{if(!a.length)return;if(a.length===1)return out.push([a[0],x,y,w,h]);const tot=a.reduce((s,t)=>s+Math.sqrt(t.mc),0);let acc=0,i=0;while(i<a.length-1&&acc+Math.sqrt(a[i].mc)<=tot/2)acc+=Math.sqrt(a[i++].mc);if(i===0){acc=Math.sqrt(a[0].mc);i=1}
+// heatmap views: size = market cap or 24h volume, or tiles grouped by chain; all Binance Alpha coins once the live list is in
+let HMV=store.get('zb.hmv','mc');
+function hmItems(){const A=(MK.length?MK:DATA?DATA.tokens:[]).map(t=>({t,ch:MK.length?t.ch24h:lch(t),mc:t.mc,vol:t.volRaw??t.vol24h,chain:t.chain}));
+  const k=HMV==='vol'?'vol':'mc';return A.filter(x=>x[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,HMV==='chain'?150:80).map(x=>({...x,w:Math.sqrt(x[k])}))}
+function hmLayout(W,H,X=0,Y=0){const out=[],grp=[];
+  const lay=(a,x,y,w,h)=>{if(!a.length)return;if(a.length===1)return out.push([a[0],x,y,w,h]);const tot=a.reduce((s,t)=>s+t.w,0);let acc=0,i=0;while(i<a.length-1&&acc+a[i].w<=tot/2)acc+=a[i++].w;if(i===0){acc=a[0].w;i=1}
     const f=acc/tot;if(w>=h){lay(a.slice(0,i),x,y,w*f,h);lay(a.slice(i),x+w*f,y,w*(1-f),h)}else{lay(a.slice(0,i),x,y,w,h*f);lay(a.slice(i),x,y+h*f,w,h*(1-f))}};
-  lay(T,0,0,W,H);
+  const I=hmItems();
+  if(HMV!=='chain'){lay(I,X,Y,W,H);return{out,grp}}
+  const by={};for(const x of I)(by[x.chain]=by[x.chain]||[]).push(x);
+  const G=Object.entries(by).map(([c,a])=>({c,a,w:a.reduce((s,x)=>s+x.w,0)})).sort((a,b)=>b.w-a.w);
+  const gl=[];const lay2=(a,x,y,w,h)=>{if(!a.length)return;if(a.length===1)return gl.push([a[0],x,y,w,h]);const tot=a.reduce((s,t)=>s+t.w,0);let acc=0,i=0;while(i<a.length-1&&acc+a[i].w<=tot/2)acc+=a[i++].w;if(i===0){acc=a[0].w;i=1}
+    const f=acc/tot;if(w>=h){lay2(a.slice(0,i),x,y,w*f,h);lay2(a.slice(i),x+w*f,y,w*(1-f),h)}else{lay2(a.slice(0,i),x,y,w,h*f);lay2(a.slice(i),x,y+h*f,w,h*(1-f))}};
+  lay2(G,X,Y,W,H);for(const [g,x,y,w,h] of gl){grp.push([g.c,x,y,w,h]);const top=h>40?16:0;lay(g.a,x+2,y+top+2,w-4,h-top-4)}
+  return{out,grp}}
+function heat(){const el=$('#hm');if(!el||(!DATA&&!MK.length))return;const W=el.clientWidth,H=Math.max(320,Math.min(560,W*.55));el.style.height=H+'px';
+  const {out,grp}=hmLayout(W,H);
   const col=c=>{if(c==null)return'var(--card2)';const k=Math.min(1,Math.abs(c)/20);const cb=document.body.classList.contains('cvd');return c>=0?`rgba(${cb?'59,158,255':'46,204,113'},${.18+.62*k})`:`rgba(${cb?'255,159,28':'255,107,90'},${.18+.62*k})`};
-  el.innerHTML=out.map(([t,x,y,w,h])=>`<a role="listitem" href="${coinURL(t)}" data-id="${esc(t.alphaId)}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col(lch(t))}" title="${esc(t.symbol)} ${pct(lch(t)).replace(/<[^>]+>/g,'')} · MC ${usd(t.mc)}">${w>44&&h>26?`<b>${esc(t.symbol)}</b>${h>44?`<span>${pct(lch(t))}</span>`:''}`:''}</a>`).join('')}
+  el.innerHTML=grp.map(([c,x,y,w,h])=>`<div class="hmg" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${h>40&&w>40?`<span>${esc(c)}</span>`:''}</div>`).join('')+out.map(([x0,x,y,w,h])=>{const t=x0.t;return `<a role="listitem" href="/t/${encodeURIComponent(t.symbol)}" data-id="${esc(t.alphaId)}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col(x0.ch)}" title="${esc(t.symbol)} ${pct(x0.ch).replace(/<[^>]+>/g,'')} · MC ${usd(x0.mc)} · Vol ${usd(x0.vol)}">${w>44&&h>26?`<b>${esc(t.symbol)}</b>${h>44?`<span>${pct(x0.ch)}</span>`:''}`:''}</a>`}).join('');
+  const sg=$('#hmV');if(sg){sg.innerHTML=[['mc',VI('Market cap','Vốn hoá')],['vol',VI('Volume 24h','Khối lượng 24h')],['chain',VI('By chain','Theo chuỗi')]].map(([k,n])=>`<button type="button" data-hmv="${k}" class="${HMV===k?'on':''}" aria-pressed="${HMV===k}">${n}</button>`).join('')}}
 // heatmap -> 1600x900 PNG (same layout as on screen), shared or downloaded
-async function heatPng(){if(!DATA)throw new Error("no data");
-  const T=DATA.tokens.filter(t=>t.mc>0).sort((a,b)=>b.mc-a.mc).slice(0,80),W=1520,H=700,X=40,Y=130,out=[];
-  const lay=(a,x,y,w,h)=>{if(!a.length)return;if(a.length===1)return out.push([a[0],x,y,w,h]);const tot=a.reduce((s,t)=>s+Math.sqrt(t.mc),0);let acc=0,i=0;while(i<a.length-1&&acc+Math.sqrt(a[i].mc)<=tot/2)acc+=Math.sqrt(a[i++].mc);if(i===0){acc=Math.sqrt(a[0].mc);i=1}
-    const f=acc/tot;if(w>=h){lay(a.slice(0,i),x,y,w*f,h);lay(a.slice(i),x+w*f,y,w*(1-f),h)}else{lay(a.slice(0,i),x,y,w,h*f);lay(a.slice(i),x,y+h*f,w,h*(1-f))}};
-  lay(T,X,Y,W,H);
+async function heatPng(){if(!DATA&&!MK.length)throw new Error("no data");
+  const {out:o0,grp}=hmLayout(1520,700,40,130),out=o0.map(([x0,x,y,w,h])=>[{...x0.t,_ch:x0.ch},x,y,w,h]);
   const c=document.createElement('canvas');c.width=1600;c.height=900;const g=c.getContext('2d');
   g.fillStyle='#07090b';g.fillRect(0,0,1600,900);
   g.fillStyle='#c6ff3d';g.font='700 44px "Space Grotesk",sans-serif';g.fillText('ALPHA RADAR',40,72);
   g.fillStyle='#f2f4f7';g.font='600 26px Inter,sans-serif';g.fillText(VI('Binance Alpha heatmap · 24h','Bản đồ nhiệt Binance Alpha · 24h'),40,110);
-  g.fillStyle='#9aa3b0';g.font='500 20px Inter,sans-serif';g.textAlign='right';g.fillText(new Date().toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'}),1560,72);g.fillText(VI('Size = market cap · colour = 24h %','Ô to = vốn hoá · màu = % 24h'),1560,110);g.textAlign='left';
-  for(const [t,x,y,w,h] of out){const ch=lch(t),k=Math.min(1,Math.abs(ch||0)/20);
+  g.fillStyle='#9aa3b0';g.font='500 20px Inter,sans-serif';g.textAlign='right';g.fillText(new Date().toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'}),1560,72);g.fillText(HMV==='vol'?VI('Size = 24h volume · colour = 24h %','Ô to = khối lượng 24h · màu = % 24h'):HMV==='chain'?VI('Grouped by chain · size = market cap','Nhóm theo chuỗi · ô to = vốn hoá'):VI('Size = market cap · colour = 24h %','Ô to = vốn hoá · màu = % 24h'),1560,110);g.textAlign='left';
+  g.strokeStyle='#2a3038';g.fillStyle='#9aa3b0';g.font='600 13px Inter,sans-serif';for(const [c,x,y,w,h] of grp){g.strokeRect(x+.5,y+.5,w-1,h-1);if(h>40)g.fillText(c,x+6,y+13)}
+  for(const [t,x,y,w,h] of out){const ch=t._ch,k=Math.min(1,Math.abs(ch||0)/20);
     g.fillStyle=ch==null?'#161b21':ch>=0?`rgba(46,204,113,${.18+.62*k})`:`rgba(255,107,90,${.18+.62*k})`;g.fillRect(x+1,y+1,w-2,h-2);
     if(w>54&&h>30){const fs=Math.max(12,Math.min(34,Math.min(w/5,h/3)));g.fillStyle='#fff';g.font=`700 ${fs}px Inter,sans-serif`;g.textAlign='center';g.fillText(t.symbol,x+w/2,y+h/2-(h>56?fs*.15:-fs*.35),w-8);
       if(h>56){g.font=`600 ${Math.max(11,fs*.62)}px "JetBrains Mono",monospace`;g.fillText((ch>=0?'+':'')+(ch??0).toFixed(1)+'%',x+w/2,y+h/2+fs*.75,w-8)}g.textAlign='left'}}
   g.fillStyle='#9aa3b0';g.font='500 18px Inter,sans-serif';g.fillText(VI('alpha.zerobots.network · Information only, not financial advice','alpha.zerobots.network · Chỉ để tham khảo, không phải lời khuyên đầu tư'),40,872);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
+$('#hmV').addEventListener('click',e=>{const b=e.target.closest('[data-hmv]');if(!b)return;HMV=b.dataset.hmv;store.set('zb.hmv',HMV);heat()});
 $('#hmShare').addEventListener('click',async()=>{const b=$('#hmShare');b.disabled=true;try{const blob=await heatPng(),f=new File([blob],'alpha-heatmap.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Alpha Radar heatmap'}).catch(()=>{});
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='alpha-heatmap.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}finally{b.disabled=false}});
@@ -2246,7 +2266,7 @@ function chTabs(el,rows){const c={};for(const t of rows)if(t.chain)c[t.chain]=(c
 function setCh(c){MKS.ch=c;MKS.n=50;store.set('zb.ch',c);const u=new URL(location);if(c==='All')u.searchParams.delete('chain');else u.searchParams.set('chain',c);history.replaceState(history.state,'',u)}
 const MKT={gain:['Gainers','Tăng mạnh'],lose:['Losers','Giảm mạnh'],vol:['Volume','Khối lượng'],nw:['New (90 d)','Mới niêm yết (90 ngày)'],hot:['Trending','Đang hot'],mul:['×2 / ×4','×2 / ×4']};
 const MKC=[['ch24h','24h %'],['price',null],['volRaw','Vol 24h'],['mc','MC'],['liquidity',null],['holders','Holder'],['trades',null],['listingTime',null],['score',null]];
-function mkSet(rows){const T=rows.filter(x=>x.symbol);if(!T.length)return;const first=!MK.length;MK=T;if(first)setTimeout(tape,0);if(PENDT){const fid=findSym(PENDT);PENDT=null;if(fid)openById(fid,true)}try{store.set('zb.mk',T.slice(0,500))}catch(_){}mkDraw()}
+function mkSet(rows){const T=rows.filter(x=>x.symbol);if(!T.length)return;const first=!MK.length;MK=T;if(first){setTimeout(tape,0);setTimeout(heat,0)}if(PENDT){const fid=findSym(PENDT);PENDT=null;if(fid)openById(fid,true)}try{store.set('zb.mk',T.slice(0,500))}catch(_){}mkDraw()}
 const TIP={mc:['Market cap: price × circulating supply','Vốn hoá: giá × lượng token đang lưu hành'],fdv:['Fully diluted value: price × total supply','Định giá pha loãng: giá × tổng cung'],liquidity:['Liquidity: money in the DEX pools, the depth you can trade against','Thanh khoản: tiền trong pool DEX, càng dày càng khó bị đẩy giá'],volRaw:['24h trading volume on Binance Alpha','Khối lượng giao dịch 24h trên Binance Alpha'],holders:['Number of wallets holding the token','Số ví đang giữ token'],oiUsd:['Open interest: value of open Futures positions','Hợp đồng mở: giá trị các vị thế Futures đang mở'],funding:['Funding: fee longs and shorts pay each other; very high or low means one side is crowded','Funding: phí phe long và short trả nhau; quá cao hay quá thấp nghĩa là một phe đang đông'],trades:['Number of trades in 24h','Số lệnh giao dịch trong 24h']};
 const tipOf=k=>TIP[k]?VI(TIP[k][0],TIP[k][1]):'';
 const MKF=()=>[
@@ -2292,7 +2312,7 @@ function mkDraw(){
   $('#mkB').innerHTML=R.length?R.slice(0,S.n).map((t,i)=>{const sc=scoreOf(t);return `<tr data-mk="${esc(t.alphaId)}"><td class="mute">${i+1}</td><td><div class="tok">${ico({icon:iconSrc0(t.icon),symbol:t.symbol})}<div class="tk1"><b>${esc(t.symbol)}</b>${t.mul>1?` <span class="bdg l">×${t.mul}</span>`:''}${t.hot?' <span class="bdg y">HOT</span>':''}<small>${esc(t.chain)} · ${esc(t.name||'')}</small></div></div></td>
     <td>${pct(t.ch24h)}</td><td>${px(t.price)}</td><td>${usd(t.volRaw)}</td><td>${usd(t.mc)}</td><td>${usd(t.liquidity)}</td><td class="mkh">${t.holders!=null?nf(t.holders):'—'}</td><td class="mkh">${t.trades!=null?nf(t.trades):'—'}</td><td class="mkh">${age(t)}</td><td>${sc!=null?`<b>${sc}</b><span class="mute">/20</span>`:'<span class="mute" title="'+esc(VI('Scored only for coins also on Binance Futures','Chỉ chấm điểm coin có cả Futures'))+'">—</span>'}</td></tr>`}).join('')
     :`<tr><td colspan="11" class="mute" style="padding:18px">${esc(S.tab==='hot'?VI('Binance has no coin tagged HOT right now.','Hiện Binance chưa gắn nhãn HOT cho coin nào.'):L().none)}</td></tr>`;
-  const mb=$('#mkMore');mb.hidden=R.length<=S.n;mb.textContent=VI(`Show more (${R.length-S.n})`,`Xem thêm (${R.length-S.n})`);
+  const mb=$('#mkMore'),sh=Math.min(S.n,R.length);mb.hidden=R.length<=S.n;mb.textContent=VI(`Show ${Math.min(100,R.length-S.n)} more`,`Xem thêm ${Math.min(100,R.length-S.n)}`);$('#mkShow').textContent=R.length?VI(`Showing ${nf(sh)} of ${nf(R.length)}`,`Đang hiện ${nf(sh)} / ${nf(R.length)}`):'';
   mstatsDraw();
 }
 {let qt;$('#mkQ').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{MKS.q=e.target.value;MKS.n=50;mkDraw()},150)});
@@ -2315,7 +2335,7 @@ function mkDraw(){
  $('#mkt').addEventListener('click',e=>{const t=e.target.closest('[data-mkt]'),c=e.target.closest('[data-mkc]'),h=e.target.closest('[data-mks]'),r=e.target.closest('tr[data-mk]');
   if(t){MKS.tab=t.dataset.mkt;const tk={gain:['ch24h',0],lose:['ch24h',1],vol:['volRaw',0],nw:['listingTime',0],hot:['volRaw',0],mul:['mul',0]}[MKS.tab];MKS.k=tk[0];MKS.a=tk[1];MKS.n=50;return mkDraw()}
   if(h){const k=h.dataset.mks;if(MKS.k===k)MKS.a=MKS.a?0:1;else{MKS.k=k;MKS.a=0}return mkDraw()}
-  if(e.target.closest('#mkMore')){MKS.n+=100;return mkDraw()}
+  if(e.target.closest('#mkMore')){const y=scrollY;MKS.n+=100;mkDraw();scrollTo(0,y);return}
   if(r){const id=r.dataset.mk;if(DATA&&byId(id))return openCoin(id);openById(id,true)}})}
 if(MK.length)setTimeout(mkDraw,0);
 // ---- Hover preview on screener rows (u9, desktop only) ----
@@ -2374,7 +2394,7 @@ function footDraw(){
     +G('ZeroBots',[['x','X','@zero_bots','https://x.com/zero_bots'],['tg','Telegram','@zerobots_news','https://t.me/zerobots_news'],['chat',VI('Group chat','Nhóm chat'),'@zerobots_chat','https://t.me/zerobots_chat']]);
   T('fSrc','Data sources: Binance Alpha, Binance Futures, Binance Spot, Upbit, Bithumb, Coinone, Korbit','Nguồn dữ liệu: Binance Alpha, Binance Futures, Binance Spot, Upbit, Bithumb, Coinone, Korbit');
   T('fRef','Prices refresh every 10s · Scores every 15 min','Giá cập nhật mỗi 10 giây · Điểm mỗi 15 phút');
-  T('fDisT','Disclaimer','Miễn trừ trách nhiệm');T('fHealth','Data status','Tình trạng dữ liệu');
+  T('fDisS','Information only · Not financial advice · No token issued','Chỉ để tham khảo · Không phải lời khuyên đầu tư · Không phát hành token');T('fDisT','Disclaimer','Miễn trừ trách nhiệm');T('fHealth','Data status','Tình trạng dữ liệu');
   T('fDisL','Please read before using Alpha Radar.','Vui lòng đọc trước khi sử dụng Alpha Radar.');
   $('#fDisG').innerHTML=[
    ['Information only','Chỉ để cung cấp thông tin','Alpha Radar shows public market data and automatic scores so you can look things up faster. It is not a trading service.','Alpha Radar hiển thị dữ liệu thị trường công khai và điểm số tự động để bạn tra cứu nhanh hơn. Đây không phải dịch vụ giao dịch.'],
