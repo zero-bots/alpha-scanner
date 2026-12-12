@@ -447,7 +447,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
   #fame td{display:block;padding:0!important;border:0!important;text-align:left}
   #fame .fc{grid-area:c}#fame .fm{display:contents!important}#fame .fm b{grid-area:m;font-size:20px;text-align:right;grid-column:4}#fame .fm .fbar{grid-area:b;margin:0}
   #fame .fd{grid-area:d;font-size:12px;color:var(--mute)}#fame .fd small{display:inline;margin-left:6px}#fame .fd small::before{content:'· '}
-  #fame .fdd{grid-area:x;justify-self:end;font-size:12px}#fame .fk{grid-area:k;font-size:11px}#fame .fp,#fame .fa{display:none!important}}
+  #fame .fdd{grid-area:x;justify-self:end;font-size:12px}#fame .fk{grid-area:k;font-size:11px}#fame .fp,#fame .fa,#fame .fn{display:none!important}}
 .hm{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.hm a{position:absolute;box-sizing:border-box;border:1px solid var(--bg);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-size:12px;transition:filter .15s}.hm a:hover{filter:brightness(1.25)}.hm b{font:700 13px 'Space Grotesk'}.hm span{font:500 11px 'JetBrains Mono',monospace}.hm span .up,.hm span .dn,.hm span *{color:var(--ink)!important}
 .sgn{font-size:11.5px;margin-top:8px}.shst{display:flex;align-items:flex-end;gap:3px;height:64px}.shst i{flex:1;max-width:14px;background:var(--line2);border-radius:3px 3px 0 0}.shst i.t5{background:var(--lime)}#apMulL a{color:var(--ink)}.vpr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px;gap:8px;align-items:center;font:500 12px 'JetBrains Mono',monospace;padding:2px 0}.vpr i{display:block;height:8px;border-radius:4px;background:var(--line2)}.vpr.here{color:var(--lime)}.vpr.here i{background:var(--lime)}.vpr b{text-align:right;font-weight:500}
 .mkb{margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #ff6b5a66;background:#ff6b5a1a;color:var(--ink);font-size:14px}.mkb b{color:var(--coral)}
@@ -546,6 +546,11 @@ table.mkt .tok{display:flex;align-items:center;gap:10px}table.mkt .tk1 small{dis
 .mkmore{display:flex;justify-content:center;margin:12px 0 0}
 @media(max-width:1100px){table.mkt .mkh{display:none}}
 @media(max-width:700px){table.mkt th:nth-child(4),table.mkt td:nth-child(4),table.mkt th:nth-child(7),table.mkt td:nth-child(7),table.mkt th:nth-child(8),table.mkt td:nth-child(8),table.mkt th:nth-child(1),table.mkt td:nth-child(1){display:none}table.mkt td,table.mkt th{padding:9px 8px}.mkr input{width:80px}table.mkt .tk1 small{max-width:120px}}
+.pnh{font-size:18px;margin:0 0 10px}.pnbx{padding:16px 0 8px!important}.pnbx .pnh,.pnbx .note{padding:0 16px}
+.pnt tbody tr{cursor:pointer}.pnt tbody tr:hover,#fame tr:hover{background:var(--card2,#ffffff08)}.pnt td:first-child,.pnt th:first-child{text-align:left}.pnt .tok small{margin-left:4px;font-size:11.5px}
+.tbl:has(.pnt){container-type:inline-size}
+@container (max-width:900px){.pnt th:nth-child(n+7),.pnt td:nth-child(n+7){display:none}}
+@container (max-width:560px){.pnt th:nth-child(n+4),.pnt td:nth-child(n+4){display:none}.pnt .tok small{display:none}}
 </style>
 </head>
 <body>
@@ -649,10 +654,8 @@ table.mkt .tok{display:flex;align-items:center;gap:10px}table.mkt .tk1 small{dis
   </section>
   <section id="pumps">
     <div class="shrow sr"><div><h2 class="sh" data-i="pumpsH"></h2><p class="sub" data-i="pumpsSub"></p></div></div>
-    <div class="pgrid">
-      <div class="bx" style="padding:0"><div class="tbl" style="border:0;max-height:620px"><table class="pt"><thead><tr id="fameH"></tr></thead><tbody id="fame"></tbody></table></div></div>
-      <div class="bx"><h3 style="font-size:18px;margin-bottom:10px" data-i="nowH"></h3><div class="pnow" id="pnow"></div><p class="note" data-i="nowNote"></p></div>
-    </div>
+    <div class="bx pnbx"><h3 class="pnh" data-i="nowH"></h3><div class="tbl" style="border:0"><table class="pt pnt"><thead><tr id="pnowH"></tr></thead><tbody id="pnow"></tbody></table></div><p class="note" data-i="nowNote"></p></div>
+    <div class="bx" style="padding:0;margin-top:14px"><h3 class="pnh" id="fameT" style="padding:16px 16px 0"></h3><div class="tbl" style="border:0"><table class="pt"><thead><tr id="fameH"></tr></thead><tbody id="fame"></tbody></table></div></div>
   </section>
 
   <section id="news">
@@ -1208,18 +1211,19 @@ addEventListener('resize',()=>{clearTimeout(heat.t);heat.t=setTimeout(heat,200)}
 $('#hm').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 function fameTable(){
   const V=L(),T=DATA.tokens.filter(t=>t.hist&&t.hist.fame).sort((a,b)=>b.hist.fame.mult-a.hist.fame.mult);
-  $('#fameH').innerHTML=V.fameCols.map(c=>`<th>${c}</th>`).join('');
+  $('#fameH').innerHTML=[...V.fameCols,VI('Price now · MC','Giá nay · MC')].map(c=>`<th>${c}</th>`).join('');$('#fameT').textContent=VI('Biggest pumps of each coin','Lần pump lớn nhất của từng coin');
   const DAY=864e5,ck=(ok,txt)=>ok==null?`<span class="mute">n/a</span>`:`<span class="st ${ok?'pass':'fail'}" title="${esc(txt)}">${ok?'✓':'✗'}</span>`;
   const mx=Math.log(Math.max(...T.map(t=>t.hist.fame.mult),2));
   $('#fame').innerHTML=T.length?T.map(t=>{const f=t.hist.fame,af=t.futOnboard?Math.round((f.from-t.futOnboard)/DAY):null,dd=Math.round((f.to-f.from)/DAY);
     return `<tr class="fr" data-id="${esc(t.alphaId)}"><td class="fc"><div class="tok">${ico(t)}<b>${esc(t.symbol)}</b></div></td><td class="fm"><b>${nf(f.mult,1)}x</b><i class="fbar"><i style="width:${(Math.log(f.mult)/mx*100).toFixed(0)}%"></i></i></td><td class="fp">${px(f.low)} → ${px(f.peak)}</td><td class="fd">${dts(f.from)}<small>${VI(`${dd} d to peak`,`${dd} ngày tới đỉnh`)}</small></td><td class="fa">${af==null?'—':(af>=0?'+':'')+af+VI(' d',' ng')}</td><td class="dn fdd">${sp(f.ddFromPeak)}</td>
-    <td class="fk">${ck(af==null?null:af>=0&&af<=365,V.SN[0])} ${ck(f.belowAthBefore==null?null:f.belowAthBefore>=50,V.SN[1])} ${ck(f.pumpsBefore===0,V.CN[4])}</td></tr>`}).join(''):`<tr><td colspan="7" class="mute">—</td></tr>`;
+    <td class="fk">${ck(af==null?null:af>=0&&af<=365,V.SN[0])} ${ck(f.belowAthBefore==null?null:f.belowAthBefore>=50,V.SN[1])} ${ck(f.pumpsBefore===0,V.CN[4])}</td><td class="fn">${px(lp(t))}<small class="mute" style="display:block">${usd(t.mc)}</small></td></tr>`}).join(''):`<tr><td colspan="7" class="mute">—</td></tr>`;
 }
 function pumpingNow(){
   if(!DATA)return;const V=L();
   const R=DATA.tokens.map(t=>{const c7=t.hist&&t.hist.close7ago?(lp(t)/t.hist.close7ago-1)*100:t.hist&&t.hist.ch7;return {t,ch:lch(t),c7}})
     .filter(x=>x.ch>=30||x.c7>=80).sort((a,b)=>Math.max(b.ch,b.c7/2)-Math.max(a.ch,a.c7/2));
-  $('#pnow').innerHTML=R.length?R.map(({t,ch,c7})=>`<div class="tok" data-id="${esc(t.alphaId)}" style="cursor:pointer;justify-content:space-between"><span class="tok">${ico(t)}<b>${esc(t.symbol)}</b></span><span class="mono" style="font-size:12.5px">${pct(ch)} <span class="mute">24h</span> · ${pct(c7)} <span class="mute">7D</span></span></div>`).join(''):`<span class="mute">${V.nowNone}</span>`;
+  $('#pnowH').innerHTML=['Coin','24h','7D',VI('Price','Giá'),'Vol 24h','MC',VI('Liquidity','Thanh khoản'),'Holder',VI('From 30-day low','Từ đáy 30 ngày'),VI('Score','Điểm')].map(c=>`<th>${c}</th>`).join('');
+  $('#pnow').innerHTML=R.length?R.map(({t,ch,c7})=>{const h=t.hist||{};return `<tr data-id="${esc(t.alphaId)}"><td><div class="tok">${ico(t)}<b>${esc(t.symbol)}</b><small class="mute">${esc(t.chain||'')}</small></div></td><td>${pct(ch)}</td><td>${pct(c7)}</td><td>${px(lp(t))}</td><td>${usd(t.volRaw)}</td><td>${usd(t.mc)}</td><td>${usd(t.liquidity)}</td><td>${t.holders!=null?nf(t.holders):'—'}</td><td>${h.fromLow30!=null?pct(h.fromLow30):'—'}</td><td><b>${t.total}</b><span class="mute">/20</span></td></tr>`}).join(''):`<tr><td colspan="10" class="mute" style="text-align:left">${V.nowNone}</td></tr>`;
 }
 
 // ---- paper portfolio (this browser only) ----
@@ -1852,7 +1856,7 @@ $('#dp').addEventListener('click',e=>{if(e.target.closest('#ccw')&&chartClick(e)
     return}
 });
 $('#fame').addEventListener('click',e=>{const r=e.target.closest('tr[data-id]');if(r)openCoin(r.dataset.id)});
-$('#pnow').addEventListener('click',e=>{const r=e.target.closest('[data-id]');if(r)openCoin(r.dataset.id)});
+$('#pnow').addEventListener('click',e=>{const r=e.target.closest('tr[data-id]');if(r)openCoin(r.dataset.id)});
 $('#paperB').addEventListener('click',e=>{const b=e.target.closest('[data-rmp]');if(b){PAPER.splice(+b.dataset.rmp,1);store.set('zb.paper',PAPER);paperTable()}});
 function tgLinks(){const i=document.querySelector('[data-tgp]');if(!i)return;const s=i.dataset.tgp,n=+i.value,v=n>0?n.toFixed(12).replace(/\.?0+$/,'').replace('.','_'):'',B='https://t.me/'+TG_BOT+'?start=';
   for(const a of document.querySelectorAll('[data-tgd]'))a.href=v&&/^[A-Z0-9]{1,15}$/i.test(s)?B+'a-'+s+'-'+a.dataset.tgd+'-'+v:B;
