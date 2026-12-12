@@ -398,6 +398,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 /* ---- v3: layout polish ---- */
 .shb{background:none;border:0;color:var(--dim);cursor:pointer;padding:0 4px;vertical-align:1px}.shb:hover{color:var(--ink)}.shb .i{width:17px;height:17px}
 .flk{color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.sgn{font-size:11.5px;margin-top:8px}.vpr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px;gap:8px;align-items:center;font:500 12px 'JetBrains Mono',monospace;padding:2px 0}.vpr i{display:block;height:8px;border-radius:4px;background:var(--line2)}.vpr.here{color:var(--lime)}.vpr.here i{background:var(--lime)}.vpr b{text-align:right;font-weight:500}
 .mkb{margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #ff6b5a66;background:#ff6b5a1a;color:var(--ink);font-size:14px}.mkb b{color:var(--coral)}
 .apc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.apc label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}
 .apo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.apo>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}.apo small{display:block;color:var(--dim);font-size:11.5px}.apo b{font:700 18px 'JetBrains Mono',monospace}
@@ -1081,8 +1082,29 @@ function paperBuy(t){PAPER.push({id:t.alphaId,price:lp(t),t:Date.now()});store.s
 
 // ---- detail, rows, top 5 ----
 let DTAB='ov',MAON=store.get('zb.ma',true);
-const DTABS=()=>[['ov',VI('Overview','Tổng quan')],['cr',VI('Score','Tiêu chí')],['dt',VI('Data','Dữ liệu')],['ho','Holders'],['fu','Futures'],['sf',VI('Safety','An toàn')]];
+const DTABS=()=>[['ov',VI('Overview','Tổng quan')],['cr',VI('Score','Tiêu chí')],['dt',VI('Data','Dữ liệu')],['ho','Holders'],['sg',VI('Signals','Tín hiệu')],['fu','Futures'],['sf',VI('Safety','An toàn')]];
 const perfCells=a=>(LANG==='vi'?['24h','7 ngày','30 ngày','90 ngày','180 ngày','1 năm']:['24h','7d','30d','90d','180d','1y']).map((l,i)=>`<div><small>${l}</small>${pct(a[i])}</div>`).join('');
+// ---- token Signals tab: all from Binance Alpha public candles / trades ----
+const akl=(t,iv,lim,st)=>fetch(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=${iv}&limit=${lim}${st?'&startTime='+st:''}`).then(r=>r.json()).then(j=>Array.isArray(j.data)?j.data.map(x=>x.map(Number)):[]);
+function rsi(c,n=14){if(c.length<=n)return null;let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
+function ema(c,n){if(c.length<n)return null;const k=2/(n+1);let e=c.slice(0,n).reduce((a,x)=>a+x,0)/n;for(let i=n;i<c.length;i++)e=c[i]*k+e*(1-k);return e}
+const slip=(x,L)=>L>0?((1+x/(L/2))**2-1)*100:null; // constant-product pool, quote reserve = half the liquidity
+let SGT=0;
+async function loadSig(t){
+  const id=t.alphaId,on=()=>isOpen(id),set=(s,h)=>{if(on()){const e=$(s);if(e)e.innerHTML=h}};
+  set('#sgSlip',`<div class="hr">${[1e3,1e4,5e4].map(x=>`<span>${VI('Buy','Mua')} ${usd(x)}</span><span>${slip(x,t.liquidity)!=null?'+'+nf(slip(x,t.liquidity),2)+'%':'—'}</span><span></span>`).join('')}</div>`);
+  Promise.all(['15m','1h','4h'].map(iv=>akl(t,iv,200))).then(R=>set('#sgMom',`<table class="evt"><thead><tr><th>${VI('Timeframe','Khung')}</th><th>RSI 14</th><th>EMA 20</th></tr></thead><tbody>${R.map((k,i)=>{const c=k.map(x=>x[4]),r=rsi(c),e=ema(c,20),p=c[c.length-1];
+    return `<tr><td>${['15m','1h','4h'][i]}</td><td class="${r>=70?'dn':r<=30?'up':''}">${r==null?'—':nf(r,0)}</td><td class="${p>e?'up':'dn'}">${e==null?'—':(p>e?VI('above','trên'):VI('below','dưới'))}</td></tr>`}).join('')}</tbody></table>`)).catch(()=>set('#sgMom','—'));
+  akl(t,'1d',90).then(k=>{if(!k.length)return set('#sgVp','—');const lo=Math.min(...k.map(x=>x[3])),hi=Math.max(...k.map(x=>x[2])),N=12,w=(hi-lo)/N||1,b=Array(N).fill(0);
+    for(const x of k){const tp=(x[2]+x[3]+x[4])/3;b[Math.min(N-1,Math.floor((tp-lo)/w))]+=x[7]}const tot=b.reduce((a,x)=>a+x,0)||1,mx=Math.max(...b),p=lp(t);
+    set('#sgVp',b.map((v,i)=>({v,i})).reverse().map(({v,i})=>{const a=lo+i*w,z=a+w,here=p>=a&&p<z;return `<div class="vpr${here?' here':''}"><span>${px(a)} – ${px(z)}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><b>${nf(v/tot*100,0)}%</b></div>`}).join(''))}).catch(()=>set('#sgVp','—'));
+  if(t.listingTime)akl(t,'5m',12,t.listingTime).then(k=>{if(!k.length)return set('#sgFh','—');const o=k[0][1],c=k[k.length-1][4],h=Math.max(...k.map(x=>x[2])),l=Math.min(...k.map(x=>x[3])),v=k.reduce((a,x)=>a+x[7],0),n=k.reduce((a,x)=>a+x[8],0);
+    set('#sgFh',`<div class="hr"><span>${VI('Open → 1h close','Mở → đóng sau 1 giờ')}</span><span>${px(o)} → ${px(c)}</span><span>${pct((c/o-1)*100)}</span><span>${VI('High / low','Cao / thấp')}</span><span>${px(h)} / ${px(l)}</span><span>${pct((h/o-1)*100)}</span><span>${VI('Volume, trades','Volume, số lệnh')}</span><span>${usd(v)}</span><span>${nf(n)}</span></div>`)}).catch(()=>set('#sgFh','—'));else set('#sgFh','—');
+  const big=async()=>{if(!on())return clearInterval(SGT);try{const j=await fetch(`https://www.binance.com/bapi/defi/v1/public/alpha-trade/agg-trades?symbol=${encodeURIComponent(id)}USDT&limit=1000`).then(r=>r.json());
+    const B=(j.data||[]).map(x=>({u:+x.p*+x.q,p:+x.p,s:x.m,T:x.T})).filter(x=>x.u>=5e3).sort((a,b)=>b.T-a.T).slice(0,12);
+    set('#sgBig',B.length?`<table class="evt"><tbody>${B.map(x=>`<tr><td>${new Date(x.T).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</td><td class="${x.s?'dn':'up'}">${x.s?VI('Sell','Bán'):VI('Buy','Mua')}</td><td>${usd(x.u)}</td><td>${px(x.p)}</td></tr>`).join('')}</tbody></table>`:`<span class="mute">${VI('No trade ≥ $5K in the last 1,000.','Không có lệnh ≥ $5K trong 1.000 lệnh gần nhất.')}</span>`)}catch(_){set('#sgBig','—')}};
+  clearInterval(SGT);big();SGT=setInterval(()=>{if(!document.hidden)big()},15000);
+}
 async function loadPerf(t){ // Binance Alpha daily closes for 7d…1y; 24h change/high/low from the Alpha list
   try{const j=await fetch(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=1d&limit=400`).then(r=>r.json());const k=j.data;
     if($('#dp').dataset.for!==t.alphaId||!Array.isArray(k)||!k.length)return;
@@ -1129,6 +1151,13 @@ function detail(t){
     <div class="panel" id="xp"><h4>${V.mktH}</h4><div class="hr"><span>${V.depth}</span><span id="depthv">…</span><span></span><span>${V.avgTrade}</span><span>${t.avgTrade!=null?usd(t.avgTrade):'—'}</span><span>${t.avgTrade!=null&&t.avgTrade<50?'<span class="bdg y">bot?</span>':''}</span></div><div class="mute" style="font-size:11.5px;margin-top:6px">${V.oi30}</div><svg class="spk" id="oisvg" viewBox="0 0 300 46" preserveAspectRatio="none"></svg></div>
     </div>
     <div class="tp${DTAB==='ho'?' on':''}" data-tp="ho">${holdPanel(t)}${flowPanel(t)}</div>
+    <div class="tp${DTAB==='sg'?' on':''}" data-tp="sg">
+      <div class="panel"><h4>${VI('Momentum by timeframe','Động lượng theo khung')}</h4><div id="sgMom"><span class="mute">${V.loading}</span></div><div class="mute sgn">${VI('RSI 14 and price vs EMA 20 on Binance Alpha candles. Above 70 = overbought, below 30 = oversold.','RSI 14 và giá so với EMA 20 trên nến Binance Alpha. Trên 70 = quá mua, dưới 30 = quá bán.')}</div></div>
+      <div class="panel"><h4>${VI('Large trades (≥ $5K)','Lệnh lớn (≥ $5K)')}</h4><div id="sgBig"><span class="mute">${V.loading}</span></div><div class="mute sgn">${VI('Last 1,000 Binance Alpha trades, refreshed every 15 s.','1.000 lệnh gần nhất trên Binance Alpha, cập nhật mỗi 15 giây.')}</div></div>
+      <div class="panel"><h4>${VI('Price impact estimate','Ước tính trượt giá')}</h4><div id="sgSlip"></div><div class="mute sgn">${VI('From on-chain liquidity, assuming one constant-product pool. Real routing can differ.','Tính từ thanh khoản on-chain, giả định một pool kiểu x·y=k. Thực tế có thể khác.')}</div></div>
+      <div class="panel"><h4>${VI('Most-traded price zones (90 days)','Vùng giá giao dịch nhiều (90 ngày)')}</h4><div id="sgVp"><span class="mute">${V.loading}</span></div><div class="mute sgn">${VI('Volume profile from daily candles. Information only, not a buy or sell level.','Volume profile từ nến ngày. Chỉ để tham khảo, không phải mức mua bán.')}</div></div>
+      <div class="panel"><h4>${VI('First hour after listing','Giờ đầu sau niêm yết')}</h4><div id="sgFh"><span class="mute">${V.loading}</span></div></div>
+    </div>
     <div class="tp${DTAB==='fu'?' on':''}" data-tp="fu">${t.futSyms[0]?`<p><a class="flk" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">${VI('View on Binance Futures','Xem trên Binance Futures')} ↗</a></p>`:''}${futPanel(t)||`<p class="mute">${VI('Not on Binance Futures','Chưa có trên Binance Futures')}</p>`}</div>
     <div class="tp${DTAB==='sf'?' on':''}" data-tp="sf"><div class="panel" id="riskp"><h4>${V.riskH}</h4><span class="mute">${V.loading}</span></div>${riskTool(t)}</div>
   </div><div class="crr">${crit}</div></div>`;
@@ -1575,7 +1604,7 @@ function openById(id,keep,nav){
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
   const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';
   const r=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(r)r.classList.add('open');
-  loadExtras(t);loadPerf(t);rtCalc(t);document.querySelectorAll('#rt input').forEach(i=>i.addEventListener('input',()=>rtCalc(t)));
+  loadExtras(t);loadPerf(t);loadSig(t);rtCalc(t);document.querySelectorAll('#rt input').forEach(i=>i.addEventListener('input',()=>rtCalc(t)));
   {const iv=CH&&CH.id===t.alphaId?CH.iv:'1d';if(CH&&CH.id===t.alphaId&&CH.k){drawCandles(true);document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv))}else loadCandles(t,iv)}
 }
 function openRow(tr,keep){openById(tr.dataset.id,keep)}
