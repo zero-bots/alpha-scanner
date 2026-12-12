@@ -16,6 +16,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/health",
+      "destination": "/api/list?health=1"
+    },
+    {
       "source": "/api/tg-channel",
       "destination": "/api/tg?channel=1"
     },

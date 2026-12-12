@@ -1648,7 +1648,12 @@ function render(){
   const T0=DATA.tokens,up=T0.filter(t=>lch(t)>0).length,dn=T0.filter(t=>lch(t)<0).length,g=T0.filter(t=>lch(t)!=null).sort((a,b)=>lch(b)-lch(a))[0];
   $('#mstats').innerHTML=`<div><small>${VI('Alpha 24h volume','Vol 24h Alpha')}</small><b>${usd(T0.reduce((a,t)=>a+(t.volRaw??t.vol24h??0),0))}</b></div><div><small>${VI('Tokens','Số token')}</small><b>${nf(R.length)} / ${nf(T0.length)}</b></div><div><small>${VI('Up / down 24h','Tăng / giảm 24h')}</small><b><span class="up">${up}</span> / <span class="dn">${dn}</span></b></div><div>${g?`<small>${VI('Top gainer 24h','Tăng mạnh nhất 24h')}</small><b class="mg" data-o="${esc(g.alphaId)}">${esc(g.symbol)} ${pct(lch(g))}</b>`:''}</div>`;
   if($('#qsort').querySelector(`option[value="${SORT}"]`))$('#qsort').value=SORT;
-  $('#list').innerHTML=R.length?R.map(row).join(''):`<tr><td colspan="33" class="empty mute">${L().none}<br><button class="chip on" data-reset>${L().reset}</button></td></tr>`;
+  // views that compare with yesterday's snapshot need one earlier day of data; say so instead of an empty table
+  const needPrev=['smUp','devDn'].includes(F.scr)&&!PREV,first='13/12';
+  const why=needPrev?VI(`This view compares today with yesterday. Daily snapshots started on 12/12, so data is available from ${first}.`,`Mục này so sánh hôm nay với hôm qua. Bản lưu hằng ngày bắt đầu từ 12/12 nên có dữ liệu từ ${first}.`)
+    :F.wl?VI('Your watchlist is empty. Tap ☆ on any coin to add it.','Danh sách theo dõi đang trống. Bấm ☆ ở coin bất kỳ để thêm.')
+    :['smUp','devDn'].includes(F.scr)?VI('No coin matches right now. This list updates every 15 minutes.','Hiện chưa có coin nào. Danh sách cập nhật mỗi 15 phút.'):L().none;
+  $('#list').innerHTML=R.length?R.map(row).join(''):`<tr><td colspan="33" class="empty mute">${why}${needPrev||F.wl?'':`<br><button class="chip on" data-reset>${L().reset}</button>`}</td></tr>`;
   document.querySelectorAll('#th th').forEach(th=>{th.classList.toggle('act',th.dataset.k===SORT&&th.cellIndex!==0);th.classList.toggle('asc',ASC)});
   document.querySelectorAll('#quick .chip[data-min]').forEach(x=>x.classList.toggle('on',+x.dataset.min===F.min));
   $('#minc').classList.toggle('on',F.min>0);if(document.activeElement!==$('#minIn'))$('#minIn').value=F.min;
@@ -2067,7 +2072,7 @@ function mkDraw(){
   const age=t=>{if(!t.listingTime)return'—';const dd=Math.floor((now-t.listingTime)/DAY);return dd<1?VI('<1 d','<1 ng'):dd+VI(' d',' ng')};
   $('#mkB').innerHTML=R.length?R.slice(0,S.n).map((t,i)=>{const sc=scoreOf(t);return `<tr data-mk="${esc(t.alphaId)}"><td class="mute">${i+1}</td><td><div class="tok">${ico({icon:iconSrc0(t.icon),symbol:t.symbol})}<div class="tk1"><b>${esc(t.symbol)}</b>${t.mul>1?` <span class="bdg l">×${t.mul}</span>`:''}${t.hot?' <span class="bdg y">HOT</span>':''}<small>${esc(t.chain)} · ${esc(t.name||'')}</small></div></div></td>
     <td>${pct(t.ch24h)}</td><td>${px(t.price)}</td><td>${usd(t.volRaw)}</td><td>${usd(t.mc)}</td><td>${usd(t.liquidity)}</td><td class="mkh">${t.holders!=null?nf(t.holders):'—'}</td><td class="mkh">${t.trades!=null?nf(t.trades):'—'}</td><td class="mkh">${age(t)}</td><td>${sc!=null?`<b>${sc}</b><span class="mute">/20</span>`:'<span class="mute" title="'+esc(VI('Scored only for coins also on Binance Futures','Chỉ chấm điểm coin có cả Futures'))+'">—</span>'}</td></tr>`}).join('')
-    :`<tr><td colspan="11" class="mute" style="padding:18px">${esc(L().none)}</td></tr>`;
+    :`<tr><td colspan="11" class="mute" style="padding:18px">${esc(S.tab==='hot'?VI('Binance has no coin tagged HOT right now.','Hiện Binance chưa gắn nhãn HOT cho coin nào.'):L().none)}</td></tr>`;
   const mb=$('#mkMore');mb.hidden=R.length<=S.n;mb.textContent=VI(`Show more (${R.length-S.n})`,`Xem thêm (${R.length-S.n})`);
   const ms=$('#mstats b'),bsc=ch.BSC||0;const tk=[...document.querySelectorAll('#mstats div')].find(x=>/token/i.test(x.textContent));if(tk)tk.querySelector('b').textContent=`${nf(MK.length)} · BSC ${nf(bsc)}`;
 }

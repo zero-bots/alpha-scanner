@@ -11,10 +11,29 @@ import newsHandler from '../lib/news.mjs';
 
 export default async function handler(req, res) {
   if (req.query && req.query.news) return newsHandler(req, res); // /api/news rewrite (Hobby plan: 12 functions max)
+  if (req.query && req.query.health) return health(req, res); // /api/health rewrite
   try {
     const j = await fetch(URL_, { headers: { accept: 'application/json' } }).then((r) => r.json());
     const tokens = j.data.filter((x) => !x.offline && !x.fullyDelisted).map(pick);
     res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=30');
     res.status(200).json({ at: new Date().toISOString(), tokens });
   } catch (e) { res.setHeader('Cache-Control', 'no-store'); res.status(502).json({ tokens: [], error: 'source unavailable' }); }
+}
+
+// Health check: each data source the site depends on, with status and time taken. Never cached.
+async function health(req, res) {
+  const site = `https://${req.headers.host || 'alpha.zerobots.network'}`;
+  const probe = async (name, url, ok) => {
+    const t0 = Date.now();
+    try { const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(12000) }); const j = await r.json(); return { name, ok: r.ok && ok(j), ms: Date.now() - t0 }; }
+    catch (e) { return { name, ok: false, ms: Date.now() - t0 }; }
+  };
+  const checks = await Promise.all([
+    probe('binance-alpha-list', URL_, (j) => Array.isArray(j.data) && j.data.length > 100),
+    probe('binance-alpha-klines', 'https://www.binance.com/bapi/defi/v1/public/alpha-trade/klines?symbol=ALPHA_118USDT&interval=1d&limit=2', (j) => Array.isArray(j.data)),
+    probe('scan', site + '/api/scan', (j) => Array.isArray(j.tokens) && j.tokens.length > 20),
+    probe('airdrops', site + '/api/airdrops', (j) => Array.isArray(j.rows)),
+  ]);
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(checks.every((c) => c.ok) ? 200 : 503).json({ ok: checks.every((c) => c.ok), at: new Date().toISOString(), checks });
 }
