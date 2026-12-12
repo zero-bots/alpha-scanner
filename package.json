@@ -1,0 +1,8 @@
+{
+  "name": "zerobots-alpha-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Binance Alpha coin scanner (10 criteria) — alpha.zerobots.network",
+  "engines": { "node": ">=20" }
+}
