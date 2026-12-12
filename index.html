@@ -948,6 +948,9 @@ function drawCandles(full){
   let m7=null,m30=null;
   if(MAON){const lo={lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:{type:'custom',formatter:v=>v>0?px(v):'',minMove:1e-9}};
     m7=c.addLineSeries({...lo,color:'#F5C542'});m7.setData(maAll(7));m30=c.addLineSeries({...lo,color:'#B38CFF'});m30.setData(maAll(30))}
+  if(BBON&&bars.length>=20){const lo={lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:{type:'custom',formatter:v=>v>0?px(v):'',minMove:1e-9}},U=[],M=[],D=[];
+    for(let j=19;j<bars.length;j++){const w=bars.slice(j-19,j+1).map(b=>b.close),m=w.reduce((a,x)=>a+x,0)/20,sd=Math.sqrt(w.reduce((a,x)=>a+(x-m)**2,0)/20),t=bars[j].time;U.push({time:t,value:m+2*sd});M.push({time:t,value:m});D.push({time:t,value:Math.max(m-2*sd,0)})}
+    for(const [d,st] of [[U,0],[M,2],[D,0]]){const l=c.addLineSeries({...lo,color:'#4FC3FF',lineStyle:st});l.setData(d)}}
   const n=bars.length,show=CH.iv==='all'?n:Math.min(n,innerWidth<700?60:120);
   const mk=[];{const vb=bars.slice(n-show);let hi=vb[0],lo=vb[0];for(const b of vb){if(b.high>hi.high)hi=b;if(b.low<lo.low)lo=b} // H/L of the candles on screen
     mk.push({time:hi.time,position:'aboveBar',color:cvar('--ink'),shape:'circle',size:0,text:'H '+px(hi.high)},{time:lo.time,position:'belowBar',color:cvar('--ink'),shape:'circle',size:0,text:'L '+px(lo.low)})}
@@ -1155,7 +1158,7 @@ function paperTable(){
 function paperBuy(t){PAPER.push({id:t.alphaId,price:lp(t),t:Date.now()});store.set('zb.paper',PAPER);paperTable();toast(L().paperAdded)}
 
 // ---- detail, rows, top 5 ----
-let DTAB='ov',MAON=store.get('zb.ma',true);
+let DTAB='ov',MAON=store.get('zb.ma',true),BBON=store.get('zb.bb',false);
 const DTABS=()=>[['ov',VI('Overview','Tổng quan')],['cr',VI('Score','Tiêu chí')],['dt',VI('Data','Dữ liệu')],['ho','Holders'],['sg',VI('Signals','Tín hiệu')],['fu','Futures'],['sf',VI('Safety','An toàn')]];
 const perfCells=a=>(LANG==='vi'?['24h','7 ngày','30 ngày','90 ngày','180 ngày','1 năm']:['24h','7d','30d','90d','180d','1y']).map((l,i)=>`<div><small>${l}</small>${pct(a[i])}</div>`).join('');
 // ---- token Signals tab: all from Binance Alpha public candles / trades ----
@@ -1201,7 +1204,7 @@ function detail(t){
     <table class="cks2">${V.SN.map((n,k)=>ck(t.strict[k].s,'S'+(k+1),n,strictText(t,k))).join('')}</table>
     <p class="mute" style="font-size:12.5px;margin-top:10px">${V.potLine(P.s,P.p)}</p>`;
   return `<div class="det"><div>
-    <div class="ccw" id="ccw"><div class="ivh"><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv==='all'?V.perAll:iv.toUpperCase()}</button>`).join('')}</div><span class="ivt"><button type="button" class="ivb${MAON?' on':''}" data-ma>MA</button><button type="button" class="ivb" data-fs aria-label="Fullscreen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></span></div><div class="cc" id="ccsvg"></div><div class="cleg">${MAON?'<span style="--c:#F5C542">MA7</span><span style="--c:#B38CFF">MA30</span>':''}<span class="mute">${V.candles}</span></div></div>
+    <div class="ccw" id="ccw"><div class="ivh"><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv==='all'?V.perAll:iv.toUpperCase()}</button>`).join('')}</div><span class="ivt"><button type="button" class="ivb${MAON?' on':''}" data-ma>MA</button><button type="button" class="ivb${BBON?' on':''}" data-bb title="Bollinger 20, 2">BOLL</button><button type="button" class="ivb" data-fs aria-label="Fullscreen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></span></div><div class="cc" id="ccsvg"></div><div class="cleg">${MAON?'<span style="--c:#F5C542">MA7</span><span style="--c:#B38CFF">MA30</span>':''}<span class="mute">${V.candles}</span></div></div>
     <div class="perf" id="perf">${perfCells([lch(t),h&&h.ch7,h&&h.ch30,h&&h.ch90,null,null])}</div>
     <div class="dtabs" id="dtabs">${DTABS().map(([k,n])=>`<button type="button" data-tab="${k}" class="${k===DTAB?'on':''}">${n}</button>`).join('')}</div>
     <div class="tp${DTAB==='ov'?' on':''}" data-tp="ov">
@@ -1736,6 +1739,7 @@ $('#list').addEventListener('click',e=>{
   const tr=e.target.closest('tr.r');if(!tr)return;if(e.ctrlKey||e.metaKey){const t=byId(tr.dataset.id);if(t)open('/t/'+encodeURIComponent(t.symbol)+location.search,'_blank');return}openRow(tr)});
 function chartClick(e){ // timeframe / MA / fullscreen buttons, in the page or fullscreen
   if(e.target.closest('[data-ma]')){MAON=!MAON;store.set('zb.ma',MAON);e.target.closest('[data-ma]').classList.toggle('on',MAON);$('#ccw .cleg').innerHTML=(MAON?'<span style="--c:#F5C542">MA7</span><span style="--c:#B38CFF">MA30</span>':'')+$('#ccw .cleg .mute').outerHTML;drawCandles(true);return true}
+  if(e.target.closest('[data-bb]')){BBON=!BBON;store.set('zb.bb',BBON);e.target.closest('[data-bb]').classList.toggle('on',BBON);drawCandles(true);return true}
   if(e.target.closest('[data-fs]')){fsChart(true);return true}
   const ivb=e.target.closest('.iv button');if(ivb){const t=byId($('#dp').dataset.for);if(t)loadCandles(t,ivb.dataset.iv);return true}
 }
