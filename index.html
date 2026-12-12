@@ -750,6 +750,7 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 .crr .scs .hr{grid-template-columns:auto 1fr 0}.crr .panel+.panel{margin-top:12px}
 #patt .hr{grid-template-columns:auto auto 1fr}#patt .hr a{color:var(--ink)}
 .ptr{position:fixed;left:50%;top:0;z-index:400;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transform:translate(-50%,-50px);transition:transform .2s;pointer-events:none;color:var(--mute);box-shadow:0 4px 14px #0003}.ptr.on{color:var(--lime);border-color:var(--lime)}.ptr.spin{transform:translate(-50%,16px);animation:ptrs .8s linear infinite}@keyframes ptrs{to{transform:translate(-50%,16px) rotate(360deg)}}@media(hover:hover){.ptr{display:none}}
+img.chi{width:16px;height:16px;border-radius:50%;flex:none;vertical-align:-3px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -2324,8 +2325,10 @@ document.addEventListener('input',e=>{if(e.target.matches('[data-tgp]'))tgLinks(
 let MK=store.get('zb.mk',[]),MKS={tab:'gain',ch:QS.get('chain')||store.get('zb.ch','All'),q:'',k:'ch24h',a:0,n:50,f:{}};
 const CHC={BSC:'#F0B90B',Ethereum:'#8A92B2',Base:'#0052FF',Solana:'#14F195',Robinhood:'#CCFF00',Sui:'#4DA2FF',Arbitrum:'#28A0F0',TRON:'#FF060A',Sonic:'#FE9A4D'};
 // pills built from the chains present in rows; counts = rows each pill would show
+const CHI={BSC:'20250228/d0216ce4-a3e9-4bda-8937-4a6aa943ccf2',Ethereum:'20250228/b549e557-76ca-4873-88ef-3a107cf2c9fe',Base:'20250227/f9f5b212-4e34-44da-8230-65608cee4b22',Arbitrum:'20250303/63991f72-1c93-4982-94f6-a6a30df4882e',Sui:'20250303/fcabdbfc-5dce-4836-8398-baabe35c4dd8',Solana:'20250303/42065e0a-3808-400e-b589-61c2dbfc0eac',Linea:'20250303/763d876d-3568-4182-b5f3-7527a84a4a49',TRON:'20250303/531595e7-7726-4f75-8a90-c08665d22828',Sonic:'20250603/a7f81078-518e-4e10-bcf3-aa2badc65ea0'};
+const chIco=k=>k==='Robinhood'?'https://bin.bnbstatic.com/static/chain-infra/robinhood.png':CHI[k]?'https://bin.bnbstatic.com/image/admin_mgs_image_upload/'+CHI[k]+'.png':null; // chain logos from the Binance Alpha list
 function chTabs(el,rows){const c={};for(const t of rows)if(t.chain)c[t.chain]=(c[t.chain]||0)+1;const cur=MKS.ch;
-  el.innerHTML=['All',...Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b)),...(cur!=='All'&&!c[cur]?[cur]:[])].map(k=>`<button type="button" role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}" data-ch="${esc(k)}">${k==='All'?VI('All chains','Tất cả'):`<i style="background:${CHC[k]||'#888'}"></i>${esc(k)}`} <span>${k==='All'?rows.length:c[k]||0}</span></button>`).join('')}
+  el.innerHTML=['All',...Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b)),...(cur!=='All'&&!c[cur]?[cur]:[])].map(k=>`<button type="button" role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}" data-ch="${esc(k)}">${k==='All'?VI('All chains','Tất cả'):`${chIco(k)?`<img class="chi" src="/api/icon?u=${encodeURIComponent(chIco(k))}" alt="" width="16" height="16" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{style:'background:${CHC[k]||'#888'}'}))">`:`<i style="background:${CHC[k]||'#888'}"></i>`}${esc(k)}`} <span>${k==='All'?rows.length:c[k]||0}</span></button>`).join('')}
 function setCh(c){MKS.ch=c;MKS.n=50;store.set('zb.ch',c);const u=new URL(location);if(c==='All')u.searchParams.delete('chain');else u.searchParams.set('chain',c);history.replaceState(history.state,'',u)}
 const MKT={gain:['Gainers','Tăng mạnh'],lose:['Losers','Giảm mạnh'],vol:['Volume','Khối lượng'],nw:['New (90 d)','Mới niêm yết (90 ngày)'],hot:['Trending','Đang hot'],mul:['×2 / ×4','×2 / ×4']};
 const MKC=[['ch24h','24h %'],['price',null],['volRaw','Vol 24h'],['mc','MC'],['liquidity',null],['holders','Holder'],['trades',null],['listingTime',null],['score',null]];
