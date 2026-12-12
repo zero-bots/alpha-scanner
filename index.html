@@ -581,6 +581,11 @@ footer.ft2{border-top:1px solid var(--line);padding:40px 0 28px;margin-top:70px;
 #list tr.kf{outline:2px solid var(--lime);outline-offset:-2px}
 body.cvd{--grn:#3b9eff;--coral:#ff9f1c}
 .fbtn[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.tape{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px;height:36px;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tpi{display:flex;gap:14px;white-space:nowrap;animation:tp 60s linear infinite;font:500 12.5px 'JetBrains Mono',monospace;padding-left:14px}.tpi i{font-style:normal;color:var(--dim)}.tpi b{font-family:Inter}
+.tape:hover .tpi{animation-play-state:paused}@keyframes tp{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tpi{animation:none}}
+#tabs [data-tab].on{color:var(--lime)}
 </style>
 </head>
 <body>
@@ -600,6 +605,7 @@ body.cvd{--grn:#3b9eff;--coral:#ff9f1c}
   <article class="dp" id="dp" hidden></article>
   <div hidden><div id="stats"></div><div class="mq" id="mq"><div class="mq-row" id="mqr"></div></div><span id="fchip1"></span></div>
   <div class="mkb" id="mkb" role="status" hidden></div>
+  <div class="tape" id="tape" hidden aria-label="Market ticker"></div>
   <div class="mstats" id="mstats"></div>
   <section id="top5">
     <div class="sechd"><h2 data-i="top5H"></h2><span class="mute" data-i="notForecast"></span></div>
@@ -743,7 +749,7 @@ body.cvd{--grn:#3b9eff;--coral:#ff9f1c}
   <div class="fbot"><span id="fCopy"></span><span class="fpills"><i id="fP1"></i><i id="fP2"></i><i id="fP3"></i><button type="button" class="fbtn" id="fCvd" aria-pressed="false"></button><button type="button" class="fbtn" id="fLang"></button><button type="button" class="fbtn" id="fTop" aria-label="Back to top">↑</button></span></div>
 </div></footer></main>
 </div>
-<nav class="tabs" id="tabs"><a href="#rank"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-i="navTable"></span></a><a href="#top5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8M16 6h3a3 3 0 0 1-3 4M8 6H5a3 3 0 0 0 3 4"/></svg><span>Top 5</span></a><a href="#pumps"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg><span data-i="tabPumps"></span></a><a href="#news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-i="tabNews"></span></a><button type="button" id="moreTab"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-i="tabMore"></span></button></nav>
+<nav class="tabs" id="tabs"><a href="/" data-tab="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span id="tbHome"></span></a><button type="button" data-tab="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5"/></svg><span id="tbFind"></span></button><button type="button" data-tab="watch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span id="tbWatch"></span></button><button type="button" id="moreTab"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span data-i="tabMore"></span></button></nav>
 <div class="scrim" id="scrim"></div>
 
 
@@ -964,7 +970,7 @@ let LANG=['en','vi'].includes(QS.get('lang'))?QS.get('lang'):store.get('zb.lang'
 const L=()=>I18N[LANG],LOC=()=>LANG==='vi'?'vi-VN':'en-US';
 const NUMK=['mcMin','mcMax','vmMin','t10Min','athMin','pMax','ageMin','holdMin','potMin','devMax','bsMax','fundMax','oi3Min','likeMin','mcRankMax'];
 const blankF=()=>({min:0,q:'',wl:0,np:0,scr:'',must:[],smust:[],chain:'',...Object.fromEntries(NUMK.map(k=>[k,null]))});
-let DATA=null,F=blankF(),SORT=store.get('zb.sort',{k:'pot'}).k||'pot',ASC=!!store.get('zb.sort',{}).a,CMP=[],CH=null,OPEN=null;
+let lastOk=0,DATA=null,F=blankF(),SORT=store.get('zb.sort',{k:'pot'}).k||'pot',ASC=!!store.get('zb.sort',{}).a,CMP=[],CH=null,OPEN=null;
 const WL=new Set(store.get('zb.watch',[]));
 const BYFUT={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1655,7 +1661,7 @@ async function mkCheck(){ // bad-market banner: BTC 24h from Binance Futures
 let pollT=null;
 function connect(){
   if(pollT)return;
-  const run=async()=>{if(document.hidden)return;try{const j=await fetch('/api/list').then(r=>r.json());if(!j.tokens||!j.tokens.length)throw 0;tick(j.tokens);mkSet(j.tokens);setLive(true,'live10')}catch(e){setLive(false,'delayed')}};
+  const run=async()=>{if(document.hidden)return;try{const j=await fetch('/api/list').then(r=>r.json());if(!j.tokens||!j.tokens.length)throw 0;tick(j.tokens);mkSet(j.tokens);lastOk=Date.now();setLive(true,'live10')}catch(e){setLive(false,'delayed');if(lastOk){const m=Math.max(1,Math.round((Date.now()-lastOk)/6e4));$('#live span').textContent=VI(`Using data from ${m} min ago`,`Đang dùng dữ liệu ${m} phút trước`)}}};
   run();pollT=setInterval(run,10000);mkCheck();setInterval(()=>{if(!document.hidden)mkCheck()},120000);
 }
 
@@ -1932,7 +1938,7 @@ document.addEventListener('input',e=>{if(e.target.matches('[data-tgp]'))tgLinks(
 let MK=store.get('zb.mk',[]),MKS={tab:'gain',ch:'BSC',q:'',k:'ch24h',a:0,n:50,mcMin:'',mcMax:'',volMin:'',liqMin:'',ageMax:''};
 const MKT={gain:['Gainers','Tăng mạnh'],lose:['Losers','Giảm mạnh'],vol:['Volume','Khối lượng'],nw:['New (90 d)','Mới niêm yết (90 ngày)'],hot:['Trending','Đang hot'],mul:['×2 / ×4','×2 / ×4']};
 const MKC=[['ch24h','24h %'],['price',null],['volRaw','Vol 24h'],['mc','MC'],['liquidity',null],['holders','Holder'],['trades',null],['listingTime',null],['score',null]];
-function mkSet(rows){const T=rows.filter(x=>x.symbol);if(!T.length)return;MK=T;try{store.set('zb.mk',T.slice(0,500))}catch(_){}mkDraw()}
+function mkSet(rows){const T=rows.filter(x=>x.symbol);if(!T.length)return;const first=!MK.length;MK=T;if(first)setTimeout(tape,0);try{store.set('zb.mk',T.slice(0,500))}catch(_){}mkDraw()}
 const TIP={mc:['Market cap: price × circulating supply','Vốn hoá: giá × lượng token đang lưu hành'],fdv:['Fully diluted value: price × total supply','Định giá pha loãng: giá × tổng cung'],liquidity:['Liquidity: money in the DEX pools, the depth you can trade against','Thanh khoản: tiền trong pool DEX, càng dày càng khó bị đẩy giá'],volRaw:['24h trading volume on Binance Alpha','Khối lượng giao dịch 24h trên Binance Alpha'],holders:['Number of wallets holding the token','Số ví đang giữ token'],oiUsd:['Open interest: value of open Futures positions','Hợp đồng mở: giá trị các vị thế Futures đang mở'],funding:['Funding: fee longs and shorts pay each other; very high or low means one side is crowded','Funding: phí phe long và short trả nhau; quá cao hay quá thấp nghĩa là một phe đang đông'],trades:['Number of trades in 24h','Số lệnh giao dịch trong 24h']};
 const tipOf=k=>TIP[k]?VI(TIP[k][0],TIP[k][1]):'';
 function mkDraw(){
@@ -1970,6 +1976,20 @@ function mkDraw(){
   if(e.target.closest('#mkMore')){MKS.n+=100;return mkDraw()}
   if(r){const id=r.dataset.mk;if(DATA&&byId(id))return openCoin(id);const t=MK.find(x=>x.alphaId===id);if(t&&t.contract)window.open('https://dexscreener.com/search?q='+encodeURIComponent(t.contract),'_blank','noopener')}})}
 if(MK.length)setTimeout(mkDraw,0);
+// ---- Mobile tab bar (u21) ----
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;e.preventDefault();navigator.vibrate?.(8);closeDp(false);
+  const k=t.dataset.tab;if(k==='home'){if(DROPV)navGo('all');scrollTo({top:0,behavior:'smooth'})}
+  else if(k==='find'){scrollTo({top:0});$('#q').focus()}
+  else if(k==='watch'){navGo('watch');$('#rank').scrollIntoView({behavior:'smooth'})}
+  document.querySelectorAll('#tabs [data-tab]').forEach(x=>x.classList.toggle('on',x===t))});
+// ---- Ticker tape (u10): BTC, BNB from Binance spot + Alpha top gainer and newest listing ----
+async function tape(){const el=$('#tape');if(!el)return;let sp=[];
+  try{sp=await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22BNBUSDT%22%5D').then(r=>r.json())}catch(_){}
+  const it=(Array.isArray(sp)?sp:[]).map(x=>`<span><b>${x.symbol.replace('USDT','')}</b> ${px(+x.lastPrice)} ${pct(+x.priceChangePercent)}</span>`);
+  if(MK.length){const g=[...MK].filter(t=>t.ch24h!=null&&(t.volRaw||0)>5e4).sort((a,b)=>b.ch24h-a.ch24h).slice(0,5),n=[...MK].filter(t=>t.listingTime).sort((a,b)=>b.listingTime-a.listingTime).slice(0,3);
+    it.push(...g.map(t=>`<span>▲ <b>${esc(t.symbol)}</b> ${pct(t.ch24h)}</span>`),...n.map(t=>`<span>${VI('New','Mới')} <b>${esc(t.symbol)}</b> ${esc(t.chain)}</span>`))}
+  if(!it.length)return;const row=it.join('<i>·</i>');el.innerHTML=`<div class="tpi">${row}<i>·</i>${row}<i>·</i></div>`;el.hidden=false}
+setTimeout(tape,2500);setInterval(()=>{if(!document.hidden)tape()},60000);
 // ---- Floating back-to-top (u23) ----
 {const b=document.createElement('button');b.type='button';b.id='totop';b.setAttribute('aria-label','Back to top');b.textContent='↑';document.body.append(b);
  b.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;b.classList.toggle('on',scrollY>innerHeight*1.5)})},{passive:true})}
@@ -1983,6 +2003,7 @@ const FIC={x:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor
 function footDraw(){
   const T=(id,en,vi)=>{const e=$('#'+id);if(e)e.textContent=VI(en,vi)};
   T('hmShare','Share image','Chia sẻ ảnh');
+  T('tbHome','Home','Trang chủ');T('tbFind','Search','Tìm');T('tbWatch','Watchlist','Theo dõi');
   T('fDesc','Live data for every Binance Alpha coin: 20-criteria scores, Top 5, pump history.','Dữ liệu trực tiếp cho mọi coin Binance Alpha: điểm 20 tiêu chí, Top 5, lịch sử pump.');
   T('fBy','Built by','Phát triển bởi');T('fHP','Product','Sản phẩm');T('fHC','Community','Cộng đồng');T('fHD','Data','Dữ liệu');
   $('#fProd').innerHTML=[['all','Screener','Bảng coin'],['top5','Top 5','Top 5'],['pumps','Pump history','Lịch sử pump'],['tge','TGE / Airdrop','TGE / Airdrop'],['apts','Alpha points calculator','Máy tính điểm Alpha']].map(([k,en,vi])=>`<li><a href="#${k}" data-fgo="${k}">${VI(en,vi)}</a></li>`).join('')+`<li><a href="https://t.me/ZeroBotsAlphaBot" target="_blank" rel="noopener">${VI('Telegram bot','Bot Telegram')}</a></li>`;
