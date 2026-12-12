@@ -1220,11 +1220,18 @@ function reasons(t){
 // 'all' = daily candles since listing. Drag to pan, wheel/pinch to zoom, crosshair shows OHLC + volume.
 const IVS={'1h':500,'4h':500,'1d':500,'1w':300,'all':1000},IVK={all:'1d'},AKL='https://www.binance.com/bapi/defi/v1/public/alpha-trade/klines';
 let LWC=null,CHART=null;
+// u28: token-page requests made on hover are reused when the page opens (60 s)
+const PF=new Map();
+function pf(u){const c=PF.get(u);if(c&&Date.now()-c.at<6e4)return c.p.then(r=>r.clone());const p=fetch(u);PF.set(u,{at:Date.now(),p});p.catch(()=>PF.delete(u));if(PF.size>80)PF.delete(PF.keys().next().value);return p.then(r=>r.clone())}
+function prefetchTok(t){if(!t||!t.alphaId)return;pf(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=1d&limit=500`);pf(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=1d&limit=400`);
+  if(t.contract&&t.chainId){pf(`/api/risk?chainId=${encodeURIComponent(t.chainId)}&ca=${encodeURIComponent(t.contract)}`);pf(`/api/holders?info=1&chainId=${encodeURIComponent(t.chainId)}&ca=${encodeURIComponent(t.contract)}`)}}
+{let pt=0;document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const el=e.target.closest('tr[data-mk],tr.r[data-id],a.t5[data-id],tr[data-hk]');if(!el)return;clearTimeout(pt);
+  pt=setTimeout(()=>{const id=el.dataset.mk||el.dataset.id||el.dataset.hk;prefetchTok(byId(id)||MK.find(m=>m.alphaId===id))},150)},{passive:true})}
 const lwc=()=>LWC||(LWC=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/vendor/lwc-4.2.3.js';s.onload=()=>ok(window.LightweightCharts);s.onerror=no;document.head.appendChild(s)}));
 async function loadCandles(t,iv){
   CH={id:t.alphaId,iv,k:null,t};drawCandles();
   document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv));
-  try{const [r]=await Promise.all([fetch(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=${IVK[iv]||iv}&limit=${IVS[iv]}`),lwc()]);if(!r.ok)throw 0;const j=(await r.json()).data;if(!Array.isArray(j)||!j.length)throw 0;
+  try{const [r]=await Promise.all([pf(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=${IVK[iv]||iv}&limit=${IVS[iv]}`),lwc()]);if(!r.ok)throw 0;const j=(await r.json()).data;if(!Array.isArray(j)||!j.length)throw 0;
     if(!CH||CH.id!==t.alphaId||CH.iv!==iv)return;CH.k=j.map(x=>[+x[0],+x[1],+x[2],+x[3],+x[4],+x[7]]);if(t.lp)live(CH.k,t.lp);}catch(e){if(CH&&CH.id===t.alphaId)CH.err=1}
   drawCandles(true);
 }
@@ -1314,7 +1321,7 @@ function holdBars(H,cex){const rows=HG().filter(([k])=>H[k]!=null);
   <p class="mute hbn">${VI('Estimated by Binance from on-chain data, % of total supply. Groups overlap, so they do not add up to 100%. Orange = above the usual risk level.','Ước tính của Binance từ dữ liệu on-chain, tính theo % tổng cung. Các nhóm có thể trùng nhau nên cộng lại không bằng 100%. Màu cam = cao hơn mức rủi ro thường gặp.')}</p>`}
 async function loadHolders(m){const B=[...document.querySelectorAll('#dp [data-holdbox]')];if(!B.length)return;const el={set innerHTML(v){B.forEach(b=>b.innerHTML=v)}};el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')}</h4><span class="mute">…</span></div>`;
   if(!m.chainId||!m.contract){el.innerHTML='';return}
-  try{const H=await fetch(`/api/holders?info=1&chainId=${encodeURIComponent(m.chainId)}&ca=${encodeURIComponent(m.contract)}`).then(r=>{if(!r.ok)throw 0;return r.json()});
+  try{const H=await pf(`/api/holders?info=1&chainId=${encodeURIComponent(m.chainId)}&ca=${encodeURIComponent(m.contract)}`).then(r=>{if(!r.ok)throw 0;return r.json()});
     if($('#dp').dataset.for!==m.alphaId)return;el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')} <small class="mute">· ${nf(H.holders??m.holders)} holder</small></h4>${holdBars(H,null)}</div>`}
   catch(_){el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')}</h4><p class="mute">${VI('Binance did not answer, try again in a minute.','Binance chưa trả lời, thử lại sau một phút.')}</p></div>`}}
 // right column on wide screens: the holder groups as bars (lite coins load them from /api/holders)
@@ -1345,7 +1352,7 @@ async function loadExtras(t){
     set('#cexv','≥ '+pc(j.totalPct,2));set('#cexs',esc(top||V.cexNone));
   }).catch(()=>set('#cexv','—'));else set('#cexv','n/a');
   // contract risk + paid promo
-  fetch(`/api/risk?chainId=${encodeURIComponent(t.chainId)}&ca=${encodeURIComponent(t.contract)}`).then(r=>r.json()).then(j=>{
+  pf(`/api/risk?chainId=${encodeURIComponent(t.chainId)}&ca=${encodeURIComponent(t.contract)}`).then(r=>r.json()).then(j=>{
     const c=j.contract,yn=v=>v==null?'<span class="mute">n/a</span>':v?`<span class="dn">${V.yes}</span>`:`<span class="up">${V.no}</span>`,tx=v=>v==null?'<span class="mute">n/a</span>':pc(v*100,1);
     let h=`<h4>${V.riskH}</h4>`;
     if(j.links&&j.links.length&&isOpen(id)){const N={website:'Website',x:'X',twitter:'X',telegram:'Telegram',discord:'Discord',docs:'Docs',whitepaper:'Docs',github:'GitHub',medium:'Medium'};const e=$('#dsoc');if(e)e.innerHTML=j.links.filter(l=>N[l.label]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${N[l.label]} ↗</a>`).join('')}
@@ -1574,7 +1581,7 @@ async function loadSig(t){
   clearInterval(SGT);big();SGT=setInterval(()=>{if(!document.hidden)big()},15000);
 }
 async function loadPerf(t){ // Binance Alpha daily closes for 7d…1y; 24h change/high/low from the Alpha list
-  try{const j=await fetch(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=1d&limit=400`).then(r=>r.json());const k=j.data;
+  try{const j=await pf(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=1d&limit=400`).then(r=>r.json());const k=j.data;
     if($('#dp').dataset.for!==t.alphaId||!Array.isArray(k)||!k.length)return;
     const c=k.map(r=>+r[4]),n=c.length,now=lp(t)||c[n-1],ago=d=>n>d&&c[n-1-d]?(now/c[n-1-d]-1)*100:null;
     $('#perf').innerHTML=perfCells([lch(t),ago(7),ago(30),ago(90),ago(180),ago(365)]);
