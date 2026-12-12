@@ -143,7 +143,10 @@ async function run(chat, l, text) {
   return send(chat, l, `${L.welcome}\n\n${L.help}\n\n<a href="${siteLink(l)}">${L.site}</a>`);
 }
 
+import setup from '../lib/tgsetup.mjs';
+
 export default async function handler(req, res) {
+  if (req.query && req.query.setup) return setup(req, res); // /api/tg-setup rewrite (Hobby plan: 12 functions max)
   const secret = process.env.TG_WEBHOOK_SECRET;
   if (req.method !== 'POST' || !secret || !process.env.TG_BOT_TOKEN || req.headers['x-telegram-bot-api-secret-token'] !== secret) {
     return res.status(401).end();

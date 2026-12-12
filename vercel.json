@@ -16,6 +16,14 @@
   ],
   "rewrites": [
     {
+      "source": "/api/tg-setup",
+      "destination": "/api/tg?setup=1"
+    },
+    {
+      "source": "/api/news",
+      "destination": "/api/list?news=1"
+    },
+    {
       "source": "/c/:sym",
       "destination": "/api/c?t=:sym"
     },
