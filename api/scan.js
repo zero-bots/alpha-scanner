@@ -6,7 +6,7 @@ export const config = { maxDuration: 60 };
 export default async function handler(req, res) {
   try {
     const data = await scan(fetch, { concurrency: 10 });
-    res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.status(200).json(data);
   } catch (e) {
