@@ -95,7 +95,7 @@ async function run(chat, l, text) {
   if (!args.length && /^(\/|\$)?[a-z0-9]{1,15}$/.test(cmd) && !KNOWN.includes(cmd) && (cmd[0] !== '/' || cmd.length > 1)) { args.push(cmd.replace(/^[/$]/, '')); cmd = '/coin'; }
   const L = T[l];
   if (cmd === '/start' && args[0]) { const p = startPayload(args[0]); if (p) { cmd = p[0]; args.splice(0, args.length, ...p[1]); } }
-  if (cmd === '/start') return askLang(chat);
+  if (cmd === '/start') cmd = '/help'; // English by default; /lang switches to Vietnamese
   if (['/watch', '/unwatch', '/alert', '/sub', '/unsub', '/list', '/stop'].includes(cmd)) return subs(chat, l, cmd, args);
   if (cmd === '/lang') return askLang(chat);
   if (cmd === '/criteria') {
@@ -275,8 +275,7 @@ export default async function handler(req, res) {
       const chat = u.message.chat.id, text = u.message.text, cmd = text.trim().split(/\s+/)[0].toLowerCase().replace(/@.*$/, '');
       const l = LANGS.get(chat);
       if (cmd === '/drop') { await dropCmd(chat, u.message.from && u.message.from.id, text.trim().split(/\s+/).slice(1)); return res.status(200).json({ ok: true }); }
-      if (!l && cmd !== '/start' && cmd !== '/lang') await askLang(chat, text.trim());
-      else await run(chat, l || 'en', text);
+      await run(chat, l || 'en', text);
     }
   } catch (e) { console.error('tg', e); }
   res.status(200).json({ ok: true }); // always 200 so Telegram does not retry forever
