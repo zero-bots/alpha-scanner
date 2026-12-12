@@ -21,8 +21,8 @@ const T = {
     alertNote: 'Live check when you ask. Push alerts need storage and are not on yet.',
     critCore: 'Core 10', critStrict: 'Strict 10 (today\'s values, a pattern, not proof)',
     disclaimer: 'Research only, not financial advice.',
-    CN: ['On Binance Alpha', 'On Binance Futures', 'Not on Binance Spot', 'Not on a Korean exchange', 'No pump since listing', 'Market cap $20M–$100M', 'Volume ≥ 50% of MC', 'Chart shows a rebound', 'No big unlock ahead', 'Top 10 wallets ≥ 50%'],
-    SN: ['Futures listed ≤ 365 days ago', '≥ 50% below ATH', 'Top 10 holders ≥ 80%', 'Liquidity ≤ 5% of MC', 'Open interest ≥ 20% of MC', 'Funding ≤ 0.005%', 'Futures volume ≥ 100% of MC', 'Long/short accounts ≤ 1.2', 'Market cap ≤ $60M', 'Holders ≥ 10,000'],
+    CN: ['On Binance Alpha', 'On Binance Futures', 'Not on Binance Spot', 'Not on a Korean exchange', 'No pump-and-crash', 'Market cap $10M–$100M', 'Futures volume (7d avg) ≥ 50% of MC', '≥ 30% above 30d low, above 7d avg', 'No big unlock ahead', 'Top 10 wallets ≥ 50%'],
+    SN: ['Futures listed ≤ 365 days ago', 'Within 50% of ATH', 'Top 10 holders ≥ 80%', 'Liquidity ≤ 5% of MC', 'Open interest ≥ 20% of MC', 'Funding ≤ 0.005%', 'Futures volume ≥ 100% of MC', 'Long/short accounts ≤ 1.2', '30-day return > +50%', 'Holders ≥ 10,000'],
   },
   vi: {
     pick: 'Chọn ngôn ngữ:',
@@ -39,8 +39,8 @@ const T = {
     alertNote: 'Kiểm tra realtime khi bạn hỏi. Thông báo tự động cần nơi lưu trữ, chưa bật.',
     critCore: '10 tiêu chí gốc', critStrict: '10 tiêu chí khắt khe (số liệu hôm nay, là khuôn mẫu, không phải bằng chứng)',
     disclaimer: 'Chỉ để nghiên cứu, không phải lời khuyên đầu tư.',
-    CN: ['Có trên Binance Alpha', 'Có trên Binance Futures', 'Chưa có Binance Spot', 'Chưa có sàn Hàn Quốc', 'Chưa pump lần nào', 'Vốn hoá $20M–$100M', 'Volume ≥ 50% vốn hoá', 'Đồ thị có dấu hiệu hồi', 'Không sắp mở khoá lớn', 'Top 10 ví ≥ 50%'],
-    SN: ['Lên Futures ≤ 365 ngày', 'Thấp hơn đỉnh ≥ 50%', 'Top 10 holder ≥ 80%', 'Thanh khoản ≤ 5% vốn hoá', 'Open interest ≥ 20% vốn hoá', 'Funding ≤ 0,005%', 'Volume Futures ≥ 100% vốn hoá', 'Tỉ lệ long/short ≤ 1,2', 'Vốn hoá ≤ $60M', 'Holder ≥ 10.000'],
+    CN: ['Có trên Binance Alpha', 'Có trên Binance Futures', 'Chưa có Binance Spot', 'Chưa có sàn Hàn Quốc', 'Chưa pump rồi sập', 'Vốn hoá $10M–$100M', 'Volume Futures (TB 7 ngày) ≥ 50% vốn hoá', 'Cao hơn đáy 30 ngày ≥ 30%, trên TB 7 ngày', 'Không sắp mở khoá lớn', 'Top 10 ví ≥ 50%'],
+    SN: ['Lên Futures ≤ 365 ngày', 'Cách đỉnh không quá 50%', 'Top 10 holder ≥ 80%', 'Thanh khoản ≤ 5% vốn hoá', 'Open interest ≥ 20% vốn hoá', 'Funding ≤ 0,005%', 'Volume Futures ≥ 100% vốn hoá', 'Tỉ lệ long/short ≤ 1,2', 'Tăng > 50% trong 30 ngày', 'Holder ≥ 10.000'],
   },
 };
 const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
