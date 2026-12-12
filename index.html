@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 button{cursor:pointer;font-family:inherit}
 .mono{font-family:'JetBrains Mono',monospace}
 .mute{color:var(--mute)}
-.wrap{width:min(1200px,100% - 2*clamp(20px,4vw,64px));margin:0 auto}
+.wrap{width:min(1680px,100% - 2*clamp(12px,2vw,32px));margin:0 auto}
 .brand{font-family:Silkscreen,monospace;font-weight:700;letter-spacing:.06em}
 /* header (same behaviour as main site: transparent → solid on scroll) */
 header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
@@ -171,14 +171,18 @@ svg.ch{width:100%;height:150px;display:block;margin:4px 0 12px;background:var(--
 .skel{height:56px;border-radius:16px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;margin:8px}
 @keyframes shimmer{to{background-position:-200% 0}}
 details.box{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px}
-.howg{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.howg>*{margin:0!important}.howg details.box .in2{font-size:13.5px}.howg .crit li{margin-bottom:4px}@media(max-width:1023px){.howg{grid-template-columns:1fr}}
+.howg{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.howg>*{margin:0!important}.howg>.wide{grid-column:1/-1}.howg details.box .in2{font-size:13.5px}.howg .crit li{margin-bottom:4px}@media(max-width:1023px){.howg{grid-template-columns:1fr}}
 #srcs code{word-break:break-all;font-size:11.5px}
 details.box>summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none}
 details.box>summary::-webkit-details-marker{display:none}
 details.box>summary::after{content:"+";float:right;color:var(--mute);font-size:18px;line-height:1}
 details.box[open]>summary::after{content:"−"}
 details.box .in2{padding:0 18px 16px;font-size:14px}
-ol.crit{margin:0;padding-left:22px}ol.crit li{margin:6px 0}ol.crit small{color:var(--mute);display:block}
+ol.crit{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+ol.crit li{counter-increment:c;margin:0!important;padding:10px 12px 10px 44px;position:relative;background:var(--card2);border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:13.5px;line-height:1.35}
+ol.crit li::before{content:counter(c);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font:700 12px 'JetBrains Mono',monospace;background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
+#critS li::before{content:'S' counter(c);font-size:10.5px}
+ol.crit small{color:var(--mute);display:block;font-weight:400;font-size:12px;margin-top:3px}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:70px;font-size:12.5px;color:var(--dim)}
 footer a{color:var(--lime)}
 .fgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:28px}@media(max-width:767px){.fgrid{grid-template-columns:1fr}}
@@ -238,9 +242,9 @@ svg.spk{width:100%;height:46px;display:block}
 </head>
 <body>
 <header id="hd"><div class="wrap">
-  <a href="https://zerobots.network" aria-label="ZeroBots"><img class="zlogo lg-d" src="https://zerobots.network/logo.svg" alt="ZeroBots"><img class="zlogo lg-l" src="https://zerobots.network/logo-light.svg" alt="ZeroBots"></a>
+  <a href="#" aria-label="Alpha Radar"><img class="zlogo lg-d" src="/brand/zb-logo.svg" alt="ZeroBots"><img class="zlogo lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots"></a>
   <span class="wm" aria-label="Alpha Radar"><i></i>ALPHA&nbsp;RADAR</span>
-  <nav><a href="#top5" data-i="navTop5"></a><a href="#rank" data-i="navTable"></a><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#how" data-i="navHow"></a><a href="https://zerobots.network">ZeroBots ↗</a></nav>
+  <nav><a href="#top5" data-i="navTop5"></a><a href="#rank" data-i="navTable"></a><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#how" data-i="navHow"></a></nav>
   <span class="sp"></span>
   <span class="live" id="live"><i></i><span></span></span>
   <button class="lng" id="lng"></button>
@@ -256,8 +260,8 @@ svg.spk{width:100%;height:46px;display:block}
       <div class="cta"><a class="btn" href="#top5" data-i="ctaTop5"></a><a class="btn ghost" href="#rank" data-i="ctaTable"></a></div>
     </div>
     <div class="stage" aria-hidden="true">
-      <div class="float" style="right:20px;top:10px;width:170px;--r:-6deg"><img src="https://zerobots.network/3d/coin.webp" alt=""></div>
-      <div class="float" style="left:10px;top:150px;width:90px;--r:8deg;animation-delay:-2.5s"><img src="https://zerobots.network/3d/flame.webp" alt=""></div>
+      <div class="float" style="right:20px;top:10px;width:170px;--r:-6deg"><img src="/brand/3d/coin.webp" alt=""></div>
+      <div class="float" style="left:10px;top:150px;width:90px;--r:8deg;animation-delay:-2.5s"><img src="/brand/3d/flame.webp" alt=""></div>
       <div class="float chipf" style="left:40px;top:40px;--r:-4deg;animation-delay:-1s"><span class="up">▲</span> <span id="fchip1">Top 5</span></div>
       <div class="float chipf" style="right:10px;top:220px;--r:4deg;animation-delay:-3.5s" data-i="chip20"></div>
     </div>
@@ -357,9 +361,9 @@ svg.spk{width:100%;height:46px;display:block}
   <section id="how">
     <div class="shrow sr"><h2 class="sh" data-i="howH"></h2></div>
     <div class="howg">
-    <details class="box" open><summary data-i="core10"></summary><div class="in2"><ol class="crit" id="critC"></ol><p class="note" data-i="coreSrc"></p></div></details>
-    <details class="box" open><summary data-i="strict10"></summary><div class="in2"><p data-i="strictIntro"></p><ol class="crit" id="critS" style="margin-top:10px"></ol><p class="note" data-i="strictNote"></p></div></details>
-    <div class="box" id="btcard" style="padding:14px 16px"></div>
+    <details class="box wide" open><summary data-i="core10"></summary><div class="in2"><ol class="crit" id="critC"></ol><p class="note" data-i="coreSrc"></p></div></details>
+    <details class="box wide" open><summary data-i="strict10"></summary><div class="in2"><p data-i="strictIntro"></p><ol class="crit" id="critS" style="margin-top:10px"></ol><p class="note" data-i="strictNote"></p></div></details>
+    <div class="box wide" id="btcard" style="padding:14px 16px"></div>
     <details class="box"><summary data-i="potH"></summary><div class="in2" data-i="potBody"></div></details>
     <details class="box"><summary data-i="droppedH"></summary><div class="in2" data-i="droppedBody"></div></details>
     <details class="box"><summary data-i="srcH"></summary><div class="in2" id="srcs"></div></details>
