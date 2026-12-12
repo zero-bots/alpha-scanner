@@ -752,6 +752,7 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 .ptr{position:fixed;left:50%;top:0;z-index:400;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transform:translate(-50%,-50px);transition:transform .2s;pointer-events:none;color:var(--mute);box-shadow:0 4px 14px #0003}.ptr.on{color:var(--lime);border-color:var(--lime)}.ptr.spin{transform:translate(-50%,16px);animation:ptrs .8s linear infinite}@keyframes ptrs{to{transform:translate(-50%,16px) rotate(360deg)}}@media(hover:hover){.ptr{display:none}}
 img.chi{width:16px;height:16px;border-radius:50%;flex:none;vertical-align:-3px;margin-right:6px}
 .revg{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px 14px;margin-top:8px;font-size:13px;align-items:baseline}.revg b{font:600 13px 'JetBrains Mono',monospace;text-align:right}.revg>.mute{text-align:right;font-size:11.5px}
+.fresh{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:var(--mute);margin:6px 0 0}.fresh .fd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--up,#16a34a);margin-right:6px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -2205,6 +2206,12 @@ async function askAI(q){
 }
 $('#q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=e.target.value.trim();if(/\s/.test(v)||v.length>14){e.preventDefault();clearTimeout(qT);F.q='';askAI(v)}});
 
+// data freshness under the token header: live numbers vs the scan vs cached sources
+const agoTxt=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?VI(`${s}s ago`,`${s} giây trước`):s<3600?VI(`${Math.round(s/60)} min ago`,`${Math.round(s/60)} phút trước`):VI(`${Math.round(s/3600)} h ago`,`${Math.round(s/3600)} giờ trước`)};
+function frMount(){const g=$('#dp .dgr');if(!g||$('#dp .fresh'))return;const lite=!byId($('#dp').dataset.for)||byId($('#dp').dataset.for).lite;g.insertAdjacentHTML('afterend',`<div class="fresh" data-lite="${lite?1:0}"></div>`);frTick()}
+function frTick(){const e=$('#dp .fresh');if(!e||$('#dp').hidden)return;const now=Date.now(),lv=LASTT;
+  e.innerHTML=`<span title="${VI('Price, volume, MC, liquidity, holders: Binance Alpha, every 10 s','Giá, KL, MC, thanh khoản, holder: Binance Alpha, 10 giây/lần')}"><i class="fd"></i>${VI("Market numbers","Số thị trường")} · ${lv?agoTxt(now-lv):"…"}</span>${e.dataset.lite==='1'?'':`<span title="${VI('Score, Futures, top 10 wallets: full scan','Điểm, Futures, top 10 ví: lần quét đầy đủ')}">${VI('Score & Futures','Điểm & Futures')} · ${agoTxt(now-new Date(DATA.updatedAt))}</span>`}<span title="${VI('Audit and links are cached up to 6 h','Audit và link lưu tạm tối đa 6 giờ')}">${VI('Audit','Audit')} · ≤ 6 h</span>`}
+setInterval(frTick,1000);
 let LASTT=0;setInterval(()=>{if(LASTT&&liveState.startsWith('live'))$('#live span').textContent=L()[liveState]+' · '+L().ago(Math.round((Date.now()-LASTT)/1000))},1000);
 const fadeHint=()=>{const t=$('#tbl');t.parentNode.classList.toggle('fr',t.scrollWidth-t.clientWidth-t.scrollLeft>4)};
 $('#tbl').addEventListener('scroll',fadeHint,{passive:true});addEventListener('resize',fadeHint);new ResizeObserver(fadeHint).observe($('#tbl'));
@@ -2253,7 +2260,7 @@ function openById(id,keep,nav){
       ${card('MC',usd(lmc(t)),` data-m="${esc(t.alphaId)}"`)}${card('FDV',usd(t.fdv))}${card(V.kv.holders,t.holders!=null?nf(t.holders):'—')}${t.lite?'':card(esc(V.cols[25]),`${t.total}<span class="mute">/20</span>`,' class="lm"')}
     </div></div>${detail(t)}`;
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
-  const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';
+  const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';frMount();
   const r=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(r)r.classList.add('open');
   loadExtras(t);loadPerf(t);loadSig(t);rtCalc(t);if(t.lite)loadHolders(t);document.querySelectorAll('#rt input').forEach(i=>i.addEventListener('input',()=>rtCalc(t)));
   {const iv=CH&&CH.id===t.alphaId?CH.iv:'1d';if(CH&&CH.id===t.alphaId&&CH.k){drawCandles(true);document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv))}else loadCandles(t,iv)}
@@ -2282,7 +2289,7 @@ function openLite(m,nav){
     <dl class="lkv"><dt>${VI('Trades 24h','Giao dịch 24h')}</dt><dd>${m.trades!=null?nf(m.trades):'—'}</dd><dt>${VI('Points multiplier','Hệ số điểm')}</dt><dd>${m.mul>1?'×'+m.mul:'×1'}</dd><dt>${VI('On Binance Spot','Có trên Binance Spot')}</dt><dd>${m.cex?VI('Yes','Có'):VI('No','Không')}</dd><dt>${VI('Contract','Hợp đồng')}</dt><dd class="lct">${m.contract?`<button type="button" class="lcp" data-copy="${esc(m.contract)}">${esc(m.contract.slice(0,6)+'…'+m.contract.slice(-4))} ⧉</button>`:'—'}</dd></dl>
     <div class="xl">${links.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div></aside></div>`;
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
-  const path='/t/'+encodeURIComponent(m.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=m.symbol+' · Alpha Radar';
+  const path='/t/'+encodeURIComponent(m.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=m.symbol+' · Alpha Radar';frMount();
   loadCandles({alphaId:id,symbol:m.symbol,lp:m.price},'1d');if(typeof loadHolders==='function')loadHolders(m);
 }
 $('#dp').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast(VI('Contract copied','Đã copy hợp đồng')))});
