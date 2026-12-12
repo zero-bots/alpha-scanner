@@ -12,7 +12,9 @@
 <meta property="og:description" content="Which Binance Alpha coins pass 20 criteria? Live prices, Top 5 potential, strict criteria learned from past pumps, pump/dump history. Real data.">
 <meta property="og:image" content="https://alpha.zerobots.network/brand/og-alpha-1200x630.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="https://zerobots.network/favicon.ico">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Silkscreen:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('zb.alpha.theme')||'dark';document.documentElement.dataset.theme=t}catch(e){}})()</script>
@@ -35,7 +37,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s,
 header.solid{background:var(--hd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 header .wrap{display:flex;align-items:center;height:68px;gap:12px}
 .zlogo{height:24px;width:auto;display:block}.lg-l{display:none}html[data-theme="light"] .lg-d{display:none}html[data-theme="light"] .lg-l{display:block}
-header nav{display:flex;gap:28px;margin:0 auto;font-size:14px;color:var(--mute);font-weight:500}
+header nav{display:flex;gap:26px;margin:0 auto;font:500 14.5px 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:var(--mute)}
+.wm{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 Silkscreen,monospace;letter-spacing:.06em;color:var(--lime);white-space:nowrap}.wm i{width:1px;height:22px;background:var(--line2)}
 header nav a:hover{color:var(--ink)}
 .tbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-size:16px}
 .live{display:inline-flex;align-items:center;gap:7px;font:500 12px 'JetBrains Mono',monospace;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:6px 11px;white-space:nowrap}
@@ -93,6 +96,7 @@ section{padding:70px 0 0}
 @keyframes ring{0%,100%{opacity:.15}50%{opacity:.6;box-shadow:0 0 22px 2px #c6ff3d44}}
 /* screener toolbar */
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.stp{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 12px}.stp input{width:2.1em;text-align:center;background:transparent;border:0;color:inherit;font:inherit;padding:0}.stp input:focus{outline:none}.stp button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:700 15px Inter;line-height:1;touch-action:manipulation}
 .chip{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px Inter}
 .chip.on{background:var(--lime);color:#000;border-color:var(--lime)}
 .in,select.in{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:14px Inter;width:100%}
@@ -106,7 +110,15 @@ section{padding:70px 0 0}
 .rg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative;z-index:1}
 .rg label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
 /* screener table (DEX-screener style) */
-.tbl{border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:auto;max-height:min(78vh,900px);position:relative}
+.tbl{border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tbl::-webkit-scrollbar{display:none}
+.top5{scrollbar-width:none}.top5::-webkit-scrollbar{display:none}
+/* screener uses the full viewport width; hero and info sections stay in the wrap */
+#rank{width:calc(100vw - 2*clamp(12px,2vw,32px));margin-left:calc(50% - 50vw + clamp(12px,2vw,32px))}
+.tblw{position:relative}
+.tblw::before,.tblw::after{content:"";position:absolute;top:1px;bottom:1px;width:28px;pointer-events:none;z-index:5;opacity:0;transition:opacity .2s}
+.tblw::after{right:1px;border-radius:0 20px 20px 0;background:linear-gradient(90deg,transparent,var(--card))}
+.tblw.fr::after{opacity:1}
 table.sc{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:1420px}
 .sc th{position:sticky;top:0;z-index:3;background:var(--card2);color:var(--dim);font:600 11px Inter;text-transform:uppercase;letter-spacing:.06em;text-align:right;padding:12px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
 .sc th:hover{color:var(--ink)}.sc th.act{color:var(--lime)}
@@ -135,7 +147,7 @@ table.sc{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;m
 .potc{display:inline-block;min-width:44px;text-align:center;border-radius:8px;padding:2px 8px;font-weight:500;background:#c6ff3d1a;color:var(--lime)}
 .potc.lo{background:var(--track);color:var(--mute)}
 tr.dr td{padding:0;background:var(--card2);text-align:left;font-family:Inter;white-space:normal;position:static}
-.det{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;padding:18px;font-size:13.5px;max-width:calc(100vw - 2*clamp(20px,4vw,64px) - 4px);position:sticky;left:0}
+.det{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;padding:18px;font-size:13.5px;max-width:calc(100vw - 2*clamp(12px,2vw,32px) - 4px);position:sticky;left:0}
 .det h3{font-size:16px;margin:0 0 8px}
 .cm{background:var(--card);border-left:3px solid var(--lime);padding:10px 12px;border-radius:8px;margin-bottom:12px;color:var(--mute)}
 table.cks2{width:100%;border-collapse:collapse}
@@ -150,6 +162,8 @@ svg.ch{width:100%;height:150px;display:block;margin:4px 0 12px;background:var(--
 .skel{height:56px;border-radius:16px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;margin:8px}
 @keyframes shimmer{to{background-position:-200% 0}}
 details.box{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px}
+.howg{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.howg>*{margin:0!important}.howg details.box .in2{font-size:13.5px}.howg .crit li{margin-bottom:4px}@media(max-width:1023px){.howg{grid-template-columns:1fr}}
+#srcs code{word-break:break-all;font-size:11.5px}
 details.box>summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none}
 details.box>summary::-webkit-details-marker{display:none}
 details.box>summary::after{content:"+";float:right;color:var(--mute);font-size:18px;line-height:1}
@@ -158,6 +172,7 @@ details.box .in2{padding:0 18px 16px;font-size:14px}
 ol.crit{margin:0;padding-left:22px}ol.crit li{margin:6px 0}ol.crit small{color:var(--mute);display:block}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:70px;font-size:12.5px;color:var(--dim)}
 footer a{color:var(--lime)}
+.fgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:28px}@media(max-width:767px){.fgrid{grid-template-columns:1fr}}
 code{font:12px 'JetBrains Mono',monospace;color:var(--mute);word-break:break-all}
 /* scroll reveal (main site .sr) */
 .sr{opacity:0;filter:blur(10px);transform:translateY(32px) scale(.98);transition:opacity .8s cubic-bezier(.2,.7,.2,1),filter .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -169,10 +184,14 @@ code{font:12px 'JetBrains Mono',monospace;color:var(--mute);word-break:break-all
 svg.cc{width:100%;height:240px;display:block;margin:4px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 svg.cc text{font:10px 'JetBrains Mono',monospace;fill:var(--dim)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.tg{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:#229ED9;display:grid;place-items:center;box-shadow:0 10px 30px #229ed966,0 4px 12px #0008;transition:transform .2s,bottom .3s}
-.tg:hover{transform:scale(1.08)}
-.tg::after{content:attr(data-tip);position:absolute;right:64px;top:50%;transform:translateY(-50%);background:var(--card);border:1px solid var(--line2);color:var(--ink);font:600 12px Inter;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
-.tg:hover::after,.tg:focus-visible::after{opacity:1}
+.tg{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#37AEE2,#1E96C8);display:grid;place-items:center;box-shadow:0 10px 30px #229ed966,0 4px 12px #0008;transition:transform .2s,bottom .3s}
+.tg:hover{transform:translateY(-2px) scale(1.05)}
+.tg::before{content:"";position:absolute;inset:0;border-radius:18px;border:2px solid #37AEE2;animation:tgp 2.4s ease-out infinite}
+@keyframes tgp{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(1.45);opacity:0}}
+.tg .bub{position:absolute;right:68px;bottom:12px;background:#0A84FF;color:#fff;font:600 13px/1.25 -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:8px 13px;border-radius:18px;white-space:nowrap;box-shadow:0 6px 18px #0006;opacity:0;transform:translateX(6px) scale(.96);transform-origin:right bottom;transition:opacity .25s,transform .25s;pointer-events:none}
+.tg .bub::after{content:"";position:absolute;right:-6px;bottom:0;width:14px;height:14px;background:radial-gradient(circle at 0 0,transparent 13px,#0A84FF 13.5px);}
+.tg:hover .bub,.tg:focus-visible .bub,.tg.hint .bub{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.tg::before{animation:none}}
 body.cmp .tg{bottom:86px}
 .cbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--hd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
 body.cmp .cbar{transform:none}
@@ -197,17 +216,21 @@ svg.spk{width:100%;height:46px;display:block}
 .pt{width:100%;border-collapse:collapse;font-size:13px}.pt th,.pt td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.pt th{color:var(--dim);font:600 11px Inter;text-transform:uppercase;letter-spacing:.05em;cursor:default}.pt th:first-child,.pt td:first-child{text-align:left}.pt td{font-family:'JetBrains Mono',monospace}.pt tr[data-id]{cursor:pointer}.pt tr[data-id]:hover td{background:var(--card2)}
 .pgrid{display:grid;grid-template-columns:2fr 1fr;gap:14px}.pnow{display:flex;flex-direction:column;gap:6px}
 @media(max-width:900px){.pgrid{grid-template-columns:1fr}}
-@media(max-width:700px){.sc .hm{display:none}}
+@media(max-width:1023px){.sc .hm{display:none}}
+@media(min-width:1440px){.sc td,.sc th{padding-left:14px;padding-right:14px}}
+@media(min-width:1920px){table.sc{font-size:14px}.sc td{font-size:13.5px}}
+/* phones: key columns only (token, price, 24h, MC, total, potential); the rest are in the drawer */
+@media(max-width:767px){table.sc{min-width:0}.sc tr.r>td:nth-child(n+5):not(:nth-child(8)):not(:nth-child(26)):not(:nth-child(27)),.sc th:nth-child(n+5):not(:nth-child(8)):not(:nth-child(26)):not(:nth-child(27)){display:none}.sc td,.sc th{padding-left:7px;padding-right:7px}.sc td{font-size:12px}}
 @media(max-width:1000px){.top5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.top5>*{scroll-snap-align:start}.rg{grid-template-columns:repeat(3,1fr)}.cks{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){header nav{display:none}header .sp{flex:1}.hero{grid-template-columns:1fr;padding-top:104px}.stage{display:none}.hero p{font-size:16px}.stats{grid-template-columns:1fr 1fr}.det{grid-template-columns:1fr}section{padding-top:56px}}
-@media(max-width:560px){.rg,.cks{grid-template-columns:1fr 1fr}.stat .n{font-size:30px}.kv{grid-template-columns:1fr 1fr}.sc th:nth-child(1),.sc td:nth-child(1){width:34px;padding-left:8px;padding-right:4px}.sc th:nth-child(2),.sc td:nth-child(2){left:34px}.tok small{display:none}.kv.k4{grid-template-columns:1fr 1fr}.live{padding:6px 9px}header .pill.ok{display:none}header .wrap{gap:8px}.zlogo{height:19px}.lng{padding:0 9px}}
+@media(max-width:560px){.rg,.cks{grid-template-columns:1fr 1fr}.stat .n{font-size:30px}.kv{grid-template-columns:1fr 1fr}.sc th:nth-child(1),.sc td:nth-child(1){width:34px;padding-left:8px;padding-right:4px}.sc th:nth-child(2),.sc td:nth-child(2){left:34px}.tok small{display:none}.kv.k4{grid-template-columns:1fr 1fr}.live{padding:6px 9px}header .pill.ok{display:none}header .wrap{gap:8px}.zlogo{height:17px}.wm{font-size:10.5px;gap:6px;letter-spacing:.03em}.wm i{height:15px}header .live span{display:none}.lng{padding:0 9px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.sr{opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
 <header id="hd"><div class="wrap">
   <a href="https://zerobots.network" aria-label="ZeroBots"><img class="zlogo lg-d" src="https://zerobots.network/logo.svg" alt="ZeroBots"><img class="zlogo lg-l" src="https://zerobots.network/logo-light.svg" alt="ZeroBots"></a>
-  <span class="pill ok">Alpha Radar</span>
+  <span class="wm" aria-label="Alpha Radar"><i></i>ALPHA&nbsp;RADAR</span>
   <nav><a href="#top5" data-i="navTop5"></a><a href="#rank" data-i="navTable"></a><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#how" data-i="navHow"></a><a href="https://zerobots.network">ZeroBots ↗</a></nav>
   <span class="sp"></span>
   <span class="live" id="live"><i></i><span></span></span>
@@ -247,9 +270,7 @@ svg.spk{width:100%;height:46px;display:block}
 
     <div class="bar" id="quick">
       <button class="chip on" data-min="0" data-i="chAll"></button>
-      <button class="chip" data-min="14">≥ 14/20</button>
-      <button class="chip" data-min="12">≥ 12/20</button>
-      <button class="chip" data-min="10">≥ 10/20</button>
+      <span class="chip stp" id="minc"><span data-i="chMin"></span><button type="button" id="minDn" aria-label="−1">−</button><input id="minIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="Score"><button type="button" id="minUp" aria-label="+1">+</button><span class="mute">/20</span></span>
       <button class="chip" id="mcbtn" data-i="chMc"></button>
       <button class="chip" id="npbtn" data-i="chNp"></button>
       <button class="chip" id="wlbtn" data-i="chWl"></button>
@@ -287,10 +308,10 @@ svg.spk{width:100%;height:46px;display:block}
     </div>
 
     <p class="cnt" id="cnt"></p>
-    <div class="tbl"><table class="sc">
+    <div class="tblw"><div class="tbl" id="tbl"><table class="sc">
       <thead><tr id="th"></tr></thead>
       <tbody id="list"><tr><td colspan="27"><div class="skel"></div><div class="skel"></div><div class="skel"></div></td></tr></tbody>
-    </table></div>
+    </table></div></div>
   </section>
 
   <section id="pumps">
@@ -320,24 +341,25 @@ svg.spk{width:100%;height:46px;display:block}
 
   <section id="how">
     <div class="shrow sr"><h2 class="sh" data-i="howH"></h2></div>
+    <div class="howg">
     <details class="box" open><summary data-i="core10"></summary><div class="in2"><ol class="crit" id="critC"></ol><p class="note" data-i="coreSrc"></p></div></details>
     <details class="box" open><summary data-i="strict10"></summary><div class="in2"><p data-i="strictIntro"></p><ol class="crit" id="critS" style="margin-top:10px"></ol><p class="note" data-i="strictNote"></p></div></details>
     <div class="box" id="btcard" style="padding:14px 16px"></div>
     <details class="box"><summary data-i="potH"></summary><div class="in2" data-i="potBody"></div></details>
     <details class="box"><summary data-i="droppedH"></summary><div class="in2" data-i="droppedBody"></div></details>
     <details class="box"><summary data-i="srcH"></summary><div class="in2" id="srcs"></div></details>
+    </div>
   </section>
 </main>
 
-<footer><div class="wrap">
-  <div id="upd"></div>
-  <div style="margin-top:6px"><span data-i="footBy"></span> <a href="https://zerobots.network" class="brand">ZEROBOTS</a> · <a href="https://github.com/zero-bots/alpha-scanner">GitHub</a> · <a href="mailto:contact@zerobots.network">contact@zerobots.network</a></div>
-  <div style="margin-top:6px" data-i="footNote"></div>
-</div></footer>
+<footer><div class="wrap fgrid">
+  <div><div class="wm" style="font-size:18px">ALPHA&nbsp;RADAR</div><div style="margin-top:8px"><span data-i="footBy"></span> <span class="brand" style="color:var(--ink)">ZEROBOTS</span></div><div style="margin-top:6px">contact@zerobots.network</div></div>
+  <div><div id="upd"></div><div style="margin-top:6px" data-i="footNote"></div></div>
+</div><div class="wrap" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© 2026 ZeroBots</span><span data-i="footNfa"></span></div></footer>
 
 <div class="cbar" id="cbar"><div class="wrap"><span class="mute" style="font-size:13px;white-space:nowrap" data-i="cmpLbl"></span><span id="cchips" style="display:flex;gap:6px"></span><span style="flex:1"></span><button class="btn sm" id="copen" data-i="cmpOpen"></button><button class="btn sm ghost" id="cclear" data-i="cmpClear"></button></div></div>
 <dialog id="cmpd"><div class="dh"><b data-i="cmpTitle"></b><button class="tbtn" id="cclose" aria-label="Close">✕</button></div><div class="db" id="cbody"></div></dialog>
-<a class="tg" id="tg" target="_blank" rel="noopener" data-tip="Telegram bot" aria-label="Telegram bot"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+<a class="tg" id="tg" target="_blank" rel="noopener" aria-label="Telegram bot"><span class="bub" id="tgb"></span><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -351,7 +373,7 @@ en:{
   warn:'⚠️ <b>Research only, not financial advice.</b> The criteria describe what makes a price <i>easier to push</i>; they do not mean a coin will rise. Small, concentrated coins can also crash hard. "Top 5" comes from a public scoring formula, not a price forecast.',
   top5H:'Top 5 potential',top5Sub:'Ranked by the 0–100 potential score (formula at the bottom). Only coins that pass core criteria 1–5 (on Alpha and Futures, no Spot, no Korean listing, no pump-and-crash), with at least 14 days of prices. Tap for details.',notForecast:'Not a price forecast',
   tableH:'Screener',tableSub:'Price and 24h change stream live from Binance Futures. Tap a column to sort, tap a row for details. Bars: <span class="st pass">green pass</span>, <span class="st fail">red fail</span>, <span class="st unk">yellow unknown</span>.',
-  chAll:'All',chWl:'★ Watchlist',chFilters:'⚙ Filters',chShare:'🔗 Share view',qPh:'Search coin…',
+  chAll:'All',chMin:'Score ≥',tgBub:'Top 5 & alerts on Telegram 👋',chWl:'★ Watchlist',chFilters:'⚙ Filters',chShare:'🔗 Share view',qPh:'Search coin…',
   fMust:'Must pass – core 10',fSmust:'Must pass – strict 10',fRange:'Ranges',
   lMcMin:'Market cap from ($M)',lMcMax:'Market cap to ($M)',lVm:'Min volume / MC (%)',lT10:'Min top 10 holders (%)',lAth:'Min distance below ATH (%)',lPmax:'Max pumps',lAge:'Min days of price data',lHold:'Min holders',lPot:'Min potential (0–100)',lChain:'Chain',lSort:'Sort by',
   fApply:'Apply',fReset:'Clear filters',
@@ -362,7 +384,7 @@ en:{
   strictIntro:'Learned from Alpha coins that later pumped hard on Binance Futures: COAI, MYX, ARIA, H, PIPPIN, SKYAI, BAS, RIVER, JCT and BTW. Each rose 7x or more on Futures daily candles, often months after its Futures listing, many from well below their earlier high, with very concentrated holders, thin on-chain liquidity and Futures-led trading.',
   strictNote:'Important: holder, liquidity, open interest, funding and long/short values are <b>today\'s</b> numbers, not the numbers before those pumps. So this is a pattern, not proof.',
   potBody:'<p>Score 0–100 from 6 parts, using only numbers on this page:</p><ul style="padding-left:18px;margin:6px 0"><li><b>30 pts</b>: criteria passed (1.5 pts per criterion of 20).</li><li><b>20 pts</b>: Futures volume, 7-day average, divided by market cap (full at ≥ 100%).</li><li><b>20 pts</b>: rebound from the 30-day low (full at +100%), only while price is above the 7-day average.</li><li><b>15 pts</b>: 30-day momentum (full at +100%).</li><li><b>10 pts</b>: top 10 holder concentration (full at ≥ 80%).</li><li><b>5 pts</b>: low unlock risk (circulating / total supply).</li></ul><p class="mute">Distance below the all-time high no longer earns points: in the backtest, coins deep below their ATH did worse. Top 5 entry: core criteria 1–5 all pass (on Alpha, on Futures, no Spot, no Korean listing, no pump-and-crash), at least 14 days of prices, market cap under $300M. Coins that pumped and crashed carry a "Pumped" tag. A screening formula, it does not know the future.</p>',
-  footBy:'A free tool by',footNote:'Live prices: Binance Futures (<code>wss://fstream.binance.com/market</code>). Criteria and scores: public APIs, up to 15 minutes old. Not financial advice.',
+  footBy:'A free tool by',footNfa:'Research only, not financial advice.',footNote:'Live prices: Binance Futures (<code>wss://fstream.binance.com/market</code>). Criteria and scores: public APIs, up to 15 minutes old. Not financial advice.',
   cmpLbl:'Compare',cmpOpen:'Compare',cmpClear:'Clear',cmpTitle:'Side-by-side',
   live:'LIVE',live10:'LIVE 10s',connecting:'Connecting',lost:'Disconnected',delayed:'Prices delayed',liveTip:'Prices stream live from Binance Futures',
   lngBtn:'<b>EN</b>/VI',lngTip:'Tiếng Việt',themeTip:'Light / dark',
@@ -442,7 +464,7 @@ vi:{
   warn:'⚠️ <b>Chỉ để nghiên cứu, không phải lời khuyên đầu tư.</b> Các tiêu chí chỉ là yếu tố khiến giá <i>dễ được đẩy</i>, không đảm bảo coin sẽ tăng. Coin vốn hoá nhỏ, ít ví giữ cũng dễ bị xả rất mạnh. "Top 5" là kết quả của công thức chấm điểm công khai, không phải dự báo giá.',
   top5H:'Top 5 tiềm năng',top5Sub:'Xếp theo điểm tiềm năng 0–100 (cách tính ở cuối trang). Chỉ chọn coin đạt 5 tiêu chí gốc đầu (có Alpha và Futures, chưa có Spot, chưa lên sàn Hàn, chưa pump rồi sập), có ít nhất 14 ngày dữ liệu giá. Chạm để xem chi tiết.',notForecast:'Không phải dự báo giá',
   tableH:'Bảng giá & xếp hạng',tableSub:'Giá và % 24h chạy realtime từ Binance Futures. Bấm tiêu đề cột để sắp xếp, bấm dòng để xem chi tiết. Vạch màu: <span class="st pass">xanh đạt</span>, <span class="st fail">đỏ không đạt</span>, <span class="st unk">vàng chưa rõ</span>.',
-  chAll:'Tất cả',chWl:'★ Theo dõi',chFilters:'⚙ Bộ lọc',chShare:'🔗 Chia sẻ bộ lọc',qPh:'Tìm mã coin…',
+  chAll:'Tất cả',chMin:'Điểm ≥',tgBub:'Top 5 & cảnh báo trên Telegram 👋',chWl:'★ Theo dõi',chFilters:'⚙ Bộ lọc',chShare:'🔗 Chia sẻ bộ lọc',qPh:'Tìm mã coin…',
   fMust:'Bắt buộc đạt – 10 tiêu chí gốc',fSmust:'Bắt buộc đạt – 10 tiêu chí khắt khe',fRange:'Khoảng số liệu',
   lMcMin:'Vốn hoá từ ($M)',lMcMax:'Vốn hoá đến ($M)',lVm:'Vol/vốn hoá tối thiểu (%)',lT10:'Top 10 ví giữ tối thiểu (%)',lAth:'Cách đỉnh ít nhất (%)',lPmax:'Số lần pump tối đa',lAge:'Số ngày dữ liệu giá tối thiểu',lHold:'Số holder tối thiểu',lPot:'Điểm tiềm năng tối thiểu',lChain:'Chuỗi',lSort:'Sắp xếp theo',
   fApply:'Áp dụng',fReset:'Xoá lọc',
@@ -453,7 +475,7 @@ vi:{
   strictIntro:'Học từ các coin Alpha từng pump rất mạnh trên Binance Futures: COAI, MYX, ARIA, H, PIPPIN, SKYAI, BAS, RIVER, JCT và BTW. Mỗi coin tăng từ 7 lần trở lên trên nến ngày Futures, thường vài tháng sau khi lên Futures, nhiều coin bắt đầu từ mức thấp hơn đỉnh cũ rất xa, holder rất tập trung, thanh khoản on-chain mỏng và volume Futures dẫn dắt.',
   strictNote:'Lưu ý: số holder, thanh khoản, open interest, funding và tỉ lệ long/short là số liệu <b>hôm nay</b>, không phải số liệu trước các đợt pump đó. Vì vậy đây là một khuôn mẫu, không phải bằng chứng.',
   potBody:'<p>Điểm 0–100, cộng từ 6 phần, chỉ dùng số liệu trên trang:</p><ul style="padding-left:18px;margin:6px 0"><li><b>30 điểm</b>: số tiêu chí đạt (mỗi tiêu chí trong 20 được 1,5 điểm).</li><li><b>20 điểm</b>: volume Futures trung bình 7 ngày chia vốn hoá (tối đa khi ≥ 100%).</li><li><b>20 điểm</b>: đà hồi từ đáy 30 ngày (tối đa khi +100%), chỉ tính khi giá trên trung bình 7 ngày.</li><li><b>15 điểm</b>: đà tăng 30 ngày (tối đa khi +100%).</li><li><b>10 điểm</b>: độ tập trung top 10 ví (tối đa khi ≥ 80%).</li><li><b>5 điểm</b>: ít rủi ro unlock (tỉ lệ lưu hành).</li></ul><p class="mute">Khoảng cách dưới đỉnh không còn được cộng điểm: trong backtest, coin giảm sâu dưới đỉnh cho kết quả kém hơn. Điều kiện vào Top 5: đạt cả 5 tiêu chí gốc đầu (có Alpha, có Futures, chưa có Spot, chưa lên sàn Hàn, chưa pump rồi sập), ít nhất 14 ngày dữ liệu giá, vốn hoá dưới $300M. Coin đã pump rồi sập được gắn nhãn "Đã pump". Đây là công thức sàng lọc, không biết trước tương lai.</p>',
-  footBy:'Công cụ miễn phí của',footNote:'Giá realtime: Binance Futures (<code>wss://fstream.binance.com/market</code>). Tiêu chí và điểm: API công khai, có thể trễ tới 15 phút. Không phải lời khuyên đầu tư.',
+  footBy:'Công cụ miễn phí của',footNfa:'Chỉ để nghiên cứu, không phải lời khuyên đầu tư.',footNote:'Giá realtime: Binance Futures (<code>wss://fstream.binance.com/market</code>). Tiêu chí và điểm: API công khai, có thể trễ tới 15 phút. Không phải lời khuyên đầu tư.',
   cmpLbl:'So sánh',cmpOpen:'So sánh',cmpClear:'Xoá',cmpTitle:'So sánh cạnh nhau',
   live:'LIVE',live10:'LIVE 10s',connecting:'Đang kết nối',lost:'Mất kết nối',delayed:'Giá trễ',liveTip:'Giá lấy realtime từ Binance Futures',
   lngBtn:'EN/<b>VI</b>',lngTip:'English',themeTip:'Đổi giao diện sáng/tối',
@@ -622,9 +644,9 @@ function drawCandles(){
 
 // ---- drawer extras: holders, CEX wallets, contract risk, depth, OI ----
 const BUBBLE={'56':'bsc','1':'eth','8453':'base','42161':'arbitrum','CT_501':'solana'};
-const fr=v=>v==null?'—':pc(v*100,2);                                  // fraction → percent
+const fr=v=>v==null?'—':pc(v,2);                                       // Binance *HoldingPercent fields are already percents (0–100)
 const pumped=t=>!t.hist?null:!!(t.hist.fame&&t.hist.last<t.hist.fame.peak*.4); // same rule as lib/scan.mjs pumpedBefore
-const rugPct=t=>{const H=t.hold||{},v=['devHoldingPercent','bundlerHoldingPercent','sniperHoldingPercent','insiderHoldingPercent'].map(k=>H[k]);return v.every(x=>x==null)?0:v.reduce((a,x)=>a+(x||0),0)*100};
+const rugPct=t=>{const H=t.hold||{},v=['devHoldingPercent','bundlerHoldingPercent','sniperHoldingPercent','insiderHoldingPercent'].map(k=>H[k]);return v.every(x=>x==null)?0:v.reduce((a,x)=>a+(x||0),0)};
 const squeeze=t=>t.funding!=null&&t.funding<=-0.0005&&t.oiCh3d!=null&&t.oiCh3d>0;
 let NEWS=null,KRNEW=new Set();
 function holdPanel(t){
@@ -641,7 +663,7 @@ function holdPanel(t){
     ${r('FOMO',fr(H.fomoHoldingPercent),H.fomoHolders!=null?V.wallets(n0(H.fomoHolders)):'')}
     ${r(V.hAll,n0(t.holders))}
     <span>${V.hCex}</span><span id="cexv">…</span><span class="mute" id="cexs"></span>
-  </div>${bs!=null&&bs>=.2?`<div class="bdg r" style="margin:6px 0 0">${V.bsWarn(pc(bs*100))}</div>`:''}${H.newWalletHoldingPercent>.1?`<div class="bdg y" style="margin:6px 0 0">${V.newWarn(pc(H.newWalletHoldingPercent*100))}</div>`:''}</div>`;
+  </div>${bs!=null&&bs>=20?`<div class="bdg r" style="margin:6px 0 0">${V.bsWarn(pc(bs))}</div>`:''}${H.newWalletHoldingPercent>10?`<div class="bdg y" style="margin:6px 0 0">${V.newWarn(pc(H.newWalletHoldingPercent))}</div>`:''}</div>`;
 }
 const isOpen=id=>document.querySelector(`tr.dr[data-for="${CSS.escape(id)}"]`);
 async function loadExtras(t){
@@ -807,7 +829,7 @@ function detail(t){
       ${cell(K.price,px(lp(t)))}${cell(K.ath,h?px(h.ath.price):'—')}${cell(K.fromAth,h?sp(h.fromAth):'—')}${cell(K.futVol,usd(t.futVol24h))}
       ${cell(K.liq,usd(t.liquidity))}${cell(K.holders,n0(t.holders))}${cell(K.fdv,usd(t.fdv))}${cell(K.circ,t.circRatio!=null?pc(t.circRatio*100):'—')}
       ${cell(K.oi,usd(t.oiUsd))}${cell(K.funding,fund(t.funding)??'—')}${cell(K.ls,t.lsRatio!=null?nf(t.lsRatio,2):'—')}${cell(K.listed,t.listingTime?dt(t.listingTime):'—')}
-      ${cell(K.smart,n0(t.smartMoneyHolders))}${cell(K.kol,n0(t.kolHolders))}${cell(K.kolPct,t.kolHoldingPercent!=null?pc(t.kolHoldingPercent*100,3):'—')}${cell(K.bn,n0(t.bnUniqueHolders))}
+      ${cell(K.smart,n0(t.smartMoneyHolders))}${cell(K.kol,n0(t.kolHolders))}${cell(K.kolPct,t.kolHoldingPercent!=null?pc(t.kolHoldingPercent,3):'—')}${cell(K.bn,n0(t.bnUniqueHolders))}
       ${cell(K.fv7,t.futVol7!=null?usd(t.futVol7)+' · '+(pm(t.futVol7ToMc)??'—'):'—')}${cell(K.onv,usd(t.volRaw)+(t.mulPoint>1?' (x'+t.mulPoint+')':''))}${cell(K.mcr,t.mcRank?'#'+t.mcRank:'—')}${cell(K.mcfdv,t.mc&&t.fdv?pc(t.mc/t.fdv*100,0):'—')}
     </div>
     ${likeLine(t)}${holdPanel(t)}${flowPanel(t)}${futPanel(t)}${riskTool(t)}
@@ -851,7 +873,7 @@ function row(t,i){
     <td>${oi!=null?pc(oi*100):'—'}</td>
     <td class="${t.funding==null?'':t.funding<0?'dn':t.funding>0.0001?'up':''}">${fund(t.funding)??'—'}</td>
     <td>${pc(t.top10)??'—'}</td>
-    <td class="hm">${t.hold&&t.hold.devHoldingPercent!=null?pc(t.hold.devHoldingPercent*100,1):'—'}</td>
+    <td class="hm">${t.hold&&t.hold.devHoldingPercent!=null?pc(t.hold.devHoldingPercent,1):'—'}</td>
     <td class="hm">${t.avgTrade!=null?usd(t.avgTrade)+(t.avgTrade<50?' <span class="bdg y" title="'+esc(V.botLike)+'">bot?</span>':''):'—'}</td>
     <td class="hm">${t.alphaScore??'—'}</td>
     <td class="hm">${pct(t.oiCh1d)}</td><td class="hm">${pct(t.oiCh3d)}</td>
@@ -884,8 +906,8 @@ function pass(t){
   if(F.holdMin!=null&&(t.holders==null||t.holders<F.holdMin))return false;
   if(F.potMin!=null&&t.pot.s<F.potMin)return false;
   const H=t.hold||{};
-  if(F.devMax!=null&&(H.devHoldingPercent==null||H.devHoldingPercent*100>F.devMax))return false;
-  if(F.bsMax!=null&&(H.bundlerHoldingPercent==null&&H.sniperHoldingPercent==null||((H.bundlerHoldingPercent||0)+(H.sniperHoldingPercent||0))*100>F.bsMax))return false;
+  if(F.devMax!=null&&(H.devHoldingPercent==null||H.devHoldingPercent>F.devMax))return false;
+  if(F.bsMax!=null&&(H.bundlerHoldingPercent==null&&H.sniperHoldingPercent==null||((H.bundlerHoldingPercent||0)+(H.sniperHoldingPercent||0))>F.bsMax))return false;
   if(F.fundMax!=null&&(t.funding==null||t.funding*100>F.fundMax))return false;
   if(F.oi3Min!=null&&(t.oiCh3d==null||t.oiCh3d<F.oi3Min))return false;
   if(F.likeMin!=null&&(!t.like||t.like.score<F.likeMin))return false;
@@ -901,6 +923,7 @@ function render(){
   $('#list').innerHTML=R.length?R.map(row).join(''):`<tr><td colspan="27" style="text-align:center;padding:30px" class="mute">${L().none}</td></tr>`;
   document.querySelectorAll('#th th').forEach(th=>{th.classList.toggle('act',th.dataset.k===SORT&&th.cellIndex!==0);th.classList.toggle('asc',ASC)});
   document.querySelectorAll('#quick .chip[data-min]').forEach(x=>x.classList.toggle('on',+x.dataset.min===F.min));
+  $('#minc').classList.toggle('on',F.min>0);if(document.activeElement!==$('#minIn'))$('#minIn').value=F.min;
   $('#wlbtn').classList.toggle('on',!!F.wl);$('#npbtn').classList.toggle('on',!!F.np);$('#mcbtn').classList.toggle('on',SORT==='mcr');
   if(OPEN){const tr=document.querySelector(`tr.r[data-id="${CSS.escape(OPEN)}"]`);OPEN=null;if(tr)openRow(tr,true)}
 }
@@ -978,7 +1001,7 @@ function applyLang(){
   const V=L();document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=V[e.dataset.i]);
   document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=V[e.dataset.ip]);
-  $('#lng').innerHTML=V.lngBtn;$('#lng').title=$('#lng').ariaLabel=V.lngTip;$('#theme').title=$('#theme').ariaLabel=V.themeTip;$('#live').title=V.liveTip;
+  $('#tgb').textContent=V.tgBub;$('#lng').innerHTML=V.lngBtn;$('#lng').title=$('#lng').ariaLabel=V.lngTip;$('#theme').title=$('#theme').ariaLabel=V.themeTip;$('#live').title=V.liveTip;
   $('#th').innerHTML=V.cols.map((c,i)=>`<th data-k="${COLK[i]}" class="${HM.has(i)?'hm':''}">${c}</th>`).join('');
   const ck=(id,names,sel,pre)=>$(id).innerHTML=names.map((n,k)=>`<label class="ck"><input type="checkbox" value="${k}" ${sel.includes(k)?'checked':''}>${pre}${k+1}. ${esc(n)}</label>`).join('');
   ck('#must',V.CN,F.must,'');ck('#smust',V.SN,F.smust,'S');
@@ -993,7 +1016,7 @@ $('#lng').addEventListener('click',()=>{LANG=LANG==='en'?'vi':'en';store.set('zb
 // ---- filters in the URL (Share view) ----
 function readURL(){
   const g=k=>QS.get(k);
-  if(g('min'))F.min=+g('min')||0;if(g('q'))F.q=g('q').toUpperCase();if(g('wl'))F.wl=1;if(g('np'))F.np=1;if(g('chain'))F.chain=g('chain');
+  F.min=g('min')!=null?Math.max(0,Math.min(20,+g('min')||0)):store.get('zb.min',0);if(g('q'))F.q=g('q').toUpperCase();if(g('wl'))F.wl=1;if(g('np'))F.np=1;if(g('chain'))F.chain=g('chain');
   const ids=(k,n)=>(g(k)||'').split('.').map(Number).filter(x=>x>=1&&x<=n).map(x=>x-1);
   F.must=ids('must',10);F.smust=ids('smust',10);
   for(const k of NUMK)if(g(k)!=null&&g(k)!==''&&isFinite(+g(k)))F[k]=+g(k);
@@ -1028,14 +1051,20 @@ function reveal(){document.querySelectorAll('.sr:not(.vis)').forEach(el=>io.obse
 const onScroll=()=>$('#hd').classList.toggle('solid',scrollY>20);addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // ---- UI wiring ----
-$('#tg').href='https://t.me/'+TG_BOT;
-$('#quick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+const fadeHint=()=>{const t=$('#tbl');t.parentNode.classList.toggle('fr',t.scrollWidth-t.clientWidth-t.scrollLeft>4)};
+$('#tbl').addEventListener('scroll',fadeHint,{passive:true});addEventListener('resize',fadeHint);new ResizeObserver(fadeHint).observe($('#tbl'));
+$('#tg').href='https://t.me/'+TG_BOT;setTimeout(()=>{$('#tg').classList.add('hint');setTimeout(()=>$('#tg').classList.remove('hint'),4500)},1800);
+const setMin=v=>{F.min=Math.max(0,Math.min(20,Math.round(+v||0)));store.set('zb.min',F.min);render()};
+$('#minDn').addEventListener('click',()=>setMin(F.min-1));$('#minUp').addEventListener('click',()=>setMin(F.min+1));
+$('#minIn').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'');e.target.value=v;if(v!=='')setMin(v)});
+$('#minIn').addEventListener('blur',e=>e.target.value=F.min);
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.id==='minc')return;
   if(b.id==='fbtn'){$('#fl').classList.toggle('on');b.classList.toggle('on');return}
   if(b.id==='share')return copy(viewURL());
   if(b.id==='wlbtn'){F.wl=F.wl?0:1;return render()}
   if(b.id==='npbtn'){F.np=F.np?0:1;return render()}
   if(b.id==='mcbtn'){SORT=SORT==='mcr'?'total':'mcr';ASC=false;$('#sort').value=SORT==='mcr'?'mcD':'total';return render()}
-  F.min=+b.dataset.min;render()});
+  setMin(b.dataset.min)});
 $('#q').addEventListener('input',e=>{F.q=e.target.value.trim().toUpperCase();render()});
 const nv=id=>{const v=$(id).value;return v===''||!isFinite(+v)?null:+v};
 $('#fapply').addEventListener('click',()=>{F.must=[...document.querySelectorAll('#must input:checked')].map(x=>+x.value);F.smust=[...document.querySelectorAll('#smust input:checked')].map(x=>+x.value);for(const k of NUMK)F[k]=nv('#'+k);F.chain=$('#chain').value;SORT=$('#sort').value;ASC=false;render();$('#cnt').scrollIntoView({behavior:'smooth',block:'start'})});
