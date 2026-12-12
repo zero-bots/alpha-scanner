@@ -726,6 +726,8 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 @media(min-width:1800px){.aw{display:flex!important}}
 @media(max-width:999px){.awsep,.aw{display:flex!important}.top5>.t5{flex:0 0 260px;max-width:none}.awsep span{display:none}}
 @media(max-width:640px){.top5>.t5{flex-basis:240px}}
+.aud{margin:0 0 6px}.audh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.audh .y{color:#f0b90b}.audl{list-style:none;padding:0;margin:6px 0;font-size:13px;columns:2 220px}.audl li{margin:2px 0;break-inside:avoid}.audl .y{color:#d9a400}.aud details summary{cursor:pointer;font-size:12.5px}
+.dlk{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px;font-size:12.5px}.dlk a{color:var(--mute);text-decoration:none}.dlk a:hover{color:var(--lime)}.dlk .lcp{all:unset;cursor:pointer;font:500 12px 'JetBrains Mono',monospace;color:var(--mute);padding:2px 8px;border:1px solid var(--line2);border-radius:8px}.dlk .lcp:hover{color:var(--ink)}#dsoc{display:contents}
 </style>
 </head>
 <body>
@@ -1300,6 +1302,12 @@ async function loadExtras(t){
   fetch(`/api/risk?chainId=${encodeURIComponent(t.chainId)}&ca=${encodeURIComponent(t.contract)}`).then(r=>r.json()).then(j=>{
     const c=j.contract,yn=v=>v==null?'<span class="mute">n/a</span>':v?`<span class="dn">${V.yes}</span>`:`<span class="up">${V.no}</span>`,tx=v=>v==null?'<span class="mute">n/a</span>':pc(v*100,1);
     let h=`<h4>${V.riskH}</h4>`;
+    if(j.links&&j.links.length&&isOpen(id)){const N={website:'Website',x:'X',twitter:'X',telegram:'Telegram',discord:'Discord',docs:'Docs',whitepaper:'Docs',github:'GitHub',medium:'Medium'};const e=$('#dsoc');if(e)e.innerHTML=j.links.filter(l=>N[l.label]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${N[l.label]} ↗</a>`).join('')}
+    if(j.audit){const A=j.audit,lv={LOW:['up',VI('Low risk','Rủi ro thấp')],MEDIUM:['y',VI('Medium risk','Rủi ro trung bình')],HIGH:['dn',VI('High risk','Rủi ro cao')]}[A.level]||['mute',A.level||'—'],hits=A.groups.flatMap(g=>g.items.filter(i=>i.hit)),ok=A.groups.flatMap(g=>g.items.filter(i=>!i.hit));
+      h+=`<div class="aud"><div class="audh"><b>Binance Wallet audit</b><span class="${lv[0]}">● ${lv[1]}</span><span class="mute">${VI('Tax','Thuế')} ${A.buyTax!=null?pc(A.buyTax*100,1):'—'} / ${A.sellTax!=null?pc(A.sellTax*100,1):'—'}</span></div>
+      ${hits.length?`<ul class="audl">${hits.map(i=>`<li class="${i.type==='RISK'?'dn':'y'}" title="${esc(i.desc||'')}">⚠ ${esc(i.title)}</li>`).join('')}</ul>`:`<p class="up" style="margin:6px 0">✓ ${VI('No risk item flagged','Không có mục rủi ro nào')}</p>`}
+      ${ok.length?`<details><summary class="mute">${VI(`${ok.length} checks passed`,`${ok.length} mục đạt`)}</summary><ul class="audl">${ok.map(i=>`<li title="${esc(i.desc||'')}">✓ ${esc(i.title)}</li>`).join('')}</ul></details>`:''}
+      <div class="mute" style="font-size:11px">${VI('Source: Binance Wallet token audit (same as the DYOR / Audit tab)','Nguồn: kiểm tra token của Binance Wallet (giống tab DYOR / Audit)')}</div></div><h4 style="margin-top:12px">GoPlus</h4>`}
     h+=c?`<div class="hr"><span>Honeypot</span><span>${yn(c.honeypot)}</span><span></span><span>${V.rMint}</span><span>${yn(c.mintable)}</span><span></span><span>${V.rBlack}</span><span>${yn(c.blacklist)}</span><span></span><span>${V.rOwner}</span><span>${yn(c.ownerChangeBalance)}</span><span></span><span>${V.rTax}</span><span>${tx(c.buyTax)} / ${tx(c.sellTax)}</span><span></span></div>`:`<span class="mute">${V.rNone}</span>`;
     if(j.promo)h+=`<div style="margin-top:6px">${j.promo.paid?`<span class="bdg y">${V.paid}</span> <span class="mute" style="font-size:12px">${esc(j.promo.types.join(', '))}</span>`:`<span class="mute" style="font-size:12px">${V.noPaid}</span>`}</div>`;
     h+=`<div class="mute" style="font-size:11px;margin-top:6px">GoPlus · DexScreener</div>`;set('#riskp',h);
@@ -2149,7 +2157,7 @@ function openById(id,keep,nav){
   const h=t.hist,V=L();if(DTAB==='cr'&&innerWidth>900)DTAB='ov';
   const card=(l,v,x='')=>`<div><small>${l}</small><b${x}>${v}</b></div>`;
   dp.innerHTML=`<div class="dph dhd"><div class="dhl">
-      <div class="dtn"><button type="button" class="ib" id="dpb" aria-label="Back">←</button>${ico(t)}<div class="dnm"><h1>${esc(t.symbol)}<span class="q">/USDT</span><button type="button" class="stb" data-act="star" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button><button type="button" class="shb" data-act="share" aria-label="${esc(V.share)}" title="${esc(V.share)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></h1><div class="sub">${esc(t.name||'')} · ${esc(t.chain)} ${anBadge(t)}${badges(t)}</div></div></div>
+      <div class="dtn"><button type="button" class="ib" id="dpb" aria-label="Back">←</button>${ico(t)}<div class="dnm"><h1>${esc(t.symbol)}<span class="q">/USDT</span><button type="button" class="stb" data-act="star" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button><button type="button" class="shb" data-act="share" aria-label="${esc(V.share)}" title="${esc(V.share)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></h1><div class="sub">${esc(t.name||'')} · ${esc(t.chain)} ${anBadge(t)}${badges(t)}</div><div class="dlk" id="dlinks">${t.contract?`<button type="button" class="lcp" data-copy="${esc(t.contract)}" title="${esc(VI('Copy contract','Copy hợp đồng'))}">${esc(t.contract.slice(0,6)+'…'+t.contract.slice(-4))} ⧉</button>${EXPL[t.chainId]?`<a href="${EXPL[t.chainId]}${esc(t.contract)}" target="_blank" rel="noopener">${VI('Explorer','Explorer')} ↗</a>`:''}`:''}<span id="dsoc"></span></div></div></div>
       <div class="dpz"><div class="bp" data-p="${esc(t.alphaId)}">${px(lp(t))}</div><div class="chs"><span><small>24h</small><b data-c="${esc(t.alphaId)}">${pct(lch(t))}</b></span><span><small>1h</small><b>${pct(t.ch1h)}</b></span></div></div>
     </div>
     <div class="dgr">
