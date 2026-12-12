@@ -834,6 +834,7 @@ html:has(.a2-bg) .tg{display:none}
 @media(prefers-reduced-motion:reduce){.a2-bg,.a2,.a2-pulse,.a2-hand,.a2-tgt{animation:none}}
 @media(max-height:720px){.a2{padding:18px;border-radius:22px}.a2-hd b{font-size:23px}.a2-x{width:32px;height:32px}.a2-sub{font-size:14.5px;margin:6px 0}.a2-ph{max-height:104px}.a2-s{margin-top:10px;padding:12px}.a2-s p{font-size:15.5px;margin-bottom:10px}.a2-n{font-size:20px}.a2-pic{padding:8px 8px 6px}.a2-url{height:30px}.a2-tb{height:42px;margin-top:6px}.a2-row{height:36px}.a2-on{height:46px}}
 @media(max-height:600px){.a2{padding:14px}.a2-hd b{font-size:21px}.a2-sub{font-size:13.5px;line-height:1.35}.a2-ph{max-height:86px}.a2-s{margin-top:8px;padding:10px}.a2-s p{font-size:14.5px;margin-bottom:8px}.a2-n{font-size:18px}.a2-url{height:28px;font-size:12.5px}.a2-tb{height:40px;margin-top:4px}.a2-tgt{width:40px;height:40px}.a2-row{height:32px;font-size:13px}.a2-on{height:42px}}
+.mkfut:empty{display:none}body:not(.vfut) #rank{display:none!important}body.vfut #mkt{display:none!important}.mkfut{margin-left:auto}.rkh{flex-wrap:wrap;gap:6px 12px}.rkh #rkBack{margin-left:auto}
 </style>
 </head>
 <body>
@@ -861,8 +862,9 @@ html:has(.a2-bg) .tg{display:none}
     <div class="t5ai" id="t5ai" hidden></div>
   </section>
 
+  <div class="mchips" id="mchips"></div>
   <section id="mkt">
-    <div class="sechd"><h2 id="mkH"></h2><span class="mute" id="mkN"></span></div>
+    <div class="sechd"><h2 id="mkH"></h2><span class="mute" id="mkN"></span><button type="button" class="btn sm ghost mkfut" id="mkFut"></button></div>
     <div class="mkrow"><input class="in mkq" id="mkQ" type="search" autocomplete="off"><div class="mkscr"><div class="mkdd"><button type="button" class="mkgb" id="mkChB" aria-haspopup="true" aria-expanded="false"></button><div class="cht mkddp" id="mkChT" role="tablist" aria-label="Chain" hidden></div></div><span class="mkfgs" id="mkFgs"></span><span class="mksp"></span><div class="mktabs" id="mkTabs" role="tablist"></div></div><select class="in mksel" id="mkCh" aria-label="Chain" hidden></select><button type="button" id="mkFb" hidden></button></div>
     <div class="mkchips" id="mkChips"></div>
     <div class="mkp" id="mkP" hidden><div class="mkpg" id="mkPg"></div><div class="mkpa"><button type="button" class="btn sm ghost" id="mkReset"></button><button type="button" class="btn sm" id="mkApply"></button></div></div>
@@ -871,7 +873,7 @@ html:has(.a2-bg) .tg{display:none}
   </section>
 
   <section id="rank">
-    <div class="mchips" id="mchips"></div>
+    <div class="sechd rkh"><h2 id="rkH"></h2><span class="mute" id="rkN"></span><button type="button" class="btn sm ghost" id="rkBack"></button></div>
     <div class="tbar" id="quick">
       <div class="vt"><b id="vtitle"></b><span class="mute" id="cnt"></span></div>
       <div class="seg" id="per" data-tip="perTip"><button type="button" data-per="1h">1h</button><button type="button" data-per="24h">24h</button><button type="button" data-per="7d">7d</button><button type="button" data-per="30d">30d</button><button type="button" data-per="90d">90d</button><button type="button" data-per="all" data-i="perAll"></button></div>
@@ -1988,8 +1990,13 @@ let ORDER=[];
  document.addEventListener('touchstart',e=>{if(innerWidth>767||dp().hidden||!e.target.closest('#dp')||e.target.closest('#ccsvg,.tbl,.evw,.dtabs,.perf,input,.hm'))return x0=null;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
    const i=ORDER.indexOf(dp().dataset.for),j=i+(dx<0?1:-1);if(i<0||j<0||j>=ORDER.length)return;navigator.vibrate?.(8);openById(ORDER[j],true)},{passive:true})}
+let FUTF=0;
+function futMode(){return FUTF||!['all','top5','newA','mcTop','tge','sqz','hunt','wallet','watch'].includes(curNav())||F.min>0||F.must.length>0||F.smust.length>0||!!F.chain||NUMK.some(k=>F[k]!=null)}
+function mergeSync(){const on=!!DATA&&futMode(),was=document.body.classList.contains('vfut');document.body.classList.toggle('vfut',on);if(!on&&MK.length&&(was||F.wl!==mergeSync.wl)){mergeSync.wl=F.wl;mkDraw()}if(!DATA)return;
+  $('#rkH').textContent=$('#mkH').textContent;$('#rkN').textContent=VI(`Scored coins with Futures data · ${DATA.tokens.length} of ${MK.length||DATA.tokens.length}`,`Coin có dữ liệu Futures được chấm điểm · ${DATA.tokens.length}/${MK.length||DATA.tokens.length}`);
+  $('#rkBack').textContent=VI(`← All ${MK.length?MK.length+' ':''}coins`,`← Tất cả ${MK.length?MK.length+' ':''}coin`);$('#mkFut').textContent=VI(`Score filters (${DATA.tokens.length} Futures coins)`,`Lọc theo điểm (${DATA.tokens.length} coin Futures)`)}
 function render(){
-  if(!DATA)return;
+  if(!DATA)return;mergeSync();
   const k=KEY[SORT]||KEY.total,d=ASC?1:-1;
   const dem=t=>!ASC&&['total','pot','score','strict'].includes(SORT)&&pumped(t)===true?1:0; // pumped-and-crashed coins sink below the rest
   const R=DATA.tokens.filter(pass).sort((a,b)=>{const da=dem(a)-dem(b);if(da)return da;const x=k(a),y=k(b);return (x>y?1:x<y?-1:0)*(SORT==='sym'?-d:d)});ORDER=R.map(t=>t.alphaId);
@@ -2249,8 +2256,8 @@ function navClick(e){
   if(e.target.closest('[data-more]'))return document.body.classList.add('sideo');
   const b=e.target.closest('[data-nav]');if(!b)return;const k=b.dataset.nav;closeDp(false);
   // views live in different sections: jump to the one that changed so every button visibly does something
-  if(k==='newA'){if(DROPV)navGo('all');Object.assign(MKS,{tab:'nw',ch:'All',k:'listingTime',a:0,n:50});mkDraw();document.body.classList.remove('sideo');return $('#mkt').scrollIntoView({behavior:'smooth'})}
-  navGo(k);if(k!=='tge')$(k==='top5'?'#top5':'#rank').scrollIntoView({behavior:'smooth'})}
+  if(k==='newA'||k==='mcTop'){FUTF=0;navGo('all');Object.assign(MKS,k==='newA'?{tab:'nw',ch:'All',k:'listingTime',a:0,n:50}:{k:'mc',a:0,n:50});mkDraw();document.body.classList.remove('sideo');return $('#mkt').scrollIntoView({behavior:'smooth'})}
+  FUTF=0;navGo(k);if(k!=='tge')$(k==='top5'?'#top5':document.body.classList.contains('vfut')?'#rank':'#mkt').scrollIntoView({behavior:'smooth'})}
 $('#side').addEventListener('click',navClick);
 $('#dtab').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(b){DT=b.dataset.dt;drawDrops()}});
 $('#dmon').addEventListener('change',drawDrops);$('#dq').addEventListener('input',drawDrops);
@@ -2325,6 +2332,8 @@ function a2Open(){if($('.a2-bg'))return;const ios=A2IOS,br=/CriOS/.test(navigato
   document.body.append(bg);const c=bg.firstChild,k=Math.min(1,(innerHeight-20)/c.offsetHeight);if(k<1){c.style.transform=`scale(${k})`;c.style.transformOrigin='top center';c.style.marginBottom=-(1-k)*c.offsetHeight+'px'}
   $('#a2go')?.addEventListener('click',async()=>{const e=BIP;BIP=null;close();if(e){e.prompt();await e.userChoice.catch(()=>0)}});setTimeout(()=>c.focus({preventScroll:true}),50)}
 setTimeout(()=>{if(!A2SA()&&innerWidth<900&&matchMedia('(pointer:coarse)').matches&&!store.get('zb.a2',0)&&!document.body.classList.contains('present')){store.set('zb.a2',1);a2Open()}},2500);
+$('#rkBack').addEventListener('click',()=>{$('#freset').click();FUTF=0;flClose();navGo('all');$('#mkt').scrollIntoView({behavior:'smooth'})});
+$('#mkFut').addEventListener('click',()=>{FUTF=1;render();$('#rank').scrollIntoView({behavior:'smooth'});if(!$('#fl').classList.contains('on'))$('#fbtn2').click()});
 const flClose=()=>{$('#fl').classList.remove('on');$('#fbtn2').classList.remove('on');document.body.classList.remove('flo')};
 $('#flx').addEventListener('click',flClose);$('#fapply').addEventListener('click',()=>{if(innerWidth<768)flClose()});
 $('#scrim').addEventListener('click',()=>{flClose();document.body.classList.remove('sideo');closeDp()});
@@ -2567,7 +2576,7 @@ const MKFG={m:[['Market','Thị trường'],['m','p']],s:[['Signals','Tín hiệ
 // pure filter used by the table and by the self-check below
 function mkFilter(rows,S){const q=(S.q||'').trim().toUpperCase(),now=Date.now(),act=MKF().filter(([k])=>S.f[k]!=null&&S.f[k]!=='');
   return rows.filter(t=>(S.ch==='All'||t.chain===S.ch)&&(!q||t.symbol.toUpperCase().includes(q)||(t.name||'').toUpperCase().includes(q))
-    &&(S.tab!=='hot'||t.hot)&&(S.tab!=='mul'||t.mul>1)&&(S.tab!=='nw'||t.listingTime>now-90*DAY)&&act.every(([k,,,,,fn])=>fn(t,+S.f[k])))}
+    &&(!F.wl||WL.has(t.alphaId))&&(S.tab!=='hot'||t.hot)&&(S.tab!=='mul'||t.mul>1)&&(S.tab!=='nw'||t.listingTime>now-90*DAY)&&act.every(([k,,,,,fn])=>fn(t,+S.f[k])))}
 function mkPanel(){const F=MKS.f;$('#mkPg').innerHTML=Object.entries(MKG).filter(([g])=>MKFG[MKFGO][1].includes(g)).map(([g,n])=>`<fieldset><legend>${VI(n[0],n[1])}</legend>${MKF().filter(x=>x[1]===g).map(([k,,en,vi,u])=>g==='s'
     ?`<label class="mkck"><input type="checkbox" data-mkf="${k}"${F[k]?' checked':''}> ${VI(en,vi)}</label>`
     :`<label class="mkin"><span>${VI(en,vi)}${u?` <i>(${u})</i>`:''}</span><input class="in" type="number" inputmode="decimal" step="any" data-mkf="${k}" value="${F[k]??''}"></label>`).join('')}</fieldset>`).join('');
@@ -2644,12 +2653,12 @@ faqDraw();$('#lng').addEventListener('click',faqDraw);
 // ---- Mobile tab bar (u21) ----
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;e.preventDefault();navigator.vibrate?.(8);closeDp(false);
   const k=t.dataset.tab;if(k==='home'){if(DROPV||F.wl)navGo('all');scrollTo({top:0,behavior:'smooth'})}
-  else if(k==='watch'){navGo('watch');$('#rank').scrollIntoView({behavior:'smooth'})}
+  else if(k==='watch'){navGo('watch');$('#mkt').scrollIntoView({behavior:'smooth'})}
   else navGo(k);tabSync(k)});
 // bottom bar: one tab lit for the current view; every other view counts as Home
 function tabSync(k){const ks=['home','hunt','tge','watch'],i=Math.max(0,ks.indexOf(k));$('#tabs').style.setProperty('--i',i);
   document.querySelectorAll('#tabs [data-tab]').forEach((x,j)=>{x.classList.toggle('on',j===i);x.toggleAttribute('aria-current',j===i)})}
-tabSync(curNav());
+if(location.hash==='#rank')addEventListener('load',()=>setTimeout(()=>{if(!document.body.classList.contains('vfut'))$('#mkt').scrollIntoView()},600));tabSync(curNav());
 // ---- Ticker tape (u10): BTC, BNB from Binance spot + Alpha top gainer and newest listing ----
 async function tape(){const el=$('#tape');if(!el)return;let sp=[];
   try{sp=await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22BNBUSDT%22%5D').then(r=>r.json())}catch(_){}
@@ -2674,7 +2683,7 @@ function footDraw(){
   T('tbHome','Home','Trang chủ');T('tbHunt','Hunt','Săn');T('tbDrop','Airdrop','Airdrop');T('tbWatch','Watchlist','Theo dõi');T('tbMenu','Menu','Menu');
   T('fDesc','Live data for every Binance Alpha coin: 20-criteria scores, Top 5, pump history.','Dữ liệu trực tiếp cho mọi coin Binance Alpha: điểm 20 tiêu chí, Top 5, lịch sử pump.');
   T('fBy','Built by','Phát triển bởi');T('fHP','Product','Sản phẩm');T('fHC','Community','Cộng đồng');T('fHD','Data','Dữ liệu');
-  $('#fProd').innerHTML=[['all','Screener','Bảng coin'],['top5','Top 5','Top 5'],['pumps','Pump history','Lịch sử pump'],['tge','TGE / Airdrop','TGE / Airdrop'],['apts','Alpha points calculator','Máy tính điểm Alpha']].map(([k,en,vi])=>`<li><a href="#${k}" data-fgo="${k}">${VI(en,vi)}</a></li>`).join('')+`<li><a href="https://t.me/ZeroBotsAlphaBot" target="_blank" rel="noopener">${VI('Telegram bot','Bot Telegram')}</a></li>`;
+  $('#fProd').innerHTML=[['all','Screener','Bảng coin'],['top5','Top 5','Top 5'],['pumps','Pump history','Lịch sử pump'],['tge','TGE / Airdrop','TGE / Airdrop'],['apts','Alpha points calculator','Máy tính điểm Alpha']].map(([k,en,vi])=>`<li><a href="#${k}" data-fgo="${k}">${VI(en,vi)}</a></li>`).join('')+`<li><a href="https://t.me/ZeroBotsAlphaBot" target="_blank" rel="noopener">${VI('Telegram bot','Bot Telegram')}</a></li>`+`<li><a href="/brand">${VI('Brand kit','Bộ nhận diện')}</a></li>`;
   const G=(t,a)=>`<div class="fgrp"><small>${t}</small><ul class="flinks">${a.map(([ic,lb,h,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${lb} <span class="fh">${h}</span></a></li>`).join('')}</ul></div>`;
   $('#fCom').innerHTML=G('Alpha Radar',[['x','X','@BNBAlphaRadar','https://x.com/BNBAlphaRadar'],['tg',VI('Telegram channel','Kênh Telegram'),'@BNBAlphaRadar','https://t.me/BNBAlphaRadar'],['bot','Bot','@ZeroBotsAlphaBot','https://t.me/ZeroBotsAlphaBot']])
     +G('ZeroBots',[['x','X','@zero_bots','https://x.com/zero_bots'],['tg','Telegram','@zerobots_news','https://t.me/zerobots_news'],['chat',VI('Group chat','Nhóm chat'),'@zerobots_chat','https://t.me/zerobots_chat']]);

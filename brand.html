@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand kit · Alpha Radar</title>
+<meta name="description" content="Alpha Radar logo, app icon, avatars, covers, colours and fonts.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('zb.alpha.theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('zb.lang')||'null');if(l==='en'||l==='vi')document.documentElement.lang=l}catch(e){}})()</script>
+<style>
+:root{--bg:#0A0C0F;--card:#0E1116;--line:#1E242D;--ink:#F2F4F7;--mute:#9AA3B0;--lime:#C6FF3D;--r:14px}
+html[data-theme="light"]{--bg:#f6f7f9;--card:#fff;--line:#e4e8ed;--ink:#060809;--mute:#3b424c;--lime:#4f7a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+html[lang="vi"] [lang="en"],html[lang="en"] [lang="vi"]{display:none!important}
+main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header a.home{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.06em}header .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.pri{background:#C6FF3D;color:#0b0d10;border-color:#C6FF3D}
+h1{font:700 30px/1.15 'Space Grotesk',Inter,sans-serif;margin:20px 0 6px}h2{font:600 20px/1.2 'Space Grotesk',Inter,sans-serif;margin:36px 0 12px}
+.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .im{background:#000;display:grid;place-items:center;padding:16px;aspect-ratio:var(--ar,1)}
+.card .im img{max-width:100%;max-height:100%;display:block}
+.card .im.full{padding:0}.card .im.full img{width:100%;height:100%;object-fit:cover}
+.card .ft{display:flex;align-items:center;gap:8px;padding:10px 12px;flex-wrap:wrap}
+.card .ft b{font-size:14px}.card .ft span{font-size:12px;flex:1;min-width:0}
+.dl{display:flex;gap:6px;flex-wrap:wrap}.dl a{font-size:12px;height:30px;padding:0 10px}
+.sw{cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
+.sw .chip{height:96px;border-bottom:1px solid var(--line)}
+.sw code{font:500 13px 'JetBrains Mono',ui-monospace,monospace}
+.font{padding:16px}.font .big{font-size:34px;line-height:1.1;overflow-wrap:anywhere}
+ul{padding-left:20px}li{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#C6FF3D;color:#0b0d10;font-weight:700;padding:8px 16px;border-radius:999px;transition:.2s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:40px;font-size:13px}
+@media(max-width:560px){h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="home" href="/">← ALPHA RADAR</a><span class="sp"></span><button class="btn" id="lg" type="button"></button></header>
+<h1><span lang="en">Brand kit</span><span lang="vi">Bộ nhận diện</span></h1>
+<p class="mute"><span lang="en">Logo, app icon, avatars, covers, colours and fonts of Alpha Radar. Free to use when you write about Alpha Radar.</span><span lang="vi">Logo, icon app, ảnh đại diện, ảnh bìa, màu và font của Alpha Radar. Dùng tự do khi viết về Alpha Radar.</span></p>
+<a class="btn pri" href="/brand/alpha-radar-brand-kit.zip" download><span lang="en">Download all (.zip)</span><span lang="vi">Tải tất cả (.zip)</span></a>
+
+<h2><span lang="en">Logo and app icon</span><span lang="vi">Logo và icon app</span></h2>
+<div class="grid">
+<div class="card"><div class="im"><img src="/favicon.svg" alt="Alpha Radar icon" width="160" height="160"></div><div class="ft"><b>App icon</b><span class="mute">SVG · PNG</span><div class="dl"><a class="btn" href="/favicon.svg" download="alpha-radar-icon.svg">SVG</a><a class="btn" href="/brand/icon-1024.png" download>1024</a><a class="btn" href="/brand/icon-512.png" download>512</a><a class="btn" href="/brand/icon-192.png" download>192</a></div></div></div>
+</div>
+
+<h2><span lang="en">Avatars</span><span lang="vi">Ảnh đại diện</span></h2>
+<div class="grid">
+<div class="card"><div class="im full"><img src="/brand/avatar-v3-800.png" alt="Radar avatar" loading="lazy"></div><div class="ft"><b><span lang="en">Radar avatar</span><span lang="vi">Avatar radar</span></b><span class="mute">800 × 800</span><div class="dl"><a class="btn" href="/brand/avatar-v3-800.png" download>PNG</a></div></div></div>
+<div class="card"><div class="im full"><img src="/brand/bot-avatar-640.png" alt="Telegram bot avatar" loading="lazy"></div><div class="ft"><b><span lang="en">Bot avatar</span><span lang="vi">Avatar bot</span></b><span class="mute">640 × 640</span><div class="dl"><a class="btn" href="/brand/bot-avatar-640.png" download>PNG</a></div></div></div>
+</div>
+
+<h2><span lang="en">Covers</span><span lang="vi">Ảnh bìa</span></h2>
+<div class="grid wide">
+<div class="card"><div class="im full" style="--ar:3"><img src="/brand/x-cover-v11-builtby-1500x500.png" alt="X cover" loading="lazy"></div><div class="ft"><b><span lang="en">X cover</span><span lang="vi">Bìa X</span></b><span class="mute">1500 × 500</span><div class="dl"><a class="btn" href="/brand/x-cover-v11-builtby-1500x500.png" download>PNG</a></div></div></div>
+<div class="card"><div class="im full" style="--ar:1.905"><img src="/brand/og-alpha-1200x630.png" alt="Link preview" loading="lazy"></div><div class="ft"><b><span lang="en">Link preview (OG)</span><span lang="vi">Ảnh xem trước link (OG)</span></b><span class="mute">1200 × 630</span><div class="dl"><a class="btn" href="/brand/og-alpha-1200x630.png" download>PNG</a></div></div></div>
+<div class="card"><div class="im full" style="--ar:1.778"><img src="/brand/x-post-1600x900.png" alt="Post image" loading="lazy"></div><div class="ft"><b><span lang="en">Post image</span><span lang="vi">Ảnh bài đăng</span></b><span class="mute">1600 × 900</span><div class="dl"><a class="btn" href="/brand/x-post-1600x900.png" download>PNG</a></div></div></div>
+</div>
+
+<h2><span lang="en">Colours</span><span lang="vi">Màu</span> <span class="mute" style="font-size:13px;font-weight:400"><span lang="en">tap to copy</span><span lang="vi">chạm để chép</span></span></h2>
+<div class="grid" id="sw"></div>
+
+<h2>Fonts</h2>
+<div class="grid">
+<div class="card font"><div class="big" style="font-family:'Space Grotesk';font-weight:700">Alpha Radar</div><div class="mute">Space Grotesk · <span lang="en">headings</span><span lang="vi">tiêu đề</span></div></div>
+<div class="card font"><div class="big" style="font-family:Inter;font-weight:600">Top 5 today</div><div class="mute">Inter · <span lang="en">text</span><span lang="vi">nội dung</span></div></div>
+<div class="card font"><div class="big" style="font-family:'JetBrains Mono';font-weight:500">+12.4%</div><div class="mute">JetBrains Mono · <span lang="en">numbers</span><span lang="vi">số liệu</span></div></div>
+</div>
+
+<h2><span lang="en">Rules</span><span lang="vi">Quy tắc</span></h2>
+<ul class="mute">
+<li><span lang="en">Use the icon on a dark background (#0b0d10 or black). Keep space around it; do not stretch, rotate or recolour it.</span><span lang="vi">Đặt icon trên nền tối (#0b0d10 hoặc đen). Chừa khoảng trống xung quanh; không kéo méo, xoay hay đổi màu.</span></li>
+<li><span lang="en">Lime #C6FF3D is the only accent. Use it for one key thing per screen, not for large areas of text.</span><span lang="vi">Lime #C6FF3D là màu nhấn duy nhất. Dùng cho một điểm chính trên mỗi màn hình, không tô cả khối chữ.</span></li>
+<li><span lang="en">Write the name as "Alpha Radar". Alpha Radar is information only, not financial advice; do not present it as a trading signal.</span><span lang="vi">Viết tên là "Alpha Radar". Alpha Radar chỉ để tham khảo, không phải lời khuyên đầu tư; không giới thiệu nó như tín hiệu giao dịch.</span></li>
+</ul>
+<p class="foot mute"><span lang="en">Information only. Not financial advice.</span><span lang="vi">Chỉ để tham khảo. Không phải lời khuyên đầu tư.</span></p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  const h=document.documentElement,b=document.getElementById('lg'),set=()=>{b.textContent=h.lang==='vi'?'EN':'VI'};set();
+  b.onclick=()=>{const l=h.lang==='vi'?'en':'vi';h.lang=l;try{localStorage.setItem('zb.lang',JSON.stringify(l))}catch(e){}set()};
+  const C=[['#0B0D10','Background','Nền'],['#C6FF3D','Lime accent','Lime nhấn'],['#FFFFFF','White','Trắng'],['#F2F4F7','Text','Chữ'],['#9AA3B0','Muted text','Chữ phụ'],['#1E242D','Lines','Viền'],['#0E1116','Cards','Thẻ']];
+  const w=document.getElementById('sw'),t=document.getElementById('toast');
+  w.innerHTML=C.map(([c,en,vi])=>`<button type="button" class="card sw" data-c="${c}"><div class="chip" style="background:${c}"></div><div class="ft"><b><span lang="en">${en}</span><span lang="vi">${vi}</span></b><code>${c}</code></div></button>`).join('');
+  w.addEventListener('click',e=>{const x=e.target.closest('[data-c]');if(!x)return;const c=x.dataset.c,ok=()=>{t.textContent=(h.lang==='vi'?'Đã chép ':'Copied ')+c;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1400)};
+    (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(ok,()=>{const a=document.createElement('textarea');a.value=c;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()})});
+})();
+</script>
+</body>
+</html>

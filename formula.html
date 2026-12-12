@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Formula · Alpha Radar</title>
@@ -36,7 +36,7 @@ a{color:var(--lime)}
 <header><a class="home" href="/">← ALPHA RADAR</a><span class="sp"></span><button class="lg" id="lg" type="button"></button></header>
 
 <h1><span lang="en">How the Top 5 is scored</span><span lang="vi">Công thức chấm điểm Top 5</span></h1>
-<div class="ver mute"><span class="pill">v1.1</span><span class="pill"><span lang="en">Last updated</span><span lang="vi">Cập nhật</span> 2026-12-12</span></div>
+<div class="ver mute"><span class="pill">v1.2</span><span class="pill"><span lang="en">Last updated</span><span lang="vi">Cập nhật</span> 2026-12-13</span></div>
 <p class="mute"><span lang="en">This is the exact formula the site runs (code: <code>lib/scan.mjs</code>, functions <code>potential</code> and <code>top5</code>). It ranks coins by a transparent 0–100 score. It is not a price forecast and not financial advice.</span><span lang="vi">Đây là đúng công thức web đang chạy (mã: <code>lib/scan.mjs</code>, hàm <code>potential</code> và <code>top5</code>). Công thức xếp hạng coin bằng điểm 0–100 công khai. Đây không phải dự báo giá, không phải lời khuyên đầu tư.</span></p>
 
 <h2><span lang="en">1. Hard gates (all must pass)</span><span lang="vi">1. Cổng bắt buộc (phải qua hết)</span></h2>
@@ -50,6 +50,7 @@ a{color:var(--lime)}
 <tr><td><span lang="en">No pump-and-crash</span><span lang="vi">Chưa pump rồi sập</span></td><td class="mute"><span lang="en">no ≥ 5× run within 30 days followed by a price below 40% of that peak</span><span lang="vi">không có đợt tăng ≥ 5× trong 30 ngày rồi giá rơi dưới 40% đỉnh đó</span></td></tr>
 <tr><td><span lang="en">Enough history</span><span lang="vi">Đủ lịch sử giá</span></td><td class="mute num">≥ 14 <span lang="en">days</span><span lang="vi">ngày</span></td></tr>
 <tr><td><span lang="en">Market cap</span><span lang="vi">Vốn hoá</span></td><td class="mute num">&lt; $300M</td></tr>
+<tr><td><span lang="en">Not already up (v1.2)</span><span lang="vi">Chưa tăng mạnh (v1.2)</span></td><td class="mute num"><span lang="en">7-day change ≤ +50%</span><span lang="vi">Thay đổi 7 ngày ≤ +50%</span></td></tr>
 </tbody></table></div>
 
 <h2><span lang="en">2. Score factors (0–100)</span><span lang="vi">2. Các yếu tố chấm điểm (0–100)</span></h2>
@@ -104,6 +105,7 @@ a{color:var(--lime)}
 <div class="tw"><table><thead><tr><th><span lang="en">Signal</span><span lang="vi">Tín hiệu</span></th><th class="num"><span lang="en">Coin-days</span><span lang="vi">Số ngày</span></th><th class="num">≥ 3×</th><th class="num">Lift</th><th class="num">≥ 5×</th></tr></thead><tbody id="lifts"></tbody></table></div>
 <h2><span lang="en">Changelog</span><span lang="vi">Lịch sử thay đổi</span></h2>
 <ul class="mute">
+<li><b>v1.2 · 2026-12-13</b> — <span lang="en">New gate: a coin up more than 50% over the last 7 days is left out of Top 5 (it has already run). Same backtest, Top 5 ≥ 3× within 30 days: each day <b data-v="g.d0">…</b> → <b data-v="g.d1">…</b>; each week <b data-v="g.w0">…</b> → <b data-v="g.w1">…</b>; each month <b data-v="g.m0">…</b> → <b data-v="g.m1">…</b>. The hit rate is a little lower: some coins that were already up kept going. The gate is kept so Top 5 never lists a coin that has already pumped.</span><span lang="vi">Cổng mới: coin đã tăng hơn 50% trong 7 ngày bị loại khỏi Top 5 (đã chạy rồi). Cùng phép kiểm tra, Top 5 đạt ≥ x3 trong 30 ngày: mỗi ngày <b data-v="g.d0">…</b> → <b data-v="g.d1">…</b>; mỗi tuần <b data-v="g.w0">…</b> → <b data-v="g.w1">…</b>; mỗi tháng <b data-v="g.m0">…</b> → <b data-v="g.m1">…</b>. Tỉ lệ trúng thấp hơn một chút vì vài coin đã tăng vẫn tăng tiếp. Vẫn giữ cổng này để Top 5 không bao giờ có coin đã pump.</span></li>
 <li><b>v1.1 · 2026-12-12</b> — <span lang="en">Added signals (15 pts: volume waking up, test pump, Futures ≤ 120 days); criteria 30 → 20, concentration 10 → 5. Backtest, Top 5 each day, ≥ 3× within 30 days: <b data-v="ch.d0">…</b> → <b data-v="ch.d1">…</b>; each week <b data-v="ch.w0">…</b> → <b data-v="ch.w1">…</b>; each month <b data-v="ch.m0">…</b> → <b data-v="ch.m1">…</b> (small sample).</span><span lang="vi">Thêm dấu hiệu (15 điểm: volume thức dậy, nhịp test, Futures ≤ 120 ngày); tiêu chí 30 → 20, tập trung 10 → 5. Kiểm tra quá khứ, Top 5 mỗi ngày, x3 trong 30 ngày: <b data-v="ch.d0">…</b> → <b data-v="ch.d1">…</b>; mỗi tuần <b data-v="ch.w0">…</b> → <b data-v="ch.w1">…</b>; mỗi tháng <b data-v="ch.m0">…</b> → <b data-v="ch.m1">…</b> (mẫu nhỏ).</span></li>
 <li><b>v1.0 · 2026-12-12</b> — <span lang="en">Squeeze Top 5 (daily, weekly, monthly) added.</span><span lang="vi">Thêm Squeeze Top 5 (ngày, tuần, tháng).</span></li>
 <li><b>v1.0 · 2026-12-12</b> — <span lang="en">First published version of the formula, with backtest.</span><span lang="vi">Công bố công thức lần đầu, kèm kiểm tra dữ liệu cũ.</span></li>
@@ -121,14 +123,15 @@ a{color:var(--lime)}
       'lift.hotVol':p(R.lift.hotVol.y3),'lift.breakout':p(R.lift.breakout.y3),'ph.squeeze':p(R.phases.squeeze.y3),
       'cr.top10p':p(Math.round(R.cross.top10.pumped*10)/10),'cr.top10o':p(Math.round(R.cross.top10.others*10)/10),'cr.circp':p(Math.round(R.cross.circRatio.pumped*100)),'cr.circo':p(Math.round(R.cross.circRatio.others*100)),
       coins:R.coins,period:S.from+' → '+S.to,nogate:p(V11.allDaily.y3),'lift.volWake':p(R.lift.volWake.y3),'lift.testPump':p(R.lift.testPump.y3),'lift.youngPerp':p(R.lift.youngPerp.y3),
-      'ch.d0':p(S.allDaily.y3),'ch.d1':p(V11.allDaily.y3),'ch.w0':p(S.allWeekly.y3),'ch.w1':p(V11.allWeekly.y3),'ch.m0':p(S.allMonthly.y3),'ch.m1':p(V11.allMonthly.y3)};
+      'ch.d0':p(S.allDaily.y3),'ch.d1':p(V11.allDaily.y3),'ch.w0':p(S.allWeekly.y3),'ch.w1':p(V11.allWeekly.y3),'ch.m0':p(S.allMonthly.y3),'ch.m1':p(V11.allMonthly.y3),'g.d0':p(V11.allDaily.y3),'g.d1':p(R.v12test.allDaily.y3),'g.w0':p(V11.allWeekly.y3),'g.w1':p(R.v12test.allWeekly.y3),'g.m0':p(V11.allMonthly.y3),'g.m1':p(R.v12test.allMonthly.y3)};const V12=R.v12test;
     document.querySelectorAll('[data-v]').forEach(e=>{const v=V[e.dataset.v];if(v!=null)e.textContent=v});
     const row=(en,vi,n,a,b,c)=>`<tr><td><span lang="en">${en}</span><span lang="vi">${vi}</span></td><td class="num">${n.toLocaleString('en-US')}</td><td class="num">${p(a)}</td><td class="num"><b>${p(b)}</b></td><td class="num">${p(c)}</td></tr>`;
     document.getElementById('bt2').innerHTML=row('Random','Ngẫu nhiên',R.rows,R.base.y2,R.base.y3,R.base.y5)+row('Squeeze Top 5 each day','Squeeze Top 5 mỗi ngày',V11.allDailyGated.picks,V11.allDailyGated.y2,V11.allDailyGated.y3,V11.allDailyGated.y5)+row('Squeeze Top 5 each week','Squeeze Top 5 mỗi tuần',V11.allWeeklyGated.picks,V11.allWeeklyGated.y2,V11.allWeeklyGated.y3,V11.allWeeklyGated.y5)+row('Squeeze Top 5 each month','Squeeze Top 5 mỗi tháng',V11.allMonthlyGated.picks,V11.allMonthlyGated.y2,V11.allMonthlyGated.y3,V11.allMonthlyGated.y5);
     document.getElementById('bt').innerHTML=row('Random (all coin-days)','Ngẫu nhiên (mọi ngày, mọi coin)',R.rows,R.base.y2,R.base.y3,R.base.y5)
-      +row('Top 5 each day (v1.1)','Top 5 mỗi ngày (v1.1)',V11.allDaily.picks,V11.allDaily.y2,V11.allDaily.y3,V11.allDaily.y5)
-      +row('Top 5 each week (v1.1)','Top 5 mỗi tuần (v1.1)',V11.allWeekly.picks,V11.allWeekly.y2,V11.allWeekly.y3,V11.allWeekly.y5)
-      +row('Top 5 each month (v1.1)','Top 5 mỗi tháng (v1.1)',V11.allMonthly.picks,V11.allMonthly.y2,V11.allMonthly.y3,V11.allMonthly.y5)
+      +row('Top 5 each day (v1.2)','Top 5 mỗi ngày (v1.2)',V12.allDaily.picks,V12.allDaily.y2,V12.allDaily.y3,V12.allDaily.y5)
+      +row('Top 5 each week (v1.2)','Top 5 mỗi tuần (v1.2)',V12.allWeekly.picks,V12.allWeekly.y2,V12.allWeekly.y3,V12.allWeekly.y5)
+      +row('Top 5 each month (v1.2)','Top 5 mỗi tháng (v1.2)',V12.allMonthly.picks,V12.allMonthly.y2,V12.allMonthly.y3,V12.allMonthly.y5)
+      +row('Top 5 each day (v1.1, before)','Top 5 mỗi ngày (v1.1, trước đây)',V11.allDaily.picks,V11.allDaily.y2,V11.allDaily.y3,V11.allDaily.y5)
       +row('Top 5 each day (v1.0, before)','Top 5 mỗi ngày (v1.0, trước đây)',S.allDaily.picks,S.allDaily.y2,S.allDaily.y3,S.allDaily.y5);
     const LN={volWake:['Volume waking up','Volume thức dậy'],testPump:['Test pump +30% in 30 days','Có nhịp test +30% trong 30 ngày'],breakout:['7-day breakout','Phá đỉnh 7 ngày'],hotVol:['Hot volume','Volume nóng'],youngPerp:['Futures listed ≤ 120 days','Futures list ≤ 120 ngày'],fundDeepNeg:['Funding deeply negative','Funding âm sâu'],futLed:['Futures volume leads','Futures dẫn volume'],smallMc:['Small market cap','Vốn hoá nhỏ'],midMc:['Mid market cap','Vốn hoá vừa'],deepWashout:['Deep washout','Đè giá sâu'],volDry:['Volume dried up','Volume cạn'],fundNeg:['Funding negative','Funding âm'],flatBase:['Flat base','Nền phẳng'],shortsCrowded:['Shorts crowded','Short đông']};
     document.getElementById('lifts').innerHTML=Object.entries(R.lift).sort((a,b)=>b[1].lift3-a[1].lift3).map(([k,v])=>{const n=LN[k]||[k,k];return `<tr><td><span lang="en">${n[0]}</span><span lang="vi">${n[1]}</span></td><td class="num">${v.n.toLocaleString('en-US')}</td><td class="num"><b>${p(v.y3)}</b></td><td class="num">${v.lift3.toFixed(2)}×</td><td class="num">${p(v.y5)}</td></tr>`}).join('');

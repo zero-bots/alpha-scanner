@@ -14,6 +14,7 @@ export function feat(x, i) {
   let test = false; for (let j = i - 29; j <= i; j++) if (d[j].h / d[j - 1].c >= 1.3) test = true;
   const mc = x.circ ? c * x.circ : null;
   return {
+    ch7: c / d[i - 7].c - 1, // 7-day change (v1.2 gate: no coin already up more than 50%)
     age: i, // days since the Futures listing (first candle)
     dd: c / ath - 1, // drawdown from ATH
     sinceAth: i - athIdx,
@@ -52,6 +53,8 @@ export const RULES = {
   hotVol: (f) => f.volMc != null && f.volMc >= 0.5,
 };
 export const gate = (f) => !f.crashed && f.phase !== 'distribution' && f.phase !== 'squeeze' && f.mc != null && f.mc >= 3e6 && f.mc <= 300e6;
+// v1.2: also keep out coins already up more than 50% over the last 7 days (owner decision 13/12)
+export const ran7 = (f) => f.ch7 > 0.5;
 export const siteScore = (f) => Math.round((f.sp.vol + f.sp.rec + f.sp.mom) * 10) / 10;
 // formula v1.1: price score + 5 points each for volume waking up, a test pump and a Futures listing ≤ 120 days old (max 70)
 export const v11Score = (f) => Math.round((siteScore(f) + 5 * (!!RULES.volWake(f) + !!RULES.testPump(f) + !!RULES.youngPerp(f))) * 10) / 10;

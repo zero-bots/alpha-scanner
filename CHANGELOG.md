@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 (late)
+- One market table: 380 Alpha coins by default; screens or filters that need Futures data switch to the 134 scored coins, with a back button. Old #rank links land on it.
+- Top 5 formula v1.2: coins up more than 50% in 7 days are out of Top 5. Backtest (Top 5 ≥ 3× in 30 days): daily 11.6% → 9.8%, weekly 12.3% → 10.4%, monthly 10.0% → 9.4%.
+- Brand kit page /brand with downloads, colours (tap to copy), fonts and a .zip; footer link.
+
 ## 2026-12-13 (night)
 - Chain filter shows each chain's logo.
 - Token page: project revenue and fees from DefiLlama (24h / 30d / all time, TVL) and recent DAO votes from Snapshot, matched by exact contract only.
