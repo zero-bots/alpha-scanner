@@ -9,14 +9,16 @@ const T = {
   en: {
     pick: 'Choose your language:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).',
-    help: 'Commands:\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/lang – change language\n/help – this list',
+    help: 'Commands:\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/alerts – coins pumping now and new Futures listings\n/lang – change language\n/help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
     usage: 'Send a symbol, e.g. /coin MYX',
     down: 'Data is not available right now. Try again in a few minutes.',
     top5: 'Top 5 potential (scoring formula, not a price forecast):',
     pot: 'potential', total: 'total', core: 'Core 10', strict: 'Strict 10', price: 'Price', mc: 'Market cap',
     pumps: (p, d) => `Pumps (+100% ≤ 7 days): ${p} · Dumps (−50% ≤ 7 days): ${d}`,
-    more: 'Details & live chart', site: 'Open the screener',
+    more: 'Details & live chart', site: 'Open the screener', live: 'live', holders: 'Holders', top10: 'top 10 hold',
+    pumping: 'Pumping now (24h ≥ +30% or 7d ≥ +80%):', newFut: 'Listed on Binance Futures in the last 7 days:', nothing: 'none right now',
+    alertNote: 'Live check when you ask. Push alerts need storage and are not on yet.',
     critCore: 'Core 10', critStrict: 'Strict 10 (today\'s values, a pattern, not proof)',
     disclaimer: 'Research only, not financial advice.',
     CN: ['On Binance Alpha', 'On Binance Futures', 'Not on Binance Spot', 'Not on a Korean exchange', 'No pump since listing', 'Market cap $20M–$100M', 'Volume ≥ 50% of MC', 'Chart shows a rebound', 'No big unlock ahead', 'Top 10 wallets ≥ 50%'],
@@ -25,14 +27,16 @@ const T = {
   vi: {
     pick: 'Chọn ngôn ngữ:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – công cụ lọc coin Binance Alpha.\nMình chấm mọi coin có cả Binance Alpha và Futures theo 20 tiêu chí (10 tiêu chí gốc + 10 tiêu chí khắt khe học từ các đợt pump Alpha trước đây).',
-    help: 'Lệnh:\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
+    help: 'Lệnh:\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/alerts – coin đang pump và coin mới lên Futures\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
     notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
     usage: 'Gửi mã coin, ví dụ /coin MYX',
     down: 'Chưa lấy được dữ liệu. Thử lại sau ít phút.',
     top5: 'Top 5 tiềm năng (công thức chấm điểm, không phải dự báo giá):',
     pot: 'tiềm năng', total: 'tổng', core: 'Gốc 10', strict: 'Khắt khe 10', price: 'Giá', mc: 'Vốn hoá',
     pumps: (p, d) => `Pump (+100% ≤ 7 ngày): ${p} · Dump (−50% ≤ 7 ngày): ${d}`,
-    more: 'Chi tiết & biểu đồ realtime', site: 'Mở bảng giá',
+    more: 'Chi tiết & biểu đồ realtime', site: 'Mở bảng giá', live: 'realtime', holders: 'Holder', top10: 'top 10 giữ',
+    pumping: 'Đang pump (24h ≥ +30% hoặc 7 ngày ≥ +80%):', newFut: 'Mới lên Binance Futures trong 7 ngày:', nothing: 'hiện chưa có',
+    alertNote: 'Kiểm tra realtime khi bạn hỏi. Thông báo tự động cần nơi lưu trữ, chưa bật.',
     critCore: '10 tiêu chí gốc', critStrict: '10 tiêu chí khắt khe (số liệu hôm nay, là khuôn mẫu, không phải bằng chứng)',
     disclaimer: 'Chỉ để nghiên cứu, không phải lời khuyên đầu tư.',
     CN: ['Có trên Binance Alpha', 'Có trên Binance Futures', 'Chưa có Binance Spot', 'Chưa có sàn Hàn Quốc', 'Chưa pump lần nào', 'Vốn hoá $20M–$100M', 'Volume ≥ 50% vốn hoá', 'Đồ thị có dấu hiệu hồi', 'Không sắp mở khoá lớn', 'Top 10 ví ≥ 50%'],
@@ -44,6 +48,7 @@ const loc = (l) => (l === 'vi' ? 'vi-VN' : 'en-US');
 const nf = (l, v, d = 0) => (+v).toLocaleString(loc(l), { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (l, v) => (v == null ? '—' : v >= 1e9 ? '$' + nf(l, v / 1e9, 2) + 'B' : v >= 1e6 ? '$' + nf(l, v / 1e6, 1) + 'M' : '$' + nf(l, v / 1e3) + 'K');
 const price = (l, v) => (v == null ? '—' : '$' + (+v).toLocaleString(loc(l), { maximumSignificantDigits: 4 }));
+const futMult = (s) => (/^1000000/.test(s) ? 1e6 : /^(1000|1M)/.test(s) ? 1e3 : 1);
 const mark = (s) => (s === 'pass' ? '✅' : s === 'fail' ? '❌' : '❔');
 
 async function tg(method, body) {
@@ -86,9 +91,19 @@ async function run(chat, l, text) {
   if (cmd === '/criteria') {
     return send(chat, l, `<b>${L.critCore}</b>\n${L.CN.map((n, i) => `${i + 1}. ${n}`).join('\n')}\n\n<b>${L.critStrict}</b>\n${L.SN.map((n, i) => `S${i + 1}. ${n}`).join('\n')}`);
   }
-  if (cmd === '/top5' || cmd === '/coin') {
+  if (cmd === '/top5' || cmd === '/coin' || cmd === '/alerts') {
     const d = await data();
     if (!d) return send(chat, l, L.down);
+    const tick = await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr', { signal: AbortSignal.timeout(8000) }).then((r) => r.json()).catch(() => null);
+    const liveOf = (t) => { const x = Array.isArray(tick) && t.futSyms[0] && tick.find((k) => k.symbol === t.futSyms[0]); return x ? { p: x.lastPrice / futMult(x.symbol), ch: +x.priceChangePercent } : null; };
+    if (cmd === '/alerts') {
+      const pumping = d.tokens.map((t) => ({ t, lv: liveOf(t) })).filter(({ t, lv }) => {
+        const ch = lv ? lv.ch : t.ch24h, c7 = t.hist && t.hist.close7ago && lv ? (lv.p / t.hist.close7ago - 1) * 100 : t.hist && t.hist.ch7;
+        return ch >= 30 || c7 >= 80;
+      }).map(({ t, lv }) => `• <b>${esc(t.symbol)}</b> ${lv ? (lv.ch >= 0 ? '+' : '') + nf(l, lv.ch, 1) + '% 24h' : ''}`);
+      const fresh = d.tokens.filter((t) => t.futOnboard && Date.now() - t.futOnboard <= 7 * 864e5).map((t) => `• <b>${esc(t.symbol)}</b> (${new Date(t.futOnboard).toISOString().slice(0, 10)})`);
+      return send(chat, l, `<b>${L.pumping}</b>\n${pumping.join('\n') || L.nothing}\n\n<b>${L.newFut}</b>\n${fresh.join('\n') || L.nothing}\n\n${L.alertNote}\n<a href="${siteLink(l)}#pumps">${L.site}</a>`);
+    }
     if (cmd === '/top5') {
       const rows = (d.top5 || []).map((id) => d.tokens.find((t) => t.alphaId === id)).filter(Boolean)
         .map((t, i) => `${i + 1}. <b>${esc(t.symbol)}</b> · ${t.total}/20 · ${L.pot} ${t.pot.s}/100\n   ${price(l, t.price)} · ${L.mc} ${usd(l, t.mc)}`);
@@ -103,7 +118,8 @@ async function run(chat, l, text) {
     const strict = L.SN.map((n, i) => `${mark(t.strict[i].s)} ${n}`).join('\n');
     return send(chat, l, [
       `<b>${esc(t.symbol)}</b> · ${esc(t.name)} (${esc(t.chain)})`,
-      `${L.price} ${price(l, t.price)} · ${L.mc} ${usd(l, t.mc)}`,
+      (() => { const lv = liveOf(t); return `${L.price} ${price(l, lv ? lv.p : t.price)}${lv ? ` (${L.live}, ${lv.ch >= 0 ? '+' : ''}${nf(l, lv.ch, 1)}% 24h)` : ''} · ${L.mc} ${usd(l, t.mc)}`; })(),
+      `${L.holders} ${t.holders != null ? nf(l, t.holders) : '—'}${t.top10 != null ? ` · ${L.top10} ${nf(l, t.top10, 1)}%` : ''}`,
       `<b>${t.total}/20</b> ${L.total} · ${L.pot} <b>${t.pot.s}/100</b>`,
       h ? L.pumps(h.pumps.length, h.dumps.length) : '',
       `\n<b>${L.core} · ${t.score}/10</b>\n${core}`,

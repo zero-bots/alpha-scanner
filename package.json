@@ -2,8 +2,16 @@
   "name": "zerobots-alpha-radar",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "test": "node --test lib/", "snapshot": "node scripts/snapshot.mjs" },
+  "scripts": {
+    "test": "node --test lib/",
+    "snapshot": "node scripts/snapshot.mjs"
+  },
   "type": "module",
   "description": "ZeroBots Alpha Radar – Binance Alpha screener (20 criteria) – alpha.zerobots.network",
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
 }

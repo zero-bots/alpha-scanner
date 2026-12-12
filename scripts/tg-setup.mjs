@@ -8,17 +8,18 @@ if (!TOKEN || !SECRET) { console.error('Set TG_BOT_TOKEN and TG_WEBHOOK_SECRET f
 const T = {
   en: {
     name: 'ZeroBots Alpha Radar',
-    short: 'Binance Alpha screener: Top 5 potential coins and 20-criteria scores. Research only, not financial advice.',
-    desc: 'ZeroBots Alpha Radar scores every coin on Binance Alpha + Futures against 20 criteria: 10 core and 10 strict ones learned from past Alpha pumps.\n\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin\n/criteria – the 20 criteria\n\nWeb: alpha.zerobots.network\nResearch only, not financial advice.',
-    cmds: [['top5', 'Top 5 potential coins'], ['coin', 'Scores of one coin, e.g. /coin MYX'], ['criteria', 'The 20 criteria'], ['lang', 'Change language'], ['help', 'Help']],
+    short: 'Binance Alpha screener by ZeroBots: 20 criteria, Top 5, pump/dump history, alerts. Research only, not financial advice.',
+    desc: 'Alpha Radar scans every Binance Alpha coin and scores it on 20 criteria learned from past big pumps (MYX, COAI, JCT, BTW...).\n\n/top5 today\'s Top 5 potential coins.\n/coin SYMBOL 20-criteria check, live price, pump/dump history, holders.\n/criteria how scoring works.\n/alerts coins pumping now and new Futures listings.\n\nResearch only, not financial advice.\nalpha.zerobots.network',
+    cmds: [['start', 'Start / choose language'], ['top5', 'Today\'s Top 5 potential coins'], ['coin', 'Check one coin, e.g. /coin MYX'], ['criteria', 'How scoring works'], ['alerts', 'Pumping now + new Futures listings'], ['lang', 'Change language'], ['help', 'Help']],
   },
   vi: {
     name: 'ZeroBots Alpha Radar',
-    short: 'Lọc coin Binance Alpha: Top 5 tiềm năng và điểm 20 tiêu chí. Chỉ để nghiên cứu, không phải lời khuyên đầu tư.',
-    desc: 'ZeroBots Alpha Radar chấm mọi coin có cả Binance Alpha và Futures theo 20 tiêu chí: 10 tiêu chí gốc và 10 tiêu chí khắt khe học từ các đợt pump Alpha trước đây.\n\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin\n/criteria – 20 tiêu chí\n\nWeb: alpha.zerobots.network\nChỉ để nghiên cứu, không phải lời khuyên đầu tư.',
-    cmds: [['top5', 'Top 5 coin tiềm năng'], ['coin', 'Điểm của một coin, ví dụ /coin MYX'], ['criteria', '20 tiêu chí'], ['lang', 'Đổi ngôn ngữ'], ['help', 'Trợ giúp']],
+    short: 'Bộ lọc Binance Alpha của ZeroBots: 20 tiêu chí, Top 5, lịch sử pump/dump, cảnh báo. Không phải lời khuyên đầu tư.',
+    desc: 'Alpha Radar quét mọi coin Binance Alpha và chấm theo 20 tiêu chí học từ các đợt pump lớn trước đây (MYX, COAI, JCT, BTW...).\n\n/top5 Top 5 coin tiềm năng hôm nay.\n/coin MÃ kiểm tra 20 tiêu chí, giá realtime, lịch sử pump/dump, holder.\n/criteria cách chấm điểm.\n/alerts coin đang pump và coin mới lên Futures.\n\nChỉ để nghiên cứu, không phải lời khuyên đầu tư.\nalpha.zerobots.network',
+    cmds: [['start', 'Bắt đầu / chọn ngôn ngữ'], ['top5', 'Top 5 coin tiềm năng hôm nay'], ['coin', 'Kiểm tra một coin, ví dụ /coin MYX'], ['criteria', 'Cách chấm điểm'], ['alerts', 'Đang pump + mới lên Futures'], ['lang', 'Đổi ngôn ngữ'], ['help', 'Trợ giúp']],
   },
 };
+for (const t of Object.values(T)) if (t.short.length > 120 || t.desc.length > 512) throw new Error('text too long: ' + t.short.length + '/' + t.desc.length);
 
 async function call(method, body) {
   const r = await fetch(`https://api.telegram.org/bot${TOKEN}/${method}`, {

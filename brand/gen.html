@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Space+Grotesk:wght@700&family=Silkscreen:wght@700&display=block" rel="stylesheet">
+<style>body{background:#222;color:#fff;font:14px sans-serif}canvas{display:block;margin:10px;max-width:90vw}</style></head>
+<body><div id="st">rendering…</div>
+<script>
+// Brand image generator for ZeroBots Alpha Radar (bot avatar, bot description picture, social card).
+// Open via a local server; each PNG is POSTed to /save?name=… and written to alpha/brand/.
+const LIME='#C6FF3D',INK='#F2F4F7',BG='#0A0C0F',MUTE='#9AA3B0';
+// ZeroBots mark: 11-unit pixel grid, 76 x 98 (from zerobots.network logo.svg)
+const W_=[[33,11],[22,22],[33,22],[44,22],[11,33],[55,33],[0,44],[11,44],[55,44],[66,44],[0,55],[11,55],[55,55],[66,55],[11,66],[55,66],[11,77],[55,77],[22,88],[33,88],[44,88]];
+const L_=[[33,0],[44,44],[33,55],[22,66]];
+function mark(c,cx,cy,h){
+  const s=h/98,x0=cx-76*s/2,y0=cy-h/2;
+  const px=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x0+x*s,y0+y*s,9.9*s,9.9*s,1.65*s);c.fill()};
+  c.save();c.shadowColor='#C6FF3D88';c.shadowBlur=h*.12;
+  W_.forEach(([x,y])=>px(x,y,INK));L_.forEach(([x,y])=>px(x,y,LIME));c.restore();
+}
+function bg(c,w,h,gx,gy){
+  c.fillStyle=BG;c.fillRect(0,0,w,h);
+  c.strokeStyle='#ffffff0a';c.lineWidth=1;
+  for(let x=0;x<w;x+=40){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,h);c.stroke()}
+  for(let y=0;y<h;y+=40){c.beginPath();c.moveTo(0,y+.5);c.lineTo(w,y+.5);c.stroke()}
+  const g=c.createRadialGradient(gx,gy,0,gx,gy,Math.max(w,h)*.7);g.addColorStop(0,'#C6FF3D30');g.addColorStop(1,'#C6FF3D00');c.fillStyle=g;c.fillRect(0,0,w,h);
+}
+function radar(c,cx,cy,R){
+  c.save();
+  const d=c.createRadialGradient(cx,cy,0,cx,cy,R);d.addColorStop(0,'#0E1116');d.addColorStop(1,'#0B0E12');
+  c.fillStyle=d;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
+  // sweep
+  const a=-Math.PI*0.32,cg=c.createConicGradient(a,cx,cy);
+  cg.addColorStop(0,'#C6FF3D00');cg.addColorStop(0.80,'#C6FF3D00');cg.addColorStop(0.999,'#C6FF3D66');cg.addColorStop(1,'#C6FF3D00');
+  c.fillStyle=cg;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
+  c.strokeStyle='#C6FF3Dcc';c.lineWidth=Math.max(2,R*.012);c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));c.stroke();
+  // rings + cross
+  c.strokeStyle='#C6FF3D33';c.lineWidth=Math.max(1,R*.006);
+  for(const f of [.33,.66,1]){c.beginPath();c.arc(cx,cy,R*f-c.lineWidth,0,7);c.stroke()}
+  c.beginPath();c.moveTo(cx-R,cy);c.lineTo(cx+R,cy);c.moveTo(cx,cy-R);c.lineTo(cx,cy+R);c.stroke();
+  c.strokeStyle='#C6FF3D99';c.lineWidth=Math.max(2,R*.014);c.beginPath();c.arc(cx,cy,R-c.lineWidth/2,0,7);c.stroke();
+  // blips (just behind the sweep line = freshly detected)
+  for(const [ang,r,sz] of [[-1.25,.78,.035],[-1.55,.5,.025],[-2.3,.86,.022],[2.5,.72,.018]]){
+    const x=cx+R*r*Math.cos(ang),y=cy+R*r*Math.sin(ang);
+    c.save();c.shadowColor=LIME;c.shadowBlur=R*.08;c.fillStyle=LIME;c.beginPath();c.arc(x,y,R*sz,0,7);c.fill();c.restore();
+  }
+  c.restore();
+}
+function text(c,t,x,y,font,col,ls=0){c.font=font;c.fillStyle=col;c.letterSpacing=ls+'px';c.fillText(t,x,y);c.letterSpacing='0px'}
+function chip(c,t,x,y,h){
+  c.font=`600 ${h*.45}px Inter`;const w=c.measureText(t).width+h*.9;
+  c.fillStyle='#C6FF3D1c';c.strokeStyle='#C6FF3D55';c.lineWidth=1.5;c.beginPath();c.roundRect(x,y,w,h,h/2);c.fill();c.stroke();
+  c.fillStyle=LIME;c.fillText(t,x+h*.45,y+h*.66);return w;
+}
+function canvas(w,h){const e=document.createElement('canvas');e.width=w;e.height=h;document.body.appendChild(e);return e}
+
+function avatar(){
+  const e=canvas(640,640),c=e.getContext('2d');
+  bg(c,640,640,320,320);radar(c,320,320,272);mark(c,320,320,250);return e;
+}
+function descPic(){ // Telegram "What can this bot do?" picture, 640x360
+  const e=canvas(640,360),c=e.getContext('2d');
+  bg(c,640,360,170,180);radar(c,170,180,132);mark(c,170,180,118);
+  text(c,'ZEROBOTS',330,104,'700 17px Silkscreen',LIME,2);
+  text(c,'Alpha Radar',328,158,'700 50px "Space Grotesk"',INK,-1.5);
+  text(c,'Binance Alpha screener',330,194,'500 19px Inter',MUTE);
+  let x=330;x+=chip(c,'20 criteria',x,224,32)+8;chip(c,'Top 5',x,224,32);
+  x=330;x+=chip(c,'Pump history',x,264,32)+8;chip(c,'EN · VI',x,264,32);
+  text(c,'Research only, not financial advice.',330,326,'500 12px Inter','#7C8592');
+  return e;
+}
+function social(){ // 1200x630 share card for alpha.zerobots.network
+  const e=canvas(1200,630),c=e.getContext('2d');
+  bg(c,1200,630,880,315);radar(c,880,315,250);mark(c,880,315,220);
+  text(c,'ZEROBOTS',80,170,'700 26px Silkscreen',LIME,3);
+  text(c,'Alpha Radar',74,262,'700 92px "Space Grotesk"',INK,-3);
+  text(c,'Binance Alpha screener',80,322,'500 34px Inter',MUTE);
+  let x=80;x+=chip(c,'20 criteria',x,370,52)+12;x+=chip(c,'Top 5',x,370,52)+12;chip(c,'Live prices',x,370,52);
+  text(c,'alpha.zerobots.network',80,540,'600 26px Inter',INK);
+  text(c,'Research only, not financial advice.',80,578,'500 18px Inter','#7C8592');
+  return e;
+}
+(async()=>{
+  await Promise.all(['700 20px Silkscreen','700 20px "Space Grotesk"','500 20px Inter','600 20px Inter'].map(f=>document.fonts.load(f)));
+  const av=avatar(),sz=n=>{const e=canvas(n,n);e.getContext('2d').drawImage(av,0,0,n,n);return e};
+  const out=[['bot-avatar-640.png',av],['icon-512.png',sz(512)],['icon-192.png',sz(192)],['bot-description-640x360.png',descPic()],['og-alpha-1200x630.png',social()]];
+  for(const [n,e] of out)await fetch('/save?name='+n,{method:'POST',body:e.toDataURL('image/png')});
+  document.getElementById('st').textContent='saved '+out.map(o=>o[0]).join(', ');
+})();
+</script></body></html>
