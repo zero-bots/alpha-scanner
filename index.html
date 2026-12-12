@@ -1273,6 +1273,8 @@ const VI=(en,vi)=>LANG==='vi'?vi:en;
 const futMult=s=>/^1000000/.test(s)?1e6:/^(1000|1M)/.test(s)?1e3:1;
 const ratio=(a,b)=>a!=null&&b?a/b:null;
 const byId=id=>DATA.tokens.find(x=>x.alphaId===id);
+// chart token: Futures coin, else any Alpha coin (non-Futures pages have no DATA entry)
+const chTok=id=>byId(id)||MK.find(x=>x.alphaId===id)||(CH&&CH.id===id?CH.t:null);
 function toast(m,ms){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms||1800)}
 async function copy(u){try{await navigator.clipboard.writeText(u)}catch(e){ // fallback for in-app browsers without the clipboard API
   const ta=Object.assign(document.createElement('textarea'),{value:u});ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();if(!ok)return toast(u)}toast(L().copied)}
@@ -2525,13 +2527,13 @@ function chartClick(e){ // timeframe / MA / fullscreen buttons, in the page or f
   if(e.target.closest('[data-shot]')){chartShot();return true}
   if(e.target.closest('[data-bb]')){BBON=!BBON;store.set('zb.bb',BBON);e.target.closest('[data-bb]').classList.toggle('on',BBON);drawCandles(true);return true}
   if(e.target.closest('[data-fs]')){fsChart(true);return true}
-  const ivb=e.target.closest('.iv button');if(ivb){const t=byId($('#dp').dataset.for);if(t)loadCandles(t,ivb.dataset.iv);return true}
+  const ivb=e.target.closest('.iv button');if(ivb){const t=chTok($('#dp').dataset.for);if(t)loadCandles(t,ivb.dataset.iv);return true}
 }
 document.body.addEventListener('click',e=>{if(e.target.closest('body>#ccw'))chartClick(e)});
 $('#dp').addEventListener('click',e=>{if(e.target.closest('#ccw')&&chartClick(e)){e.stopPropagation();return}
   if(e.target.closest('#dpx')||e.target.closest('#dpb'))return closeDp();
   const tb=e.target.closest('[data-tab]');if(tb){DTAB=tb.dataset.tab;document.querySelectorAll('#dtabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===DTAB));if(!tb.closest('#dtabs'))$('#dtabs').scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#dp .tp').forEach(x=>x.classList.toggle('on',x.dataset.tp===DTAB));return}
-  const ivb=e.target.closest('.iv button');if(ivb){const t=byId(ivb.closest('.dr').dataset.for);if(t)loadCandles(t,ivb.dataset.iv);return}
+  const ivb=e.target.closest('.iv button');if(ivb){const t=chTok(ivb.closest('.dr').dataset.for);if(t)loadCandles(t,ivb.dataset.iv);return}
   const act=e.target.closest('[data-act]');if(act){const id=act.closest('.dr').dataset.for,t=byId(id),V=L();
     if(act.dataset.act==='share')copy(coinURL(t));
     if(act.dataset.act==='star'){toggleWatch(id);act.textContent=WL.has(id)?'★':'☆';const w=$('#dp [data-act="watch"]');if(w)w.textContent=WL.has(id)?V.watching:V.watch}
