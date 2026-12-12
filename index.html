@@ -125,6 +125,7 @@ body.dense .sc td{padding-top:6px;padding-bottom:6px;font-size:12.5px}body.dense
 /* screener uses the full viewport width; hero and info sections stay in the wrap */
 #rank{width:calc(100vw - 2*clamp(12px,2vw,32px));margin-left:calc(50% - 50vw + clamp(12px,2vw,32px))}
 .tblw{position:relative}
+.sc tr.pd>td{opacity:.55}
 .tblw::before,.tblw::after{content:"";position:absolute;top:1px;bottom:1px;width:28px;pointer-events:none;z-index:5;opacity:0;transition:opacity .2s}
 .tblw::after{right:1px;border-radius:0 20px 20px 0;background:linear-gradient(90deg,transparent,var(--card))}
 .tblw.fr::after{opacity:1}
@@ -586,7 +587,7 @@ let LANG=['en','vi'].includes(QS.get('lang'))?QS.get('lang'):store.get('zb.lang'
 const L=()=>I18N[LANG],LOC=()=>LANG==='vi'?'vi-VN':'en-US';
 const NUMK=['mcMin','mcMax','vmMin','t10Min','athMin','pMax','ageMin','holdMin','potMin','devMax','bsMax','fundMax','oi3Min','likeMin','mcRankMax'];
 const blankF=()=>({min:0,q:'',wl:0,np:0,scr:'',must:[],smust:[],chain:'',...Object.fromEntries(NUMK.map(k=>[k,null]))});
-let DATA=null,F=blankF(),SORT='total',ASC=false,CMP=[],CH=null,OPEN=null;
+let DATA=null,F=blankF(),SORT='pot',ASC=false,CMP=[],CH=null,OPEN=null;
 const WL=new Set(store.get('zb.watch',[]));
 const BYFUT={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -893,7 +894,7 @@ const bars=(arr,names)=>`<span class="bars">${arr.map((s,k)=>`<i class="${s}" ti
 const anBadge=t=>{const a=anom(t);return a.length?`<span class="an" title="${esc(a.map(i=>L().an[i]).join(' · '))}">!</span>`:''};
 function row(t,i){
   const h=t.hist,id=esc(t.alphaId),V=L(),oi=ratio(t.oiUsd,t.mc);
-  return `<tr class="r" data-id="${id}" style="animation-delay:${Math.min(i,15)*25}ms">
+  return `<tr class="r${pumped(t)===true?' pd':''}" data-id="${id}" style="animation-delay:${Math.min(i,15)*25}ms">
     <td>${i+1}</td>
     <td><div class="tok"><button class="star ${WL.has(t.alphaId)?'on':''}" data-star="${id}" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button>${ico(t)}<div><b>${esc(t.symbol)}</b>${anBadge(t)}${badges(t)}<small>${esc(t.chain)} · ${esc(t.name)}</small></div></div></td>
     <td><span class="px" data-p="${id}">${px(lp(t))}</span></td>
@@ -988,7 +989,8 @@ function pass(t){
 function render(){
   if(!DATA)return;
   const k=KEY[SORT]||KEY.total,d=ASC?1:-1;
-  const R=DATA.tokens.filter(pass).sort((a,b)=>{const x=k(a),y=k(b);return (x>y?1:x<y?-1:0)*(SORT==='sym'?-d:d)});
+  const dem=t=>!ASC&&['total','pot','score','strict'].includes(SORT)&&pumped(t)===true?1:0; // pumped-and-crashed coins sink below the rest
+  const R=DATA.tokens.filter(pass).sort((a,b)=>{const da=dem(a)-dem(b);if(da)return da;const x=k(a),y=k(b);return (x>y?1:x<y?-1:0)*(SORT==='sym'?-d:d)});
   $('#cnt').textContent=L().match(R.length,DATA.tokens.length);
   $('#list').innerHTML=R.length?R.map(row).join(''):`<tr><td colspan="27" class="empty mute">${L().none}<br><button class="chip on" data-reset>${L().reset}</button></td></tr>`;
   document.querySelectorAll('#th th').forEach(th=>{th.classList.toggle('act',th.dataset.k===SORT&&th.cellIndex!==0);th.classList.toggle('asc',ASC)});
