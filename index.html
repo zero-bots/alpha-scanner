@@ -1602,6 +1602,7 @@ async function loadPerf(t){ // Binance Alpha daily closes for 7d…1y; 24h chang
     patterns(t,k);
   }catch(e){patterns(t,null)}
 }
+let PREF=null; // m2: data/prefutures.json (research/pre-futures.mjs)
 // token "Patterns" panel: BTC correlation, unusual candles, pump rhythm, coins listed the same week. All from Binance candles and the Alpha list.
 let BTCD=null;
 async function patterns(t,k){const el=$('#patt');if(!el)return;const rows=[],row=(a,b,c='')=>rows.push(`<span>${a}</span><span>${b}</span><span class="mute">${c}</span>`);
@@ -1620,6 +1621,10 @@ async function patterns(t,k){const el=$('#patt');if(!el)return;const rows=[],row
   const lt=t.listingTime;if(lt){const C=MK.filter(m=>m.listingTime&&Math.abs(m.listingTime-lt)<=3*DAY&&m.symbol!==t.symbol);
     if(C.length){const all=[...C,{symbol:t.symbol,mc:lmc(t)}].filter(x=>x.mc>0).sort((a,b)=>b.mc-a.mc),rk=all.findIndex(x=>x.symbol===t.symbol)+1;
       row(VI('Listed the same week','Lên Alpha cùng tuần'),rk?`#${rk}/${all.length} MC`:'—',C.sort((a,b)=>(b.mc||0)-(a.mc||0)).slice(0,4).map(m=>`<a href="/t/${encodeURIComponent(m.symbol)}">${esc(m.symbol)}</a> ${usd(m.mc)}`).join(' · '))}}
+  if(!(t.futSyms&&t.futSyms.length)&&k&&k.length>=8){try{PREF=PREF||await fetch('/data/prefutures.json').then(r=>r.json())}catch(_){}
+    if(PREF&&PREF.n){const R=PREF.range,today=Math.floor(Date.now()/DAY)*DAY,w=k.filter(x=>+x[0]<today).slice(-7),v7=w.reduce((a,x)=>a+(+x[7]),0)/(w.length||1),age=t.listingTime?Math.round((Date.now()-t.listingTime)/DAY):null,mc=lmc(t);
+      const ok={vol:v7>=R.vol[0],age:age!=null&&age>=R.age[0]&&age<=R.age[1],mc:mc>=R.mc[0]&&mc<=R.mc[1]},n=Object.values(ok).filter(Boolean).length,ic=b=>b?'✓':'✗';
+      row(VI('Profile before Futures','Giống coin trước khi lên Futures'),`${n}/3`,VI(`volume ${ic(ok.vol)} · days on Alpha ${ic(ok.age)} · MC ${ic(ok.mc)}, vs ${PREF.n} coins in the week before Binance listed their Futures. Not a listing forecast.`,`volume ${ic(ok.vol)} · số ngày trên Alpha ${ic(ok.age)} · MC ${ic(ok.mc)}, so với ${PREF.n} coin trong tuần trước khi Binance mở Futures. Không phải dự đoán niêm yết.`))}}
   if($('#dp').dataset.for!==t.alphaId)return;
   el.innerHTML=`<h4>${VI('Patterns','Đặc điểm')}</h4>${rows.length?`<div class="hr">${rows.join('')}</div>`:`<p class="mute">${VI('Not enough history yet.','Chưa đủ dữ liệu.')}</p>`}<div class="mute" style="font-size:11.5px;margin-top:6px">${VI('From Binance daily candles and the Alpha list. Facts, not signals to trade.','Từ nến ngày của Binance và danh sách Alpha. Chỉ là dữ kiện, không phải tín hiệu giao dịch.')}</div>`}
 function detail(t){

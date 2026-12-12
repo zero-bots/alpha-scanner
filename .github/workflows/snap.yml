@@ -23,9 +23,12 @@ jobs:
       - name: Pump hours (last 30 days)
         run: node research/pump-hours.mjs
         continue-on-error: true
+      - name: Profile before Futures listings
+        run: node research/pre-futures.mjs
+        continue-on-error: true
       - name: Save
         run: |
           git config user.name zero-bots
           git config user.email zero-bots@users.noreply.github.com
-          git add data/hist; if [ -f data/squeeze.json ]; then git add data/squeeze.json; fi; if [ -f data/airdrops.json ]; then git add data/airdrops.json; fi; git add data/pumphours.json
+          git add data/hist; if [ -f data/squeeze.json ]; then git add data/squeeze.json; fi; if [ -f data/airdrops.json ]; then git add data/airdrops.json; fi; git add data/pumphours.json data/prefutures.json
           git diff --cached --quiet || (git commit -m "daily snapshot [skip ci]" && git pull --rebase -q && git push)
