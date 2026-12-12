@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fapi.binance.com" crossorigin><link rel="preconnect" href="https://fstream.binance.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Silkscreen:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>(function(){try{var t=localStorage.getItem('zb.alpha.theme')||'dark';document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<script>(function(){try{var t=localStorage.getItem('zb.alpha.theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <style>
 /* Tokens and background copied from zerobots.network (app/globals.css + theme-light.css) */
 :root{--track:#1B2029;--bg:#0A0C0F;--card:#0E1116;--card2:#11151B;--line:#1E242D;--line2:#2A313C;--ink:#F2F4F7;--mute:#9AA3B0;--dim:#7C8592;--lime:#C6FF3D;--coral:#FF6B5A;--grn:#3ddc84;--yel:#ffc94d;--grid:#ffffff08;--hd:#000b;--rowh:#ffffff06;color-scheme:dark}
@@ -1422,12 +1422,20 @@ function fChips(){const V=L(),X='<svg class="i" viewBox="0 0 24 24" aria-hidden=
   F.must.forEach(k=>c.push(`<button type="button" class="chip" data-rmc="${k}">${k+1}. ${esc(V.CN[k])}${X}</button>`));
   F.smust.forEach(k=>c.push(`<button type="button" class="chip" data-rms="${k}">S${k+1}. ${esc(V.SN[k])}${X}</button>`));
   $('#fchips').innerHTML=c.join('')}
+let ORDER=[];
+// phone: swipe left/right on the token page for the next/previous coin of the current list
+{let x0=null,y0=0;const dp=()=>$('#dp');
+ document.addEventListener('touchstart',e=>{if(innerWidth>767||dp().hidden||!e.target.closest('#dp')||e.target.closest('#ccsvg,.tbl,.evw,.dtabs,.perf,input,.hm'))return x0=null;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
+   const i=ORDER.indexOf(dp().dataset.for),j=i+(dx<0?1:-1);if(i<0||j<0||j>=ORDER.length)return;navigator.vibrate?.(8);openById(ORDER[j],true)},{passive:true})}
 function render(){
   if(!DATA)return;
   const k=KEY[SORT]||KEY.total,d=ASC?1:-1;
   const dem=t=>!ASC&&['total','pot','score','strict'].includes(SORT)&&pumped(t)===true?1:0; // pumped-and-crashed coins sink below the rest
-  const R=DATA.tokens.filter(pass).sort((a,b)=>{const da=dem(a)-dem(b);if(da)return da;const x=k(a),y=k(b);return (x>y?1:x<y?-1:0)*(SORT==='sym'?-d:d)});
+  const R=DATA.tokens.filter(pass).sort((a,b)=>{const da=dem(a)-dem(b);if(da)return da;const x=k(a),y=k(b);return (x>y?1:x<y?-1:0)*(SORT==='sym'?-d:d)});ORDER=R.map(t=>t.alphaId);
   $('#cnt').textContent=L().match(R.length,DATA.tokens.length);
+  if(F.q&&!R.length){const S=DATA.tokens.map(t=>[lev(F.q,t.symbol.toUpperCase().slice(0,F.q.length+2)),t]).sort((a,b)=>a[0]-b[0]).filter(x=>x[0]<=Math.max(1,F.q.length/3)).slice(0,4);
+    $('#askMsg').innerHTML=S.length?VI('Did you mean: ','Có phải bạn tìm: ')+S.map(([,t])=>`<button type="button" class="chip" data-fix="${esc(t.symbol)}">${esc(t.symbol)}</button>`).join(' '):''}
   const T0=DATA.tokens,up=T0.filter(t=>lch(t)>0).length,dn=T0.filter(t=>lch(t)<0).length,g=T0.filter(t=>lch(t)!=null).sort((a,b)=>lch(b)-lch(a))[0];
   $('#mstats').innerHTML=`<div><small>${VI('Alpha 24h volume','Vol 24h Alpha')}</small><b>${usd(T0.reduce((a,t)=>a+(t.volRaw??t.vol24h??0),0))}</b></div><div><small>${VI('Tokens','Số token')}</small><b>${nf(R.length)} / ${nf(T0.length)}</b></div><div><small>${VI('Up / down 24h','Tăng / giảm 24h')}</small><b><span class="up">${up}</span> / <span class="dn">${dn}</span></b></div><div>${g?`<small>${VI('Top gainer 24h','Tăng mạnh nhất 24h')}</small><b class="mg" data-o="${esc(g.alphaId)}">${esc(g.symbol)} ${pct(lch(g))}</b>`:''}</div>`;
   if($('#qsort').querySelector(`option[value="${SORT}"]`))$('#qsort').value=SORT;
@@ -1683,6 +1691,8 @@ $('#quick').addEventListener('click',e=>{const b=e.target.closest('.chip,.ib');i
   if(b.id==='npbtn'){F.np=F.np?0:1;return render()}
   if(b.id==='mcbtn'){SORT=SORT==='mcr'?'total':'mcr';ASC=false;$('#sort').value=SORT==='mcr'?'mcD':'total';return render()}
   if(b.dataset.min!=null)setMin(b.dataset.min)});
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let p=d[0];d[0]=i;for(let j=1;j<=n;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[n]}
+$('#askMsg').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;$('#q').value=b.dataset.fix;F.q=b.dataset.fix.toUpperCase();$('#askMsg').textContent='';render()});
 let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{const v=e.target.value.trim(),sent=/\s/.test(v);F.q=sent?'':v.toUpperCase();if(!sent)$('#askMsg').textContent='';render()},150)});
 const nv=id=>{const v=$(id).value;return v===''||!isFinite(+v)?null:+v};
 $('#fapply').addEventListener('click',()=>{F.must=[...document.querySelectorAll('#must input:checked')].map(x=>+x.value);F.smust=[...document.querySelectorAll('#smust input:checked')].map(x=>+x.value);for(const k of NUMK)F[k]=nv('#'+k);F.chain=$('#chain').value;SORT=$('#sort').value;ASC=false;render();$('#cnt').scrollIntoView({behavior:'smooth',block:'start'})});
