@@ -27,6 +27,10 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           TG_CRON_SECRET: ${{ secrets.TG_CRON_SECRET }}
           TG_CHANNEL: ${{ vars.TG_CHANNEL }}
+      - name: Telegram alerts (subscriber data stays in Vercel and the private data repo; nothing is printed)
+        run: curl -sS -m 120 -X POST -H "x-cron-secret: $S" https://alpha.zerobots.network/api/tg-alerts -o /dev/null -w '%{http_code}\n' || true
+        env:
+          S: ${{ secrets.TG_CRON_SECRET }}
       - name: Save state
         run: |
           git config user.name zero-bots

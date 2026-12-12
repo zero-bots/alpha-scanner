@@ -20,6 +20,10 @@
       "destination": "/api/tg?channel=1"
     },
     {
+      "source": "/api/tg-alerts",
+      "destination": "/api/tg?alerts=1"
+    },
+    {
       "source": "/api/tg-setup",
       "destination": "/api/tg?setup=1"
     },

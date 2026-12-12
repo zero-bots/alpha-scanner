@@ -9,7 +9,7 @@ const T = {
   en: {
     pick: 'Choose your language:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha Screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).\n📢 Auto news channel: @BNBAlphaRadar',
-    help: 'Commands:\n/token SYMBOL – quick look-up of one coin (or just type STAR)\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/lang – change language\n/help – this list',
+    help: 'Commands:\n/token SYMBOL – quick look-up of one coin (or just type STAR)\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/watch STAR – message me when it moves ±20%\n/alert STAR >0.05 – one-time price alert\n/sub weekly | airdrop | brk | fund | kol | mul – reports and signal channels\n/list – what I saved · /stop – delete it all\n/lang – change language\n/help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
     usage: 'Send a symbol, e.g. /token MYX or just MYX',
     suggest: (l) => `Did you mean: ${l}?`, fdv: 'FDV', liq: 'Liquidity', oi: 'OI', fund: 'Funding', fromAth: 'from ATH', web: '🔎 View on web',
@@ -19,7 +19,7 @@ const T = {
     pumps: (p, d) => `Pumps (+100% ≤ 7 days): ${p} · Dumps (−50% ≤ 7 days): ${d}`,
     more: 'Details & live chart', site: 'Open the screener', live: 'live', holders: 'Holders', top10: 'top 10 hold',
     pumping: 'Pumping now (24h ≥ +30% or 7d ≥ +80%):', newFut: 'Listed on Binance Futures in the last 7 days:', nothing: 'none right now',
-    alertNote: 'Live check when you ask. Push alerts need storage and are not on yet.',
+    alertNote: 'Live check when you ask. For push alerts: /watch, /alert, /sub.',
     critCore: 'Core 10', critStrict: 'Strict 10 (today\'s values, a pattern, not proof)',
     disclaimer: 'Research only, not financial advice.',
     CN: ['On Binance Alpha', 'On Binance Futures', 'Not on Binance Spot', 'Not on a Korean exchange', 'No pump-and-crash', 'Market cap $10M–$100M', 'Futures volume (7d avg) ≥ 50% of MC', '≥ 30% above 30d low, above 7d avg', 'No big unlock ahead', 'Top 10 wallets ≥ 50%'],
@@ -28,7 +28,7 @@ const T = {
   vi: {
     pick: 'Chọn ngôn ngữ:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – công cụ lọc coin Binance Alpha.\nMình chấm mọi coin có cả Binance Alpha và Futures theo 20 tiêu chí (10 tiêu chí gốc + 10 tiêu chí khắt khe học từ các đợt pump Alpha trước đây).\n📢 Kênh tin tự động: @BNBAlphaRadar',
-    help: 'Lệnh:\n/token MÃ – tra cứu nhanh 1 coin (hoặc gõ luôn STAR)\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump và coin mới lên Futures\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
+    help: 'Lệnh:\n/token MÃ – tra cứu nhanh 1 coin (hoặc gõ luôn STAR)\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump và coin mới lên Futures\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR >0.05 – báo giá 1 lần\n/sub weekly | airdrop | brk | fund | kol | mul – báo cáo và kênh tín hiệu\n/list – xem đã lưu gì · /stop – xoá hết\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
     notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
     usage: 'Gửi mã coin, ví dụ /token MYX hoặc gõ luôn MYX',
     suggest: (l) => `Có phải bạn tìm: ${l}?`, fdv: 'FDV', liq: 'Thanh khoản', oi: 'OI', fund: 'Funding', fromAth: 'so với ATH', web: '🔎 Xem trên web',
@@ -38,7 +38,7 @@ const T = {
     pumps: (p, d) => `Pump (+100% ≤ 7 ngày): ${p} · Dump (−50% ≤ 7 ngày): ${d}`,
     more: 'Chi tiết & biểu đồ realtime', site: 'Mở bảng giá', live: 'realtime', holders: 'Holder', top10: 'top 10 giữ',
     pumping: 'Đang pump (24h ≥ +30% hoặc 7 ngày ≥ +80%):', newFut: 'Mới lên Binance Futures trong 7 ngày:', nothing: 'hiện chưa có',
-    alertNote: 'Kiểm tra realtime khi bạn hỏi. Thông báo tự động cần nơi lưu trữ, chưa bật.',
+    alertNote: 'Kiểm tra realtime khi bạn hỏi. Muốn được báo tự động: /watch, /alert, /sub.',
     critCore: '10 tiêu chí gốc', critStrict: '10 tiêu chí khắt khe (số liệu hôm nay, là khuôn mẫu, không phải bằng chứng)',
     disclaimer: 'Chỉ để nghiên cứu, không phải lời khuyên đầu tư.',
     CN: ['Có trên Binance Alpha', 'Có trên Binance Futures', 'Chưa có Binance Spot', 'Chưa có sàn Hàn Quốc', 'Chưa pump rồi sập', 'Vốn hoá $10M–$100M', 'Volume Futures (TB 7 ngày) ≥ 50% vốn hoá', 'Cao hơn đáy 30 ngày ≥ 30%, trên TB 7 ngày', 'Không sắp mở khoá lớn', 'Top 10 ví ≥ 50%'],
@@ -90,11 +90,13 @@ async function run(chat, l, text) {
   const [cmd0, ...args] = text.trim().split(/\s+/);
   let cmd = cmd0.toLowerCase().replace(/@.*$/, '');
   // shortcuts: "STAR", "$STAR" or "/star" all mean /coin STAR
-  const KNOWN = ['/start', '/lang', '/criteria', '/airdrops', '/top5', '/coin', '/token', '/alerts', '/help'];
+  const KNOWN = ['/start', '/lang', '/criteria', '/airdrops', '/top5', '/coin', '/token', '/alerts', '/help', '/watch', '/unwatch', '/alert', '/sub', '/unsub', '/list', '/stop'];
   if (cmd === '/token') cmd = '/coin';
   if (!args.length && /^(\/|\$)?[a-z0-9]{1,15}$/.test(cmd) && !KNOWN.includes(cmd) && (cmd[0] !== '/' || cmd.length > 1)) { args.push(cmd.replace(/^[/$]/, '')); cmd = '/coin'; }
   const L = T[l];
+  if (cmd === '/start' && args[0]) { const p = startPayload(args[0]); if (p) { cmd = p[0]; args.splice(0, args.length, ...p[1]); } }
   if (cmd === '/start') return askLang(chat);
+  if (['/watch', '/unwatch', '/alert', '/sub', '/unsub', '/list', '/stop'].includes(cmd)) return subs(chat, l, cmd, args);
   if (cmd === '/lang') return askLang(chat);
   if (cmd === '/criteria') {
     return send(chat, l, `<b>${L.critCore}</b>\n${L.CN.map((n, i) => `${i + 1}. ${n}`).join('\n')}\n\n<b>${L.critStrict}</b>\n${L.SN.map((n, i) => `S${i + 1}. ${n}`).join('\n')}`);
@@ -156,12 +158,48 @@ async function run(chat, l, text) {
   return send(chat, l, `${L.welcome}\n\n${L.help}\n\n<a href="${siteLink(l)}">${L.site}</a>`);
 }
 
+async function subs(chat, l, cmd, args) {
+  const vi = l === 'vi';
+  if (!storeOn()) return send(chat, l, vi ? 'Tính năng báo tự động chưa bật.' : 'Push alerts are not switched on yet.');
+  try {
+    const key = String(chat);
+    if (cmd === '/list') { const { data } = await load(); return send(chat, l, listText(data[key], l)); }
+    if (cmd === '/stop') { await mutate((d) => { if (!d[key]) return false; delete d[key]; }, 'stop'); return send(chat, l, vi ? 'Đã xoá toàn bộ dữ liệu của chat này.' : 'Deleted everything saved for this chat.'); }
+    let syms = new Set();
+    if (cmd === '/watch' || cmd === '/alert') { const d = await data(); if (!d) return send(chat, l, T[l].down); syms = new Set(d.tokens.map((t) => t.symbol.toUpperCase())); }
+    const r = command(cmd, args, l, syms);
+    if (r.change) {
+      let full = false;
+      await mutate((d) => { if (!d[key] && Object.keys(d).length > LIM.chats) { full = true; return false; } const u = (d[key] = d[key] || {}); u.l = l; r.change(u); }, cmd.slice(1));
+      if (full) return send(chat, l, vi ? 'Bot đang đầy, thử lại sau.' : 'The bot is full right now, try later.');
+    }
+    return send(chat, l, r.text);
+  } catch (e) { console.error('subs', e.message); return send(chat, l, T[l].down); }
+}
+
+// POST /api/tg-alerts (rewrite to /api/tg?alerts=1), called by the 10-minute GitHub job. Auth: x-cron-secret = TG_WEBHOOK_SECRET.
+async function alertsTick(req, res) {
+  const secret = process.env.TG_WEBHOOK_SECRET;
+  if (req.method !== 'POST' || !secret || req.headers['x-cron-secret'] !== secret) return res.status(401).end();
+  if (!storeOn()) return res.status(200).json({ ok: true, off: true });
+  const d = await data();
+  if (!d) return res.status(502).json({ ok: false });
+  const drops = await fetch(SITE + '/api/airdrops', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).then((j) => j.upcoming || []).catch(() => []);
+  let msgs = [];
+  await mutate((s) => { const before = JSON.stringify(s); msgs = tick(s, d, drops); if (JSON.stringify(s) === before) return false; }, 'tick');
+  for (const m of msgs) await tg('sendMessage', { chat_id: m.chat, text: m.text, parse_mode: 'HTML', disable_web_page_preview: true });
+  res.status(200).json({ ok: true, sent: msgs.length });
+}
+
+import { load, mutate, storeOn } from '../lib/store.mjs';
+import { command, startPayload, listText, tick, LIM } from '../lib/alerts.mjs';
 import setup from '../lib/tgsetup.mjs';
 import channel from '../lib/tgchannel.mjs';
 
 export default async function handler(req, res) {
   if (req.query && req.query.setup) return setup(req, res); // /api/tg-setup rewrite (Hobby plan: 12 functions max)
   if (req.query && req.query.channel) return channel(req, res); // /api/tg-channel rewrite
+  if (req.query && req.query.alerts) return alertsTick(req, res); // /api/tg-alerts rewrite
   const secret = process.env.TG_WEBHOOK_SECRET;
   if (req.method !== 'POST' || !secret || !process.env.TG_BOT_TOKEN || req.headers['x-telegram-bot-api-secret-token'] !== secret) {
     return res.status(401).end();
