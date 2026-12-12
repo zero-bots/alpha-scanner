@@ -1099,7 +1099,7 @@ function viewURL(){
   if(SORT!=='total')u.set('sort',SORT);if(ASC)u.set('asc',1);u.set('lang',LANG);
   return location.origin+location.pathname+'?'+u;
 }
-const coinURL=t=>`${location.origin}${location.pathname}?t=${encodeURIComponent(t.symbol)}&lang=${LANG}`;
+const coinURL=t=>`${location.origin}/c/${encodeURIComponent(t.symbol)}?lang=${LANG}`; // /c/ serves the per-coin share card, then opens the coin here
 
 let BOOTED=false;
 function useData(j,cached){
