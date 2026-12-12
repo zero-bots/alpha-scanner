@@ -10,9 +10,9 @@ const SITE = 'https://alpha.zerobots.network';
 const FILE = '.setup-key';
 const sh = (cmd, input) => spawnSync(cmd, { shell: true, input, encoding: 'utf8', stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'] });
 
-const onVercel = () => { const r = sh('npx vercel env ls production'); return /\bTG_WEBHOOK_SECRET\b/.test(r.stdout + r.stderr); };
+const onVercel = () => { const r = sh('npx --yes vercel env ls production'); return /\bTG_WEBHOOK_SECRET\b/.test(r.stdout + r.stderr); };
 const add = (key) => {
-  const r = sh('npx vercel env add TG_WEBHOOK_SECRET production', key);
+  const r = sh('npx --yes vercel env add TG_WEBHOOK_SECRET production', key);
   console.log(r.status === 0 ? 'Da them TG_WEBHOOK_SECRET vao Vercel.' : 'Loi khi them TG_WEBHOOK_SECRET: ' + (r.stderr || '').split('\n').filter(Boolean).pop());
   if (r.status !== 0) process.exit(1);
 };
@@ -20,13 +20,13 @@ let key = existsSync(FILE) ? readFileSync(FILE, 'utf8').trim() : '';
 if (!key) {
   key = randomBytes(32).toString('hex');
   writeFileSync(FILE, key);
-  if (onVercel()) sh('npx vercel env rm TG_WEBHOOK_SECRET production --yes'); // old value unknown here: replace it so both sides match
+  if (onVercel()) sh('npx --yes vercel env rm TG_WEBHOOK_SECRET production --yes'); // old value unknown here: replace it so both sides match
   add(key);
 } else if (!onVercel()) add(key);
 else console.log('TG_WEBHOOK_SECRET da co tren Vercel.');
 
 console.log('Dang deploy...');
-execSync('npx vercel --prod --yes', { stdio: 'inherit' });
+execSync('npx --yes vercel --prod --yes', { stdio: 'inherit' });
 
 console.log('Dang cai dat bot tren server...');
 const r = await fetch(`${SITE}/api/tg-setup`, { method: 'POST', headers: { 'x-setup-key': key } });
