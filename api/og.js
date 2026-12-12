@@ -10,7 +10,7 @@ export async function GET(request) {
   const sym = String(new URL(request.url).searchParams.get('t') || '').toUpperCase().slice(0, 20);
   let t = null;
   try { const d = await fetch(SITE + '/api/scan').then((r) => r.json()); t = d.tokens.find((x) => x.symbol.toUpperCase() === sym); } catch (e) { /* fall through to the generic card */ }
-  if (!t) return Response.redirect(SITE + '/brand/og-alpha-1200x630.png', 302);
+  if (!t) return Response.redirect(SITE + '/brand/og-alpha-logo-1200x630.png', 302);
   const stat = (k, v, c = '#F2F4F7') => h('div', { flexDirection: 'column', marginRight: 56 }, h('div', { fontSize: 24, color: '#9AA3B0' }, k), h('div', { fontSize: 44, color: c, fontWeight: 700 }, v));
   const ch = t.ch24h;
   return new ImageResponse(
