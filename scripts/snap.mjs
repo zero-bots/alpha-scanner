@@ -12,3 +12,5 @@ idx.days = [...new Set([...idx.days, day])].sort().slice(-400);
 await writeFile('data/hist/index.json', JSON.stringify(idx));
 await writeFile('data/hist/series.json', JSON.stringify(addSeries(await read('data/hist/series.json', {}), day, rows)));
 console.log('snapshot', day, rows.length);
+const drops = await fetch(SITE + '/api/airdrops', { signal: AbortSignal.timeout(90000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+if (drops && !drops.stale && Array.isArray(drops.rows) && drops.rows.length) { await writeFile('data/airdrops.json', JSON.stringify(drops)); console.log('airdrops', drops.rows.length); }

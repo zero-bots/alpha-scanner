@@ -512,6 +512,24 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 .aiw small{display:block;margin-top:8px;font-size:11.5px}
 .t5id small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.t5{padding:12px!important}.t5nm{padding-right:30px}.t5 .ic{width:36px!important;height:36px!important}.aib{min-width:34px!important;height:34px!important;padding:0 4px!important;font-size:11px!important;top:8px!important;right:8px!important}.t5k{grid-template-columns:repeat(2,minmax(0,1fr))}.t5k div:nth-child(3){display:none}}
+
+/* Alpha points calculator v2 */
+.apcard{padding:20px!important}
+.apg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.apin{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.apf{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.apl{font-weight:600;font-size:14px}.apf small{font-size:12px;line-height:1.35;flex:1}
+.apf .in{font-size:16px;width:100%;border-radius:8px}
+.apseg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.apseg button{border:0;background:transparent;color:var(--ink);font:600 14px 'JetBrains Mono',monospace;padding:8px 0;cursor:pointer}
+.apseg button+button{border-left:1px solid var(--line2)}.apseg button.on{background:var(--lime);color:#000}
+.apo{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(3,1fr);gap:12px!important;margin:0!important}
+.apt{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:14px 16px;border-radius:12px;background:var(--card2,#ffffff08);border:1px solid var(--line)}
+.apt small{font-size:12.5px;color:var(--dim)}.apt b{font:700 30px/1.1 'Space Grotesk'}.apt span{font-size:12.5px}
+.apfx{margin:14px 0 8px;font-size:13px}
+.apfoot{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.aphow summary{cursor:pointer;font-weight:600;font-size:14px}.aphow .evt{margin-top:8px;max-width:520px}
+@media(max-width:900px){.apg{grid-template-columns:1fr}.apin{grid-template-columns:1fr}.apf{min-height:0}}
 </style>
 </head>
 <body>
@@ -627,12 +645,18 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
 
   <section id="apts">
     <div class="shrow sr"><div><h2 class="sh" data-i="aptH"></h2><p class="sub" data-i="aptSub"></p></div></div>
-    <div class="bx"><div class="apc">
-      <label><span data-i="aptBal"></span><input class="in" id="apBal" type="number" inputmode="decimal" min="0" value="1000"></label>
-      <label><span data-i="aptVol"></span><input class="in" id="apVol" type="number" inputmode="decimal" min="0" value="1024"></label>
-      <label><span data-i="aptMul"></span><select class="in" id="apMul"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></label>
-      <label><span data-i="aptGoal"></span><input class="in" id="apGoal" type="number" inputmode="numeric" min="0" value="200"></label>
-    </div><div class="apo" id="apOut"></div><p class="note" data-i="aptNote"></p><div id="apMulL" class="sgn"></div></div>
+    <div class="bx apcard"><div class="apg">
+      <div class="apin">
+        <label class="apf"><span class="apl" id="apLBal"></span><small class="mute" id="apHBal"></small><input class="in" id="apBal" type="number" inputmode="decimal" min="0" value="1000"></label>
+        <label class="apf"><span class="apl" id="apLVol"></span><small class="mute" id="apHVol"></small><input class="in" id="apVol" type="number" inputmode="decimal" min="0" value="1024"></label>
+        <div class="apf"><span class="apl" id="apLMul"></span><small class="mute" id="apHMul"></small><div class="apseg" id="apSeg" role="radiogroup"><button type="button" data-m="1" role="radio">×1</button><button type="button" data-m="2" role="radio">×2</button><button type="button" data-m="4" role="radio">×4</button></div><input type="hidden" id="apMul" value="1"></div>
+        <label class="apf"><span class="apl" id="apLGoal"></span><small class="mute" id="apHGoal"></small><input class="in" id="apGoal" type="number" inputmode="numeric" min="0" value="200"></label>
+      </div>
+      <div class="apo" id="apOut"></div>
+    </div>
+    <p class="apfx mute" id="apFx"></p>
+    <div class="apfoot"><details class="aphow"><summary id="apHowS"></summary><div id="apHow"></div></details><button type="button" class="btn sm ghost" id="apReset"></button></div>
+    <div id="apMulL" class="sgn"></div></div>
   </section>
   <section id="paper">
     <div class="shrow sr"><div><h2 class="sh" data-i="paperH"></h2><p class="sub" data-i="paperSub"></p></div></div>
@@ -1342,23 +1366,29 @@ const NAVS=[['dis',['top5','all','mcTop','newA','newF','tge','mul']],['sig',['an
 const MCH=['all','top5','anom','newA','squeeze','gain'];
 let PER=store.get('zb.per','24h'),DROPV=0,DROPS=null,DT='hist',DS={k:'t',a:false};
 async function loadDrops(){
-  if(!DROPS){$('#dbody').innerHTML=`<p class="mute">${esc(L().dLoad)}</p>`;try{DROPS=await fetch('/api/airdrops').then(r=>r.json())}catch(_){DROPS={rows:[],upcoming:[]}}
-    const ms=[...new Set(DROPS.rows.map(r=>r.t&&new Date(r.t).toISOString().slice(0,7)).filter(Boolean))];
+  if(!DROPS){const c=store.get('zb.drops',null);if(c&&c.rows)DROPS={...c,cached:1};else $('#dbody').innerHTML=`<p class="mute">${esc(L().dLoad)}</p>`;if(DROPS)drawDrops();
+    try{const r=await fetch('/api/airdrops');const j=await r.json();if(!r.ok||!Array.isArray(j.rows))throw 0;
+      j.rows=j.rows.filter(x=>x&&x.sym&&x.t);j.upcoming=(j.upcoming||[]).filter(x=>x&&x.sym&&x.t);DROPS=j;try{store.set('zb.drops',j)}catch(_){}}
+    catch(_){if(!DROPS){$('#dbody').innerHTML=`<div class="dempty"><p>${VI('Could not load airdrops right now.','Chưa tải được dữ liệu airdrop.')}</p><button type="button" class="btn sm" data-dretry>${VI('Try again','Thử lại')}</button></div>`;return}DROPS.cached=2}
+    const ms=[...new Set(DROPS.rows.map(r=>ym(r.t)))].sort().reverse();
     $('#dmon').innerHTML=`<option value="" data-i="dAll">${esc(L().dAll)}</option>`+ms.map(m=>`<option>${m}</option>`).join('')}
   drawDrops()}
 const DCK=['sym','t','points','amount','claim','now','chg','ath','athX','vClaim','vNow','mc','spot'];
+const ym=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}; // viewer's local month
+const dUpd=()=>DROPS&&DROPS.at?`<p class="mute dupd">${VI('Updated','Cập nhật')} ${new Date(DROPS.at).toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'})}${DROPS.stale||DROPS.cached===2?' · '+VI('Binance is slow, showing the last saved data','Binance đang chậm, đang hiện dữ liệu đã lưu'):''}</p>`:'';
+document.addEventListener('click',e=>{if(e.target.closest('[data-dretry]')){DROPS=null;loadDrops()}});
 function drawDrops(){
   if(!DROPS)return;const V=L(),dash='<span class="mute">—</span>',m=$('#dmon').value,q=$('#dq').value.trim().toUpperCase();
   document.querySelectorAll('#dtab button').forEach(b=>b.classList.toggle('on',b.dataset.dt===DT));
   $('#dmon').hidden=$('#dq').hidden=DT!=='hist';
   if(DT==='up'){const u=DROPS.upcoming||[];$('#dcnt').textContent=u.length;
-    $('#dbody').innerHTML=u.length?`<div class="dcards">${u.map(r=>`<div class="dcard"><b>${esc(r.sym)}</b> <span class="mute">${esc(r.name||'')} · ${esc(r.chain||'')}</span><div class="cd" data-cd="${r.t}"></div><div class="mute">${new Date(r.t).toLocaleString(LOC())}${r.points!=null?' · '+r.points+' pts':''}</div></div>`).join('')}</div>`
+    $('#dbody').innerHTML=u.length?`<div class="dcards">${u.map(r=>`<div class="dcard"><b>${esc(r.sym)}</b> <span class="mute">${esc(r.name||'')} · ${esc(r.chain||'')}</span><div class="cd" data-cd="${r.t}"></div><div class="mute">${new Date(r.t).toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'})}${r.points!=null?' · '+r.points+' pts':''}</div></div>`).join('')}</div>${dUpd()}`
       :`<div class="dempty"><p>${esc(V.dropNone)}</p><a class="btn sm" href="https://www.binance.com/en/alpha" target="_blank" rel="noopener">${esc(V.dropOpen)}</a></div>`;cdTick();return}
-  let R=DROPS.rows.filter(r=>(!m||(r.t&&new Date(r.t).toISOString().startsWith(m)))&&(!q||r.sym.toUpperCase().includes(q)||(r.name||'').toUpperCase().includes(q)));
+  let R=DROPS.rows.filter(r=>(!m||ym(r.t)===m)&&(!q||r.sym.toUpperCase().includes(q)||(r.name||'').toUpperCase().includes(q)));
   const k=DS.k;R=[...R].sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y):x-y)*(DS.a?1:-1)});
   const T=DROPS.totals||{};$('#dcnt').textContent=R.length+' / '+DROPS.rows.length;
   const v=x=>x==null?dash:usd(x);
-  $('#dbody').innerHTML=`<p class="dtot mute">${T.n?V.dTot(T.n,T.priced,nf(T.below,1),sp(T.medChg,1)):''}</p><div class="tbl"><table class="sc dt"><thead><tr>${V.dcols.map((c,i)=>`<th data-dk="${DCK[i]}" class="${DS.k===DCK[i]?'on':''}">${c}${DS.k===DCK[i]?(DS.a?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>
+  $('#dbody').innerHTML=dUpd()+`<p class="dtot mute">${T.n?V.dTot(T.n,T.priced,nf(T.below,1),sp(T.medChg,1)):''}</p><div class="tbl"><table class="sc dt"><thead><tr>${V.dcols.map((c,i)=>`<th data-dk="${DCK[i]}" class="${DS.k===DCK[i]?'on':''}">${c}${DS.k===DCK[i]?(DS.a?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>
     <td><div class="tok">${ico({icon:iconSrc0(r.icon),symbol:r.sym})}<div><b>${esc(r.sym)}</b>${r.kind==='tge'?' <span class="bdg l">TGE</span>':''}<small>${esc(r.chain||'')}</small></div></div></td>
     <td>${r.t?dt(r.t):dash}</td><td>${r.points??dash}</td><td>${r.amount!=null?nf(r.amount):dash}</td>
     <td>${px(r.claim)}</td><td>${px(r.now)}</td><td>${pct(r.chg)}</td>
@@ -1366,7 +1396,7 @@ function drawDrops(){
     <td>${v(r.vClaim)}</td><td>${v(r.vNow)}</td><td>${r.mc?usd(r.mc):dash}</td>
     <td>${r.spot?'<span class="bdg l">Spot</span>':''}${byFutSym(r.sym)?' <span class="bdg y">Futures</span>':''}</td></tr>`).join('')}</tbody></table></div>`}
 const byFutSym=s=>DATA&&DATA.tokens.some(t=>t.symbol===s&&t.futSyms&&t.futSyms.length);
-function cdTick(){document.querySelectorAll('[data-cd]').forEach(e=>{const d=+e.dataset.cd-Date.now();if(d<=0){e.textContent='LIVE';return}const h=Math.floor(d/36e5),mi=Math.floor(d%36e5/6e4),se=Math.floor(d%6e4/1e3);e.textContent=`${h}h ${String(mi).padStart(2,'0')}m ${String(se).padStart(2,'0')}s`})}
+function cdTick(){document.querySelectorAll('[data-cd]').forEach(e=>{const d=+e.dataset.cd-Date.now();if(!(d>0)){e.textContent=VI('Live now','Đã mở');return}const dd=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),mi=Math.floor(d%36e5/6e4),se=Math.floor(d%6e4/1e3);e.textContent=`${dd?dd+VI('d ','n '):''}${h}h ${String(mi).padStart(2,'0')}m ${String(se).padStart(2,'0')}s`})}
 setInterval(()=>{if(DROPV&&DT==='up')cdTick()},1000);
 const perK=g=>(g?'g':'l')+(PER==='1h'?'1':'24'); // g24/l24 sort by KEY.ch, which follows the chosen window
 function curNav(){if(DROPV)return 'tge';if(F.wl)return 'watch';if(F.np)return 'np';if(F.scr){if(/^g\d/.test(F.scr))return 'gain';if(/^l\d/.test(F.scr))return 'lose';return F.scr}if(SORT==='mcr')return 'mcTop';return 'all'}
@@ -1651,11 +1681,26 @@ $('#dmon').addEventListener('change',drawDrops);$('#dq').addEventListener('input
 $('#dbody').addEventListener('click',e=>{const th=e.target.closest('[data-dk]');if(!th)return;const k=th.dataset.dk;DS=DS.k===k?{k,a:!DS.a}:{k,a:k==='sym'};drawDrops()});$('#mchips').addEventListener('click',navClick);
 $('#moreTab').addEventListener('click',()=>document.body.classList.add('sideo'));
 const apBalPts=b=>b>=1e5?4:b>=1e4?3:b>=1e3?2:b>=100?1:0,apVolPts=v=>v>=2?Math.floor(Math.log2(v)):0;
-function apCalc(){const V=L(),b=+$('#apBal').value||0,v=+$('#apVol').value||0,m=+$('#apMul').value||1,g=+$('#apGoal').value||0;
-  const bp=apBalPts(b),vp=apVolPts(v*m),need=Math.max(0,Math.ceil(g/15)-bp),nv=need>0?2**need/m:0;
-  const ml=DATA?DATA.tokens.filter(t=>t.mulPoint>1).sort((a,b)=>b.mulPoint-a.mulPoint):[];$('#apMulL').innerHTML=ml.length?`${VI('Multiplier tokens now','Token đang có hệ số')}: `+ml.map(t=>`<a href="${coinURL(t)}">${esc(t.symbol)} ×${t.mulPoint}</a>`).join(' · '):'';
-  $('#apOut').innerHTML=`<div><small>${V.apB}</small><b>${bp}</b></div><div><small>${V.apV}</small><b>${vp}</b></div><div><small>${V.apD}</small><b class="up">${bp+vp}</b></div><div><small>${V.apN()}</small><b>${usd(nv)}</b></div>`}
-for(const id of ['apBal','apVol','apMul','apGoal'])$('#'+id).addEventListener('input',apCalc);
+function apCalc(){const b=+$('#apBal').value||0,v=+$('#apVol').value||0,m=+$('#apMul').value||1,g=+$('#apGoal').value||0;
+  store.set('zb.ap',{b:$('#apBal').value,v:$('#apVol').value,m,g:$('#apGoal').value});
+  const T=(id,en,vi)=>{const e=$('#'+id);if(e)e.textContent=VI(en,vi)};
+  T('apLBal','Balance','Số dư');T('apHBal','Tokens you hold in Binance Alpha + wallet, in $','Tổng tài sản trong Binance Wallet, tính bằng $');
+  T('apLVol','Daily volume','Khối lượng mua mỗi ngày');T('apHVol','Alpha tokens you buy per day, in $','Số $ bạn mua token Alpha mỗi ngày');
+  T('apLMul','Multiplier','Hệ số token');T('apHMul','×2 / ×4 tokens count your volume 2 or 4 times','Token ×2 / ×4 tính khối lượng gấp 2 hoặc 4 lần');
+  T('apLGoal','Target points (15 days)','Mục tiêu điểm (15 ngày)');T('apHGoal','The airdrop threshold you aim for','Ngưỡng điểm airdrop bạn muốn đạt');
+  T('apHowS','How it is calculated','Cách tính');T('apReset','Reset','Đặt lại');
+  document.querySelectorAll('#apSeg button').forEach(x=>{const on=+x.dataset.m===m;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+  const bp=apBalPts(b),vp=apVolPts(v*m),day=bp+vp,need=Math.max(0,Math.ceil(g/15)-bp),nv=need>0?2**need/m:0;
+  $('#apOut').innerHTML=`<div class="apt"><small>${VI('Points per day','Điểm mỗi ngày')}</small><b class="up">${day}</b><span class="mute">${VI(`balance ${bp} + volume ${vp}`,`số dư ${bp} + khối lượng ${vp}`)}</span></div>
+    <div class="apt"><small>${VI('Points in 15 days','Điểm sau 15 ngày')}</small><b>${day*15}</b><span class="mute">${g?(day*15>=g?VI('target reached ✓','đạt mục tiêu ✓'):VI(`${g-day*15} short of ${g}`,`còn thiếu ${g-day*15} so với ${g}`)):'—'}</span></div>
+    <div class="apt"><small>${VI('Daily volume for the target','Khối lượng/ngày để đạt mục tiêu')}</small><b>${g?usd(nv):'—'}</b><span class="mute">${g?VI(`${Math.ceil(g/15)} points a day`,`cần ${Math.ceil(g/15)} điểm mỗi ngày`):''}</span></div>`;
+  $('#apFx').textContent=VI('Points a day = balance points + volume points (each doubling of volume adds 1). Binance counts the last 15 days.','Điểm mỗi ngày = điểm số dư + điểm khối lượng (khối lượng gấp đôi thì thêm 1 điểm). Binance cộng điểm của 15 ngày gần nhất.');
+  $('#apHow').innerHTML=`<table class="evt"><thead><tr><th>${VI('Balance','Số dư')}</th><th>${VI('Points','Điểm')}</th><th>${VI('Daily volume','Khối lượng/ngày')}</th><th>${VI('Points','Điểm')}</th></tr></thead><tbody>${[[100,1,2,1],[1e3,2,4,2],[1e4,3,8,3],[1e5,4,1024,10]].map(r=>`<tr><td>≥ ${usd(r[0])}</td><td>${r[1]}</td><td>${usd(r[2])}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="mute" style="font-size:12.5px;margin:8px 0 0">${VI('Source: Binance Alpha Points rules. Volume on ×2/×4 tokens is multiplied before the doubling rule.','Nguồn: quy định Binance Alpha Points. Khối lượng ở token ×2/×4 được nhân trước khi tính.')}</p>`;
+  const ml=DATA?DATA.tokens.filter(t=>t.mulPoint>1).sort((a,b)=>b.mulPoint-a.mulPoint):[];$('#apMulL').innerHTML=ml.length?`${VI('Multiplier tokens now','Token đang có hệ số')}: `+ml.map(t=>`<a href="${coinURL(t)}">${esc(t.symbol)} ×${t.mulPoint}</a>`).join(' · '):''}
+{const c=store.get('zb.ap',null);if(c){if(c.b!=null)$('#apBal').value=c.b;if(c.v!=null)$('#apVol').value=c.v;if(c.m)$('#apMul').value=c.m;if(c.g!=null)$('#apGoal').value=c.g}}
+for(const id of ['apBal','apVol','apGoal'])$('#'+id).addEventListener('input',apCalc);
+$('#apSeg').addEventListener('click',e=>{const x=e.target.closest('[data-m]');if(x){$('#apMul').value=x.dataset.m;apCalc()}});
+$('#apReset').addEventListener('click',()=>{$('#apBal').value=1000;$('#apVol').value=1024;$('#apMul').value=1;$('#apGoal').value=200;apCalc()});
 const sideTog=()=>{if(innerWidth>=900){const c=document.body.classList.toggle('sidec');store.set('zb.sidec',c)}else document.body.classList.add('sideo')};
 $('#sideT').addEventListener('click',sideTog);
 $('#side').addEventListener('click',e=>{if(e.target.closest('#sideC'))sideTog()},true);
