@@ -26,8 +26,24 @@ export async function cexBalances(chainId, ca, f = fetch) {
   return { totalPct: +Object.values(by).reduce((s, e) => s + e.pct, 0).toFixed(3), byExchange: by, source: W.source };
 }
 
+const INFO = 'https://www.binance.com/bapi/defi/v4/public/wallet-direct/buw/wallet/market/token/dynamic/info';
+export const HOLD_KEYS = ['holders', 'top10HoldersPercentage', 'devHoldingPercent', 'insiderHoldingPercent', 'sniperHoldingPercent', 'bundlerHoldingPercent', 'bundlerHolders',
+  'bnHoldingPercent', 'bnUniqueHolders', 'kycHolderCount', 'smartMoneyHoldingPercent', 'smartMoneyHolders', 'kolHoldingPercent', 'kolHolders',
+  'proHoldingPercent', 'proHolders', 'newWalletHoldingPercent', 'newWalletHolders', 'fomoHoldingPercent', 'fomoHolders'];
+const num = (v) => (v == null || v === '' || !isFinite(+v) ? null : +v);
+export const pickHold = (d) => Object.fromEntries(HOLD_KEYS.map((k) => [k, num(d && d[k])]));
+
 export default async function handler(req, res) {
   const { chainId, ca } = req.query;
+  if (req.query.info) { // holder groups for any Alpha coin (used by coins that are not scanned)
+    if (!/^[\w]{1,12}$/.test(chainId || '') || !/^[\w:.-]{20,90}$/.test(ca || '')) return res.status(400).json({ error: 'bad params' });
+    try {
+      const j = await fetch(`${INFO}?chainId=${encodeURIComponent(chainId)}&contractAddress=${encodeURIComponent(ca)}`, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(12000) }).then((r) => r.json());
+      if (!j || !j.data) throw new Error('empty');
+      res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=86400');
+      return res.status(200).json(pickHold(j.data));
+    } catch (e) { res.setHeader('Cache-Control', 'no-store'); return res.status(502).json({ error: 'source unavailable' }); }
+  }
   if (!RPC[chainId] || !/^0x[0-9a-fA-F]{40}$/.test(ca || '')) { res.setHeader('Cache-Control', 'public, s-maxage=86400'); return res.status(200).json({ supported: false }); }
   try {
     const r = await cexBalances(chainId, ca);
