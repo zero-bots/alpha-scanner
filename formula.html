@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formula · Alpha Radar</title>
+<meta name="description" content="How Alpha Radar scores coins and picks the Top 5: gates, factors, weights and backtest.">
+<link rel="icon" href="/favicon.svg">
+<script>(function(){try{var t=localStorage.getItem('zb.alpha.theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('zb.lang')||'null');if(l==='en'||l==='vi')document.documentElement.lang=l}catch(e){}})()</script>
+<style>
+:root{--bg:#0A0C0F;--card:#0E1116;--line:#1E242D;--ink:#F2F4F7;--mute:#9AA3B0;--lime:#C6FF3D;--coral:#FF6B5A;--r:14px}
+html[data-theme="light"]{--bg:#f6f7f9;--card:#fff;--line:#e4e8ed;--ink:#060809;--mute:#3b424c;--lime:#4f7a00;--coral:#c8321f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+html[lang="vi"] [lang="en"],html[lang="en"] [lang="vi"]{display:none!important}
+main{max-width:920px;margin:0 auto;padding:20px 18px 60px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+header a.home{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.06em}
+header .sp{flex:1}button.lg{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+h1{font-size:28px;line-height:1.2;margin:18px 0 6px}h2{font-size:19px;margin:34px 0 10px}
+.mute{color:var(--mute)}.ver{display:inline-flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:12px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}
+td b.pts{color:var(--lime);font-size:16px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev{font-size:13px;color:var(--mute)}.ev b{color:var(--ink)}
+ul{padding-left:20px}li{margin:4px 0}
+.warn{border-color:color-mix(in srgb,var(--coral) 45%,var(--line))}
+.foot{margin-top:40px;font-size:13px}
+a{color:var(--lime)}
+@media(max-width:560px){h1{font-size:23px}th,td{padding:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="home" href="/">← ALPHA RADAR</a><span class="sp"></span><button class="lg" id="lg" type="button"></button></header>
+
+<h1><span lang="en">How the Top 5 is scored</span><span lang="vi">Công thức chấm điểm Top 5</span></h1>
+<div class="ver mute"><span class="pill">v1.0</span><span class="pill"><span lang="en">Last updated</span><span lang="vi">Cập nhật</span> 2026-12-12</span></div>
+<p class="mute"><span lang="en">This is the exact formula the site runs (code: <code>lib/scan.mjs</code>, functions <code>potential</code> and <code>top5</code>). It ranks coins by a transparent 0–100 score. It is not a price forecast and not financial advice.</span><span lang="vi">Đây là đúng công thức web đang chạy (mã: <code>lib/scan.mjs</code>, hàm <code>potential</code> và <code>top5</code>). Công thức xếp hạng coin bằng điểm 0–100 công khai. Đây không phải dự báo giá, không phải lời khuyên đầu tư.</span></p>
+
+<h2><span lang="en">1. Hard gates (all must pass)</span><span lang="vi">1. Cổng bắt buộc (phải qua hết)</span></h2>
+<div class="tw"><table>
+<thead><tr><th><span lang="en">Gate</span><span lang="vi">Cổng</span></th><th><span lang="en">Rule</span><span lang="vi">Ngưỡng</span></th></tr></thead>
+<tbody>
+<tr><td><span lang="en">On Binance Alpha</span><span lang="vi">Có trên Binance Alpha</span></td><td class="mute"><span lang="en">listed and trading</span><span lang="vi">đang niêm yết</span></td></tr>
+<tr><td><span lang="en">On Binance Futures</span><span lang="vi">Có trên Binance Futures</span></td><td class="mute"><span lang="en">a USDⓈ-M perpetual exists</span><span lang="vi">có hợp đồng vĩnh cửu USDⓈ-M</span></td></tr>
+<tr><td><span lang="en">Not on Binance Spot</span><span lang="vi">Chưa lên Binance Spot</span></td><td class="mute">—</td></tr>
+<tr><td><span lang="en">Not on a Korean exchange</span><span lang="vi">Chưa lên sàn Hàn Quốc</span></td><td class="mute">Upbit, Bithumb, Coinone, Korbit, Gopax</td></tr>
+<tr><td><span lang="en">No pump-and-crash</span><span lang="vi">Chưa pump rồi sập</span></td><td class="mute"><span lang="en">no ≥ 5× run within 30 days followed by a price below 40% of that peak</span><span lang="vi">không có đợt tăng ≥ 5× trong 30 ngày rồi giá rơi dưới 40% đỉnh đó</span></td></tr>
+<tr><td><span lang="en">Enough history</span><span lang="vi">Đủ lịch sử giá</span></td><td class="mute num">≥ 14 <span lang="en">days</span><span lang="vi">ngày</span></td></tr>
+<tr><td><span lang="en">Market cap</span><span lang="vi">Vốn hoá</span></td><td class="mute num">&lt; $300M</td></tr>
+</tbody></table></div>
+
+<h2><span lang="en">2. Score factors (0–100)</span><span lang="vi">2. Các yếu tố chấm điểm (0–100)</span></h2>
+<div class="tw"><table>
+<thead><tr><th><span lang="en">Factor</span><span lang="vi">Yếu tố</span></th><th><span lang="en">Max</span><span lang="vi">Tối đa</span></th><th><span lang="en">How points are given</span><span lang="vi">Cách tính điểm</span></th><th><span lang="en">Why · evidence</span><span lang="vi">Vì sao · bằng chứng</span></th></tr></thead>
+<tbody>
+<tr><td><span lang="en">Criteria</span><span lang="vi">Tiêu chí</span></td><td><b class="pts">30</b></td><td><span lang="en">1.5 points for each of the 20 criteria passed (10 core + 10 strict, listed on the home page)</span><span lang="vi">1,5 điểm cho mỗi tiêu chí đạt, trong 20 tiêu chí (10 cơ bản + 10 khắt khe, xem ở trang chủ)</span></td><td class="ev"><span lang="en">Coins passing the price-based core rules hit ≥ 3× within 30 days in <b data-v="bt.newCore">…</b> of days vs <b data-v="bt.base">…</b> for all days.</span><span lang="vi">Coin đạt các tiêu chí cơ bản tính từ giá tăng ≥ 3× trong 30 ngày ở <b data-v="bt.newCore">…</b> số ngày, so với <b data-v="bt.base">…</b> nếu lấy mọi ngày.</span></td></tr>
+<tr><td><span lang="en">Futures volume</span><span lang="vi">Volume Futures</span></td><td><b class="pts">20</b></td><td><span lang="en">Futures 7-day average volume ÷ market cap; full points at 100%</span><span lang="vi">Volume Futures TB 7 ngày ÷ vốn hoá; đủ điểm khi đạt 100%</span></td><td class="ev"><span lang="en">Volume ≥ 50% of MC: ≥ 3× rate <b data-v="lift.hotVol">…</b> vs <b data-v="base">…</b>.</span><span lang="vi">Volume ≥ 50% vốn hoá: tỉ lệ x3 <b data-v="lift.hotVol">…</b> so với <b data-v="base">…</b>.</span></td></tr>
+<tr><td><span lang="en">Rebound</span><span lang="vi">Đà hồi</span></td><td><b class="pts">20</b></td><td><span lang="en">Only if price is above its 7-day average: rise from the 30-day low; full points at +100%</span><span lang="vi">Chỉ khi giá trên TB 7 ngày: mức tăng từ đáy 30 ngày; đủ điểm khi +100%</span></td><td class="ev"><span lang="en">Above 7d avg and +30% off the low: <b data-v="lift.breakout">…</b> vs <b data-v="base">…</b>.</span><span lang="vi">Trên TB 7 ngày và +30% từ đáy: <b data-v="lift.breakout">…</b> so với <b data-v="base">…</b>.</span></td></tr>
+<tr><td><span lang="en">Momentum</span><span lang="vi">Đà tăng</span></td><td><b class="pts">15</b></td><td><span lang="en">30-day return; full points at +100%</span><span lang="vi">Lợi nhuận 30 ngày; đủ điểm khi +100%</span></td><td class="ev"><span lang="en">Coins already running keep running more often: "squeeze" phase <b data-v="ph.squeeze">…</b> vs <b data-v="base">…</b> (but also the highest risk).</span><span lang="vi">Coin đang chạy thường chạy tiếp: giai đoạn "squeeze" <b data-v="ph.squeeze">…</b> so với <b data-v="base">…</b> (nhưng rủi ro cũng cao nhất).</span></td></tr>
+<tr><td><span lang="en">Concentration</span><span lang="vi">Tập trung</span></td><td><b class="pts">10</b></td><td><span lang="en">Top 10 wallets' share: 0 at 30%, full at 80%</span><span lang="vi">Tỉ lệ top 10 ví: 0 điểm ở 30%, đủ điểm ở 80%</span></td><td class="ev"><span lang="en">Weak evidence: today the median is <b data-v="cr.top10p">…</b> for coins that pumped and <b data-v="cr.top10o">…</b> for those that did not.</span><span lang="vi">Bằng chứng yếu: hôm nay trung vị là <b data-v="cr.top10p">…</b> ở coin từng pump và <b data-v="cr.top10o">…</b> ở coin chưa pump.</span></td></tr>
+<tr><td><span lang="en">Unlock</span><span lang="vi">Mở khoá</span></td><td><b class="pts">5</b></td><td><span lang="en">Circulating ÷ total: 0 at 30%, full at 90%; unknown = 1.5</span><span lang="vi">Lưu hành ÷ tổng cung: 0 điểm ở 30%, đủ điểm ở 90%; không rõ = 1,5</span></td><td class="ev"><span lang="en">Today the median circulating share is <b data-v="cr.circp">…</b> for coins that pumped vs <b data-v="cr.circo">…</b> for the rest.</span><span lang="vi">Hôm nay lưu hành trung vị <b data-v="cr.circp">…</b> ở coin từng pump so với <b data-v="cr.circo">…</b> ở coin còn lại.</span></td></tr>
+</tbody></table></div>
+<p class="mute"><span lang="en">Score = sum of the six parts (each rounded to 0.1), rounded to a whole number. Each token page shows its own breakdown.</span><span lang="vi">Điểm = tổng 6 phần (mỗi phần làm tròn 0,1), rồi làm tròn thành số nguyên. Trang từng token có bảng điểm chi tiết.</span></p>
+
+<h2><span lang="en">3. How the Top 5 is picked</span><span lang="vi">3. Cách chọn Top 5</span></h2>
+<ul>
+<li><span lang="en">Every scan (about every 5 minutes), all coins that pass the gates are sorted by score; the 5 highest are shown.</span><span lang="vi">Mỗi lần quét (khoảng 5 phút một lần), mọi coin qua cổng được xếp theo điểm; lấy 5 coin cao nhất.</span></li>
+<li><span lang="en">Ties keep the order of the scan list. There is no minimum score.</span><span lang="vi">Bằng điểm thì giữ thứ tự trong danh sách quét. Không có điểm tối thiểu.</span></li>
+<li><span lang="en">Daily, weekly and monthly Top 5 lists are planned (Squeeze tab); the backtest below shows how such picks would have done.</span><span lang="vi">Top 5 theo ngày, tuần, tháng đang được làm (tab Squeeze). Bảng kiểm tra bên dưới cho thấy cách chọn đó trong quá khứ ra sao.</span></li>
+</ul>
+
+<h2><span lang="en">4. Backtest</span><span lang="vi">4. Kiểm tra trên dữ liệu cũ</span></h2>
+<div class="box"><p style="margin:0" class="mute"><span lang="en">Price-based part of the score (volume + rebound + momentum = 55 of 100 points) with the price-based gates, on Binance Futures daily candles of <b data-v="coins">…</b> coins, <b data-v="period">…</b>. Outcome: the highest price within the next 30 days vs the close on the pick day.</span><span lang="vi">Phần điểm tính từ giá (volume + đà hồi + đà tăng = 55/100 điểm) cùng các cổng tính từ giá, trên nến ngày Binance Futures của <b data-v="coins">…</b> coin, <b data-v="period">…</b>. Kết quả: giá cao nhất trong 30 ngày sau so với giá đóng cửa ngày chọn.</span></p></div>
+<div class="tw"><table>
+<thead><tr><th><span lang="en">Pick</span><span lang="vi">Cách chọn</span></th><th><span lang="en">Picks</span><span lang="vi">Số lần chọn</span></th><th>≥ 2×</th><th>≥ 3×</th><th>≥ 5×</th></tr></thead>
+<tbody id="bt"></tbody></table></div>
+
+<div class="box warn"><b><span lang="en">Limits</span><span lang="vi">Giới hạn</span></b>
+<ul style="margin:6px 0 0">
+<li><span lang="en">Only coins listed today (survivor bias).</span><span lang="vi">Chỉ tính coin đang còn niêm yết (thiên lệch sống sót).</span></li>
+<li><span lang="en">Holders, circulating supply, liquidity, open interest and long/short are today's values, so the criteria and concentration/unlock parts cannot be tested on the past.</span><span lang="vi">Holder, lưu hành, thanh khoản, OI, long/short là số hôm nay. Vì vậy phần tiêu chí, tập trung và mở khoá không kiểm tra lại được trên quá khứ.</span></li>
+<li><span lang="en">30-day windows overlap. Past results do not guarantee the future.</span><span lang="vi">Các cửa sổ 30 ngày chồng nhau. Kết quả quá khứ không bảo đảm tương lai.</span></li>
+</ul></div>
+<p><a href="https://github.com/zero-bots/alpha-scanner/blob/main/research/squeeze_report.md" target="_blank" rel="noopener"><span lang="en">Full research report (Vietnamese) ↗</span><span lang="vi">Báo cáo nghiên cứu đầy đủ ↗</span></a></p>
+
+<h2><span lang="en">Changelog</span><span lang="vi">Lịch sử thay đổi</span></h2>
+<ul class="mute">
+<li><b>v1.0 · 2026-12-12</b> — <span lang="en">First published version of the formula, with backtest.</span><span lang="vi">Công bố công thức lần đầu, kèm kiểm tra dữ liệu cũ.</span></li>
+</ul>
+<p class="foot mute"><span lang="en">Information only. Not financial advice. Crypto is high risk; do your own research.</span><span lang="vi">Chỉ để tham khảo. Không phải lời khuyên đầu tư. Crypto rủi ro cao; hãy tự nghiên cứu.</span></p>
+</main>
+<script>
+(function(){
+  const b=document.getElementById('lg'),set=()=>{b.textContent=document.documentElement.lang==='vi'?'EN':'VI'};set();
+  b.onclick=()=>{const l=document.documentElement.lang==='vi'?'en':'vi';document.documentElement.lang=l;try{localStorage.setItem('zb.lang',JSON.stringify(l))}catch(e){}set()};
+  const p=v=>v==null?'—':v+'%';
+  Promise.all([fetch('/research/results.json').then(r=>r.json()),fetch('/data/backtest.json').then(r=>r.json())]).then(([R,BT])=>{
+    const S=R.siteFormula,V={
+      base:p(R.base.y3),'bt.base':p(BT.base.x3),'bt.newCore':p(BT.newCore.x3),
+      'lift.hotVol':p(R.lift.hotVol.y3),'lift.breakout':p(R.lift.breakout.y3),'ph.squeeze':p(R.phases.squeeze.y3),
+      'cr.top10p':p(Math.round(R.cross.top10.pumped*10)/10),'cr.top10o':p(Math.round(R.cross.top10.others*10)/10),'cr.circp':p(Math.round(R.cross.circRatio.pumped*100)),'cr.circo':p(Math.round(R.cross.circRatio.others*100)),
+      coins:R.coins,period:S.from+' → '+S.to};
+    document.querySelectorAll('[data-v]').forEach(e=>{const v=V[e.dataset.v];if(v!=null)e.textContent=v});
+    const row=(en,vi,n,a,b,c)=>`<tr><td><span lang="en">${en}</span><span lang="vi">${vi}</span></td><td class="num">${n.toLocaleString('en-US')}</td><td class="num">${p(a)}</td><td class="num"><b>${p(b)}</b></td><td class="num">${p(c)}</td></tr>`;
+    document.getElementById('bt').innerHTML=row('Random (all coin-days)','Ngẫu nhiên (mọi ngày, mọi coin)',R.rows,R.base.y2,R.base.y3,R.base.y5)
+      +row('Top 5 each day','Top 5 mỗi ngày',S.allDaily.picks,S.allDaily.y2,S.allDaily.y3,S.allDaily.y5)
+      +row('Top 5 each week','Top 5 mỗi tuần',S.allWeekly.picks,S.allWeekly.y2,S.allWeekly.y3,S.allWeekly.y5)
+      +row('Top 5 each month','Top 5 mỗi tháng',S.allMonthly.picks,S.allMonthly.y2,S.allMonthly.y3,S.allMonthly.y5);
+  }).catch(()=>{});
+})();
+</script>
+</body>
+</html>
