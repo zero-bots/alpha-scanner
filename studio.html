@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio BNB Alpha Radar</title>
+<meta name="description" content="Make Alpha Radar images and posts for X and Telegram, in English or Vietnamese, from live Binance Alpha data.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('zb.alpha.theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('zb.lang')||'null');if(l==='en'||l==='vi')document.documentElement.lang=l}catch(e){}})()</script>
+<style>
+:root{--bg:#0A0C0F;--card:#0E1116;--card2:#141920;--line:#1E242D;--ink:#F2F4F7;--mute:#9AA3B0;--lime:#C6FF3D;--r:14px}
+html[data-theme="light"]{--bg:#f6f7f9;--card:#fff;--card2:#f0f2f5;--line:#e4e8ed;--ink:#060809;--mute:#3b424c;--lime:#4f7a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+main{max-width:1680px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header a.home{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.06em}header .sp{flex:1}
+h1{font:700 26px/1.15 'Space Grotesk',Inter,sans-serif;margin:14px 0 4px}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}.btn.pri{background:#C6FF3D;color:#0b0d10;border-color:#C6FF3D}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr) 380px;gap:16px;margin-top:14px;align-items:start}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.gal h3,.ctl h3{font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+.gal h3:first-child,.ctl h3:first-child{margin-top:0}
+.tl{display:flex;flex-direction:column;gap:4px}
+.tl button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;width:100%;padding:8px 10px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.tl button:hover{background:var(--card2)}.tl button[aria-pressed="true"]{background:var(--card2);border-color:var(--lime)}
+.tl button b{font-weight:600;font-size:13px}.tl button span{font-size:11px;color:var(--mute)}
+.pv{position:sticky;top:12px}
+.stage{background:repeating-conic-gradient(var(--card2) 0 25%,var(--card) 0 50%) 0 0/20px 20px;border-radius:12px;display:grid;place-items:center;padding:12px;min-height:200px}
+#cv{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;border-radius:6px;box-shadow:0 10px 40px #0007}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.bar .sp{flex:1}
+.info{font-size:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#C6FF3D;color:#0b0d10;border-color:#C6FF3D}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.sw{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{border-color:var(--lime);box-shadow:0 0 0 2px var(--bg) inset}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.row label{flex:1;min-width:120px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.tg label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;font-size:13px}
+.tg input{width:18px;height:18px;accent-color:#C6FF3D}
+.fld{margin:8px 0}.fld label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+.fld input[type=text],.fld textarea,#cap{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px}
+.fld textarea{min-height:110px;resize:vertical;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+.fld .h{font-size:11px;color:var(--mute);margin-top:3px}
+.fld .live{font-size:10px;font-weight:700;color:var(--lime);margin-left:6px;letter-spacing:.04em}
+#cap{min-height:170px;resize:vertical}
+input[type=range]{width:100%;accent-color:#C6FF3D}
+input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:2px;cursor:pointer}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px -4px 12px;padding:0 4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:var(--mute);font:inherit;font-weight:600;font-size:13px;padding:10px 10px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:#C6FF3D}
+.tp[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#C6FF3D;color:#0b0d10;font-weight:700;padding:8px 16px;border-radius:999px;transition:.2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:28px;font-size:12px}
+@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 360px}.gal{grid-column:1/-1}.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+@media(max-width:780px){.app{grid-template-columns:minmax(0,1fr)}.pv{position:static}#cv{max-height:60vh}.tl{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="home" href="/">← ALPHA RADAR</a><span class="sp"></span><button class="btn" id="lg" type="button"></button></header>
+<h1>Studio BNB Alpha Radar</h1>
+<p class="mute" id="lead"></p>
+<div class="app">
+  <aside class="pane gal" id="gal" aria-label="Templates"></aside>
+  <section class="pane pv" aria-label="Preview">
+    <div class="stage"><canvas id="cv" width="1600" height="900" role="img" aria-label="Image preview"></canvas></div>
+    <div class="bar">
+      <button class="btn pri" id="dl" type="button"></button>
+      <button class="btn" id="cp" type="button"></button>
+      <button class="btn" id="dlall" type="button"></button>
+      <span class="sp"></span>
+      <span class="info mute" id="info"></span>
+    </div>
+  </section>
+  <aside class="pane ctl" aria-label="Settings">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="tp" id="tp-text"></div>
+    <div class="tp" id="tp-style" hidden></div>
+    <div class="tp" id="tp-post" hidden></div>
+  </aside>
+</div>
+<p class="foot mute" id="foot"></p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),H=document.documentElement;
+let UI=H.lang==='vi'?'vi':'en';
+const T=(en,vi)=>UI==='vi'?vi:en;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+// ---------- formats, themes ----------
+const FMT={
+  x:{w:1600,h:900,en:'X post 16:9',vi:'Bài X 16:9'},
+  tg:{w:1280,h:720,en:'Telegram 16:9',vi:'Telegram 16:9'},
+  sq:{w:1080,h:1080,en:'Square 1:1',vi:'Vuông 1:1'},
+  pt:{w:1080,h:1350,en:'Portrait 4:5',vi:'Dọc 4:5'},
+  st:{w:1080,h:1920,en:'Story 9:16',vi:'Story 9:16'},
+  og:{w:1200,h:630,en:'Link preview',vi:'Ảnh xem trước link'},
+  hd:{w:1500,h:500,en:'Header 3:1',vi:'Ảnh bìa 3:1'}};
+const THEMES={
+  dark:{bg:'#0B0D10',ink:'#F2F4F7',mute:'#9AA3B0',card:'#12161C',line:'#242B35',acc:'#C6FF3D',fill:'#C6FF3D',fillInk:'#0B0D10',en:'Dark',vi:'Tối'},
+  black:{bg:'#000000',ink:'#FFFFFF',mute:'#9AA3B0',card:'#0E1116',line:'#20262E',acc:'#C6FF3D',fill:'#C6FF3D',fillInk:'#000000',en:'Black',vi:'Đen'},
+  lime:{bg:'#C6FF3D',ink:'#0B0D10',mute:'#3A4D00',card:'#B6EE2E',line:'#9CCF1C',acc:'#0B0D10',fill:'#0B0D10',fillInk:'#C6FF3D',en:'Lime',vi:'Lime'},
+  light:{bg:'#F6F7F9',ink:'#0B0D10',mute:'#4B5563',card:'#FFFFFF',line:'#E2E6EB',acc:'#4F7A00',fill:'#C6FF3D',fillInk:'#0B0D10',en:'Light',vi:'Sáng'}};
+const BGS={grid:['Grid','Lưới'],glow:['Glow','Phát sáng'],radar:['Radar rings','Vòng radar'],plain:['Plain','Trơn']};
+
+// ---------- number helpers (real values only) ----------
+const usd=v=>v==null||!isFinite(v)?'—':v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':v>=1?'$'+v.toFixed(2):'$'+(+v.toPrecision(3));
+const pct=v=>v==null||!isFinite(v)?'—':(v>0?'+':'')+(+v).toFixed(1)+'%';
+const nf=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
+const ago=(t,l)=>{if(!t)return '—';const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?(l==='vi'?m+' phút trước':m+'m ago'):m<1440?(l==='vi'?Math.round(m/60)+' giờ trước':Math.round(m/60)+'h ago'):(l==='vi'?Math.round(m/1440)+' ngày trước':Math.round(m/1440)+'d ago')};
+const when=(t,l)=>{if(!t)return '—';const d=new Date(t);return d.toISOString().slice(0,10)+' · '+d.toISOString().slice(11,16)+' UTC'};
+const dstr=l=>{const d=new Date();return l==='vi'?`${d.getUTCDate()}/${d.getUTCMonth()+1}/${d.getUTCFullYear()}`:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
+
+// ---------- templates ----------
+// kind decides the panel: list | stats | hero | steps | big | quote | poll
+// f: [key, type, labelEN, labelVI]; type text|area|rows|cards
+const FT={kicker:['kicker','text','Small label','Nhãn nhỏ'],title:['title','text','Title','Tiêu đề'],title2:['title2','text','Title, lime line','Tiêu đề, dòng lime'],sub:['sub','text','Subtitle','Dòng phụ'],badge:['badge','text','Corner tag','Nhãn góc'],chips:['chips','text','Chips (separate with ,)','Nhãn nhỏ (cách nhau bằng dấu ,)']};
+const F=(...k)=>k.map(x=>typeof x==='string'?FT[x]:x);
+const ROWS=['rows','rows','Rows: SYMBOL | value | note','Dòng: MÃ | giá trị | ghi chú'];
+const CARDS=['cards','cards','Boxes: label | value | note','Ô: nhãn | giá trị | ghi chú'];
+const ALL=['x','tg','sq','pt','st','og'];
+const TPL=[
+ {id:'top5',cat:'data',kind:'list',en:'Daily Top 5',vi:'Top 5 mỗi ngày',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:"Today's Top 5",kicker:'ALPHA RADAR',title:"Today's Top 5",title2:'on Binance Alpha',sub:'Scored on 20 criteria learned from past big pumps. Coins up more than 50% in 7 days are left out.'},
+     vi:{badge:'Top 5 hôm nay',kicker:'ALPHA RADAR',title:'Top 5 hôm nay',title2:'trên Binance Alpha',sub:'Chấm điểm theo 20 tiêu chí học từ các đợt pump lớn. Coin đã tăng hơn 50% trong 7 ngày bị loại.'}}},
+ {id:'almost',cat:'data',kind:'list',en:'Almost Top 5',vi:'Sắp vào Top 5',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:'Watchlist',kicker:'ALPHA RADAR',title:'Close to Top 5',title2:'today',sub:'Next in line by score. Not in Top 5 yet.'},
+     vi:{badge:'Theo dõi',kicker:'ALPHA RADAR',title:'Sắp vào Top 5',title2:'hôm nay',sub:'Xếp ngay sau Top 5 theo điểm. Chưa vào Top 5.'}}},
+ {id:'movers',cat:'data',kind:'list',en:'Biggest 24h moves',vi:'Biến động 24h lớn nhất',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:'24h',kicker:'BINANCE ALPHA',title:'Biggest moves',title2:'in 24 hours',sub:'Largest 24h price changes across all Alpha coins. Big moves can reverse fast.'},
+     vi:{badge:'24 giờ',kicker:'BINANCE ALPHA',title:'Biến động lớn nhất',title2:'trong 24 giờ',sub:'Coin Alpha thay đổi giá nhiều nhất 24 giờ qua. Biến động lớn có thể đảo chiều nhanh.'}}},
+ {id:'listings',cat:'data',kind:'list',en:'New Alpha listings',vi:'Coin mới lên Alpha',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
+  d:{en:{badge:'New',kicker:'BINANCE ALPHA',title:'New on',title2:'Binance Alpha',sub:'The latest coins added to Binance Alpha.'},
+     vi:{badge:'Mới',kicker:'BINANCE ALPHA',title:'Coin mới lên',title2:'Binance Alpha',sub:'Những coin vừa được thêm vào Binance Alpha.'}}},
+ {id:'recap',cat:'data',kind:'stats',en:'Market recap',vi:'Tổng kết thị trường',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'Daily recap',kicker:'BINANCE ALPHA',title:'Alpha market today',sub:'Every coin listed on Binance Alpha, in one look.',bigl:'24h volume'},
+     vi:{badge:'Tổng kết ngày',kicker:'BINANCE ALPHA',title:'Thị trường Alpha hôm nay',sub:'Toàn bộ coin trên Binance Alpha, gói trong một ảnh.',bigl:'Volume 24 giờ'}}},
+ {id:'coin',cat:'data',kind:'stats',en:'Coin spotlight',vi:'Tiêu điểm 1 coin',fmts:ALL,f:F(['sym','text','Coin symbol (fills live data)','Mã coin (tự lấy dữ liệu)'],'badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'Spotlight',kicker:'ON RADAR',bigl:'Price'},vi:{badge:'Tiêu điểm',kicker:'TRÊN RADAR',bigl:'Giá'}}},
+ {id:'drop',cat:'drop',kind:'stats',en:'New airdrop',vi:'Airdrop mới',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'New airdrop',kicker:'ALPHA AIRDROP',bigl:'Points needed',barl:'Check your Alpha points before it opens',barr:''},
+     vi:{badge:'Airdrop mới',kicker:'AIRDROP ALPHA',bigl:'Điểm cần',barl:'Kiểm tra điểm Alpha trước giờ mở',barr:''}}},
+ {id:'claim',cat:'drop',kind:'stats',en:'Claim opens soon',vi:'Sắp mở nhận',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'Claim soon',kicker:'ALPHA AIRDROP',bigl:'Points needed',barl:'Opens soon',barr:'First come, first served'},
+     vi:{badge:'Sắp mở nhận',kicker:'AIRDROP ALPHA',bigl:'Điểm cần',barl:'Sắp mở',barr:'Ai nhanh được trước'}}},
+ {id:'tge',cat:'drop',kind:'stats',en:'TGE',vi:'TGE',fmts:ALL,f:F('badge','kicker','title','sub',['bigl','text','Big number label','Nhãn số lớn'],['big','text','Big number','Số lớn'],CARDS,['barl','text','Bottom line, left','Dòng dưới, trái'],['barr','text','Bottom line, right','Dòng dưới, phải']),
+  d:{en:{badge:'TGE',kicker:'BINANCE ALPHA TGE',bigl:'TGE time'},vi:{badge:'TGE',kicker:'TGE BINANCE ALPHA',bigl:'Giờ TGE'}}},
+ {id:'points',cat:'drop',kind:'steps',en:'How Alpha points work',vi:'Điểm Alpha tính thế nào',fmts:ALL,f:F('badge','kicker','title','title2',['steps','rows','Steps: title | text','Bước: tiêu đề | nội dung']),
+  d:{en:{badge:'Guide',kicker:'ALPHA POINTS',title:'Alpha points,',title2:'in 3 steps',steps:'Balance | Points from what you hold on Binance Alpha and in your Binance Wallet.\nVolume | Points from buying Alpha coins; more volume, more points.\nSpend | Each airdrop claim uses points. Check the needed points first.'},
+     vi:{badge:'Hướng dẫn',kicker:'ĐIỂM ALPHA',title:'Điểm Alpha,',title2:'gói trong 3 bước',steps:'Số dư | Điểm theo tài sản bạn giữ trên Binance Alpha và ví Binance Wallet.\nVolume | Điểm theo khối lượng mua coin Alpha; mua nhiều thì điểm cao hơn.\nDùng điểm | Mỗi lần nhận airdrop sẽ trừ điểm. Xem số điểm cần trước.'}}},
+ {id:'intro',cat:'brand',kind:'hero',en:'Intro / pinned',vi:'Giới thiệu / bài ghim',fmts:[...ALL,'hd'],f:F('badge','kicker','title','title2','sub','chips'),
+  d:{en:{badge:'Binance Alpha screener',kicker:'ALPHA RADAR',title:'Spot Binance Alpha setups',title2:'before the crowd.',sub:'Every Binance Alpha coin, scored on 20 criteria learned from past big pumps.',chips:'Daily Top 5, New listings, Airdrops & TGE, Pump alerts'},
+     vi:{badge:'Bảng lọc Binance Alpha',kicker:'ALPHA RADAR',title:'Săn coin Binance Alpha',title2:'trước đám đông.',sub:'Quét mọi coin Binance Alpha, chấm điểm theo 20 tiêu chí học từ các đợt pump lớn.',chips:'Top 5 mỗi ngày, Coin mới, Airdrop & TGE, Cảnh báo pump'}}},
+ {id:'feature',cat:'brand',kind:'hero',en:'New feature',vi:'Tính năng mới',fmts:[...ALL,'hd'],f:F('badge','kicker','title','title2','sub','chips'),
+  d:{en:{badge:'New',kicker:'NEW ON ALPHA RADAR',title:'My wallet',title2:'is live.',sub:'Paste a BNB Chain address and see your Alpha coins with risk notes. Read-only, no connect.',chips:'Read-only, No signup, Free'},
+     vi:{badge:'Mới',kicker:'MỚI TRÊN ALPHA RADAR',title:'Ví của tôi',title2:'đã có.',sub:'Dán địa chỉ ví BNB Chain để xem coin Alpha bạn đang giữ kèm cảnh báo rủi ro. Chỉ xem, không cần kết nối.',chips:'Chỉ xem, Không cần đăng ký, Miễn phí'}}},
+ {id:'how',cat:'brand',kind:'steps',en:'How Top 5 works',vi:'Top 5 chọn thế nào',fmts:ALL,f:F('badge','kicker','title','title2',['steps','rows','Steps: title | text','Bước: tiêu đề | nội dung']),
+  d:{en:{badge:'How it works',kicker:'ALPHA RADAR',title:'How the Top 5',title2:'is picked',steps:'Gates | On Alpha and Futures, not on Spot or Korean exchanges, no pump-and-crash, not up 50%+ in 7 days.\nScore | 0–100 from volume, rebound, momentum, signals and the 20 criteria.\nTop 5 | The five highest scores, refreshed through the day. Backtest on /formula.'},
+     vi:{badge:'Cách hoạt động',kicker:'ALPHA RADAR',title:'Top 5',title2:'được chọn thế nào',steps:'Cổng lọc | Có trên Alpha và Futures, chưa lên Spot hay sàn Hàn, chưa pump rồi sập, chưa tăng 50%+ trong 7 ngày.\nChấm điểm | 0–100 theo volume, hồi phục, đà tăng, tín hiệu và 20 tiêu chí.\nTop 5 | 5 coin điểm cao nhất, cập nhật trong ngày. Kiểm tra dữ liệu cũ ở trang công thức.'}}},
+ {id:'news',cat:'brand',kind:'steps',en:"What's new",vi:'Có gì mới',fmts:ALL,f:F('badge','kicker','title','title2',['steps','rows','Items: title | text','Mục: tiêu đề | nội dung']),
+  d:{en:{badge:'Update',kicker:'ALPHA RADAR',title:"What's new",title2:'this week',steps:'One market table | All Alpha coins in one table; score filters switch to Futures coins.\nTop 5 v1.2 | Coins up more than 50% in 7 days are left out.\nPhone app | Bottom bar, side menu and Add to Home Screen.'},
+     vi:{badge:'Cập nhật',kicker:'ALPHA RADAR',title:'Có gì mới',title2:'tuần này',steps:'Một bảng thị trường | Mọi coin Alpha trong một bảng; lọc theo điểm thì chuyển sang coin Futures.\nTop 5 v1.2 | Coin đã tăng hơn 50% trong 7 ngày bị loại.\nApp điện thoại | Thanh chân, menu bên và thêm vào màn hình chính.'}}},
+ {id:'gm',cat:'social',kind:'big',en:'GM',vi:'GM',fmts:ALL,f:F('badge','kicker',['big','text','Big word','Chữ lớn'],['bigl','text','Line under it','Dòng bên dưới'],'sub'),
+  d:{en:{badge:'Daily',kicker:'ALPHA RADAR',big:'GM',bigl:"Today's Top 5 is live.",sub:"What's on your radar today?"},
+     vi:{badge:'Mỗi ngày',kicker:'ALPHA RADAR',big:'GM',bigl:'Top 5 hôm nay đã có.',sub:'Hôm nay bạn đang theo dõi coin nào?'}}},
+ {id:'milestone',cat:'social',kind:'big',en:'Milestone / number',vi:'Cột mốc / con số',fmts:ALL,f:F('badge','kicker',['big','text','Number','Con số'],['bigl','text','What it counts','Ý nghĩa con số'],'sub'),
+  d:{en:{badge:'Live',kicker:'ALPHA RADAR',bigl:'Binance Alpha coins tracked live',sub:'Prices, volume and scores, updated all day.'},
+     vi:{badge:'Trực tiếp',kicker:'ALPHA RADAR',bigl:'coin Binance Alpha được theo dõi trực tiếp',sub:'Giá, volume và điểm số, cập nhật cả ngày.'}}},
+ {id:'tip',cat:'social',kind:'quote',en:'Tip / lesson',vi:'Mẹo / bài học',fmts:ALL,f:F('badge','kicker',['quote','area','Tip text','Nội dung mẹo'],['src','text','Source line','Dòng nguồn']),
+  d:{en:{badge:'Tip',kicker:'ALPHA TIP',quote:'A coin that already ran more than 50% in a week is not early anymore. Top 5 leaves it out on purpose.',src:'Alpha Radar formula v1.2'},
+     vi:{badge:'Mẹo',kicker:'MẸO ALPHA',quote:'Coin đã chạy hơn 50% trong một tuần thì không còn sớm nữa. Top 5 cố ý loại nó ra.',src:'Công thức Alpha Radar v1.2'}}},
+ {id:'safety',cat:'social',kind:'quote',en:'Safety reminder',vi:'Nhắc an toàn',fmts:ALL,f:F('badge','kicker',['quote','area','Text','Nội dung'],['src','text','Source line','Dòng nguồn']),
+  d:{en:{badge:'Stay safe',kicker:'SAFETY',quote:'Alpha Radar never asks for your seed phrase, private key or to connect a wallet. Anyone who does is not us.',src:'Alpha Radar · read-only'},
+     vi:{badge:'An toàn',kicker:'AN TOÀN',quote:'Alpha Radar không bao giờ hỏi cụm từ khôi phục, khoá riêng hay yêu cầu kết nối ví. Ai hỏi thì không phải chúng tôi.',src:'Alpha Radar · chỉ xem'}}},
+ {id:'poll',cat:'social',kind:'poll',en:'Poll / question',vi:'Bình chọn / câu hỏi',fmts:ALL,f:F('badge','kicker','title',['opts','rows','Options, one per line','Lựa chọn, mỗi dòng một']),
+  d:{en:{badge:'Poll',kicker:'YOUR TURN',title:'What do you check first on a new Alpha coin?',opts:'Volume\nHolders\nFutures listing\nThe chart'},
+     vi:{badge:'Bình chọn',kicker:'ĐẾN LƯỢT BẠN',title:'Bạn xem gì đầu tiên ở một coin Alpha mới?',opts:'Volume\nSố holder\nCó Futures chưa\nBiểu đồ giá'}}},
+ {id:'cover',cat:'brand',kind:'hero',en:'Profile cover',vi:'Ảnh bìa trang',fmts:['hd','og','x'],f:F('badge','kicker','title','title2','sub','chips'),
+  d:{en:{badge:'',kicker:'BUILT BY ZEROBOTS',title:'Alpha Radar',title2:'',sub:'Binance Alpha Screener',chips:'Top 5, Airdrops, EN · VI'},
+     vi:{badge:'',kicker:'ZEROBOTS PHÁT TRIỂN',title:'Alpha Radar',title2:'',sub:'Bảng lọc Binance Alpha',chips:'Top 5, Airdrop, EN · VI'}}}];
+const BY=Object.fromEntries(TPL.map(t=>[t.id,t]));
+const CATS={data:['Live data','Dữ liệu trực tiếp'],drop:['Airdrop & TGE','Airdrop & TGE'],brand:['Brand & updates','Thương hiệu & cập nhật'],social:['Community','Cộng đồng']};
+
+// ---------- state ----------
+const KEY='zb.studio';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const S=Object.assign({tpl:'top5',fmt:'x',lang:UI,theme:'dark',bg:'grid',acc:'',scale:100,align:'left',logo:1,built:1,badge:1,url:1,nfa:1,date:1,icons:1,tags:1,tab:'text'},saved.s||{});
+const V=saved.v||{};      // user edits: V[tpl.lang][field]
+const CAP=saved.c||{};    // user-edited captions: CAP[tpl.lang]
+let LIVE={};              // live defaults: LIVE[tpl][lang][field]
+let D=null,ICON={};
+const save=()=>{clearTimeout(save.h);save.h=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({s:S,v:V,c:CAP}))}catch(e){}},300)};
+const vk=()=>S.tpl+'.'+S.lang;
+function get(k,tid=S.tpl,l=S.lang){const u=V[tid+'.'+l];if(u&&u[k]!=null)return u[k];const lv=LIVE[tid]&&LIVE[tid][l];if(lv&&lv[k]!=null)return lv[k];const d=BY[tid].d[l];return d&&d[k]!=null?d[k]:''}
+const isLive=(k)=>{const lv=LIVE[S.tpl]&&LIVE[S.tpl][S.lang];const u=V[vk()];return !!(lv&&lv[k]!=null&&!(u&&u[k]!=null))};
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const cells=s=>lines(s).map(x=>x.split('|').map(y=>y.trim()));
+
+// ---------- live data ----------
+async function loadData(){
+  $('#info').textContent=T('Loading live data…','Đang tải dữ liệu…');
+  const j=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const [scan,list,drops]=await Promise.all([j('/api/scan').catch(()=>null),j('/api/list').catch(()=>null),j('/data/airdrops.json').catch(()=>null)]);
+  D={scan,list:list&&list.tokens||[],drops,at:Date.now()};
+  for(const t of [...D.list,...(scan&&scan.tokens||[])])if(t.icon&&t.symbol)ICON[t.symbol.toUpperCase()]=t.icon;
+  buildLive();info();render();
+}
+function info(){$('#info').textContent=D?T('Live data ','Dữ liệu lúc ')+new Date(D.at).toISOString().slice(11,16)+' UTC':''}
+function tok(id){return D.scan&&D.scan.tokens.find(t=>t.alphaId===id)}
+function buildLive(){
+  LIVE={};if(!D)return;const L=(id,en,vi)=>{LIVE[id]={en,vi}};
+  const sc=t=>t.pot&&t.pot.s!=null?t.pot.s:t.score;
+  const rowT=(t,l)=>`${t.symbol} | ${sc(t)} ${l==='vi'?'điểm':'pts'} | MC ${usd(t.mc)} · 7${l==='vi'?'N':'d'} ${pct(t.hist&&t.hist.ch7)}`;
+  if(D.scan){
+    const a=(D.scan.top5||[]).map(tok).filter(Boolean),b=(D.scan.next||[]).map(tok).filter(Boolean);
+    if(a.length)L('top5',{rows:a.map(t=>rowT(t,'en')).join('\n')},{rows:a.map(t=>rowT(t,'vi')).join('\n')});
+    if(b.length)L('almost',{rows:b.map(t=>rowT(t,'en')).join('\n')},{rows:b.map(t=>rowT(t,'vi')).join('\n')});
+  }
+  const M=D.list;
+  if(M.length){
+    const mv=[...M].filter(t=>t.ch24h!=null).sort((x,y)=>Math.abs(y.ch24h)-Math.abs(x.ch24h)).slice(0,5);
+    const r=l=>mv.map(t=>`${t.symbol} | ${pct(t.ch24h)} | MC ${usd(t.mc)} · Vol ${usd(t.volRaw)}`).join('\n');
+    L('movers',{rows:r('en')},{rows:r('vi')});
+    const nw=[...M].filter(t=>t.listingTime).sort((x,y)=>y.listingTime-x.listingTime).slice(0,5);
+    const r2=l=>nw.map(t=>`${t.symbol} | ${ago(t.listingTime,l)} | ${t.chain||''} · MC ${usd(t.mc)}`).join('\n');
+    L('listings',{rows:r2('en')},{rows:r2('vi')});
+    const vol=M.reduce((s,t)=>s+(t.volRaw||0),0),up=M.filter(t=>t.ch24h>0).length,dn=M.filter(t=>t.ch24h<0).length,top=[...M].filter(t=>t.ch24h!=null).sort((x,y)=>y.ch24h-x.ch24h)[0];
+    const ch={};for(const t of M)ch[t.chain]=(ch[t.chain]||0)+1;const c1=Object.entries(ch).sort((x,y)=>y[1]-x[1])[0];
+    L('recap',{big:usd(vol),cards:`Coins | ${M.length} | listed on Alpha\nUp 24h | ${up} | coins\nDown 24h | ${dn} | coins\nTop mover | ${top?top.symbol:'—'} | ${top?pct(top.ch24h):''}`,barl:`Most coins on ${c1?c1[0]:'—'}`,barr:c1?c1[1]+' coins':''},
+               {big:usd(vol),cards:`Số coin | ${M.length} | đang niêm yết\nTăng 24h | ${up} | coin\nGiảm 24h | ${dn} | coin\nTăng mạnh nhất | ${top?top.symbol:'—'} | ${top?pct(top.ch24h):''}`,barl:`Nhiều coin nhất trên ${c1?c1[0]:'—'}`,barr:c1?c1[1]+' coin':''});
+    L('milestone',{big:String(M.length)},{big:String(M.length)});
+    coinLive();
+  }
+  const R=D.drops&&D.drops.rows||[];
+  const pick=k=>{const up=(D.drops&&D.drops.upcoming||[]).filter(x=>!k||x.kind===k);const r=R.filter(x=>x.kind===k).sort((a,b)=>b.t-a.t);return up[0]||r.find(x=>x.points!=null)||r[0]};
+  const dropF=(x,l,claim)=>{if(!x)return null;const vi=l==='vi';return{title:'$'+x.sym,sub:`${x.name||''}${x.chain?' · '+x.chain:''}`,big:x.points!=null?String(x.points):'—',
+    cards:`${vi?'Số lượng':'Amount'} | ${x.amount!=null?nf(x.amount):'—'} | ${x.sym}\n${vi?'Giờ mở':'Opens'} | ${x.t?new Date(x.t).toISOString().slice(11,16)+' UTC':'—'} | ${x.t?new Date(x.t).toISOString().slice(0,10):''}\n${vi?'Giá hiện tại':'Price now'} | ${x.now!=null?usd(x.now):'—'} | ${vi?'giá DEX':'DEX price'}\n${vi?'Vốn hoá':'Market cap'} | ${usd(x.mc)} | `}};
+  const a=pick('airdrop');if(a){L('drop',dropF(a,'en'),dropF(a,'vi'));L('claim',dropF(a,'en',1),dropF(a,'vi',1))}
+  const g=pick('tge');if(g){const f=l=>{const vi=l==='vi';return{title:'$'+g.sym,sub:`${g.name||''}${g.chain?' · '+g.chain:''}`,big:g.t?new Date(g.t).toISOString().slice(11,16)+' UTC':'—',
+    cards:`${vi?'Ngày':'Date'} | ${g.t?new Date(g.t).toISOString().slice(0,10):'—'} | UTC\n${vi?'Giá hiện tại':'Price now'} | ${g.now!=null?usd(g.now):'—'} | \n${vi?'Đỉnh':'High'} | ${g.ath!=null?usd(g.ath):'—'} | ${g.athX?g.athX+'×':''}\n${vi?'Vốn hoá':'Market cap'} | ${usd(g.mc)} | `,barl:vi?'Giá thay đổi rất nhanh quanh giờ TGE':'Prices move fast around TGE',barr:''}};L('tge',f('en'),f('vi'))}
+}
+function coinLive(){
+  if(!D||!D.list.length)return;const want=(get('sym','coin','en')||'').toUpperCase().replace('$','');
+  const s=D.scan&&D.scan.tokens||[];
+  const t=D.list.find(x=>x.symbol.toUpperCase()===want)||D.list.find(x=>x.alphaId===(D.scan&&D.scan.top5&&D.scan.top5[0]))||D.list[0];
+  const st=s.find(x=>x.alphaId===t.alphaId);
+  const f=l=>{const vi=l==='vi';return{sym:t.symbol,title:'$'+t.symbol,sub:`${t.name||''} · ${t.chain||''}`,big:usd(t.price),
+    cards:`${vi?'Vốn hoá':'Market cap'} | ${usd(t.mc)} | FDV ${usd(t.fdv)}\n24h | ${pct(t.ch24h)} | Vol ${usd(t.volRaw)}\nHolders | ${nf(t.holders)} | \n${vi?'Thanh khoản':'Liquidity'} | ${usd(t.liquidity)} | `,
+    barl:st?(vi?`Điểm Alpha Radar: ${st.pot?st.pot.s:st.score}`:`Alpha Radar score: ${st.pot?st.pot.s:st.score}`):(vi?'Chưa có Futures, chưa chấm điểm':'No Futures yet, not scored'),barr:t.listingTime?(vi?'Lên Alpha ':'On Alpha since ')+new Date(t.listingTime).toISOString().slice(0,10):''}};
+  LIVE.coin={en:f('en'),vi:f('vi')};
+  if(V['coin.vi']&&V['coin.vi'].sym==null&&V['coin.en']&&V['coin.en'].sym!=null)V['coin.vi'].sym=V['coin.en'].sym;
+}
+
+// ---------- canvas drawing ----------
+const cv=$('#cv'),IMG={};
+function img(src){if(!src)return null;if(IMG[src])return IMG[src].complete&&IMG[src].naturalWidth?IMG[src]:null;const i=new Image();i.decoding='async';i.onload=()=>render();i.src=src;IMG[src]=i;return null}
+const LOGO='/favicon.svg';
+function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function font(c,w,s,fam){c.font=`${w} ${Math.round(s)}px ${fam}`}
+const SG="'Space Grotesk',Inter,sans-serif",IN="Inter,system-ui,sans-serif",MO="'JetBrains Mono',ui-monospace,monospace";
+function spacing(c,v){if('letterSpacing' in c)c.letterSpacing=v}
+function wrap(c,text,w){const out=[];for(const para of String(text).split('\n')){const words=para.split(/\s+/).filter(Boolean);let ln='';for(const wd of words){const t=ln?ln+' '+wd:wd;if(c.measureText(t).width<=w||!ln)ln=t;else{out.push(ln);ln=wd}}out.push(ln)}return out.filter((x,i,a)=>x||a.length===1)}
+// shrink font until text fits in maxLines
+function fit(c,text,wgt,size,fam,w,maxLines,min){let s=size;for(;s>min;s*=0.94){font(c,wgt,s,fam);const L=wrap(c,text,w);if(L.length<=maxLines&&L.every(x=>c.measureText(x).width<=w))return{s,L}}font(c,wgt,min,fam);let L=wrap(c,text,w);if(L.length>maxLines){L=L.slice(0,maxLines);L[maxLines-1]=L[maxLines-1].replace(/\s*\S*$/,'')+'…'}return{s:min,L}}
+function ellip(c,t,w){t=String(t);if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
+function hue(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%360;return h}
+
+function theme(){const t={...THEMES[S.theme]};if(S.acc){t.acc=S.acc;t.fill=S.acc;t.fillInk=lum(S.acc)>0.5?'#0B0D10':'#FFFFFF'}return t}
+function lum(h){const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*g+.0722*b}
+function alpha(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+
+function background(c,W,H,th,U){
+  c.fillStyle=th.bg;c.fillRect(0,0,W,H);
+  if(S.bg==='grid'){c.strokeStyle=alpha(th.ink,.045);c.lineWidth=1;const g=6*U;c.beginPath();for(let x=g;x<W;x+=g){c.moveTo(x+.5,0);c.lineTo(x+.5,H)}for(let y=g;y<H;y+=g){c.moveTo(0,y+.5);c.lineTo(W,y+.5)}c.stroke();
+    const rg=c.createRadialGradient(W*.85,H*.15,0,W*.85,H*.15,Math.max(W,H)*.7);rg.addColorStop(0,alpha(th.acc,.10));rg.addColorStop(1,alpha(th.acc,0));c.fillStyle=rg;c.fillRect(0,0,W,H)}
+  if(S.bg==='glow'){const rg=c.createRadialGradient(W*.8,H*.2,0,W*.8,H*.2,Math.max(W,H)*.8);rg.addColorStop(0,alpha(th.acc,.22));rg.addColorStop(1,alpha(th.acc,0));c.fillStyle=rg;c.fillRect(0,0,W,H);
+    const r2=c.createRadialGradient(W*.1,H*.95,0,W*.1,H*.95,Math.max(W,H)*.5);r2.addColorStop(0,alpha(th.acc,.08));r2.addColorStop(1,alpha(th.acc,0));c.fillStyle=r2;c.fillRect(0,0,W,H)}
+  if(S.bg==='radar'){c.strokeStyle=alpha(th.acc,.09);c.lineWidth=Math.max(1,U*.25);const cx=W*.92,cy=H*.95;for(let r=12*U;r<Math.max(W,H)*1.4;r+=14*U){c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke()}}
+}
+function radar(c,x,y,w,h,th,U){
+  const R=Math.min(w,h)/2*.94,cx=x+w/2,cy=y+h/2;
+  const rg=c.createRadialGradient(cx,cy,0,cx,cy,R);rg.addColorStop(0,alpha(th.acc,.13));rg.addColorStop(1,alpha(th.acc,.02));c.fillStyle=rg;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.fill();
+  c.strokeStyle=alpha(th.acc,.22);c.lineWidth=Math.max(1,U*.18);for(const k of [.33,.66]){c.beginPath();c.arc(cx,cy,R*k,0,Math.PI*2);c.stroke()}
+  c.beginPath();c.moveTo(cx-R,cy);c.lineTo(cx+R,cy);c.moveTo(cx,cy-R);c.lineTo(cx,cy+R);c.strokeStyle=alpha(th.acc,.14);c.stroke();
+  const a0=-Math.PI/2+.35,a1=-Math.PI/2+1.05;
+  if(c.createConicGradient){const cg=c.createConicGradient(a0,cx,cy);cg.addColorStop(0,alpha(th.acc,0));cg.addColorStop((a1-a0)/(Math.PI*2),alpha(th.acc,.38));cg.addColorStop((a1-a0)/(Math.PI*2)+.0001,alpha(th.acc,0));cg.addColorStop(1,alpha(th.acc,0));c.fillStyle=cg}else c.fillStyle=alpha(th.acc,.15);
+  c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R,a0,a1);c.closePath();c.fill();
+  c.strokeStyle=th.acc;c.lineWidth=Math.max(1.5,U*.3);c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a1)*R,cy+Math.sin(a1)*R);c.stroke();
+  c.lineWidth=Math.max(2,U*.45);c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();
+  c.fillStyle=th.acc;for(const [a,k,s] of [[-2.3,.78,.9],[-.2,.55,.7],[2.5,.82,.6],[-1.2,.9,1.1]]){c.beginPath();c.arc(cx+Math.cos(a)*R*k,cy+Math.sin(a)*R*k,U*s,0,Math.PI*2);c.fill()}
+  const L=img(LOGO);if(L){const s=R*.42;c.drawImage(L,cx-s/2,cy-s/2,s,s)}
+}
+
+// text block: kicker, title, title2 (lime), sub, chips. returns height used
+function textBlock(c,b,th,U,dry){
+  const al=S.align,X=al==='center'?b.x+b.w/2:b.x;c.textAlign=al==='center'?'center':'left';c.textBaseline='alphabetic';
+  let y=b.y;const tall=b.tall;
+  const k=get('kicker');if(k){font(c,700,1.75*U,MO);spacing(c,(0.2*U)+'px');y+=1.75*U;if(!dry){c.fillStyle=th.acc;c.fillText(ellip(c,k.toUpperCase(),b.w),X,y)}spacing(c,'0px');y+=2.4*U}
+  const t1=get('title'),t2=get('title2');const ts=(tall?7.4:6.6)*U*(b.tsz||1);
+  const both=[t1,t2].filter(Boolean).join(' ');
+  if(both){const ft=fit(c,both,700,ts,SG,b.w,b.maxT||4,2.6*U);const lh=ft.s*1.06;
+    // split back: words of t1 in ink, t2 in lime
+    const n1=t1?t1.split(/\s+/).filter(Boolean).length:0;let wi=0;
+    for(const ln of ft.L){y+=ft.s*.92;if(!dry){const ws=ln.split(' ');let parts=[[],[]];for(const w of ws){(wi<n1?parts[0]:parts[1]).push(w);wi++}
+        font(c,700,ft.s,SG);const a=parts[0].join(' '),bb=parts[1].join(' '),sp=a&&bb?' ':'';const fw=c.measureText(a+sp+bb).width;let sx=al==='center'?X-fw/2:X;c.textAlign='left';
+        c.fillStyle=th.ink;c.fillText(a+sp,sx,y);sx+=c.measureText(a+sp).width;c.fillStyle=th.acc;c.fillText(bb,sx,y);c.textAlign=al==='center'?'center':'left'}
+      else wi+=ln.split(' ').length;y+=lh-ft.s*.92}
+    y+=1.6*U}
+  const s=get('sub');if(s){const ft=fit(c,s,400,2.35*U*(b.ssz||1),IN,b.w,b.maxS||4,1.6*U);font(c,400,ft.s,IN);c.fillStyle=th.mute;for(const ln of ft.L){y+=ft.s;if(!dry)c.fillText(ln,X,y);y+=ft.s*.42}y+=1.4*U}
+  const ch=get('chips');if(ch){const cs=ch.split(',').map(x=>x.trim()).filter(Boolean);font(c,600,1.75*U,IN);const ph=4.2*U,gap=1*U,pad=1.6*U;let rows=[[]],rw=0;
+    for(const t of cs){const w=c.measureText(t).width+pad*2;if(rw+w>b.w&&rows[rows.length-1].length){rows.push([]);rw=0}rows[rows.length-1].push([t,w]);rw+=w+gap}
+    for(const r of rows){const tw=r.reduce((s,[,w])=>s+w+gap,-gap);let x=al==='center'?X-tw/2:X;
+      if(!dry)for(const [t,w] of r){rr(c,x,y,w,ph,ph/2);c.fillStyle=alpha(th.acc,.1);c.fill();c.strokeStyle=alpha(th.acc,.45);c.lineWidth=Math.max(1,U*.15);c.stroke();c.fillStyle=th.ink;c.textAlign='center';c.fillText(t,x+w/2,y+ph*.66);x+=w+gap}
+      y+=ph+gap}c.textAlign=al==='center'?'center':'left';y+=.6*U}
+  return y-b.y;
+}
+function coinDot(c,sym,x,y,d,th){const u=S.icons&&ICON[String(sym).toUpperCase()];const im=u?img('/api/icon?u='+encodeURIComponent(u)):null;
+  c.save();rr(c,x,y,d,d,d*.28);c.clip();if(im){c.fillStyle='#fff';c.fillRect(x,y,d,d);c.drawImage(im,x,y,d,d)}else{c.fillStyle=`hsl(${hue(sym)},55%,42%)`;c.fillRect(x,y,d,d);font(c,700,d*.42,SG);c.fillStyle='#fff';c.textAlign='center';c.fillText(String(sym).slice(0,2),x+d/2,y+d*.65)}c.restore();c.textAlign='left'}
+function listPanel(c,b,th,U){
+  const R=cells(get('rows')).slice(0,8);if(!R.length)return;const n=R.length,gap=1.2*U;const rh=Math.min((b.h-gap*(n-1))/n,b.tall?(b.h>110*U?15:12)*U:11*U);const tot=rh*n+gap*(n-1);let y=b.y+(b.center?(b.h-tot)/2:0);
+  R.forEach(([sym='',val='',sub=''],i)=>{rr(c,b.x,y,b.w,rh,rh*.22);c.fillStyle=th.card;c.fill();c.strokeStyle=i===0?alpha(th.acc,.55):th.line;c.lineWidth=Math.max(1,U*.15);c.stroke();
+    const p=rh*.22;font(c,700,rh*.26,MO);c.fillStyle=th.mute;c.textAlign='left';c.fillText(String(i+1),b.x+p,y+rh*.6);
+    const d=rh*.56,ix=b.x+p+rh*.38;coinDot(c,sym.replace('$',''),ix,y+(rh-d)/2,d,th);
+    font(c,700,rh*.3,MO);const vw=c.measureText(val).width;c.fillStyle=th.acc;c.textAlign='right';c.fillText(val,b.x+b.w-p,y+rh*(sub?.44:.6));
+    const tx=ix+d+rh*.22,tw=b.x+b.w-p-vw-rh*.25-tx;c.textAlign='left';
+    font(c,700,rh*.32,SG);c.fillStyle=th.ink;c.fillText(ellip(c,'$'+sym.replace('$',''),Math.max(tw,rh)),tx,y+rh*(sub?.44:.6));
+    if(sub){font(c,500,rh*.2,IN);c.fillStyle=th.mute;c.fillText(ellip(c,sub,b.x+b.w-p-tx),tx,y+rh*.76)}
+    y+=rh+gap});
+}
+function statsPanel(c,b,th,U){
+  const C=cells(get('cards')).slice(0,4),bl=get('bigl'),bg=get('big'),bL=get('barl'),bR=get('barr');
+  const cols=b.w>70*U&&!b.tall?(C.length>2?2:C.length||1):2;const rowsN=Math.ceil(C.length/cols)||0;
+  const bigS=Math.min(b.tall?16*U:13*U,b.w/Math.max(3,String(bg).length*.62));const ch=(b.tall?12:11)*U,gap=1.4*U,barH=bL||bR?5.2*U:0;
+  const need=(bl?2.8*U:0)+(bg?bigS*1.05+1.5*U:0)+rowsN*ch+(rowsN-1)*gap+(barH?barH+gap*1.5:0);let y=b.y+(b.center?Math.max(0,(b.h-need)/2):0);
+  c.textAlign='left';
+  if(bl){font(c,600,1.9*U,IN);c.fillStyle=th.mute;y+=1.9*U;c.fillText(ellip(c,bl,b.w),b.x,y);y+=.9*U}
+  if(bg){font(c,700,bigS,SG);const s=fit(c,bg,700,bigS,SG,b.w,1,3*U);font(c,700,s.s,SG);c.fillStyle=th.acc;y+=s.s*.9;c.fillText(s.L[0],b.x,y);y+=s.s*.15+1.5*U}
+  const cw=(b.w-gap*(cols-1))/cols;
+  C.forEach(([l='',v='',s=''],i)=>{const cx=b.x+(i%cols)*(cw+gap),cy=y+Math.floor(i/cols)*(ch+gap);rr(c,cx,cy,cw,ch,1.4*U);c.fillStyle=th.card;c.fill();c.strokeStyle=th.line;c.lineWidth=Math.max(1,U*.15);c.stroke();
+    const p=1.8*U;font(c,500,1.9*U,IN);c.fillStyle=th.mute;c.fillText(ellip(c,l,cw-2*p),cx+p,cy+p+1.6*U);
+    const vs=fit(c,v,700,4*U,SG,cw-2*p,1,2*U);font(c,700,vs.s,SG);c.fillStyle=th.ink;c.fillText(vs.L[0],cx+p,cy+ch*.64);
+    if(s){font(c,500,1.6*U,IN);c.fillStyle=th.mute;c.fillText(ellip(c,s,cw-2*p),cx+p,cy+ch-p*.7)}});
+  y+=rowsN*ch+Math.max(0,rowsN-1)*gap;
+  if(barH){y+=gap*1.5;rr(c,b.x,y,b.w,barH,1.4*U);c.fillStyle=alpha(th.acc,.08);c.fill();c.strokeStyle=alpha(th.acc,.5);c.lineWidth=Math.max(1,U*.15);c.stroke();
+    font(c,700,1.75*U,IN);c.fillStyle=th.acc;const rw=bR?(font(c,500,1.6*U,IN),c.measureText(bR).width):0;font(c,700,1.75*U,IN);c.fillText(ellip(c,bL,b.w-4*U-rw),b.x+2*U,y+barH*.62);
+    if(bR){font(c,500,1.6*U,IN);c.fillStyle=th.mute;c.textAlign='right';c.fillText(bR,b.x+b.w-2*U,y+barH*.62);c.textAlign='left'}}
+}
+function stepsPanel(c,b,th,U0){const U=b.tall&&b.h>90*U0?U0*1.25:U0;
+  const R=cells(get('steps')).slice(0,5);if(!R.length)return;const n=R.length,gap=1.4*U;const p=2*U,cw=b.w-2*p-6*U;
+  font(c,400,2*U,IN);const hs=R.map(([t,x=''])=>{const L=wrap(c,x,cw);return Math.max(9*U,p*2+3*U+L.length*2.7*U)});
+  let tot=hs.reduce((a,v)=>a+v,0)+gap*(n-1),k=1;if(tot>b.h){k=b.h/tot;tot=b.h}
+  let y=b.y+(b.center?(b.h-tot)/2:0);
+  R.forEach(([t='',x=''],i)=>{const h=hs[i]*k;rr(c,b.x,y,b.w,h,1.6*U);c.fillStyle=th.card;c.fill();c.strokeStyle=th.line;c.lineWidth=Math.max(1,U*.15);c.stroke();
+    const d=4.4*U*Math.min(1,k*1.1);rr(c,b.x+p,y+p,d,d,d*.3);c.fillStyle=th.fill;c.fill();font(c,700,d*.5,MO);c.fillStyle=th.fillInk;c.textAlign='center';c.fillText(String(i+1),b.x+p+d/2,y+p+d*.68);c.textAlign='left';
+    const tx=b.x+p+d+2*U,tw=b.x+b.w-p-tx;font(c,700,2.5*U*Math.min(1,k*1.15),SG);c.fillStyle=th.ink;c.fillText(ellip(c,t,tw),tx,y+p+2.6*U*Math.min(1,k*1.1));
+    const fs=2*U*Math.min(1,k*1.15);font(c,400,fs,IN);c.fillStyle=th.mute;let yy=y+p+2.6*U*Math.min(1,k*1.1)+fs*1.5;for(const ln of wrap(c,x,tw)){if(yy>y+h-p*.4)break;c.fillText(ln,tx,yy);yy+=fs*1.35}
+    y+=h+gap});
+}
+function bigPanel(c,b,th,U){
+  const bg=get('big'),bl=get('bigl'),s=get('sub');const cx=b.x+b.w/2;c.textAlign='center';
+  const f1=fit(c,bg||'—',700,Math.min(b.h*.5,30*U),SG,b.w,1,6*U);const f2=bl?fit(c,bl,600,3.4*U,SG,b.w,2,2*U):null;const f3=s?fit(c,s,400,2.3*U,IN,b.w,2,1.6*U):null;
+  const h=f1.s*.95+(f2?f2.L.length*f2.s*1.2+1.5*U:0)+(f3?f3.L.length*f3.s*1.35+1.2*U:0);let y=b.y+(b.h-h)/2;
+  font(c,700,f1.s,SG);c.fillStyle=th.acc;y+=f1.s*.85;c.fillText(f1.L[0],cx,y);y+=f1.s*.1+1.5*U;
+  if(f2){font(c,600,f2.s,SG);c.fillStyle=th.ink;for(const ln of f2.L){y+=f2.s;c.fillText(ln,cx,y);y+=f2.s*.2}y+=1.2*U}
+  if(f3){font(c,400,f3.s,IN);c.fillStyle=th.mute;for(const ln of f3.L){y+=f3.s;c.fillText(ln,cx,y);y+=f3.s*.35}}
+  c.textAlign='left';
+}
+function quotePanel(c,b,th,U){
+  const q=get('quote'),src=get('src');const p=3*U;const f=fit(c,q,600,b.tall?4.4*U:3.8*U,SG,b.w-2*p-1.2*U,b.tall?9:6,2*U);
+  const h=p*2+5*U+f.L.length*f.s*1.3+(src?3.6*U:0);const y0=b.y+Math.max(0,(b.h-h)/2);
+  rr(c,b.x,y0,b.w,Math.min(h,b.h),2*U);c.fillStyle=th.card;c.fill();c.strokeStyle=th.line;c.lineWidth=Math.max(1,U*.15);c.stroke();
+  c.fillStyle=th.acc;rr(c,b.x,y0+p,1*U,Math.min(h,b.h)-2*p,.5*U);c.fill();
+  font(c,700,9*U,SG);c.fillStyle=alpha(th.acc,.9);c.textAlign='left';c.fillText('“',b.x+p,y0+p+6.4*U);
+  let y=y0+p+5*U;font(c,600,f.s,SG);c.fillStyle=th.ink;for(const ln of f.L){y+=f.s;c.fillText(ln,b.x+p+1.2*U,y);y+=f.s*.3}
+  if(src){font(c,500,1.8*U,IN);c.fillStyle=th.mute;c.fillText('— '+src,b.x+p+1.2*U,y+3*U)}
+}
+function pollPanel(c,b,th,U){
+  const O=lines(get('opts')).slice(0,6);if(!O.length)return;const gap=1.3*U,rh=Math.min((b.h-gap*(O.length-1))/O.length,8.5*U);const tot=rh*O.length+gap*(O.length-1);let y=b.y+(b.center?(b.h-tot)/2:0);
+  O.forEach((o,i)=>{rr(c,b.x,y,b.w,rh,rh/2);c.fillStyle=th.card;c.fill();c.strokeStyle=th.line;c.lineWidth=Math.max(1,U*.15);c.stroke();
+    const d=rh*.62;c.beginPath();c.arc(b.x+rh/2,y+rh/2,d/2,0,Math.PI*2);c.fillStyle=th.fill;c.fill();font(c,700,d*.5,MO);c.fillStyle=th.fillInk;c.textAlign='center';c.fillText('ABCDEF'[i],b.x+rh/2,y+rh/2+d*.18);
+    c.textAlign='left';font(c,600,rh*.32,SG);c.fillStyle=th.ink;c.fillText(ellip(c,o,b.w-rh*1.4),b.x+rh*1.05,y+rh*.6);y+=rh+gap});
+}
+const PANEL={list:listPanel,stats:statsPanel,steps:stepsPanel,big:bigPanel,quote:quotePanel,poll:pollPanel};
+
+function draw(c,W,H){
+  const th=theme(),Ub=Math.sqrt(W*H)/120,U=Ub*S.scale/100,P=6.5*Ub,tp=BY[S.tpl],L=S.lang;
+  const wide=W/H>=1.6,band=W/H>=2.4;
+  background(c,W,H,th,Ub);
+  // header
+  const hh=5.2*Ub;let hy=P;
+  if(S.logo){const im=img(LOGO);if(im)c.drawImage(im,P,hy,hh,hh);font(c,700,2.4*Ub,SG);spacing(c,(.28*Ub)+'px');c.fillStyle=th.acc===th.ink?th.ink:th.acc;c.textAlign='left';c.textBaseline='alphabetic';
+    const nx=P+hh+1.6*Ub;c.fillText('ALPHA RADAR',nx,hy+hh*.5+(S.built?-.1*Ub:.75*Ub));const nw=c.measureText('ALPHA RADAR').width;
+    if(S.built){font(c,600,1.35*Ub,IN);spacing(c,(.25*Ub)+'px');c.fillStyle=th.mute;c.fillText(L==='vi'?'BỞI ZEROBOTS':'BY ZEROBOTS',nx,hy+hh*.5+2*Ub)}spacing(c,'0px')}
+  const bd=get('badge');
+  if(S.badge&&bd&&!(band&&tp.kind==='hero')){font(c,700,1.55*Ub,IN);spacing(c,(.18*Ub)+'px');const t=bd.toUpperCase(),tw=c.measureText(t).width,ph=3.8*Ub,pw=tw+4.6*Ub,bx=W-P-pw,by=hy+(hh-ph)/2;
+    rr(c,bx,by,pw,ph,ph/2);c.fillStyle=alpha(th.acc,.1);c.fill();c.strokeStyle=alpha(th.acc,.5);c.lineWidth=Math.max(1,Ub*.15);c.stroke();
+    c.beginPath();c.arc(bx+1.8*Ub,by+ph/2,.55*Ub,0,Math.PI*2);c.fillStyle=th.acc;c.fill();c.fillStyle=th.ink;c.fillText(t,bx+3*Ub,by+ph*.66);spacing(c,'0px')}
+  const top=(S.logo||(S.badge&&bd))?P+hh+(band?2.5:wide?4.5:6)*Ub:P;
+  // footer
+  let bot=H-P;const fl=[S.date?dstr(L):'',S.nfa?(L==='vi'?'Không phải lời khuyên đầu tư':'Not financial advice'):''].filter(Boolean).join(' · ');
+  if(S.url||fl){font(c,700,1.85*Ub,IN);c.textAlign='left';
+    if(S.url){if(band){c.fillStyle=th.ink;c.fillText('alpha.zerobots.network',P,bot)}else{const tw=c.measureText('alpha.zerobots.network').width+3.6*Ub,ph=4.4*Ub;rr(c,P,bot-ph,tw,ph,ph/2);c.fillStyle=th.fill;c.fill();c.fillStyle=th.fillInk;c.fillText('alpha.zerobots.network',P+1.8*Ub,bot-ph*.32)}}
+    if(fl){if(band&&tp.kind==='hero'){const ux=S.url?(font(c,700,1.85*Ub,IN),c.measureText('alpha.zerobots.network').width+2*Ub):0;font(c,500,1.45*Ub,IN);c.fillStyle=th.mute;c.fillText(fl,P+ux,bot)}else{font(c,500,1.45*Ub,IN);c.fillStyle=th.mute;c.textAlign='right';c.fillText(fl,W-P,bot-(band||!S.url?0:1.3*Ub));c.textAlign='left'}}
+    bot-=(band?3.5:S.url?8:5)*Ub}
+  // body
+  const bw=W-2*P,bh=bot-top;
+  if(tp.kind==='big'||tp.kind==='quote'){const k=get('kicker');let y=top;if(k&&tp.kind==='quote'){font(c,700,1.75*U,MO);spacing(c,(.2*U)+'px');c.fillStyle=th.acc;c.textAlign=S.align==='center'||wide?'center':'left';c.fillText(k.toUpperCase(),c.textAlign==='center'?W/2:P,top+1.75*U);spacing(c,'0px');c.textAlign='left';y+=4*U}
+    const qw=tp.kind==='quote'&&wide?Math.min(bw,bw*.7):bw;PANEL[tp.kind](c,{x:(W-qw)/2,y,w:qw,h:bot-y,tall:!wide,center:1},th,U);return}
+  if(wide){
+    const heroish=tp.kind==='hero';const lw=band?bw*.58:heroish?bw*.55:tp.kind==='big'?bw*.42:bw*.45;const gx=4*U;
+    const tb={x:P,y:top,w:lw-gx,h:bh,maxT:band?2:3,maxS:band?2:3,tsz:band?.95:1,ssz:band?.9:1};
+    const used=textBlock(c,tb,th,U,true);textBlock(c,{...tb,y:top+Math.max(0,(bh-used)/2)},th,U,false);
+    const pb={x:P+lw+gx,y:top,w:bw-lw-gx,h:bh,center:1};
+    if(heroish)radar(c,pb.x+pb.w*.04,band?-H*.1:pb.y-2*U,pb.w*.96,band?H*1.2:pb.h+4*U,th,U);else PANEL[tp.kind](c,pb,th,U);
+  }else{
+    const tb={x:P,y:top,w:bw,h:bh*.45,tall:1,maxT:3,maxS:3};
+    let used=textBlock(c,tb,th,U,true);used=Math.min(used,bh*.5);textBlock(c,tb,th,U,false);
+    const pb={x:P,y:top+used+2*U,w:bw,h:bh-used-2*U,tall:1,center:1};
+    if(tp.kind==='hero')radar(c,pb.x,pb.y,pb.w,pb.h,th,U);else PANEL[tp.kind](c,pb,th,U);
+  }
+}
+let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const f=FMT[S.fmt];cv.width=f.w;cv.height=f.h;draw(cv.getContext('2d'),f.w,f.h);caption()})}
+
+// ---------- captions (post text) ----------
+const TAGS='#BinanceAlpha #BNBChain';
+function capGen(){
+  const l=S.lang,vi=l==='vi',g=k=>get(k),R=cells(g('rows')),NFA=vi?'Chỉ để tham khảo, không phải lời khuyên đầu tư.':'Info only, not financial advice.';
+  const rows=R.map((r,i)=>`${i+1}. $${(r[0]||'').replace('$','')} · ${r[1]||''}`).join('\n');
+  const C=cells(g('cards')).map(r=>`${r[0]}: ${r[1]}${r[2]?' ('+r[2]+')':''}`).join('\n');
+  const st=cells(g('steps')).map((r,i)=>`${i+1}. ${r[0]}: ${r[1]||''}`).join('\n');
+  const t={
+   top5:vi?`Top 5 hôm nay trên Alpha Radar:\n\n${rows}\n\nChấm điểm từ dữ liệu Binance Alpha. Coin đã tăng hơn 50% trong 7 ngày bị loại.\n\n${NFA}`:`Today's Top 5 on Alpha Radar:\n\n${rows}\n\nScored on Binance Alpha data. Coins already up more than 50% in 7 days are left out.\n\n${NFA}`,
+   almost:vi?`Sắp vào Top 5 hôm nay:\n\n${rows}\n\nXếp ngay sau Top 5 theo điểm.\n\n${NFA}`:`Close to Top 5 today:\n\n${rows}\n\nNext in line by score.\n\n${NFA}`,
+   movers:vi?`Biến động 24h lớn nhất trên Binance Alpha:\n\n${rows}\n\nBiến động lớn có thể đảo chiều rất nhanh.\n\n${NFA}`:`Biggest 24h moves on Binance Alpha:\n\n${rows}\n\nMoves this big can reverse fast.\n\n${NFA}`,
+   listings:vi?`Coin mới lên Binance Alpha:\n\n${rows}\n\nTự tìm hiểu kỹ trước khi giao dịch.`:`New on Binance Alpha:\n\n${rows}\n\nDo your own research before you trade.`,
+   recap:vi?`${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${NFA}`:`${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${NFA}`,
+   coin:`${g('title')} · ${g('sub')}\n\n${g('bigl')}: ${g('big')}\n${C}\n${g('barl')}\n\n${NFA}`,
+   drop:vi?`Airdrop Alpha mới: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\nKiểm tra điểm Alpha của bạn trước giờ mở.`:`New Alpha airdrop: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\nCheck your Alpha points before it opens.`,
+   claim:vi?`Sắp mở nhận: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${g('barl')}. ${g('barr')}.`:`Claim opens soon: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${g('barl')}. ${g('barr')}.`,
+   tge:vi?`TGE trên Binance Alpha: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${g('barl')}.\n${NFA}`:`TGE on Binance Alpha: ${g('title')}\n\n${g('bigl')}: ${g('big')}\n${C}\n\n${g('barl')}.\n${NFA}`,
+   points:`${g('title')} ${g('title2')}\n\n${st}`,
+   intro:`${g('title')} ${g('title2')}\n\n${g('sub')}\n\n${(g('chips')||'').split(',').map(x=>'• '+x.trim()).filter(x=>x.length>2).join('\n')}\n\n${NFA}`,
+   feature:vi?`Mới trên Alpha Radar: ${g('title')} ${g('title2')}\n\n${g('sub')}`:`New on Alpha Radar: ${g('title')} ${g('title2')}\n\n${g('sub')}`,
+   how:`${g('title')} ${g('title2')}\n\n${st}\n\n${NFA}`,
+   news:`${g('title')} ${g('title2')}\n\n${st}`,
+   gm:`${g('big')}.\n\n${g('bigl')}\n${g('sub')}`,
+   milestone:`${g('big')} ${g('bigl')}.\n\n${g('sub')}`,
+   tip:`${g('quote')}\n\n${g('src')?'— '+g('src'):''}`,
+   safety:`${g('quote')}`,
+   poll:`${g('title')}\n\n${lines(g('opts')).map((o,i)=>'ABCDEF'[i]+') '+o).join('\n')}\n\n${vi?'Trả lời bên dưới.':'Reply below.'}`,
+   cover:`${g('title')} · ${g('sub')}`}[S.tpl]||'';
+  return (t.trim()+(S.tags?'\n\n'+TAGS:'')).replace(/\n{3,}/g,'\n\n');
+}
+function caption(){const el=$('#cap');if(!el)return;const own=CAP[vk()];const v=own!=null?own:capGen();if(document.activeElement!==el)el.value=v;const n=[...el.value].length;$('#capn').textContent=`${n} / 280`+(n>280?T(' · long for X',' · dài so với X'):'');$('#capn').style.color=n>280?'#FF6B5A':''}
+
+// ---------- UI ----------
+function gal(){
+  $('#gal').innerHTML=Object.entries(CATS).map(([k,[en,vi]])=>`<h3>${T(en,vi)}</h3><div class="tl">${TPL.filter(t=>t.cat===k).map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${S.tpl===t.id}"><b>${esc(T(t.en,t.vi))}</b><span>${t.kind==='list'||k==='data'||t.id==='milestone'||(k==='drop'&&t.kind==='stats')?T('Live data · ','Dữ liệu thật · '):''}${t.fmts.length} ${T('sizes','khổ')}</span></button>`).join('')}</div>`).join('');
+}
+function textTab(){
+  const tp=BY[S.tpl];
+  $('#tp-text').innerHTML=`<h3>${T('Text on the image','Chữ trên ảnh')} · ${esc(T(tp.en,tp.vi))}</h3>`+tp.f.map(([k,ty,en,vi])=>{const v=get(k),id='f-'+k,lv=isLive(k)?`<span class="live">${T('LIVE','DỮ LIỆU THẬT')}</span>`:'';
+    return `<div class="fld"><label for="${id}">${esc(T(en,vi))}${lv}</label>${ty==='text'?`<input type="text" id="${id}" data-k="${k}" value="${esc(v)}">`:`<textarea id="${id}" data-k="${k}" spellcheck="false">${esc(v)}</textarea>${ty==='rows'||ty==='cards'?`<div class="h">${T('One per line. Use | between parts.','Mỗi dòng một mục. Dùng | để tách các phần.')}</div>`:''}`}</div>`}).join('')
+    +`<div class="bar"><button class="btn" type="button" id="reset">${T('Reset text','Về chữ mặc định')}</button><button class="btn" type="button" id="refresh">${T('Refresh live data','Tải lại dữ liệu')}</button></div>`;
+}
+function seg(name,opts,cur,dis){return `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v,l])=>`<button type="button" data-s="${name}" data-v="${v}" aria-pressed="${String(cur)===String(v)}"${dis&&dis(v)?' disabled':''}>${esc(l)}</button>`).join('')}</div>`}
+function styleTab(){
+  const tp=BY[S.tpl],tg=(k,en,vi)=>`<label><input type="checkbox" data-c="${k}"${S[k]?' checked':''}>${T(en,vi)}</label>`;
+  $('#tp-style').innerHTML=`<h3>${T('Size','Khổ ảnh')}</h3>${seg('fmt',Object.entries(FMT).map(([k,f])=>[k,T(f.en,f.vi)+` ${f.w}×${f.h}`]),S.fmt,v=>!tp.fmts.includes(v))}
+  <h3>${T('Language on the image','Ngôn ngữ trên ảnh')}</h3>${seg('lang',[['en','English'],['vi','Tiếng Việt']],S.lang)}
+  <h3>${T('Theme','Giao diện')}</h3><div class="seg">${Object.entries(THEMES).map(([k,t])=>`<button type="button" class="sw" data-s="theme" data-v="${k}" aria-pressed="${S.theme===k}" title="${T(t.en,t.vi)}" aria-label="${T(t.en,t.vi)}" style="background:linear-gradient(135deg,${t.bg} 55%,${t.fill} 55%)"></button>`).join('')}</div>
+  <h3>${T('Background','Nền')}</h3>${seg('bg',Object.entries(BGS).map(([k,[en,vi]])=>[k,T(en,vi)]),S.bg)}
+  <h3>${T('Accent colour','Màu nhấn')}</h3><div class="row"><input type="color" id="acc" value="${S.acc||theme().acc}" aria-label="${T('Accent colour','Màu nhấn')}"><button class="btn" type="button" id="accr">${T('Theme default','Theo giao diện')}</button></div>
+  <h3>${T('Text size','Cỡ chữ')} <span id="scv">${S.scale}%</span></h3><input type="range" id="scale" min="75" max="130" step="5" value="${S.scale}" aria-label="${T('Text size','Cỡ chữ')}">
+  <h3>${T('Text alignment','Canh chữ')}</h3>${seg('align',[['left',T('Left','Trái')],['center',T('Center','Giữa')]],S.align)}
+  <h3>${T('Show on the image','Hiện trên ảnh')}</h3><div class="tg">${tg('logo','Logo + name','Logo + tên')}${tg('built','"By ZeroBots"','"Bởi ZeroBots"')}${tg('badge','Corner tag','Nhãn góc')}${tg('icons','Coin logos','Logo coin')}${tg('url','Website','Địa chỉ web')}${tg('date','Date','Ngày')}${tg('nfa','"Not financial advice"','"Không phải lời khuyên"')}</div>`;
+}
+function postTab(){
+  $('#tp-post').innerHTML=`<h3>${T('Post text','Nội dung bài đăng')} (${S.lang==='vi'?'Tiếng Việt':'English'})</h3>
+  <textarea id="cap" aria-label="${T('Post text','Nội dung bài đăng')}"></textarea><div class="row"><span class="info mute" id="capn"></span></div>
+  <div class="tg"><label><input type="checkbox" data-c="tags"${S.tags?' checked':''}>${T('Add hashtags','Thêm hashtag')}</label></div>
+  <div class="bar"><button class="btn pri" type="button" id="capc">${T('Copy text','Chép nội dung')}</button><button class="btn" type="button" id="capr">${T('Write again from the image','Viết lại theo ảnh')}</button></div>
+  <p class="mute info">${T('The text follows what is on the image. Edit it freely; your edit is kept for this template and language.','Nội dung tự viết theo chữ trên ảnh. Bạn sửa thoải mái; bản sửa được giữ cho mẫu và ngôn ngữ này.')}</p>`;
+  caption();
+}
+function tabs(){
+  $('#tabs').innerHTML=[['text',T('Text','Chữ')],['style',T('Settings','Cài đặt')],['post',T('Post text','Nội dung đăng')]].map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('');
+  for(const k of ['text','style','post'])$('#tp-'+k).hidden=S.tab!==k;
+}
+function chrome(){
+  H.lang=UI;$('#lg').textContent=UI==='vi'?'EN':'VI';
+  $('#lead').textContent=T('Pick a template, edit the text, choose a size, then download the image and copy the post text. Data templates fill in live Binance Alpha numbers.','Chọn mẫu, sửa chữ, chọn khổ ảnh, rồi tải ảnh và chép nội dung đăng. Các mẫu dữ liệu tự điền số liệu Binance Alpha thật.');
+  $('#dl').textContent=T('Download PNG','Tải ảnh PNG');$('#cp').textContent=T('Copy image','Chép ảnh');$('#dlall').textContent=T('All sizes','Tải mọi khổ');
+  $('#foot').textContent=T('Information only. Not financial advice. Numbers come from live Binance Alpha data at the time shown; check them before you post.','Chỉ để tham khảo. Không phải lời khuyên đầu tư. Số liệu lấy từ Binance Alpha tại thời điểm hiển thị; hãy xem lại trước khi đăng.');
+  info();
+}
+function all(){chrome();gal();tabs();textTab();styleTab();postTab();render()}
+function pickTpl(id){S.tpl=id;const tp=BY[id];if(!tp.fmts.includes(S.fmt))S.fmt=tp.fmts[0];save();gal();textTab();styleTab();postTab();render()}
+
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)pickTpl(b.dataset.t)});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;save();tabs()});
+$('#tp-text').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;(V[vk()]=V[vk()]||{})[k]=e.target.value;if(S.tpl==='coin'&&k==='sym'){(V['coin.'+(S.lang==='vi'?'en':'vi')]=V['coin.'+(S.lang==='vi'?'en':'vi')]||{}).sym=e.target.value;for(const l of ['en','vi']){const u=V['coin.'+l];for(const f of ['title','sub','big','cards','barl','barr'])if(u)delete u[f]}coinLive();textTab();$('#f-sym').focus();const i=$('#f-sym');i.setSelectionRange(i.value.length,i.value.length)}save();render()});
+$('#tp-text').addEventListener('click',e=>{if(e.target.id==='reset'){delete V[vk()];if(S.tpl==='coin')coinLive();save();textTab();render();toast(T('Text reset','Đã về chữ mặc định'))}if(e.target.id==='refresh')loadData().then(()=>{textTab();toast(T('Data updated','Đã cập nhật dữ liệu'))})});
+function onS(e){const b=e.target.closest('[data-s]');if(b&&!b.disabled){S[b.dataset.s]=b.dataset.v;if(b.dataset.s==='theme')S.acc='';save();styleTab();if(b.dataset.s==='lang'){textTab();postTab()}render();return}
+  const c=e.target.closest('[data-c]');if(c){S[c.dataset.c]=c.checked?1:0;save();render()}}
+$('#tp-style').addEventListener('click',onS);$('#tp-style').addEventListener('change',e=>{if(e.target.dataset.c)onS(e)});
+$('#tp-style').addEventListener('input',e=>{if(e.target.id==='acc'){S.acc=e.target.value;save();render()}if(e.target.id==='scale'){S.scale=+e.target.value;$('#scv').textContent=S.scale+'%';save();render()}});
+$('#tp-style').addEventListener('click',e=>{if(e.target.id==='accr'){S.acc='';save();styleTab();render()}});
+$('#tp-post').addEventListener('input',e=>{if(e.target.id==='cap'){CAP[vk()]=e.target.value;save();caption()}});
+$('#tp-post').addEventListener('change',e=>{if(e.target.dataset.c==='tags'){S.tags=e.target.checked?1:0;save();caption()}});
+$('#tp-post').addEventListener('click',e=>{if(e.target.id==='capr'){delete CAP[vk()];save();$('#cap').value=capGen();caption()}if(e.target.id==='capc')copyText($('#cap').value)});
+function copyText(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T('Text copied','Đã chép nội dung')),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();toast(T('Text copied','Đã chép nội dung'))})}
+const fname=f=>`alpha-radar-${S.tpl}-${f}-${S.lang}.png`;
+function blobOf(f){return new Promise(res=>{const c=document.createElement('canvas'),F=FMT[f];c.width=F.w;c.height=F.h;draw(c.getContext('2d'),F.w,F.h);c.toBlob(res,'image/png')})}
+function saveBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#dl').addEventListener('click',async()=>{saveBlob(await blobOf(S.fmt),fname(S.fmt));toast(T('Image saved','Đã tải ảnh'))});
+$('#dlall').addEventListener('click',async()=>{for(const f of BY[S.tpl].fmts){saveBlob(await blobOf(f),fname(f));await new Promise(r=>setTimeout(r,350))}toast(T('All sizes saved','Đã tải mọi khổ'))});
+$('#cp').addEventListener('click',async()=>{try{if(!window.ClipboardItem)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':blobOf(S.fmt)})]);toast(T('Image copied','Đã chép ảnh'))}catch(e){saveBlob(await blobOf(S.fmt),fname(S.fmt));toast(T('Copy not supported here, image downloaded','Máy không hỗ trợ chép ảnh, đã tải ảnh về'))}});
+$('#lg').addEventListener('click',()=>{UI=UI==='vi'?'en':'vi';try{localStorage.setItem('zb.lang',JSON.stringify(UI))}catch(e){}S.lang=UI;save();all()});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
+
+// deep link: /studio?t=top5&f=sq&l=vi
+const Q=new URLSearchParams(location.search);if(BY[Q.get('t')])S.tpl=Q.get('t');if(FMT[Q.get('f')])S.fmt=Q.get('f');if(Q.get('l')==='en'||Q.get('l')==='vi')S.lang=Q.get('l');
+if(!BY[S.tpl])S.tpl='top5';if(!BY[S.tpl].fmts.includes(S.fmt))S.fmt=BY[S.tpl].fmts[0];
+img(LOGO);all();
+Promise.all(['700 40px "Space Grotesk"','600 40px "Space Grotesk"','400 20px Inter','600 20px Inter','700 20px Inter','700 20px "JetBrains Mono"','500 20px "JetBrains Mono"'].map(f=>document.fonts.load(f).catch(()=>0))).then(render);
+loadData().then(()=>textTab());
+window.__studio={S,TPL,FMT,render,blobOf};
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (studio)
+- Studio BNB Alpha Radar (/studio): 20 image templates (live Top 5, almost Top 5, 24h moves, new listings, market recap, coin spotlight, airdrop, claim, TGE, guides, intro, feature, updates, GM, milestone, tip, safety, poll, cover) in 7 sizes, English or Vietnamese, with theme, background, colour, text size, alignment and show/hide settings, editable text, PNG download and post text to copy. Linked from the menu and footer.
+- Brand kit: avatar made from the app icon.
+
 ## 2026-12-13 (late)
 - One market table: 380 Alpha coins by default; screens or filters that need Futures data switch to the 134 scored coins, with a back button. Old #rank links land on it.
 - Top 5 formula v1.2: coins up more than 50% in 7 days are out of Top 5. Backtest (Top 5 ≥ 3× in 30 days): daily 11.6% → 9.8%, weekly 12.3% → 10.4%, monthly 10.0% → 9.4%.
