@@ -1976,7 +1976,7 @@ function awDraw(){const g=$('#t5');if(!g||!g.querySelector('.t5'))return;awLoad(
   if(nw){const d=Math.floor((now-nw.listingTime)/DAY);out.push(card('new',VI('Newest on Alpha','Mới lên Alpha'),`<div class="t5h">${ico({icon:iconSrc0(nw.icon),symbol:nw.symbol})}<b class="s">${esc(nw.symbol)}</b><span class="sc"><b class="${(nw.ch24h??0)>=0?'up':'dn'}">${pct(nw.ch24h)}</b></span></div><div class="t5m"><span>${d<1?VI('today','hôm nay'):d+VI(' d',' ngày')}</span><span>MC <b>${usd(nw.mc)}</b></span><span>Vol <b>${usd(nw.volRaw)}</b></span></div>`,'/t/'+encodeURIComponent(nw.symbol)))}
   g.insertAdjacentHTML('beforeend',`<div class="awsep" aria-hidden="true"><span>${VI('Also watch','Xem thêm')}</span></div>`+out.join(''));awFit()}
 // wide screens: show as many extra cards as fit at the Top 5 card width, so the row is full without shrinking the cards
-function awFit(){const g=$('#t5');if(!g)return;const a=[...g.querySelectorAll('.aw')],n=Math.max(0,Math.min(a.length,Math.floor((g.clientWidth+12)/(226+12))-5));a.forEach((x,i)=>x.classList.toggle('on',i<n));g.classList.toggle('awon',n>0)}
+function awFit(){const g=$('#t5');if(!g)return;const a=[...g.querySelectorAll('.aw')],n=Math.max(0,Math.min(a.length,Math.floor((g.clientWidth-13)/(215+12))-5));a.forEach((x,i)=>x.classList.toggle('on',i<n));g.classList.toggle('awon',n>0)}
 addEventListener('resize',()=>{clearTimeout(awFit.t);awFit.t=setTimeout(awFit,150)});
 // AI ✦ panel under the strip: one open at a time; sections 2–5 come from the scan numbers, only the summary is AI-written
 function t5ai(c,keep){const P=$('#t5ai');
