@@ -716,6 +716,16 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 .mkrow .mktabs{flex-wrap:nowrap;gap:4px;margin-left:auto}.mkrow .mktabs button{min-height:34px;padding:6px 12px;font-size:13px}
 @media(max-width:1279px){.mkscr .mktabs{flex-basis:100%;justify-content:flex-end}.mksp{display:none}}
 @media(max-width:720px){.mkrow .mkq{flex:1 1 100%}.mkscr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.mkscr::-webkit-scrollbar{display:none}.mkscr .mktabs{flex-basis:auto}.mkscr>*{flex:none}}
+
+/* Also watch */
+.t5nm{align-items:flex-start!important;text-align:left!important}
+.top5{display:flex!important;gap:12px!important}.top5>.t5{flex:1 1 0;max-width:300px;min-width:0}
+.awsep{display:none;flex:none;width:1px;background:var(--line);position:relative;margin:0 6px}.awsep span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.aw{display:none!important;text-decoration:none;color:inherit;gap:6px!important}.aw .awl{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}.aw .awe{margin:0;font-size:12.5px;color:var(--mute)}.aw .t5h .s{font:700 15px 'Space Grotesk';flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.aw .sc b{font-size:16px!important;color:var(--ink)!important}.aw .sc b.up{color:var(--up,#2ebd85)!important}.aw .sc b.dn{color:var(--dn,#f6465d)!important}
+@media(min-width:1500px){.awsep,.aw[data-aw="drop"],.aw[data-aw="sqz"]{display:flex!important}}
+@media(min-width:1800px){.aw{display:flex!important}}
+@media(max-width:999px){.awsep,.aw{display:flex!important}.top5>.t5{flex:0 0 260px;max-width:none}.awsep span{display:none}}
+@media(max-width:640px){.top5>.t5{flex-basis:240px}}
 </style>
 </head>
 <body>
@@ -1809,9 +1819,26 @@ function top5(){
     <div class="t5p"><span class="px" data-p="${esc(t.alphaId)}">${px(lp(t))}</span><span class="chg" data-c="${esc(t.alphaId)}">${pct(lch(t))}</span>${t5spark(t)}</div>
     <div class="t5m"><span>MC <b>${usd(t.mc)}</b></span><span>Vol <b>${usd(t.vol24h)}</b></span><span>${VI('Holders','Holder')} <b>${knum(t.holders)}</b></span></div>
     <div class="t5c">${t5why(t).map(x=>`<span>${x}</span>`).join('')}<button type="button" class="aib" aria-expanded="false" aria-controls="t5ai" aria-label="${esc(L().aiLbl)}">AI ✦</button></div><i class="t5bar" style="--p:${t.pot.s}%"></i></div>`}).join(''):`<div class="bx">${L().noTop5}</div>`;
+  if(C.length)awDraw();
   if(C[0])$('#fchip1').textContent='#1 '+C[0].symbol;
   const o=$('#t5ai').dataset.for;if(o&&!$('#t5ai').hidden){const c=$('#t5').querySelector(`.t5[data-id="${CSS.escape(o)}"]`);if(c)t5ai(c,true);else t5ai(null)}
 }
+// "Also watch" cards after the Top 5 (wide screens and the phone snap row): next airdrop, #1 Squeeze pick, newest listing
+let AWD=null,AWL=0;
+async function awLoad(){if(AWL)return;AWL=1;
+  const a=fetch('/api/airdrops').then(r=>r.json()).then(j=>{AWD=j}).catch(()=>{});
+  const b=SQZ?0:(async()=>{for(const u of['https://raw.githubusercontent.com/zero-bots/alpha-scanner/main/data/squeeze.json','/data/squeeze.json']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){SQZ=await r.json();break}}catch(_){}}})();
+  await Promise.all([a,b]);awDraw()}
+function awDraw(){const g=$('#t5');if(!g||!g.querySelector('.t5'))return;awLoad();g.querySelectorAll('.aw,.awsep').forEach(x=>x.remove());
+  const card=(k,lbl,body,href)=>`<a class="t5 aw" data-aw="${k}" href="${href}"><div class="awl">${lbl}</div>${body}</a>`,now=Date.now(),out=[];
+  const up=AWD&&(AWD.upcoming||[]).filter(x=>x.t>now).sort((a,b)=>a.t-b.t)[0];
+  {const left=up?up.t-now:0,dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5),mm=Math.floor(left%36e5/6e4);
+   out.push(card('drop',VI('Next airdrop / TGE','Airdrop / TGE tiếp theo'),up?`<div class="t5h">${ico({icon:iconSrc0(up.icon),symbol:up.sym})}<b class="s">${esc(up.sym)}</b><span class="sc"><b>${dd?dd+'d ':''}${hh}h ${mm}m</b></span></div><div class="t5m"><span>${VI('Points','Điểm')} <b>${up.points??'—'}</b></span><span>${VI('Amount','SL')} <b>${up.amount!=null?nf(up.amount):'—'}</b></span></div>`:`<p class="awe">${AWD?VI('No airdrop announced right now.','Hiện chưa có airdrop nào được công bố.'):'…'}</p>`,'/?v=tge'))}
+  const sq=SQZ&&SQZ.daily&&SQZ.daily.picks&&SQZ.daily.picks[0];
+  out.push(card('sqz',VI('Squeeze pick #1 today','Squeeze #1 hôm nay'),sq?`<div class="t5h">${ico({icon:iconSrc0(sq.icon),symbol:sq.sym})}<b class="s">${esc(sq.sym)}</b><span class="sc"><b>${sq.s}</b><small>/70</small></span></div><div class="t5m"><span>${esc({washout:VI('Washout','Đè giá'),test:VI('Test pump','Test pump'),squeeze:'Squeeze',distribution:VI('Distribution','Phân phối')}[sq.phase]||sq.phase||'')}</span><span>MC <b>${usd(sq.mc)}</b></span></div>`:`<p class="awe">…</p>`,'/?v=sqz'));
+  const nw=MK.filter(t=>t.listingTime).sort((a,b)=>b.listingTime-a.listingTime)[0];
+  if(nw){const d=Math.floor((now-nw.listingTime)/DAY);out.push(card('new',VI('Newest on Alpha','Mới lên Alpha'),`<div class="t5h">${ico({icon:iconSrc0(nw.icon),symbol:nw.symbol})}<b class="s">${esc(nw.symbol)}</b><span class="sc"><b class="${(nw.ch24h??0)>=0?'up':'dn'}">${pct(nw.ch24h)}</b></span></div><div class="t5m"><span>${d<1?VI('today','hôm nay'):d+VI(' d',' ngày')}</span><span>MC <b>${usd(nw.mc)}</b></span><span>Vol <b>${usd(nw.volRaw)}</b></span></div>`,'/t/'+encodeURIComponent(nw.symbol)))}
+  g.insertAdjacentHTML('beforeend',`<div class="awsep" aria-hidden="true"><span>${VI('Also watch','Xem thêm')}</span></div>`+out.join(''))}
 // AI ✦ panel under the strip: one open at a time; sections 2–5 come from the scan numbers, only the summary is AI-written
 function t5ai(c,keep){const P=$('#t5ai');
   for(const b of $('#t5').querySelectorAll('.aib'))b.setAttribute('aria-expanded','false');$('#t5').querySelectorAll('.t5.x').forEach(x=>x.classList.remove('x'));
@@ -2368,7 +2395,7 @@ $('#foot').addEventListener('click',e=>{
 $('#lng').addEventListener('click',footDraw);
 footDraw();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-$('#t5').addEventListener('click',e=>{const c=e.target.closest('.t5');if(!c)return;
+$('#t5').addEventListener('click',e=>{const c=e.target.closest('.t5');if(!c||c.classList.contains('aw'))return;
   if(e.target.closest('.aib'))return t5ai(c);
   const n=e.target.closest('.t5nm');if(n&&(e.ctrlKey||e.metaKey))return;e.preventDefault();openCoin(c.dataset.id)});
 $('#t5ai').addEventListener('click',e=>{if(e.target.closest('[data-x]'))return t5ai(null);const g=e.target.closest('[data-go]');if(g&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(g.dataset.go)}});
