@@ -344,6 +344,7 @@ body.dpo .shell{grid-template-columns:236px minmax(0,1fr)!important}
 .dp .kv.k4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:1279px){body.dpo .shell{grid-template-columns:minmax(0,1fr)!important}body.dpo .scrim{display:none!important}}
 @media(max-width:900px){.dp .det{grid-template-columns:1fr}.dp .det>div:last-child{position:static;max-height:none}.dp .kv.k4{grid-template-columns:1fr 1fr}.dph .sc2{margin-left:0}}
+details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mono',monospace;color:var(--lime)}details.ai summary::-webkit-details-marker{display:none}details.ai summary::before{content:'▸ '}details.ai[open] summary::before{content:'▾ '}details.ai[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -550,7 +551,7 @@ en:{
   mktH:'Market',depth:'Futures book ±2%',avgTrade:'Average trade',oi30:'Open interest, 30 days',thin:'thin book',
   riskH:'Contract risk',rMint:'Mintable',rBlack:'Blacklist',rOwner:'Owner can change balances',rTax:'Buy / sell tax',rNone:'No contract data for this chain.',yes:'yes',no:'no',paid:'Paid promo on DexScreener',noPaid:'No paid DexScreener promo.',
   whoH:'Who holds it',hTop10:'Top 10 wallets',hDev:'Developer',hInsider:'Insiders',hSniper:'Snipers',hBundler:'Bundlers',hBn:'Binance Wallet users',hNew:'New wallets',hAll:'All holders',hCex:'Exchange wallets',cexNone:'none in labelled wallets',wallets:n=>`${n} wallets`,bsWarn:v=>`Bundlers + snipers hold ${v}`,
-  aiLbl:'AI (Claude)',aiUpd:'updated',
+  aiLbl:'AI analysis',aiUpd:'updated',
   chCols:'Columns',chDense:'Compact rows',chSave:'Save view',saveAsk:'Name this view:',saved2:'View saved',
   askPh:'Ask: "under 50M, OI rising, not pumped"',askBtn:'Ask AI',askWait:'Thinking…',askOff:'AI filter is not available right now.',askLimit:'Daily limit reached (20 questions).',askNone:'Could not turn that into a filter. Try other words.',
   reset:'Reset all filters',wlMove:(s,a,b)=>`${s}: score ${a} → ${b}`,ago:s=>`${s}s ago`,
@@ -647,7 +648,7 @@ vi:{
   mktH:'Thị trường',depth:'Sổ lệnh Futures ±2%',avgTrade:'Lệnh trung bình',oi30:'Open interest 30 ngày',thin:'sổ lệnh mỏng',
   riskH:'Rủi ro hợp đồng',rMint:'Có thể mint thêm',rBlack:'Có blacklist',rOwner:'Owner đổi được số dư',rTax:'Thuế mua / bán',rNone:'Không có dữ liệu hợp đồng cho chuỗi này.',yes:'có',no:'không',paid:'Có quảng cáo trả phí trên DexScreener',noPaid:'Không có quảng cáo trả phí trên DexScreener.',
   whoH:'Ai đang giữ',hTop10:'Top 10 ví',hDev:'Developer',hInsider:'Người trong',hSniper:'Sniper',hBundler:'Bundler',hBn:'Người dùng Binance Wallet',hNew:'Ví mới',hAll:'Tổng holder',hCex:'Ví sàn',cexNone:'không có trong ví đã gắn nhãn',wallets:n=>`${n} ví`,bsWarn:v=>`Bundler + sniper giữ ${v}`,
-  aiLbl:'AI (Claude)',aiUpd:'cập nhật',
+  aiLbl:'Phân tích AI',aiUpd:'cập nhật',
   chCols:'Cột',chDense:'Dòng gọn',chSave:'Lưu bộ lọc',saveAsk:'Đặt tên bộ lọc:',saved2:'Đã lưu bộ lọc',
   askPh:'Hỏi: "dưới 50M, OI tăng, chưa pump"',askBtn:'Hỏi AI',askWait:'Đang xử lý…',askOff:'Bộ lọc AI tạm thời không dùng được.',askLimit:'Hết lượt hôm nay (20 câu).',askNone:'Chưa hiểu yêu cầu. Thử nói cách khác.',
   reset:'Xoá hết bộ lọc',wlMove:(s,a,b)=>`${s}: điểm ${a} → ${b}`,ago:s=>`${s}s trước`,
@@ -905,7 +906,7 @@ let AI=null;
 function aiNote(t){
   const c=AI&&AI.coins&&AI.coins.find(x=>x.symbol===t.symbol);if(!c)return'';
   const hm=new Date(AI.updatedAt).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
-  return `<div class="ai"><b>${L().aiLbl} · ${L().aiUpd} ${hm}</b>${esc(c[LANG]||c.en)}</div>`;
+  return `<details class="ai"><summary>${L().aiLbl} · ${L().aiUpd} ${hm}</summary>${esc(c[LANG]||c.en)}</details>`;
 }
 async function loadAI(){try{const j=await fetch('/api/ai').then(r=>r.json());if(j.ai){AI=j;top5()}}catch(e){}}
 
