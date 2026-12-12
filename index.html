@@ -306,7 +306,7 @@ body.dpo .shell{grid-template-columns:236px minmax(0,1fr) 420px}
   .mchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px}.mchips::-webkit-scrollbar{display:none}.mchips .chip{flex:none;height:28px;padding:0 12px;font-size:12.5px}
   .top5{grid-template-columns:repeat(5,minmax(170px,1fr))!important;overflow-x:auto!important;scrollbar-width:none}
 }
-@media(max-width:900px){nav.tl{display:none}}
+@media(max-width:1439px){nav.tl{display:none}}
 @media(max-width:767px){
   header#hd.tb{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
   .srch{order:9;flex-basis:100%;max-width:none}.srch kbd{display:none}
@@ -445,6 +445,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
   #fame .fc{grid-area:c}#fame .fm{display:contents!important}#fame .fm b{grid-area:m;font-size:20px;text-align:right;grid-column:4}#fame .fm .fbar{grid-area:b;margin:0}
   #fame .fd{grid-area:d;font-size:12px;color:var(--mute)}#fame .fd small{display:inline;margin-left:6px}#fame .fd small::before{content:'· '}
   #fame .fdd{grid-area:x;justify-self:end;font-size:12px}#fame .fk{grid-area:k;font-size:11px}#fame .fp,#fame .fa{display:none!important}}
+.hm{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.hm a{position:absolute;box-sizing:border-box;border:1px solid var(--bg);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-size:12px;transition:filter .15s}.hm a:hover{filter:brightness(1.25)}.hm b{font:700 13px 'Space Grotesk'}.hm span{font:500 11px 'JetBrains Mono',monospace}.hm span .up,.hm span .dn,.hm span *{color:var(--ink)!important}
 .sgn{font-size:11.5px;margin-top:8px}.shst{display:flex;align-items:flex-end;gap:3px;height:64px}.shst i{flex:1;max-width:14px;background:var(--line2);border-radius:3px 3px 0 0}.shst i.t5{background:var(--lime)}#apMulL a{color:var(--ink)}.vpr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px;gap:8px;align-items:center;font:500 12px 'JetBrains Mono',monospace;padding:2px 0}.vpr i{display:block;height:8px;border-radius:4px;background:var(--line2)}.vpr.here{color:var(--lime)}.vpr.here i{background:var(--lime)}.vpr b{text-align:right;font-weight:500}
 .mkb{margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #ff6b5a66;background:#ff6b5a1a;color:var(--ink);font-size:14px}.mkb b{color:var(--coral)}
 .apc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.apc label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}
@@ -495,7 +496,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
   <button type="button" class="tbtn sdt" id="sideT" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="brandl" href="/" aria-label="Alpha Radar"><img class="zlogo lg-d" src="/brand/zb-logo.svg" alt="ZeroBots"><img class="zlogo lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots"><span class="wm"><i></i>ALPHA&nbsp;RADAR</span></a>
   <label class="srch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" autocomplete="off" maxlength="200" data-ip="qPh"><span class="aitag">AI</span><kbd>/</kbd></label>
-  <nav class="tl"><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#apts" data-i="aptH"></a><a href="#how" data-i="navHow"></a></nav>
+  <nav class="tl"><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#heat" data-i="heatH"></a><a href="#apts" data-i="aptH"></a><a href="#how" data-i="navHow"></a></nav>
   <span class="live" id="live"><i></i><span></span></span>
   <button class="lng" id="lng"></button>
   <button class="tbtn" id="theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -572,6 +573,10 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
       <select class="in dsel" id="dmon"></select><input class="in dsel" id="dq" autocomplete="off" data-ip="qPh2"><span class="sp"></span></div>
     <p class="mute dnote" data-i="dropNote"></p>
     <div id="dbody"></div>
+  </section>
+  <section id="heat">
+    <div class="shrow sr"><div><h2 class="sh" data-i="heatH"></h2><p class="sub" data-i="heatSub"></p></div></div>
+    <div class="hm" id="hm" role="list"></div>
   </section>
   <section id="pumps">
     <div class="shrow sr"><div><h2 class="sh" data-i="pumpsH"></h2><p class="sub" data-i="pumpsSub"></p></div></div>
@@ -701,6 +706,7 @@ en:{
   navPumps:'Pump history',pumpsH:'Pump history',pumpsSub:'Hall of fame: every coin here whose price went from a daily low to at least 5x within 30 days since listing (daily candles). Tap a row for details.',
   nowH:'Pumping now',nowNote:'24h ≥ +30% or 7 days ≥ +80%, live prices.',nowNone:'Nothing right now.',
   fameCols:['Coin','Multiple','Low → peak','Start · to peak','After Futures','Since peak','S1 · S2 · C5'],restNa:'others n/a',
+  heatH:'Alpha heatmap',heatSub:'Tile size = market cap, colour = 24h change (Binance Alpha). Tap a tile to open the coin.',
   aptH:'Alpha points calculator',aptSub:'Daily points from your balance and trading volume, and the volume you need for a 15-day target.',aptBal:'Alpha balance (USD)',aptVol:'Volume today (USD)',aptMul:'Token multiplier',aptGoal:'15-day target (points)',aptNote:'Binance published rules: balance $100 = 1 pt, $1K = 2, $10K = 3, $100K = 4; volume $2 = 1 pt and +1 pt each time it doubles. Multiplier tokens count volume ×2 or ×4. Binance can change the rules; check the Alpha Points page before you trade.',apB:'Balance pts',apV:'Volume pts',apD:'Points / day',apN:v=>`Volume / day for the target`,
   paperH:'Paper portfolio',paperSub:'Practice picks with no money: tap "Paper buy" in a coin. Saved in this browser only.',paperCols:['Coin','Entry','Date','Now','P&L',''],paperNone:'No paper trades yet.',paperBuy:'📝 Paper buy',paperAdded:'Added to paper portfolio',
   droppedH:'Signals tested and dropped',droppedBody:'<p>Measured by ZeroBots on 10 big Alpha pumps; these did not separate winners well, so they are not criteria:</p><ul style="padding-left:18px;margin:6px 0"><li>Bollinger squeeze before the pump: only 2 of 9.</li><li>BTC over the 14 days before: anywhere from −18% to +11%.</li><li>7-day volume above 2x the 30-day average: 5 of 9.</li><li>Days from Futures listing to the pump: 1 to 334.</li></ul>',
@@ -799,6 +805,7 @@ vi:{
   navPumps:'Lịch sử pump',pumpsH:'Lịch sử pump',pumpsSub:'Bảng vàng: mọi coin ở đây từng tăng từ đáy ngày lên ít nhất 5 lần trong 30 ngày kể từ khi list (nến ngày). Bấm dòng để xem chi tiết.',
   nowH:'Đang pump',nowNote:'24h ≥ +30% hoặc 7 ngày ≥ +80%, giá realtime.',nowNone:'Hiện chưa có.',
   fameCols:['Coin','Số lần','Đáy → đỉnh','Bắt đầu · tới đỉnh','Sau Futures','Từ đỉnh','S1 · S2 · C5'],restNa:'còn lại n/a',
+  heatH:'Bản đồ nhiệt Alpha',heatSub:'Ô to = vốn hoá lớn, màu = % 24h (Binance Alpha). Bấm vào ô để mở coin.',
   aptH:'Máy tính điểm Alpha',aptSub:'Điểm mỗi ngày từ số dư và volume giao dịch, và volume cần để đạt mục tiêu 15 ngày.',aptBal:'Số dư Alpha (USD)',aptVol:'Volume hôm nay (USD)',aptMul:'Hệ số token',aptGoal:'Mục tiêu 15 ngày (điểm)',aptNote:'Theo quy tắc Binance công bố: số dư $100 = 1 điểm, $1K = 2, $10K = 3, $100K = 4; volume $2 = 1 điểm, mỗi lần gấp đôi thêm 1 điểm. Token có hệ số tính volume ×2 hoặc ×4. Binance có thể đổi quy tắc, hãy xem trang Alpha Points trước khi giao dịch.',apB:'Điểm số dư',apV:'Điểm volume',apD:'Điểm / ngày',apN:v=>`Volume / ngày cho mục tiêu`,
   paperH:'Danh mục giả lập',paperSub:'Tập chọn coin không tốn tiền: bấm "Mua giả lập" trong một coin. Chỉ lưu trên trình duyệt này.',paperCols:['Coin','Giá vào','Ngày','Hiện tại','Lãi/lỗ',''],paperNone:'Chưa có lệnh giả lập.',paperBuy:'📝 Mua giả lập',paperAdded:'Đã thêm vào danh mục giả lập',
   droppedH:'Tín hiệu đã thử và bỏ',droppedBody:'<p>ZeroBots đo trên 10 đợt pump Alpha lớn; các tín hiệu này không phân biệt được coin thắng nên không dùng làm tiêu chí:</p><ul style="padding-left:18px;margin:6px 0"><li>Dải Bollinger thắt lại trước khi pump: chỉ 2/9.</li><li>BTC 14 ngày trước đó: từ −18% đến +11%.</li><li>Volume 7 ngày cao hơn 2 lần trung bình 30 ngày: 5/9.</li><li>Số ngày từ khi lên Futures đến lúc pump: 1 đến 334.</li></ul>',
@@ -1099,6 +1106,16 @@ function aiNote(t){
 async function loadAI(){try{const j=await fetch('/api/ai').then(r=>r.json());if(j.ai){AI=j;top5()}}catch(e){}}
 
 // ---- pump history: hall of fame + pumping now ----
+// heatmap: binary treemap (split the sorted list where the halves' sums meet), size = market cap
+function heat(){const el=$('#hm');if(!el||!DATA)return;const W=el.clientWidth,H=Math.max(320,Math.min(560,W*.55));el.style.height=H+'px';
+  const T=DATA.tokens.filter(t=>t.mc>0).sort((a,b)=>b.mc-a.mc).slice(0,80),out=[];
+  const lay=(a,x,y,w,h)=>{if(!a.length)return;if(a.length===1)return out.push([a[0],x,y,w,h]);const tot=a.reduce((s,t)=>s+Math.sqrt(t.mc),0);let acc=0,i=0;while(i<a.length-1&&acc+Math.sqrt(a[i].mc)<=tot/2)acc+=Math.sqrt(a[i++].mc);if(i===0){acc=Math.sqrt(a[0].mc);i=1}
+    const f=acc/tot;if(w>=h){lay(a.slice(0,i),x,y,w*f,h);lay(a.slice(i),x+w*f,y,w*(1-f),h)}else{lay(a.slice(0,i),x,y,w,h*f);lay(a.slice(i),x,y+h*f,w,h*(1-f))}};
+  lay(T,0,0,W,H);
+  const col=c=>{if(c==null)return'var(--card2)';const k=Math.min(1,Math.abs(c)/20);return c>=0?`rgba(46,204,113,${.18+.62*k})`:`rgba(255,107,90,${.18+.62*k})`};
+  el.innerHTML=out.map(([t,x,y,w,h])=>`<a role="listitem" href="${coinURL(t)}" data-id="${esc(t.alphaId)}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col(lch(t))}" title="${esc(t.symbol)} ${pct(lch(t)).replace(/<[^>]+>/g,'')} · MC ${usd(t.mc)}">${w>44&&h>26?`<b>${esc(t.symbol)}</b>${h>44?`<span>${pct(lch(t))}</span>`:''}`:''}</a>`).join('')}
+addEventListener('resize',()=>{clearTimeout(heat.t);heat.t=setTimeout(heat,200)});
+$('#hm').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 function fameTable(){
   const V=L(),T=DATA.tokens.filter(t=>t.hist&&t.hist.fame).sort((a,b)=>b.hist.fame.mult-a.hist.fame.mult);
   $('#fameH').innerHTML=V.fameCols.map(c=>`<th>${c}</th>`).join('');
@@ -1529,10 +1546,10 @@ function useData(j,cached){
   if(!cached){if(!L0||L0.u!==DATA.updatedAt){LIQ0=L0?L0.m:{};store.set('zb.liq',{u:DATA.updatedAt,m:Object.fromEntries(DATA.tokens.map(t=>[t.alphaId,t.liquidity])),p:LIQ0})}else LIQ0=L0.p||{}}
   CMP=CMP.filter(id=>byId(id));
   if(!BOOTED){BOOTED=true;
-    head();top5();render();fameTable();pumpingNow();paperTable();tgeTable();sinceTable();liqDraw();reveal();connect();loadBT();loadAI();loadNews();liqFeed();krDiff();loadHist();setInterval(()=>{pumpingNow();paperTable()},10000);
+    head();top5();render();fameTable();heat();pumpingNow();paperTable();tgeTable();sinceTable();liqDraw();reveal();connect();loadBT();loadAI();loadNews();liqFeed();krDiff();loadHist();setInterval(()=>{pumpingNow();paperTable();if(!document.hidden)heat()},10000);
     if(QS.get('v')==='tge')navGo('tge');
     const want=QS.get('t')||(location.pathname.match(/^\/t\/([^/]+)/)||[])[1];if(want){const w=decodeURIComponent(want).toUpperCase(),t=DATA.tokens.find(x=>x.symbol.toUpperCase()===w||x.alphaId===want);if(t){history.replaceState(null,'','/'+location.search.replace(/([?&])t=[^&]*&?/,'$1').replace(/[?&]$/,''));openById(t.alphaId,true)}}
-  }else{head();top5();render();fameTable();pumpingNow();tgeTable();sinceTable()}
+  }else{head();top5();render();fameTable();heat();pumpingNow();tgeTable();sinceTable()}
 }
 // ---- daily snapshots (GitHub Actions → data/hist in the public repo) ----
 const HURL='https://raw.githubusercontent.com/zero-bots/alpha-scanner/main/data/hist/';
