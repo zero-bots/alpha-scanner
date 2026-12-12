@@ -759,6 +759,7 @@ html[data-theme="light"] :is(.aitag,.aph i,.apseg button.on,.btn:not(.ghost),.fs
 .vts{margin:6px 0 0;padding-left:16px;font-size:13px;display:grid;gap:4px}.vts a{color:var(--ink)}
 .mstats .dl{display:block;text-transform:none;font:500 11px 'JetBrains Mono',monospace;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.mstats .dl .mute{display:none}}
+#mkB tr[data-mk]{position:relative}#mkB tr.swp{background:color-mix(in srgb,var(--lime) 14%,var(--card))}#swh{position:fixed;transform:translateY(-50%);font:600 12px Inter;color:var(--mute);pointer-events:none;opacity:0;z-index:5;white-space:nowrap}#swh.on{color:var(--lime)}
 </style>
 </head>
 <body>
@@ -2358,6 +2359,13 @@ document.addEventListener('click',e=>{const r=e.target.closest('tr[data-hk]');if
 function openRow(tr,keep){const go=()=>openById(tr.dataset.id,keep);if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()}
 function openCoin(id){openById(id,true);const tr=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(tr&&innerWidth>=1280)tr.scrollIntoView({behavior:'smooth',block:'center'})}
 function toggleWatch(id){WL.has(id)?WL.delete(id):WL.add(id);store.set('zb.watch',[...WL])}
+// u22: on phones, swipe a market row left to add it to (or remove it from) the watchlist
+{let r=null,x0=0,y0=0,dx=0,lock=0;const B=$('#mkB'),H=document.createElement('div');H.id='swh';H.setAttribute('aria-hidden','true');document.body.append(H);
+ B.addEventListener('touchstart',e=>{if(innerWidth>767||e.touches.length!==1)return;r=e.target.closest('tr[data-mk]');x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;lock=0},{passive:true});
+ B.addEventListener('touchmove',e=>{if(!r)return;const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;if(!lock)lock=Math.abs(x)>12&&Math.abs(x)>Math.abs(y)*1.5?1:Math.abs(y)>10?2:0;if(lock!==1)return;
+   dx=Math.max(-110,Math.min(0,x));r.style.transform=`translateX(${dx}px)`;r.classList.toggle('swp',dx<-70);const rc=r.getBoundingClientRect();H.textContent=WL.has(r.dataset.mk)?VI('Remove','Bỏ theo dõi'):VI('★ Watch','★ Theo dõi');H.style.top=(rc.top+rc.height/2)+'px';H.style.right='12px';H.style.opacity=Math.min(1,-dx/70);H.classList.toggle('on',dx<-70)},{passive:true});
+ B.addEventListener('touchend',()=>{H.style.opacity=0;if(!r)return;const row=r;r=null;row.style.transition='transform .2s';row.style.transform='';setTimeout(()=>{row.style.transition='';row.classList.remove('swp')},220);
+   if(lock===1&&dx<-70){const id=row.dataset.mk;toggleWatch(id);const m=MK.find(x=>x.alphaId===id);toast(WL.has(id)?VI(`${m?m.symbol:''} added to watchlist`,`Đã thêm ${m?m.symbol:''} vào theo dõi`):VI(`${m?m.symbol:''} removed from watchlist`,`Đã bỏ ${m?m.symbol:''} khỏi theo dõi`));if(navigator.vibrate)navigator.vibrate(15)}},{passive:true})}
 $('#qsort').addEventListener('change',e=>{SORT=e.target.value;ASC=false;$('#sort').value=SORT;render()});
 $('#list').addEventListener('click',e=>{
   if(e.target.closest('a'))return;
