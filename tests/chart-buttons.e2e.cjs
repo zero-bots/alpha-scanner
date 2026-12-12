@@ -30,7 +30,7 @@ const COINS = ['IDOL', 'STAR', '雪球'];
         const r = await req; await p.waitForFunction(iv => CH && CH.iv === iv && (CH.k || CH.err), iv, { timeout: 20000 }).catch(() => {});
         const s = await st();
         if (s.iv !== iv || s.on !== iv) bad.push(`${iv}: state ${s.iv}/${s.on}`);
-        if (!r) bad.push(`${iv}: no klines request`);
+        if (!r && !s.n) bad.push(`${iv}: no klines request`); // a prefetched interval may come from the page cache
         if (!s.n) bad.push(`${iv}: no candles`);
         if (iv !== 'all' && prev.iv !== 'all' && s.t0 === prev.t0 && s.n === prev.n) bad.push(`${iv}: candles unchanged`);
         prev = s;
