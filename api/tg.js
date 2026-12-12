@@ -137,7 +137,7 @@ async function run(chat, l, text) {
       h ? L.pumps(h.pumps.length, h.dumps.length) : '',
       `\n<b>${L.core} · ${t.score}/10</b>\n${core}`,
       `\n<b>${L.strict} · ${t.strictScore}/10</b>\n${strict}`,
-      `\n<a href="${siteLink(l, '&t=' + encodeURIComponent(t.symbol))}">${L.more}</a>`,
+      `\n<a href="${`${SITE}/t/${encodeURIComponent(t.symbol)}?lang=${l}`}">${L.more}</a>`,
     ].filter(Boolean).join('\n'));
   }
   return send(chat, l, `${L.welcome}\n\n${L.help}\n\n<a href="${siteLink(l)}">${L.site}</a>`);

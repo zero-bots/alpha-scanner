@@ -18,6 +18,10 @@
     {
       "source": "/c/:sym",
       "destination": "/api/c?t=:sym"
+    },
+    {
+      "source": "/t/:sym",
+      "destination": "/index.html"
     }
   ]
 }

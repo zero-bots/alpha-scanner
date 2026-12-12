@@ -329,6 +329,21 @@ body.dpo .shell{grid-template-columns:236px minmax(0,1fr) 420px}
 .dt td:first-child,.dt th:first-child{text-align:left}.dt td{font-size:12.5px}.dt .tok img{width:20px;height:20px;border-radius:50%}
 .dtot{font-size:12.5px;margin:0 0 10px}
 body.vdrops #top5,body.vdrops #rank{display:none}body.vdrops #drops{display:block}#drops[hidden]{display:none}
+/* token page (/t/SYMBOL) */
+body.dpo #top5,body.dpo #rank,body.dpo #drops,body.dpo #pumps,body.dpo #news,body.dpo #paper,body.dpo #how{display:none!important}
+body.dpo .shell{grid-template-columns:236px minmax(0,1fr)!important}
+.dp{position:static!important;height:auto!important;max-height:none!important;width:auto!important;overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;transform:none!important}
+.dph{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:4px 0 16px;background:none;border-bottom:1px solid var(--line);margin-bottom:16px}
+.dph .tn{display:flex;align-items:center;gap:10px}.dph .tn img,.dph .tn .ico{width:36px!important;height:36px!important}
+.dph h1{font:700 26px 'Space Grotesk',sans-serif;margin:0}.dph .sub{font-size:13px;color:var(--mute)}
+.dph .bp{font:700 28px 'JetBrains Mono',monospace}.dph .chs{display:flex;gap:14px;font:500 13px 'JetBrains Mono',monospace}.dph .chs span small{color:var(--dim);margin-right:4px}
+.dph .sc2{margin-left:auto;display:flex;gap:16px;align-items:center}.dph .sc2 b{font:700 30px 'JetBrains Mono',monospace;color:var(--lime)}.dph .sc2 small{display:block;color:var(--dim);font-size:11px}
+.dp .det{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(320px,3fr);gap:24px;padding:0!important}
+.dp .det>div:last-child{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 88px);overflow:auto;scrollbar-width:thin}
+.dp svg.cc{height:min(520px,60vh)}
+.dp .kv.k4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1279px){body.dpo .shell{grid-template-columns:minmax(0,1fr)!important}body.dpo .scrim{display:none!important}}
+@media(max-width:900px){.dp .det{grid-template-columns:1fr}.dp .det>div:last-child{position:static;max-height:none}.dp .kv.k4{grid-template-columns:1fr 1fr}.dph .sc2{margin-left:0}}
 </style>
 </head>
 <body>
@@ -344,6 +359,7 @@ body.vdrops #top5,body.vdrops #rank{display:none}body.vdrops #drops{display:bloc
 <div class="shell">
 <aside class="side" id="side"></aside>
 <main class="mainc" id="mainc">
+  <article class="dp" id="dp" hidden></article>
   <div hidden><div id="stats"></div><div class="mq" id="mq"><div class="mq-row" id="mqr"></div></div><span id="fchip1"></span></div>
   <section id="top5">
     <div class="sechd"><h2 data-i="top5H"></h2><span class="mute" data-i="notForecast"></span></div>
@@ -448,7 +464,6 @@ body.vdrops #top5,body.vdrops #rank{display:none}body.vdrops #drops{display:bloc
   <div><div class="wm" style="font-size:18px">ALPHA&nbsp;RADAR</div><div style="margin-top:8px"><span data-i="footBy"></span> <span class="brand" style="color:var(--ink)">ZEROBOTS</span></div><div style="margin-top:6px">contact@zerobots.network</div></div>
   <div><div id="upd"></div><div style="margin-top:6px" data-i="footNote"></div></div>
 </div><div class="wrap" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© 2026 ZeroBots · <a href="https://github.com/zero-bots/alpha-scanner" target="_blank" rel="noopener">GitHub</a></span><span data-i="footNfa"></span></div></footer></main>
-<aside class="dp" id="dp" hidden></aside>
 </div>
 <nav class="tabs" id="tabs"><a href="#rank"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-i="navTable"></span></a><a href="#top5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8M16 6h3a3 3 0 0 1-3 4M8 6H5a3 3 0 0 0 3 4"/></svg><span>Top 5</span></a><a href="#pumps"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg><span data-i="tabPumps"></span></a><a href="#news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-i="tabNews"></span></a><button type="button" id="moreTab"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-i="tabMore"></span></button></nav>
 <div class="scrim" id="scrim"></div>
@@ -734,7 +749,7 @@ function live(k,p){const c=k[k.length-1];c[4]=p;if(p>c[2])c[2]=p;if(p<c[3])c[3]=
 let drawQ=0;
 function drawCandles(){
   const el=$('#ccsvg');if(!el||!CH)return;
-  const k=CH.k,W=Math.max(300,Math.round(el.getBoundingClientRect().width)||600),H=240,AX=70,T=18,B=14;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const k=CH.k,W=Math.max(300,Math.round(el.getBoundingClientRect().width)||600),H=Math.max(200,Math.round(el.getBoundingClientRect().height)||240),AX=70,T=18,B=14;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
   if(!k||!k.length){el.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">${esc(CH.err?L().chErr:L().loading)}</text>`;return}
   const hi=Math.max(...k.map(x=>x[2])),lo=Math.min(...k.map(x=>x[3]));
   const y=v=>T+(hi===lo?.5:(hi-v)/(hi-lo))*(H-T-B),cw=(W-AX)/k.length,bw=Math.max(1,cw*.66);
@@ -1263,7 +1278,7 @@ function useData(j,cached){
   if(!BOOTED){BOOTED=true;
     head();top5();render();fameTable();pumpingNow();paperTable();tgeTable();sinceTable();liqDraw();reveal();connect();loadBT();loadAI();loadNews();liqFeed();krDiff();setInterval(()=>{pumpingNow();paperTable()},10000);
     if(QS.get('v')==='tge')navGo('tge');
-    const want=QS.get('t');if(want){const t=DATA.tokens.find(x=>x.symbol.toUpperCase()===want.toUpperCase()||x.alphaId===want);if(t)openCoin(t.alphaId)}
+    const want=QS.get('t')||(location.pathname.match(/^\/t\/([^/]+)/)||[])[1];if(want){const w=decodeURIComponent(want).toUpperCase(),t=DATA.tokens.find(x=>x.symbol.toUpperCase()===w||x.alphaId===want);if(t){history.replaceState(null,'','/'+location.search.replace(/([?&])t=[^&]*&?/,'$1').replace(/[?&]$/,''));openById(t.alphaId,true)}}
   }else{head();top5();render();fameTable();pumpingNow();tgeTable();sinceTable()}
 }
 // Watchlist: tell the user when a watched coin's score moved by 3 or more since their last visit.
@@ -1291,7 +1306,8 @@ async function load(){
 // scroll reveal + solid header, same feel as zerobots.network
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 function reveal(){document.querySelectorAll('.sr:not(.vis)').forEach(el=>io.observe(el))}
-const onScroll=()=>$('#hd').classList.toggle('solid',scrollY>20);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const onScroll=()=>$('#hd').classList.toggle('solid',scrollY>20);addEventListener('scroll',onScroll,{passive:true});
+addEventListener('popstate',()=>{const m=location.pathname.match(/^\/t\/([^/]+)/);if(m&&DATA){const t=DATA.tokens.find(x=>x.symbol.toUpperCase()===decodeURIComponent(m[1]).toUpperCase());if(t)return openById(t.alphaId,true,false)}closeDp(false)});onScroll();
 
 // ---- UI wiring ----
 function navClick(e){
@@ -1364,14 +1380,19 @@ $('#fchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!
   if(b.dataset.rms)F.smust=F.smust.filter(x=>x!==+b.dataset.rms);
   document.querySelectorAll('#must input').forEach(i=>i.checked=F.must.includes(+i.value));document.querySelectorAll('#smust input').forEach(i=>i.checked=F.smust.includes(+i.value));render()});
 $('#th').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(SORT===k)ASC=!ASC;else{SORT=k;ASC=false}render()});
-function closeDp(){const dp=$('#dp');dp.hidden=true;dp.dataset.for='';document.body.classList.remove('dpo');document.querySelectorAll('tr.r.open').forEach(x=>x.classList.remove('open'));CH=null}
-function openById(id,keep){
+function closeDp(nav){const dp=$('#dp');if(dp.hidden)return;if(nav!==false&&history.state&&history.state.tok){history.back();return}dp.hidden=true;if(location.pathname.startsWith('/t/'))history.replaceState(null,'','/'+location.search);document.title=TITLE0;requestAnimationFrame(()=>scrollTo(0,SCRY));dp.dataset.for='';document.body.classList.remove('dpo');document.querySelectorAll('tr.r.open').forEach(x=>x.classList.remove('open'));CH=null}
+let SCRY=0;const TITLE0=document.title;
+function openById(id,keep,nav){
   const dp=$('#dp');
-  if(dp.dataset.for===id&&!dp.hidden){if(keep)return;return closeDp()}
+  if(dp.dataset.for===id&&!dp.hidden)return;
   const t=byId(id);if(!t)return;
   document.querySelectorAll('tr.r.open').forEach(x=>x.classList.remove('open'));
-  dp.innerHTML=`<div class="dph">${ico(t)}<b>${esc(t.symbol)}</b><button type="button" class="ib" id="dpx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${detail(t)}`;
-  dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;dp.scrollTop=0;document.body.classList.add('dpo');
+  const h=t.hist,V=L();
+  dp.innerHTML=`<div class="dph"><button type="button" class="ib" id="dpb" aria-label="Back">←</button><div class="tn">${ico(t)}<div><h1>${esc(t.symbol)}</h1><div class="sub">${esc(t.name||'')} · ${esc(t.chain)} ${anBadge(t)}${badges(t)}</div></div></div>
+    <div><div class="bp" data-p="${esc(t.alphaId)}">${px(lp(t))}</div><div class="chs"><span><small>1h</small>${pct(t.ch1h)}</span><span><small>24h</small>${pct(lch(t))}</span><span><small>7d</small>${pct(h&&h.ch7)}</span><span><small>30d</small>${pct(h&&h.ch30)}</span></div></div>
+    <div class="sc2"><div><small>${esc(V.cols[26])}</small><b>${t.pot.s}</b></div><div><small>${esc(V.cols[25])}</small><b style="color:var(--ink)">${t.total}<span class="mute" style="font-size:16px">/20</span></b></div><button type="button" class="ib" id="dpx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${detail(t)}`;
+  if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
+  const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';
   const r=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(r)r.classList.add('open');
   loadExtras(t);rtCalc(t);document.querySelectorAll('#rt input').forEach(i=>i.addEventListener('input',()=>rtCalc(t)));
   if(t.futSyms[0]){const iv=CH&&CH.id===t.alphaId?CH.iv:'1d';if(CH&&CH.id===t.alphaId&&CH.k){drawCandles();document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv))}else loadCandles(t,iv)}
@@ -1382,9 +1403,9 @@ function toggleWatch(id){WL.has(id)?WL.delete(id):WL.add(id);store.set('zb.watch
 $('#list').addEventListener('click',e=>{
   if(e.target.closest('a'))return;
   const st=e.target.closest('[data-star]');if(st){toggleWatch(st.dataset.star);const on=WL.has(st.dataset.star);st.classList.toggle('on',on);st.textContent=on?'★':'☆';if(F.wl)render();return}
-  const tr=e.target.closest('tr.r');if(tr)openRow(tr)});
+  const tr=e.target.closest('tr.r');if(!tr)return;if(e.ctrlKey||e.metaKey){const t=byId(tr.dataset.id);if(t)open('/t/'+encodeURIComponent(t.symbol)+location.search,'_blank');return}openRow(tr)});
 $('#dp').addEventListener('click',e=>{
-  if(e.target.closest('#dpx'))return closeDp();
+  if(e.target.closest('#dpx')||e.target.closest('#dpb'))return closeDp();
   const ivb=e.target.closest('.iv button');if(ivb){const t=byId(ivb.closest('.dr').dataset.for);if(t)loadCandles(t,ivb.dataset.iv);return}
   const act=e.target.closest('[data-act]');if(act){const id=act.closest('.dr').dataset.for,t=byId(id),V=L();
     if(act.dataset.act==='share')copy(coinURL(t));

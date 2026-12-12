@@ -5,7 +5,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 export default function handler(req, res) {
   const sym = String((req.query && req.query.t) || '').toUpperCase().replace(/[^A-Z0-9$_\-.\u0080-\uFFFF]/g, '').slice(0, 20);
   const lang = req.query && req.query.lang === 'vi' ? 'vi' : 'en';
-  const to = `${SITE}/?t=${encodeURIComponent(sym)}&lang=${lang}`;
+  const to = `${SITE}/t/${encodeURIComponent(sym)}?lang=${lang}`;
   const title = `${sym} on ZeroBots Alpha Radar`;
   const img = `${SITE}/api/og?t=${encodeURIComponent(sym)}`;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
