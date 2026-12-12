@@ -755,6 +755,7 @@ img.chi{width:16px;height:16px;border-radius:50%;flex:none;vertical-align:-3px;m
 .fresh{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:var(--mute);margin:6px 0 0}.fresh .fd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--up,#16a34a);margin-right:6px;vertical-align:1px}
 #patt a,.det p a{text-decoration:underline;text-underline-offset:2px}
 html[data-theme="light"] :is(.aitag,.aph i,.apseg button.on,.btn:not(.ghost),.fsoc:hover .fico,.mkn,.mktabs button.on,.mkch button.on,.seg button.on,.t5h .rk.r1,.toast,.iv button.on,.chip.on,.hmv button.on,.ib.on){color:#fff}
+.phc{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:150px;margin-top:10px;align-items:stretch}.phb{display:grid;grid-template-rows:1fr 1fr 14px;min-width:0}.phb i{display:block;width:100%;border-radius:3px}.phb .u{background:var(--grn);align-self:end;min-height:2px}.phb .d{background:var(--coral);align-self:start;min-height:2px;opacity:.8}.phb small{font:500 10px 'JetBrains Mono',monospace;color:var(--mute);text-align:center}
 </style>
 </head>
 <body>
@@ -876,6 +877,7 @@ html[data-theme="light"] :is(.aitag,.aph i,.apseg button.on,.btn:not(.ghost),.fs
     <div class="shrow sr"><div><h2 class="sh" data-i="pumpsH"></h2><p class="sub" data-i="pumpsSub"></p></div></div>
     <div class="bx pnbx"><h3 class="pnh" data-i="nowH"></h3><div class="tbl" style="border:0"><table class="pt pnt"><thead><tr id="pnowH"></tr></thead><tbody id="pnow"></tbody></table></div><p class="note" data-i="nowNote"></p></div>
     <div class="bx" style="padding:0;margin-top:14px"><h3 class="pnh" id="fameT" style="padding:16px 16px 0"></h3><div class="tbl" style="border:0"><table class="pt"><thead><tr id="fameH"></tr></thead><tbody id="fame"></tbody></table></div></div>
+    <div class="bx" id="phx" style="margin-top:14px" hidden></div>
   </section>
 
   <section id="news">
@@ -1528,7 +1530,17 @@ $('#newRank').addEventListener('click',e=>{const a=e.target.closest('a[data-id]'
 $('#t5l').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 addEventListener('resize',()=>{clearTimeout(heat.t);heat.t=setTimeout(heat,200)});
 $('#hm').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
-function fameTable(){
+// m7: which hours of the day Alpha coins pump/dump (data/pumphours.json, research/pump-hours.mjs), shown in the viewer's time zone
+let PH=null;async function pumpHours(){try{PH=PH||await fetch('/data/pumphours.json').then(r=>r.json())}catch(_){return}phDraw()}
+function phDraw(){const e=$('#phx');if(!PH||!e)return;const off=-new Date().getTimezoneOffset()/60,loc=h=>((h+off)%24+24)%24;
+  const rate=PH.up.map((u,h)=>({h:loc(h),u,d:PH.dn[h],ru:u/PH.n[h]*1e4,rd:PH.dn[h]/PH.n[h]*1e4})).sort((a,b)=>a.h-b.h),mx=Math.max(...rate.map(x=>Math.max(x.ru,x.rd)));
+  const top=[...rate].sort((a,b)=>b.ru-a.ru).slice(0,3).map(x=>String(x.h).padStart(2,'0')+':00'),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  const tot=PH.up.reduce((a,b)=>a+b,0),totd=PH.dn.reduce((a,b)=>a+b,0),f=d=>new Date(d).toLocaleDateString(LOC(),{day:'2-digit',month:'2-digit'});
+  e.innerHTML=`<h3 class="pnh">${VI('When Alpha coins pump','Coin Alpha hay pump vào giờ nào')} <span class="mute" style="font-weight:400;font-size:12px">${VI('your time','giờ của bạn')}${tz?' · '+esc(tz):''}</span></h3>
+  <div class="phc" role="img" aria-label="${esc(VI(`Most pumps start at ${top.join(', ')}`,`Pump nhiều nhất lúc ${top.join(', ')}`))}">${rate.map(x=>`<div class="phb" title="${String(x.h).padStart(2,'0')}:00 · ${x.u} pump · ${x.d} dump"><i class="u" style="height:${(x.ru/mx*100).toFixed(1)}%"></i><i class="d" style="height:${(x.rd/mx*100).toFixed(1)}%"></i><small>${x.h%3===0?x.h:''}</small></div>`).join('')}</div>
+  <p class="mute" style="margin:8px 0 0;font-size:13px">${VI(`Most pumps start at <b>${top.join(', ')}</b>. Green up = hours with a +10% one-hour candle, red down = −10%.`,`Pump nhiều nhất lúc <b>${top.join(', ')}</b>. Xanh hướng lên = giờ có nến 1 giờ tăng ≥ 10%, đỏ hướng xuống = giảm ≥ 10%.`)}</p>
+  <p class="mute" style="margin:4px 0 0;font-size:11.5px">${VI(`${tot} pumps and ${totd} dumps across ${PH.coins} Alpha coins, ${f(PH.from)} – ${f(PH.to)}. Past pattern only: it does not say a coin will pump. Not financial advice.`,`${tot} lần pump và ${totd} lần dump trên ${PH.coins} coin Alpha, ${f(PH.from)} – ${f(PH.to)}. Chỉ là thống kê quá khứ, không nói coin nào sẽ pump. Không phải lời khuyên đầu tư.`)}</p>`;e.hidden=false}
+function fameTable(){phDraw();
   const V=L(),T=DATA.tokens.filter(t=>t.hist&&t.hist.fame).sort((a,b)=>b.hist.fame.mult-a.hist.fame.mult);
   $('#fameH').innerHTML=[...V.fameCols,VI('Price now · MC','Giá nay · MC')].map(c=>`<th>${c}</th>`).join('');$('#fameT').textContent=VI('Biggest pumps of each coin','Lần pump lớn nhất của từng coin');
   const DAY=864e5,ck=(ok,txt)=>ok==null?`<span class="mute">n/a</span>`:`<span class="st ${ok?'pass':'fail'}" title="${esc(txt)}">${ok?'✓':'✗'}</span>`;
@@ -2089,7 +2101,7 @@ function useData(j,cached){
   if(!cached){if(!L0||L0.u!==DATA.updatedAt){LIQ0=L0?L0.m:{};store.set('zb.liq',{u:DATA.updatedAt,m:Object.fromEntries(DATA.tokens.map(t=>[t.alphaId,t.liquidity])),p:LIQ0})}else LIQ0=L0.p||{}}
   CMP=CMP.filter(id=>byId(id));
   if(!BOOTED){BOOTED=true;
-    head();top5();render();fameTable();heat();pumpingNow();paperTable();tgeTable();sinceTable();liqDraw();reveal();connect();loadBT();loadAI();loadNews();liqFeed();krDiff();loadHist();setInterval(()=>{pumpingNow();paperTable();if(!document.hidden)heat()},10000);
+    head();top5();render();fameTable();heat();pumpingNow();paperTable();tgeTable();sinceTable();liqDraw();reveal();connect();loadBT();loadAI();pumpHours();loadNews();liqFeed();krDiff();loadHist();setInterval(()=>{pumpingNow();paperTable();if(!document.hidden)heat()},10000);
     if(QS.get('v')==='tge')navGo('tge');if(QS.get('v')==='sqz')navGo('sqz');
     const want=QS.get('t')||(location.pathname.match(/^\/t\/([^/]+)/)||[])[1];if(want){const w=decodeURIComponent(want),fid=findSym(w);if(fid){history.replaceState(null,'','/'+location.search.replace(/([?&])t=[^&]*&?/,'$1').replace(/[?&]$/,''));openById(fid,true)}else PENDT=w}
   }else{head();top5();render();fameTable();heat();pumpingNow();tgeTable();sinceTable()}
