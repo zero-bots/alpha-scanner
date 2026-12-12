@@ -9,9 +9,22 @@ export const pick = (x) => ({ alphaId: x.alphaId, price: num(x.price), mc: num(x
 
 import newsHandler from '../lib/news.mjs';
 
+// GET /api/list?fk=SYMBOL → Binance Futures 1d candles (limit 1500), passed through. Only USDT perpetual symbols.
+async function futKlines(req, res) {
+  const s = String(req.query.fk);
+  if (!/^[A-Z0-9]{2,30}USDT$/.test(s)) return res.status(400).json({ error: 'bad symbol' });
+  try {
+    const r = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${s}&interval=1d&limit=1500`, { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) return res.status(502).json({ error: 'upstream ' + r.status });
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).json(await r.json());
+  } catch (e) { return res.status(502).json({ error: 'upstream' }); }
+}
+
 export default async function handler(req, res) {
   if (req.query && req.query.news) return newsHandler(req, res); // /api/news rewrite (Hobby plan: 12 functions max)
   if (req.query && req.query.health) return health(req, res); // /api/health rewrite
+  if (req.query && req.query.fk) return futKlines(req, res); // daily Futures candles for the Squeeze job (GitHub runners cannot reach fapi)
   try {
     const j = await fetch(URL_, { headers: { accept: 'application/json' } }).then((r) => r.json());
     const tokens = j.data.filter((x) => !x.offline && !x.fullyDelisted).map(pick);

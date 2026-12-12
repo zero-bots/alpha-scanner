@@ -19,6 +19,7 @@ jobs:
       - run: node scripts/snap.mjs
       - name: Squeeze Top 5 (daily, weekly on Mondays, monthly on the 1st)
         run: node research/squeeze-daily.mjs
+        continue-on-error: true
       - name: Save
         run: |
           git config user.name zero-bots

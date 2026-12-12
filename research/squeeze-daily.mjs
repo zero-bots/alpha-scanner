@@ -21,7 +21,8 @@ const today = Math.floor(Date.now() / DAY), day = new Date(today * DAY).toISOStr
 const rows = [];
 for (const t of scan.tokens) {
   const s = t.futSyms && t.futSyms[0]; if (!s || !t.mc || !t.price) continue;
-  const k = await get(`https://fapi.binance.com/fapi/v1/klines?symbol=${s}&interval=1d&limit=1500`).catch(() => null);
+  // direct first; GitHub's US runners get HTTP 451 from fapi, so fall back to the site's pass-through (Vercel, Singapore)
+  const k = await get(`https://fapi.binance.com/fapi/v1/klines?symbol=${s}&interval=1d&limit=1500`).catch(() => get(`${SITE}/api/list?fk=${s}`)).catch(() => null);
   if (!Array.isArray(k)) continue;
   const m = mult(s);
   const d = k.map((x) => ({ k: Math.floor(x[0] / DAY), o: x[1] / m, h: x[2] / m, l: x[3] / m, c: x[4] / m, qv: +x[7], fr: null, av: null })).filter((z) => z.k < today); // closed days only
