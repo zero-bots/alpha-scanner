@@ -598,7 +598,7 @@ details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mon
     </div>
     <div class="pgrid" style="margin-top:14px">
       <div class="bx" style="padding:0"><h3 style="font-size:18px;padding:14px 14px 4px" data-i="tgeH"></h3><div class="tbl" style="border:0"><table class="pt"><thead><tr id="tgeHd"></tr></thead><tbody id="tgeB"></tbody></table></div></div>
-      <div class="bx"><h3 style="font-size:18px;margin-bottom:10px" data-i="sinceH"></h3><div id="since"></div><p class="note" data-i="sinceNote"></p></div>
+      <div class="bx"><h3 style="font-size:18px;margin-bottom:10px" data-i="sinceH"></h3><div id="since"></div><p class="note" data-i="sinceNote"></p><div id="newRank"></div></div>
     </div>
   </section>
 
@@ -1078,6 +1078,8 @@ function tgeTable(){
 }
 function sinceTable(){
   const V=L(),S=DATA&&DATA.sinceStats;if(!S)return;
+  const N=DATA.tokens.filter(t=>t.listingTime>Date.now()-180*DAY&&t.hist&&t.hist.fromListOpen!=null).sort((a,b)=>b.hist.fromListOpen-a.hist.fromListOpen);
+  $('#newRank').innerHTML=N.length?`<h3 style="font-size:16px;margin:16px 0 8px">${VI('Listed in the last 180 days, best since listing first','Niêm yết trong 180 ngày, tốt nhất từ lúc lên sàn')}</h3><table class="evt"><thead><tr><th>Coin</th><th>${VI('Age','Tuổi')}</th><th>${VI('Since listing','Từ lúc lên')}</th><th>7D</th></tr></thead><tbody>${N.slice(0,15).map(t=>`<tr><td><a href="${coinURL(t)}" data-id="${esc(t.alphaId)}">${esc(t.symbol)}</a></td><td>${Math.floor((Date.now()-t.listingTime)/DAY)}${VI(' d',' ng')}</td><td>${pct(t.hist.fromListOpen)}</td><td>${pct(t.hist.ch7)}</td></tr>`).join('')}</tbody></table>`:'';
   $('#since').innerHTML=`<div class="hr">${[1,7,14,30].map(n=>S[n]?`<span>${V.dayN(n)}</span><span>${sp(S[n].median)}</span><span class="mute">${V.upShare(S[n].up,S[n].n)}</span>`:'').join('')}</div>`;
 }
 const iconSrc0=u=>!u?'':/^https?:/.test(u)?u:'https://bin.bnbstatic.com'+u;
@@ -1129,6 +1131,7 @@ function t5log(){const el=$('#t5l');if(!el||!SERIES||!DATA)return;const R=[];
   const rows=R.slice(0,60).map(r=>{const now=r.t?lp(r.t):null,ch=now!=null?(now/r.p-1)*100:null;return `<tr><td>${r.d.split('-').reverse().join('/').replace(/\/(\d\d)(\d\d)$/,'/$2')}</td><td>${r.t?`<a href="${coinURL(r.t)}" data-id="${esc(r.id)}">${esc(r.t.symbol)}</a>`:'—'}</td><td>${px(r.p)}</td><td>${now!=null?px(now):'—'}</td><td>${pct(ch)}</td></tr>`}).join('');
   const days=[...new Set(R.map(r=>r.d))],avg=d=>{const a=R.filter(r=>r.d===d&&r.t).map(r=>(lp(r.t)/r.p-1)*100);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
   el.innerHTML=R.length?`<div class="mute sgn" style="margin:0 0 8px">${VI(`${days.length} day(s) recorded · average change of each day's Top 5 since then: `,`${days.length} ngày đã ghi · % thay đổi trung bình của Top 5 mỗi ngày tới nay: `)}${days.slice(0,7).map(d=>`${d.slice(8)}/${d.slice(5,7)} ${pct(avg(d))}`).join(' · ')}</div><table class="evt"><thead><tr><th>${VI('Day','Ngày')}</th><th>Coin</th><th>${VI('Price then','Giá hôm đó')}</th><th>${VI('Now','Bây giờ')}</th><th>%</th></tr></thead><tbody>${rows}</tbody></table>`:`<span class="mute">—</span>`}
+$('#newRank').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 $('#t5l').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 addEventListener('resize',()=>{clearTimeout(heat.t);heat.t=setTimeout(heat,200)});
 $('#hm').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
