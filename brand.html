@@ -80,7 +80,9 @@ h3 .n{font:500 12px Inter,sans-serif;color:var(--mute)}
   b.onclick=()=>{const l=h.lang==='vi'?'en':'vi';h.lang=l;try{localStorage.setItem('zb.lang',JSON.stringify(l))}catch(e){}set()};
 
   const AR=[
-   ['logo','Logo & app icon','Logo & icon app','<span lang="en">Pixel radar on a rounded square. Use for the app, favicon and anywhere small.</span><span lang="vi">Radar pixel trên ô vuông bo góc. Dùng cho app, favicon và chỗ nhỏ.</span>',[
+   ['logo','Logo & app icon','Logo & icon app','<span lang="en">Radar dots with ALPHA RADAR in Silkscreen, same layout as the ZeroBots logo. App icon: pixel radar on a rounded square, for the app, favicon and anywhere small.</span><span lang="vi">Radar chấm kèm chữ ALPHA RADAR font Silkscreen, cùng bố cục với logo ZeroBots. Icon app: radar pixel trên ô vuông bo góc, dùng cho app, favicon và chỗ nhỏ.</span>',[
+     ['/brand/alpha-logo_on-dark.png','Logo, on dark','Logo, nền tối','2855 × 400','',5,[['PNG','/brand/alpha-logo_on-dark.png'],['SVG','/brand/alpha-logo.svg']],'pad'],
+     ['/brand/alpha-logo_on-light.png','Logo, on light','Logo, nền sáng','2855 × 400','',5,[['PNG','/brand/alpha-logo_on-light.png'],['SVG','/brand/alpha-logo-light.svg']],'pad lt'],
      ['/favicon.svg','App icon','Icon app','SVG · 1024 · 512 · 192','',1,[['SVG','/favicon.svg'],['1024','/brand/icon-1024.png'],['512','/brand/icon-512.png'],['192','/brand/icon-192.png']],'pad']]],
    ['av','Avatars','Ảnh đại diện','<span lang="en">The first one is the app icon itself, sized to fit a round crop.</span><span lang="vi">Mẫu đầu tiên chính là icon app, canh vừa khung tròn.</span>',[
      ['/brand/alpha-avatar-icon_1000.png','App icon avatar','Avatar icon app','1000 · 500','X, Telegram, Discord',1,[['1000','/brand/alpha-avatar-icon_1000.png'],['500','/brand/alpha-avatar-icon_500.png']]],
@@ -106,11 +108,13 @@ h3 .n{font:500 12px Inter,sans-serif;color:var(--mute)}
      ['/brand/airdrop-samples/drop-claim-vi.png','Claim opens soon','Sắp mở nhận','1200 × 675','Telegram','1.778','vi',[['PNG','/brand/airdrop-samples/drop-claim-vi.png']]]]]];
   const Z='/brand/zerobots/';
   const ZB=[
-   ['logo','Logos','Logo','<span lang="en">Block letters are the main logo. Dark version for dark backgrounds, light version for light ones.</span><span lang="vi">Logo chính là chữ khối. Bản tối dùng trên nền tối, bản sáng dùng trên nền sáng.</span>',[
-     [Z+'zerobots-logo_on-dark.png','Logo, on dark','Logo, nền tối','1202 × 189','',4,[['PNG',Z+'zerobots-logo_on-dark.png'],['SVG',Z+'zerobots-logo_on-dark.svg']],'pad'],
-     [Z+'zerobots-logo_on-light.png','Logo, on light','Logo, nền sáng','1202 × 189','',4,[['PNG',Z+'zerobots-logo_on-light.png'],['SVG',Z+'zerobots-logo_on-light.svg']],'pad lt'],
+   ['logo','Logos','Logo','<span lang="en">Pixel robot with ZEROBOTS in Silkscreen, as on our X post cards. Dark version for dark backgrounds, light version for light ones. Old versions are at the end of this list.</span><span lang="vi">Robot pixel kèm chữ ZEROBOTS font Silkscreen, giống thẻ bài đăng X. Bản tối dùng trên nền tối, bản sáng dùng trên nền sáng. Bản cũ ở cuối danh sách.</span>',[
+     [Z+'zerobots-logo_on-dark.png','Logo, on dark','Logo, nền tối','2105 × 400','',5.26,[['PNG',Z+'zerobots-logo_on-dark.png'],['SVG',Z+'zerobots-logo_on-dark.svg']],'pad'],
+     [Z+'zerobots-logo_on-light.png','Logo, on light','Logo, nền sáng','2105 × 400','',5.26,[['PNG',Z+'zerobots-logo_on-light.png'],['SVG',Z+'zerobots-logo_on-light.svg']],'pad lt'],
      [Z+'zerobots-mark_on-dark.png','Mark, on dark','Biểu tượng, nền tối','402 × 517','',1,[['PNG',Z+'zerobots-mark_on-dark.png'],['SVG',Z+'zerobots-mark_on-dark.svg']],'pad'],
-     [Z+'zerobots-mark_on-light.png','Mark, on light','Biểu tượng, nền sáng','402 × 517','',1,[['PNG',Z+'zerobots-mark_on-light.png'],['SVG',Z+'zerobots-mark_on-light.svg']],'pad lt']]],
+     [Z+'zerobots-mark_on-light.png','Mark, on light','Biểu tượng, nền sáng','402 × 517','',1,[['PNG',Z+'zerobots-mark_on-light.png'],['SVG',Z+'zerobots-mark_on-light.svg']],'pad lt'],
+     [Z+'old/zerobots-logo_on-dark.png','Old version: block letters','Bản cũ: chữ khối','1202 × 189','',6.36,[['PNG',Z+'old/zerobots-logo_on-dark.png'],['SVG',Z+'old/zerobots-logo_on-dark.svg']],'pad'],
+     ['/brand/old/zb-logo-v1.svg','Old version: dots','Bản cũ: chữ chấm','SVG','',6.4,[['SVG','/brand/old/zb-logo-v1.svg']],'pad']]],
    ['av','Avatars','Ảnh đại diện','',[
      [Z+'avatar-dark_1000.png','Avatar, dark','Avatar, nền tối','1000 × 1000','X, Telegram, GitHub',1,[['PNG',Z+'avatar-dark_1000.png']]],
      [Z+'avatar-lime_1000.png','Avatar, lime','Avatar, nền lime','1000 × 1000','X, Telegram, GitHub',1,[['PNG',Z+'avatar-lime_1000.png']]]]],

@@ -495,7 +495,12 @@ function draw(c,W,H){
   background(c,W,H,th,Ub);
   // header
   const hh=5.2*Ub;let hy=P;
-  if(S.logo){const im=img(LOGO);if(im)c.drawImage(im,P,hy,hh,hh);font(c,700,2.4*Ub,SG);spacing(c,(.28*Ub)+'px');c.fillStyle=th.acc===th.ink?th.ink:th.acc;c.textAlign='left';c.textBaseline='alphabetic';
+  // logo 1b (same lockup as /brand); lime theme keeps the text version for contrast
+  if(S.logo&&S.theme!=='lime'){const lt=lum(th.bg)>.5,lh=.78*hh,al=img(lt?'/brand/alpha-logo-light.svg':'/brand/alpha-logo.svg');
+    if(al)c.drawImage(al,P,hy+(S.built?0:(hh-lh)/2),lh*al.naturalWidth/al.naturalHeight,lh);
+    if(S.built){const zl=img(lt?'/brand/zb-logo-light.svg':'/brand/zb-logo.svg'),zh=1.5*Ub,by=hy+lh+.9*Ub;font(c,600,1.25*Ub,IN);c.fillStyle=th.mute;c.textAlign='left';c.textBaseline='middle';const t=L==='vi'?'Bởi':'Built by';c.fillText(t,P,by+zh/2);
+      if(zl){c.globalAlpha=.75;c.drawImage(zl,P+c.measureText(t).width+.8*Ub,by,zh*zl.naturalWidth/zl.naturalHeight,zh);c.globalAlpha=1}c.textBaseline='alphabetic'}}
+  else if(S.logo){const im=img(LOGO);if(im)c.drawImage(im,P,hy,hh,hh);font(c,700,2.4*Ub,SG);spacing(c,(.28*Ub)+'px');c.fillStyle=th.acc===th.ink?th.ink:th.acc;c.textAlign='left';c.textBaseline='alphabetic';
     const nx=P+hh+1.6*Ub;c.fillText('ALPHA RADAR',nx,hy+hh*.5+(S.built?-.1*Ub:.75*Ub));const nw=c.measureText('ALPHA RADAR').width;
     if(S.built){font(c,600,1.35*Ub,IN);spacing(c,(.25*Ub)+'px');c.fillStyle=th.mute;c.fillText(L==='vi'?'BỞI ZEROBOTS':'BY ZEROBOTS',nx,hy+hh*.5+2*Ub)}spacing(c,'0px')}
   const bd=get('badge');

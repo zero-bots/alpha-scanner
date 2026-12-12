@@ -848,6 +848,9 @@ html:not([data-theme="light"]) .hby .lg-l,html[data-theme="light"] .hby .lg-d{di
 .hmtog[aria-expanded="true"] .pl{transform:rotate(45deg)}.hmtog:hover .pl{border-color:var(--lime)}#hmBody{margin-top:10px}
 .fcols{border-bottom:0!important}.fdis3{border:0!important;margin:18px 0 0!important}.fbot{border-top:0!important;padding-top:0!important;margin-top:18px!important}
 .fdis3 .pl{margin-left:4px!important}
+.alogo{height:24px;width:auto;display:block}.brandl{gap:12px}.hby{display:inline-flex;align-items:center;gap:6px;font:500 11px Inter;color:var(--mute);opacity:.55;white-space:nowrap}.hby img{height:11px;width:auto}
+html:not([data-theme="light"]) .hby .lg-l,html[data-theme="light"] .hby .lg-d{display:none}.flogo{height:24px;margin-bottom:10px}
+@media(max-width:600px){.alogo{height:20px}.hby{display:none}}
 @media(max-width:1700px){.mkscr{gap:6px!important}.mkscr .mkgb{padding:0 10px}.mkscr .mktabs button{padding:6px 10px!important}.mkscr .mkq{flex:1 1 150px!important;width:auto;min-width:120px}}
 .fdis3[open] .fdg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px!important;margin-bottom:8px}
 
@@ -870,7 +873,7 @@ html[data-theme="light"] .mkopt button.on{color:#4d7a00}
 <body>
 <header id="hd" class="tb">
   <button type="button" class="tbtn sdt" id="sideT" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brandl" href="/" aria-label="Alpha Radar"><img class="zlogo lg-d" src="/brand/zb-logo.svg" alt="ZeroBots"><img class="zlogo lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots"><span class="wm"><i></i>ALPHA&nbsp;RADAR</span></a>
+  <a class="brandl" href="/" aria-label="Alpha Radar, built by ZeroBots"><img class="alogo lg-d" src="/brand/alpha-logo.svg" alt="Alpha Radar"><img class="alogo lg-l" src="/brand/alpha-logo-light.svg" alt="Alpha Radar"><span class="hby">Built by <img class="lg-d" src="/brand/zb-logo.svg" alt="ZeroBots"><img class="lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots"></span></a>
   <label class="srch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" autocomplete="off" maxlength="200" data-ip="qPh"><span class="aitag">AI</span><kbd>/</kbd></label>
   <nav class="tl"><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#heat" data-i="heatH"></a><a href="#apts" data-i="aptH"></a><a href="/formula" data-i="navHow"></a></nav>
   <span class="live" id="live"><i></i><span></span></span>
@@ -1043,7 +1046,7 @@ html[data-theme="light"] .mkopt button.on{color:#4d7a00}
   </section>
 <footer class="ft2" id="foot"><div class="wrap">
   <div class="fcols">
-    <div class="fc1"><div class="wm" style="font-size:18px">ALPHA&nbsp;RADAR</div><div class="ftag">Binance Alpha Screener</div><p class="fdesc" id="fDesc"></p><div class="fby"><span id="fBy"></span> <img class="zlogo lg-d" src="/brand/zb-logo.svg" alt="ZeroBots" height="14"><img class="zlogo lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots" height="14"></div><div class="fbk"><a class="fbtn" href="/brand" id="fBk"></a><a class="fbtn" href="/studio" id="fSt"></a></div></div>
+    <div class="fc1"><img class="alogo flogo lg-d" src="/brand/alpha-logo.svg" alt="Alpha Radar"><img class="alogo flogo lg-l" src="/brand/alpha-logo-light.svg" alt="Alpha Radar"><div class="ftag">Binance Alpha Screener</div><p class="fdesc" id="fDesc"></p><div class="fby"><span id="fBy"></span> <img class="zlogo lg-d" src="/brand/zb-logo.svg" alt="ZeroBots" height="14"><img class="zlogo lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots" height="14"></div><div class="fbk"><a class="fbtn" href="/brand" id="fBk"></a><a class="fbtn" href="/studio" id="fSt"></a></div></div>
     <div><h4 id="fHP"></h4><ul class="flinks" id="fProd"></ul></div>
     <div><h4 id="fHC"></h4><div class="fcom" id="fCom"></div></div>
     <div><h4 id="fHD"></h4><p class="fsrc" id="fSrc"></p><p class="fsrc" id="fRef"></p><p class="fsrc"><span id="upd"></span></p><p class="fsrc"><a href="/api/health" target="_blank" rel="noopener" id="fHealth"></a></p></div>
