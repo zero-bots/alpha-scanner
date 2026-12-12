@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-13 (night)
+- Chain filter shows each chain's logo.
+- Token page: project revenue and fees from DefiLlama (24h / 30d / all time, TVL) and recent DAO votes from Snapshot, matched by exact contract only.
+- Token page: freshness line (market numbers, score, audit) so each number shows how old it is.
+- Hunt mode (15 min): price, volume, holder and new-listing moves from the live list, kept on this device.
+- Coin pages open faster: data is fetched when the pointer rests on a row.
+- Accessibility: contrast fixes in both themes; axe reports 0 WCAG A/AA issues on home, token and formula pages.
+- Pump hours: which hours of the day Alpha coins jumped or dropped 10%+ in one hour over the last 30 days (daily job).
+- Profile before Futures: compares coins without Futures to how listed coins looked the week before their Futures listing.
+- Home stat tiles show the change since the daily snapshot.
+- Phone: swipe a market row left to watch or unwatch it.
+- My wallet: paste a BSC address to see which Alpha coins it holds, their value and the main risks (read-only, one call to the public BNB Chain node from the browser).
+- Unknown coin links (moved off Alpha) show a short note instead of an empty page.
+
 ## 2026-12-13
 - Score formula v1.1: new Signals part (volume waking, test pump, young perp); backtest daily Top 5 hit rate 10.7% → 11.6%.
 - Squeeze Top 5 page and a daily squeeze job (data/squeeze.json).
