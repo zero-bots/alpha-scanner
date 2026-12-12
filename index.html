@@ -848,17 +848,18 @@ html:not([data-theme="light"]) .hby .lg-l,html[data-theme="light"] .hby .lg-d{di
 .hmtog[aria-expanded="true"] .pl{transform:rotate(45deg)}.hmtog:hover .pl{border-color:var(--lime)}#hmBody{margin-top:10px}
 .fcols{border-bottom:0!important}.fdis3{border:0!important;margin:18px 0 0!important}.fbot{border-top:0!important;padding-top:0!important;margin-top:18px!important}
 .fdis3 .pl{margin-left:4px!important}
+@media(max-width:1400px){.mkscr{gap:4px!important}.mkscr .mkgb,.mkscr .mktabs button{padding-left:8px!important;padding-right:8px!important;font-size:13px!important}.mkscr .mksp{min-width:4px!important}}
 .alogo{height:24px;width:auto;display:block}.brandl{gap:12px}.hby{display:inline-flex;align-items:center;gap:6px;font:500 11px Inter;color:var(--mute);opacity:.55;white-space:nowrap}.hby img{height:11px;width:auto}
 html:not([data-theme="light"]) .hby .lg-l,html[data-theme="light"] .hby .lg-d{display:none}.flogo{height:24px;margin-bottom:10px}
 @media(max-width:600px){.alogo{height:20px}.hby{display:none}}
-@media(max-width:1700px){.mkscr{gap:6px!important}.mkscr .mkgb{padding:0 10px}.mkscr .mktabs button{padding:6px 10px!important}.mkscr .mkq{flex:1 1 150px!important;width:auto;min-width:120px}}
+@media(max-width:1700px){.mkscr{gap:6px!important}.mkscr .mkgb{padding:0 10px}.mkscr .mktabs button{padding:6px 10px!important}}
 .fdis3[open] .fdg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px!important;margin-bottom:8px}
 
 /* market toolbar: one row; panels are popovers */
 #mkFut{display:none!important}
 .mkrow{flex-wrap:nowrap!important;align-items:center!important}.mkscr{flex:1 1 auto!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:2px 0}.mkscr>*{flex:none}
 .mkscr .mksp{display:block!important;flex:1 1 12px!important;min-width:12px}.mkscr .mktabs{flex-basis:auto!important;margin-left:0!important}
-.mkscr .mkq{flex:0 1 220px!important;width:220px;min-width:150px}
+.mkscr .mkq{flex:1 1 220px!important;width:auto;min-width:140px;max-width:260px}
 .mktabs .cv,.mkgb .cv{font-size:10px;opacity:.7;margin-left:2px}
 .mkopt{width:240px}.mkopt button{display:flex;align-items:center;padding:0 12px;background:transparent;color:var(--ink);font:500 13.5px Inter;cursor:pointer}.mkopt button:hover{background:var(--card)}.mkopt button.on{color:var(--lime);font-weight:700}
 html[data-theme="light"] .mkopt button.on{color:#4d7a00}
@@ -2635,9 +2636,9 @@ function mkDraw(){
   const ch={};for(const t of MK)ch[t.chain]=(ch[t.chain]||0)+1;
   $('#mkH').textContent=VI('Binance Alpha market','Thị trường Binance Alpha');
   $('#mkN').textContent=VI(`${MK.length} listed tokens`,`${nf(MK.length)} token đang niêm yết`);
-  $('#mkTabs').innerHTML=Object.entries(MKT).map(([k,v])=>MKO[k]?`<button type="button" role="tab" aria-selected="${S.tab===k}" aria-haspopup="menu" class="${S.tab===k?'on':''}" data-mko="${k}">${VI(v[0],v[1])} ${mkOptL(k)} <span class="cv" aria-hidden="true">▾</span></button>`:`<button type="button" role="tab" aria-selected="${S.tab===k}" class="${S.tab===k?'on':''}" data-mkt="${k}">${VI(v[0],v[1])}</button>`).join('');
+  $('#mkTabs').innerHTML=Object.entries(MKT).map(([k,v])=>MKO[k]?`<button type="button" role="tab" aria-selected="${S.tab===k}" aria-haspopup="menu" class="${S.tab===k?'on':''}" data-mko="${k}" title="${VI(v[0],v[1])}: ${mkOptL(k)}">${VI(v[0],v[1])}<span class="cv" aria-hidden="true">▾</span></button>`:`<button type="button" role="tab" aria-selected="${S.tab===k}" class="${S.tab===k?'on':''}" data-mkt="${k}">${VI(v[0],v[1])}</button>`).join('');
   chTabs($('#mkChT'),mkFilter(MK,{...S,ch:'All'}));{const cs=mkFilter(MK,{...S,ch:S.ch}).length;$('#mkChB').innerHTML=`${S.ch==='All'?VI('All chains','Tất cả chuỗi'):`<i style="background:${CHC[S.ch]||'#888'}"></i>${esc(S.ch)}`} <span class="mute">${nf(cs)}</span><span class="cv" aria-hidden="true">▾</span>`}$('#mkCh').innerHTML=['All',...Object.keys(ch).sort((a,b)=>ch[b]-ch[a])].map(c=>`<option value="${esc(c)}"${S.ch===c?' selected':''}>${c==='All'?VI('All chains','Tất cả chuỗi'):esc(c)} (${c==='All'?MK.length:ch[c]})</option>`).join('');mkChipsDraw();
-  if(document.activeElement!==$('#mkQ'))$('#mkQ').placeholder=VI('Search name or symbol','Tìm tên hoặc mã');
+  if(document.activeElement!==$('#mkQ'))$('#mkQ').placeholder=VI('Search','Tìm');
   let R=mkFilter(MK,S);
   const scoreOf=t=>{const d=DATA&&byId(t.alphaId);return d?d.total:null};
   const k=S.k,d=S.a?1:-1,val=t=>k==='score'?scoreOf(t):t[k];
