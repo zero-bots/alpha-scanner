@@ -190,7 +190,7 @@ table.cmpt td{font-family:'JetBrains Mono',monospace}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 @media(max-width:1000px){.top5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.top5>*{scroll-snap-align:start}.rg{grid-template-columns:repeat(3,1fr)}.cks{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){header nav{display:none}header .sp{flex:1}.hero{grid-template-columns:1fr;padding-top:104px}.stage{display:none}.hero p{font-size:16px}.stats{grid-template-columns:1fr 1fr}.det{grid-template-columns:1fr}section{padding-top:56px}}
-@media(max-width:560px){.rg,.cks{grid-template-columns:1fr 1fr}.stat .n{font-size:30px}.kv{grid-template-columns:1fr 1fr}.sc th:nth-child(1),.sc td:nth-child(1){width:34px;padding-left:8px;padding-right:4px}.sc th:nth-child(2),.sc td:nth-child(2){left:34px}.tok small{display:none}.kv.k4{grid-template-columns:1fr 1fr}.live{padding:6px 9px}header .pill.ok{display:none}}
+@media(max-width:560px){.rg,.cks{grid-template-columns:1fr 1fr}.stat .n{font-size:30px}.kv{grid-template-columns:1fr 1fr}.sc th:nth-child(1),.sc td:nth-child(1){width:34px;padding-left:8px;padding-right:4px}.sc th:nth-child(2),.sc td:nth-child(2){left:34px}.tok small{display:none}.kv.k4{grid-template-columns:1fr 1fr}.live{padding:6px 9px}header .pill.ok{display:none}header .wrap{gap:8px}.zlogo{height:19px}.lng{padding:0 9px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.sr{opacity:1;filter:none;transform:none}}
 </style>
 </head>
@@ -502,7 +502,7 @@ function live(k,p){const c=k[k.length-1];c[4]=p;if(p>c[2])c[2]=p;if(p<c[3])c[3]=
 let drawQ=0;
 function drawCandles(){
   const el=$('#ccsvg');if(!el||!CH)return;
-  const k=CH.k,W=600,H=240,AX=70,T=18,B=14;
+  const k=CH.k,W=Math.max(300,Math.round(el.getBoundingClientRect().width)||600),H=240,AX=70,T=18,B=14;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
   if(!k||!k.length){el.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">${esc(CH.err?L().chErr:L().loading)}</text>`;return}
   const hi=Math.max(...k.map(x=>x[2])),lo=Math.min(...k.map(x=>x[3]));
   const y=v=>T+(hi===lo?.5:(hi-v)/(hi-lo))*(H-T-B),cw=(W-AX)/k.length,bw=Math.max(1,cw*.66);
@@ -533,7 +533,7 @@ function detail(t){
   return `<div class="det"><div>
     <div class="acts"><button class="btn sm ghost" data-act="watch">${WL.has(t.alphaId)?V.watching:V.watch}</button><button class="btn sm ghost" data-act="share">${V.share}</button><button class="btn sm ghost" data-act="cmp">${CMP.includes(t.alphaId)?V.inCmp:V.compare}</button></div>
     <div class="cm">${esc(comment(t))}</div>
-    ${t.futSyms[0]?`<div class="mute" style="font-size:12px">${V.candles} ${esc(t.futSyms[0])}</div><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv.toUpperCase()}</button>`).join('')}</div><svg class="cc" id="ccsvg" viewBox="0 0 600 240" preserveAspectRatio="none"></svg>`:''}
+    ${t.futSyms[0]?`<div class="mute" style="font-size:12px">${V.candles} ${esc(t.futSyms[0])}</div><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv.toUpperCase()}</button>`).join('')}</div><svg class="cc" id="ccsvg" viewBox="0 0 600 240"></svg>`:''}
     <div class="kv k4">
       ${cell(K.price,px(lp(t)))}${cell(K.ath,h?px(h.ath.price):'—')}${cell(K.fromAth,h?sp(h.fromAth):'—')}${cell(K.futVol,usd(t.futVol24h))}
       ${cell(K.liq,usd(t.liquidity))}${cell(K.holders,n0(t.holders))}${cell(K.fdv,usd(t.fdv))}${cell(K.circ,t.circRatio!=null?pc(t.circRatio*100):'—')}
