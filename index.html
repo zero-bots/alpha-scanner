@@ -670,7 +670,7 @@ footer.ft2{border-top:1px solid var(--line);padding:40px 0 28px;margin-top:70px;
     <div id="dbody"></div>
   </section>
   <section id="heat">
-    <div class="shrow sr"><div><h2 class="sh" data-i="heatH"></h2><p class="sub" data-i="heatSub"></p></div></div>
+    <div class="shrow sr"><div><h2 class="sh" data-i="heatH"></h2><p class="sub" data-i="heatSub"></p></div><button type="button" class="btn sm ghost" id="hmShare" style="margin-left:auto"></button></div>
     <div class="hm" id="hm" role="list"></div>
   </section>
   <section id="t5log">
@@ -1230,6 +1230,27 @@ function heat(){const el=$('#hm');if(!el||!DATA)return;const W=el.clientWidth,H=
   lay(T,0,0,W,H);
   const col=c=>{if(c==null)return'var(--card2)';const k=Math.min(1,Math.abs(c)/20);return c>=0?`rgba(46,204,113,${.18+.62*k})`:`rgba(255,107,90,${.18+.62*k})`};
   el.innerHTML=out.map(([t,x,y,w,h])=>`<a role="listitem" href="${coinURL(t)}" data-id="${esc(t.alphaId)}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col(lch(t))}" title="${esc(t.symbol)} ${pct(lch(t)).replace(/<[^>]+>/g,'')} · MC ${usd(t.mc)}">${w>44&&h>26?`<b>${esc(t.symbol)}</b>${h>44?`<span>${pct(lch(t))}</span>`:''}`:''}</a>`).join('')}
+// heatmap -> 1600x900 PNG (same layout as on screen), shared or downloaded
+async function heatPng(){if(!DATA)throw new Error("no data");
+  const T=DATA.tokens.filter(t=>t.mc>0).sort((a,b)=>b.mc-a.mc).slice(0,80),W=1520,H=700,X=40,Y=130,out=[];
+  const lay=(a,x,y,w,h)=>{if(!a.length)return;if(a.length===1)return out.push([a[0],x,y,w,h]);const tot=a.reduce((s,t)=>s+Math.sqrt(t.mc),0);let acc=0,i=0;while(i<a.length-1&&acc+Math.sqrt(a[i].mc)<=tot/2)acc+=Math.sqrt(a[i++].mc);if(i===0){acc=Math.sqrt(a[0].mc);i=1}
+    const f=acc/tot;if(w>=h){lay(a.slice(0,i),x,y,w*f,h);lay(a.slice(i),x+w*f,y,w*(1-f),h)}else{lay(a.slice(0,i),x,y,w,h*f);lay(a.slice(i),x,y+h*f,w,h*(1-f))}};
+  lay(T,X,Y,W,H);
+  const c=document.createElement('canvas');c.width=1600;c.height=900;const g=c.getContext('2d');
+  g.fillStyle='#07090b';g.fillRect(0,0,1600,900);
+  g.fillStyle='#c6ff3d';g.font='700 44px "Space Grotesk",sans-serif';g.fillText('ALPHA RADAR',40,72);
+  g.fillStyle='#f2f4f7';g.font='600 26px Inter,sans-serif';g.fillText(VI('Binance Alpha heatmap · 24h','Bản đồ nhiệt Binance Alpha · 24h'),40,110);
+  g.fillStyle='#9aa3b0';g.font='500 20px Inter,sans-serif';g.textAlign='right';g.fillText(new Date().toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'}),1560,72);g.fillText(VI('Size = market cap · colour = 24h %','Ô to = vốn hoá · màu = % 24h'),1560,110);g.textAlign='left';
+  for(const [t,x,y,w,h] of out){const ch=lch(t),k=Math.min(1,Math.abs(ch||0)/20);
+    g.fillStyle=ch==null?'#161b21':ch>=0?`rgba(46,204,113,${.18+.62*k})`:`rgba(255,107,90,${.18+.62*k})`;g.fillRect(x+1,y+1,w-2,h-2);
+    if(w>54&&h>30){const fs=Math.max(12,Math.min(34,Math.min(w/5,h/3)));g.fillStyle='#fff';g.font=`700 ${fs}px Inter,sans-serif`;g.textAlign='center';g.fillText(t.symbol,x+w/2,y+h/2-(h>56?fs*.15:-fs*.35),w-8);
+      if(h>56){g.font=`600 ${Math.max(11,fs*.62)}px "JetBrains Mono",monospace`;g.fillText((ch>=0?'+':'')+(ch??0).toFixed(1)+'%',x+w/2,y+h/2+fs*.75,w-8)}g.textAlign='left'}}
+  g.fillStyle='#9aa3b0';g.font='500 18px Inter,sans-serif';g.fillText(VI('alpha.zerobots.network · Information only, not financial advice','alpha.zerobots.network · Chỉ để tham khảo, không phải lời khuyên đầu tư'),40,872);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+$('#hmShare').addEventListener('click',async()=>{const b=$('#hmShare');b.disabled=true;try{const blob=await heatPng(),f=new File([blob],'alpha-heatmap.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Alpha Radar heatmap'}).catch(()=>{});
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='alpha-heatmap.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}finally{b.disabled=false}});
 function t5log(){const el=$('#t5l');if(!el||!SERIES||!DATA)return;const R=[];
   for(const id in SERIES){const t=byId(id);for(const x of SERIES[id])if(x[3]&&x[2])R.push({t,id,d:x[0],p:x[2]})}
   R.sort((a,b)=>b.d.localeCompare(a.d)||(a.t&&b.t?b.t.total-a.t.total:0));
@@ -1941,6 +1962,7 @@ const FIC={x:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor
  chat:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'};
 function footDraw(){
   const T=(id,en,vi)=>{const e=$('#'+id);if(e)e.textContent=VI(en,vi)};
+  T('hmShare','Share image','Chia sẻ ảnh');
   T('fDesc','Live data for every Binance Alpha coin: 20-criteria scores, Top 5, pump history.','Dữ liệu trực tiếp cho mọi coin Binance Alpha: điểm 20 tiêu chí, Top 5, lịch sử pump.');
   T('fBy','Built by','Phát triển bởi');T('fHP','Product','Sản phẩm');T('fHC','Community','Cộng đồng');T('fHD','Data','Dữ liệu');
   $('#fProd').innerHTML=[['all','Screener','Bảng coin'],['top5','Top 5','Top 5'],['pumps','Pump history','Lịch sử pump'],['tge','TGE / Airdrop','TGE / Airdrop'],['apts','Alpha points calculator','Máy tính điểm Alpha']].map(([k,en,vi])=>`<li><a href="#${k}" data-fgo="${k}">${VI(en,vi)}</a></li>`).join('')+`<li><a href="https://t.me/ZeroBotsAlphaBot" target="_blank" rel="noopener">${VI('Telegram bot','Bot Telegram')}</a></li>`;
