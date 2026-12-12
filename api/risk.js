@@ -12,7 +12,7 @@ async function llamaMap(f) {
   if (LL && Date.now() - LLat < 6 * 36e5) return LL;
   const p = await f('https://api.llama.fi/protocols', { signal: AbortSignal.timeout(15000) }).then((r) => r.json());
   const m = new Map();
-  for (const q of p) { const k = q.address && addrKey(q.address); if (k && k.length > 20 && !m.has(k)) m.set(k, { name: q.name, slug: q.slug, url: q.url, tvl: q.tvl ?? null, category: q.category || null }); }
+  for (const q of p) { const k = q.address && addrKey(q.address); if (k && k.length > 20 && !m.has(k)) m.set(k, { name: q.name, slug: q.slug, url: q.url, tvl: q.tvl ?? null, category: q.category || null, gov: (q.governanceID || []).filter((g) => /^snapshot:[\w.-]+$/.test(g)).map((g) => g.slice(9)) }); }
   LL = m; LLat = Date.now(); return m;
 }
 export async function llama(ca, f = fetch) {
@@ -20,8 +20,12 @@ export async function llama(ca, f = fetch) {
     const q = (await llamaMap(f)).get(addrKey(ca)); if (!q) return null;
     const sum = (t) => f(`https://api.llama.fi/summary/fees/${encodeURIComponent(q.slug)}?dataType=${t}&excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true`, { signal: AbortSignal.timeout(10000) })
       .then((r) => (r.ok ? r.json() : null)).then((j) => (j ? { d1: pos(j.total24h), d30: pos(j.total30d), all: pos(j.totalAllTime) } : null)).catch(() => null);
-    const [fees, rev] = await Promise.all([sum('dailyFees'), sum('dailyRevenue')]);
-    return { ...q, fees, rev };
+    const votes = q.gov.length ? f('https://hub.snapshot.org/graphql', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({ query: 'query($s:[String]){proposals(first:5,where:{space_in:$s},orderBy:"created",orderDirection:desc){title state start end link}}', variables: { s: q.gov } }) })
+      .then((r) => r.json()).then((j) => (j.data && j.data.proposals || []).map((p) => ({ title: String(p.title).slice(0, 160), state: p.state, start: p.start * 1000, end: p.end * 1000, link: /^https:\/\//.test(p.link) ? p.link : null }))).catch(() => null) : null;
+    const [fees, rev, gov] = await Promise.all([sum('dailyFees'), sum('dailyRevenue'), votes]);
+    const { gov: _g, ...base } = q;
+    return { ...base, fees, rev, votes: gov };
   } catch { return null; }
 }
 
