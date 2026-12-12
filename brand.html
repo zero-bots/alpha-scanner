@@ -37,6 +37,14 @@ ul{padding-left:20px}li{margin:4px 0}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#C6FF3D;color:#0b0d10;font-weight:700;padding:8px 16px;border-radius:999px;transition:.2s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .foot{margin-top:40px;font-size:13px}
+.seg{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 0;margin:6px 0 0;background:var(--bg)}
+.seg a{flex:0 0 auto;height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:13px}
+.brand{scroll-margin-top:56px}.brand>h2{font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+h3{font:600 16px/1.3 'Space Grotesk',Inter,sans-serif;margin:24px 0 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+h3 .n{font:500 12px Inter,sans-serif;color:var(--mute)}
+.tag{font:700 10px/1 Inter,sans-serif;letter-spacing:.06em;padding:3px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.tag.en{color:#C6FF3D;border-color:#C6FF3D55}
+.card .im.lt{background:#f6f7f9}
 @media(max-width:560px){h1{font-size:25px}}
 </style>
 </head>
@@ -44,28 +52,10 @@ ul{padding-left:20px}li{margin:4px 0}
 <main>
 <header><a class="home" href="/">← ALPHA RADAR</a><span class="sp"></span><button class="btn" id="lg" type="button"></button></header>
 <h1><span lang="en">Brand kit</span><span lang="vi">Bộ nhận diện</span></h1>
-<p class="mute"><span lang="en">Logo, app icon, avatars, covers, colours and fonts of Alpha Radar. Free to use when you write about Alpha Radar.</span><span lang="vi">Logo, icon app, ảnh đại diện, ảnh bìa, màu và font của Alpha Radar. Dùng tự do khi viết về Alpha Radar.</span></p>
-<a class="btn pri" href="/brand/alpha-radar-brand-kit.zip" download><span lang="en">Download all (.zip)</span><span lang="vi">Tải tất cả (.zip)</span></a>
-
-<h2><span lang="en">Logo and app icon</span><span lang="vi">Logo và icon app</span></h2>
-<div class="grid">
-<div class="card"><div class="im"><img src="/favicon.svg" alt="Alpha Radar icon" width="160" height="160"></div><div class="ft"><b>App icon</b><span class="mute">SVG · PNG</span><div class="dl"><a class="btn" href="/favicon.svg" download="alpha-radar-icon.svg">SVG</a><a class="btn" href="/brand/icon-1024.png" download>1024</a><a class="btn" href="/brand/icon-512.png" download>512</a><a class="btn" href="/brand/icon-192.png" download>192</a></div></div></div>
-</div>
-
-<h2><span lang="en">Avatars</span><span lang="vi">Ảnh đại diện</span></h2>
-<div class="grid">
-<div class="card"><div class="im full"><img src="/brand/avatar-v3-800.png" alt="Radar avatar" loading="lazy"></div><div class="ft"><b><span lang="en">Radar avatar</span><span lang="vi">Avatar radar</span></b><span class="mute">800 × 800</span><div class="dl"><a class="btn" href="/brand/avatar-v3-800.png" download>PNG</a></div></div></div>
-<div class="card"><div class="im full"><img src="/brand/bot-avatar-640.png" alt="Telegram bot avatar" loading="lazy"></div><div class="ft"><b><span lang="en">Bot avatar</span><span lang="vi">Avatar bot</span></b><span class="mute">640 × 640</span><div class="dl"><a class="btn" href="/brand/bot-avatar-640.png" download>PNG</a></div></div></div>
-</div>
-
-<h2><span lang="en">Covers</span><span lang="vi">Ảnh bìa</span></h2>
-<div class="grid wide">
-<div class="card"><div class="im full" style="--ar:3"><img src="/brand/x-cover-v11-builtby-1500x500.png" alt="X cover" loading="lazy"></div><div class="ft"><b><span lang="en">X cover</span><span lang="vi">Bìa X</span></b><span class="mute">1500 × 500</span><div class="dl"><a class="btn" href="/brand/x-cover-v11-builtby-1500x500.png" download>PNG</a></div></div></div>
-<div class="card"><div class="im full" style="--ar:1.905"><img src="/brand/og-alpha-1200x630.png" alt="Link preview" loading="lazy"></div><div class="ft"><b><span lang="en">Link preview (OG)</span><span lang="vi">Ảnh xem trước link (OG)</span></b><span class="mute">1200 × 630</span><div class="dl"><a class="btn" href="/brand/og-alpha-1200x630.png" download>PNG</a></div></div></div>
-<div class="card"><div class="im full" style="--ar:1.778"><img src="/brand/x-post-1600x900.png" alt="Post image" loading="lazy"></div><div class="ft"><b><span lang="en">Post image</span><span lang="vi">Ảnh bài đăng</span></b><span class="mute">1600 × 900</span><div class="dl"><a class="btn" href="/brand/x-post-1600x900.png" download>PNG</a></div></div></div>
-</div>
-
-<h2><span lang="en">Colours</span><span lang="vi">Màu</span> <span class="mute" style="font-size:13px;font-weight:400"><span lang="en">tap to copy</span><span lang="vi">chạm để chép</span></span></h2>
+<p class="mute"><span lang="en">Alpha Radar is built by ZeroBots. Both kits are here: logos, avatars, covers and the images we post on X and Telegram, in English and Vietnamese. Free to use when you write about us.</span><span lang="vi">Alpha Radar do ZeroBots làm. Cả hai bộ đều ở đây: logo, ảnh đại diện, ảnh bìa và các ảnh đăng lên X và Telegram, bản tiếng Anh và tiếng Việt. Dùng tự do khi viết về chúng tôi.</span></p>
+<nav class="seg" aria-label="Brand"><a href="#ar">Alpha Radar</a><a href="#zb">ZeroBots</a></nav>
+<div id="kit"></div>
+<h2 id="col"><span lang="en">Colours</span><span lang="vi">Màu</span> <span class="mute" style="font-size:13px;font-weight:400"><span lang="en">tap to copy</span><span lang="vi">chạm để chép</span></span></h2>
 <div class="grid" id="sw"></div>
 
 <h2>Fonts</h2>
@@ -88,6 +78,52 @@ ul{padding-left:20px}li{margin:4px 0}
 (function(){
   const h=document.documentElement,b=document.getElementById('lg'),set=()=>{b.textContent=h.lang==='vi'?'EN':'VI'};set();
   b.onclick=()=>{const l=h.lang==='vi'?'en':'vi';h.lang=l;try{localStorage.setItem('zb.lang',JSON.stringify(l))}catch(e){}set()};
+
+  const AR=[
+   ['logo','Logo & app icon','Logo & icon app','<span lang="en">Pixel radar on a rounded square. Use for the app, favicon and anywhere small.</span><span lang="vi">Radar pixel trên ô vuông bo góc. Dùng cho app, favicon và chỗ nhỏ.</span>',[
+     ['/favicon.svg','App icon','Icon app','SVG · 1024 · 512 · 192','',1,[['SVG','/favicon.svg'],['1024','/brand/icon-1024.png'],['512','/brand/icon-512.png'],['192','/brand/icon-192.png']],'pad']]],
+   ['av','Avatars','Ảnh đại diện','',[
+     ['/brand/alpha-avatar-dark_1000.png','Pixel avatar, dark','Avatar pixel, nền tối','1000 · 500','X, Telegram, Discord',1,[['1000','/brand/alpha-avatar-dark_1000.png'],['500','/brand/alpha-avatar-dark_500.png']]],
+     ['/brand/alpha-avatar-lime_1000.png','Pixel avatar, lime','Avatar pixel, nền lime','1000 · 500','X, Telegram, Discord',1,[['1000','/brand/alpha-avatar-lime_1000.png'],['500','/brand/alpha-avatar-lime_500.png']]],
+     ['/brand/avatar-v3-800.png','Radar avatar','Avatar radar','800 × 800','X (@ZeroBotsAlpha)',1,[['PNG','/brand/avatar-v3-800.png']]],
+     ['/brand/bot-avatar-640.png','Telegram bot avatar','Avatar bot Telegram','640 × 640','@ZeroBotsAlphaBot',1,[['PNG','/brand/bot-avatar-640.png']]]]],
+   ['cv','Covers','Ảnh bìa','',[
+     ['/brand/x-cover-v11-builtby-1500x500.png','X header','Bìa X','1500 × 500','X',3,[['PNG','/brand/x-cover-v11-builtby-1500x500.png']]],
+     ['/brand/og-alpha-1200x630.png','Link preview (OG)','Ảnh xem trước link (OG)','1200 × 630','Web, X, Telegram',1.905,[['PNG','/brand/og-alpha-1200x630.png']]],
+     ['/brand/bot-description-640x360.png','Telegram bot picture','Ảnh mô tả bot Telegram','640 × 360','@ZeroBotsAlphaBot',1.778,[['PNG','/brand/bot-description-640x360.png']]]]],
+   ['x','Posts on X','Ảnh đăng X','',[
+     ['/brand/x-pinned-v2-en-1600x900.png','Pinned post, radar','Bài ghim, radar','1600 × 900','X','1.778','en',[['PNG','/brand/x-pinned-v2-en-1600x900.png']]],
+     ['/brand/x-pinned-v2-vi-1600x900.png','Pinned post, radar','Bài ghim, radar','1600 × 900','X','1.778','vi',[['PNG','/brand/x-pinned-v2-vi-1600x900.png']]],
+     ['/brand/x-pinned-1600x900.png','Pinned post, screenshot','Bài ghim, ảnh màn hình','1600 × 900','X','1.778','en',[['PNG','/brand/x-pinned-1600x900.png']]],
+     ['/brand/x-pinned-vi-1600x900.png','Pinned post, screenshot','Bài ghim, ảnh màn hình','1600 × 900','X','1.778','vi',[['PNG','/brand/x-pinned-vi-1600x900.png']]],
+     ['/brand/x-post-1600x900.png','Intro post','Bài giới thiệu','1600 × 900','X','1.778','en',[['PNG','/brand/x-post-1600x900.png']]]]],
+   ['tg','Posts on Telegram','Ảnh đăng Telegram','<span lang="en">Airdrop alerts in the channel and the bot. The coin here is a sample.</span><span lang="vi">Báo airdrop trong kênh và bot. Coin trong ảnh là mẫu minh hoạ.</span>',[
+     ['/brand/airdrop-samples/drop-new-en.png','New airdrop','Airdrop mới','1200 × 675','Telegram','1.778','en',[['PNG','/brand/airdrop-samples/drop-new-en.png']]],
+     ['/brand/airdrop-samples/drop-new-vi.png','New airdrop','Airdrop mới','1200 × 675','Telegram','1.778','vi',[['PNG','/brand/airdrop-samples/drop-new-vi.png']]],
+     ['/brand/airdrop-samples/drop-claim-en.png','Claim opens soon','Sắp mở nhận','1200 × 675','Telegram','1.778','en',[['PNG','/brand/airdrop-samples/drop-claim-en.png']]],
+     ['/brand/airdrop-samples/drop-claim-vi.png','Claim opens soon','Sắp mở nhận','1200 × 675','Telegram','1.778','vi',[['PNG','/brand/airdrop-samples/drop-claim-vi.png']]]]]];
+  const Z='/brand/zerobots/';
+  const ZB=[
+   ['logo','Logos','Logo','<span lang="en">Block letters are the main logo. Dark version for dark backgrounds, light version for light ones.</span><span lang="vi">Logo chính là chữ khối. Bản tối dùng trên nền tối, bản sáng dùng trên nền sáng.</span>',[
+     [Z+'zerobots-logo_on-dark.png','Logo, on dark','Logo, nền tối','1202 × 189','',4,[['PNG',Z+'zerobots-logo_on-dark.png'],['SVG',Z+'zerobots-logo_on-dark.svg']],'pad'],
+     [Z+'zerobots-logo_on-light.png','Logo, on light','Logo, nền sáng','1202 × 189','',4,[['PNG',Z+'zerobots-logo_on-light.png'],['SVG',Z+'zerobots-logo_on-light.svg']],'pad lt'],
+     [Z+'zerobots-mark_on-dark.png','Mark, on dark','Biểu tượng, nền tối','402 × 517','',1,[['PNG',Z+'zerobots-mark_on-dark.png'],['SVG',Z+'zerobots-mark_on-dark.svg']],'pad'],
+     [Z+'zerobots-mark_on-light.png','Mark, on light','Biểu tượng, nền sáng','402 × 517','',1,[['PNG',Z+'zerobots-mark_on-light.png'],['SVG',Z+'zerobots-mark_on-light.svg']],'pad lt']]],
+   ['av','Avatars','Ảnh đại diện','',[
+     [Z+'avatar-dark_1000.png','Avatar, dark','Avatar, nền tối','1000 × 1000','X, Telegram, GitHub',1,[['PNG',Z+'avatar-dark_1000.png']]],
+     [Z+'avatar-lime_1000.png','Avatar, lime','Avatar, nền lime','1000 × 1000','X, Telegram, GitHub',1,[['PNG',Z+'avatar-lime_1000.png']]]]],
+   ['cv','Covers','Ảnh bìa','',[
+     [Z+'x-header_1500x500.png','X header','Bìa X','1500 × 500','X',3,[['PNG',Z+'x-header_1500x500.png']]],
+     [Z+'telegram-banner_1500x500.png','Telegram banner','Bìa Telegram','1500 × 500','Telegram',3,[['PNG',Z+'telegram-banner_1500x500.png']]],
+     [Z+'github-banner_1280x400.png','GitHub banner','Bìa GitHub','1280 × 400','GitHub',3.2,[['PNG',Z+'github-banner_1280x400.png']]],
+     [Z+'social-preview_1280x640.png','Social preview','Ảnh xem trước repo','1280 × 640','GitHub',2,[['PNG',Z+'social-preview_1280x640.png']]],
+     [Z+'og-image_1200x630.png','Link preview (OG)','Ảnh xem trước link (OG)','1200 × 630','Web',1.905,[['PNG',Z+'og-image_1200x630.png']]]]]];
+  const L=(en,vi)=>`<span lang="en">${en}</span><span lang="vi">${vi}</span>`;
+  const card=x=>{const [src,en,vi,size,use,ar]=x;let lg='',dl,cls='';if(x.length===9||typeof x[6]==='string'){lg=x[6];dl=x[7];cls=x[8]||''}else{dl=x[6];cls=x[7]||''}
+    const pad=/pad/.test(cls);return `<div class="card"><div class="im ${pad?'':'full'} ${/lt/.test(cls)?'lt':''}" style="--ar:${ar}"><img src="${src}" alt="${en}" loading="lazy"></div><div class="ft"><b>${L(en,vi)}</b>${lg?`<span class="tag ${lg}">${lg.toUpperCase()}</span>`:''}<span class="mute">${size}${use?' · '+use:''}</span><div class="dl">${dl.map(([t,h])=>`<a class="btn" href="${h}" download>${t}</a>`).join('')}</div></div></div>`};
+  const sec=(id,name,zip,sub,data)=>`<section class="brand" id="${id}"><h2>${name}<a class="btn pri" href="${zip}" download>${L('Download all (.zip)','Tải tất cả (.zip)')}</a></h2><p class="mute">${sub}</p>`+data.map(([k,en,vi,note,items])=>`<h3>${L(en,vi)} <span class="n">${L(items.length+(items.length>1?' items':' item'),items.length+' mẫu')}</span></h3>${note?`<p class="mute">${note}</p>`:''}<div class="grid ${k==='cv'||k==='x'||k==='tg'?'wide':''}">${items.map(card).join('')}</div>`).join('')+'</section>';
+  document.getElementById('kit').innerHTML=sec('ar','Alpha Radar','/brand/alpha-radar-brand-kit.zip',L('Binance Alpha screener. Lime radar on black.','Bảng lọc coin Binance Alpha. Radar lime trên nền đen.'),AR)
+    +sec('zb','ZeroBots','/brand/zerobots/zerobots-brand-kit.zip',L('The team behind Alpha Radar.','Đội làm ra Alpha Radar.'),ZB);
   const C=[['#0B0D10','Background','Nền'],['#C6FF3D','Lime accent','Lime nhấn'],['#FFFFFF','White','Trắng'],['#F2F4F7','Text','Chữ'],['#9AA3B0','Muted text','Chữ phụ'],['#1E242D','Lines','Viền'],['#0E1116','Cards','Thẻ']];
   const w=document.getElementById('sw'),t=document.getElementById('toast');
   w.innerHTML=C.map(([c,en,vi])=>`<button type="button" class="card sw" data-c="${c}"><div class="chip" style="background:${c}"></div><div class="ft"><b><span lang="en">${en}</span><span lang="vi">${vi}</span></b><code>${c}</code></div></button>`).join('');
