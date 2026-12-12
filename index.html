@@ -869,6 +869,21 @@ html[data-theme="light"] .mkopt button.on{color:#4d7a00}
 .mkp .mkck{border:1px solid var(--line2);border-radius:999px;padding:4px 12px 4px 8px;min-height:34px;font-size:13px}.mkp .mkck:has(input:checked){border-color:var(--lime);background:#C6FF3D14}
 .mkp .mkpa{margin-top:12px;padding-top:10px}
 @media(max-width:720px){.mkrow{flex-wrap:wrap!important}.mkrow>.mkq{flex:1 1 100%!important;max-width:none!important;order:-1}.mkp .mkin{font-size:11.5px}}
+
+/* token page 2026-12-13: stats grid beside the name/price, spacing instead of rules, token-only content */
+body.dpo .mainc>*:not(#dp):not(footer){display:none!important}
+#dp .dph{border-bottom:0!important}
+.dhd{grid-template-columns:minmax(300px,1fr) minmax(0,1.35fr)!important;align-items:start!important;gap:20px 48px!important;padding:6px 0 28px!important}
+.dhr{min-width:0;display:flex;flex-direction:column;gap:18px}
+.dact{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;align-items:center}.dact .tga{position:relative}.dact .tgb{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:260px;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:12px;box-shadow:0 12px 30px #0005}
+.dmore{position:relative}.dmore>summary{list-style:none;cursor:pointer}.dmore>summary::-webkit-details-marker{display:none}.dmm{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:8px;display:grid;gap:6px;min-width:160px}
+.dhd .dgr{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px!important;padding:0!important;border-top:0!important}
+.dhd .dgr>div{padding:0!important;border:0!important;background:none!important}
+.dhd .dgr small{font-size:12px;margin-bottom:6px}.dhd .dgr b{font-size:17px}.dhd .dgr .dls{display:block;font:500 11px Inter,sans-serif;margin-top:3px}
+.dhd .fresh{margin:0!important;font-size:11px}
+#dp .det{margin-top:4px}
+@media(max-width:1100px){.dhd{grid-template-columns:minmax(0,1fr)!important}.dact{justify-content:flex-start}}
+@media(max-width:640px){.dhd .dgr{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 18px!important}.dhd .dgr>div{padding:0!important;border:0!important}.dhd .dgr b{font-size:15px}.dact .tgb{right:auto;left:0}}
 </style>
 </head>
 <body>
@@ -1699,7 +1714,7 @@ let DTAB='ov',MAT=store.get('zb.mat',store.get('zb.ma',true)?'ma':''),BBON=store
 const MAS={ma:[['MA7',7,'#F5C542'],['MA30',30,'#B38CFF']],ema:[['EMA9',9,'#F5C542'],['EMA21',21,'#B38CFF']]};
 const maLeg=()=>(MAS[MAT]||[]).map(([n,,c])=>`<span style="--c:${c}">${n}</span>`).join('');
 const chTools=()=>`<span class="ivt"><button type="button" class="ivb${MAT?' on':''}" data-ma title="${esc(VI('Moving average: MA → EMA → off','Đường trung bình: MA → EMA → tắt'))}">${MAT==='ema'?'EMA':'MA'}</button><button type="button" class="ivb${BBON?' on':''}" data-bb title="Bollinger 20, 2">BOLL</button><button type="button" class="ivb${LOGON?' on':''}" data-log title="${esc(VI('Log price scale','Thang giá log'))}">LOG</button><button type="button" class="ivb" data-shot aria-label="${esc(VI('Save chart image','Lưu ảnh biểu đồ'))}" title="${esc(VI('Save chart image','Lưu ảnh biểu đồ'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></button><button type="button" class="ivb" data-fs aria-label="Fullscreen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></span>`;
-const DTABS=()=>[['ov',VI('Overview','Tổng quan')],['cr',VI('Score','Tiêu chí')],['dt',VI('Data','Dữ liệu')],['ho','Holders'],['sg',VI('Signals','Tín hiệu')],['fu','Futures'],['sf',VI('Safety','An toàn')]];
+const DTABS=t=>[['ov',VI('Overview','Tổng quan')],['cr',VI('Score','Tiêu chí')],['ho','Holders'],['sg',VI('Signals','Tín hiệu')],['fu','Futures'],['sf',VI('Safety','An toàn')]].filter(([k])=>k!=='fu'||!t||!t.lite);
 const perfCells=a=>(LANG==='vi'?['24h','7 ngày','30 ngày','90 ngày','180 ngày','1 năm']:['24h','7d','30d','90d','180d','1y']).map((l,i)=>`<div><small>${l}</small>${pct(a[i])}</div>`).join('');
 // ---- token Signals tab: all from Binance Alpha public candles / trades ----
 const akl=(t,iv,lim,st)=>fetch(`${AKL}?symbol=${encodeURIComponent(t.alphaId)}USDT&interval=${iv}&limit=${lim}${st?'&startTime='+st:''}`).then(r=>r.json()).then(j=>Array.isArray(j.data)?j.data.map(x=>x.map(Number)):[]);
@@ -1755,6 +1770,8 @@ async function patterns(t,k){const el=$('#patt');if(!el)return;const rows=[],row
       row(VI('Profile before Futures','Giống coin trước khi lên Futures'),`${n}/3`,VI(`volume ${ic(ok.vol)} · days on Alpha ${ic(ok.age)} · MC ${ic(ok.mc)}, vs ${PREF.n} coins in the week before Binance listed their Futures. Not a listing forecast.`,`volume ${ic(ok.vol)} · số ngày trên Alpha ${ic(ok.age)} · MC ${ic(ok.mc)}, so với ${PREF.n} coin trong tuần trước khi Binance mở Futures. Không phải dự đoán niêm yết.`))}}
   if($('#dp').dataset.for!==t.alphaId)return;
   el.innerHTML=`<h4>${VI('Patterns','Đặc điểm')}</h4>${rows.length?`<div class="hr">${rows.join('')}</div>`:`<p class="mute">${VI('Not enough history yet.','Chưa đủ dữ liệu.')}</p>`}<div class="mute" style="font-size:11.5px;margin-top:6px">${VI('From Binance daily candles and the Alpha list. Facts, not signals to trade.','Từ nến ngày của Binance và danh sách Alpha. Chỉ là dữ kiện, không phải tín hiệu giao dịch.')}</div>`}
+// token header actions: Watch, Compare, Telegram alert; rarely used Paper track sits in the ⋯ menu
+const dActs=(t,V)=>`<div class="dact"><button class="btn sm ghost" data-act="watch">${WL.has(t.alphaId)?V.watching:V.watch}</button><button class="btn sm ghost" data-act="cmp">${CMP.includes(t.alphaId)?V.inCmp:V.compare}</button><details class="tga"><summary class="btn sm ghost">🔔 ${VI('Telegram alert','Báo qua Telegram')}</summary><div class="tgb"><label>${VI('Price','Giá')} $<input type="number" inputmode="decimal" step="any" min="0" data-tgp="${esc(t.symbol)}" value="${+(+lp(t)).toPrecision(3)}"></label><a class="btn sm ghost" target="_blank" rel="noopener" data-tgd="u">${VI('When it reaches','Khi lên tới')}</a><a class="btn sm ghost" target="_blank" rel="noopener" data-tgd="d">${VI('When it falls to','Khi xuống tới')}</a><a class="btn sm ghost" target="_blank" rel="noopener" data-tgw>${VI('Send my watchlist','Gửi danh sách theo dõi')} (${WL.size})</a><small class="mute">${VI('Opens the ZeroBots bot. Checked every 10 min. /stop deletes your data.','Mở bot ZeroBots. Kiểm tra mỗi 10 phút. Gõ /stop để xoá dữ liệu.')}</small></div></details><details class="dmore"><summary class="btn sm ghost" aria-label="${esc(VI('More','Thêm'))}">⋯</summary><div class="dmm"><button type="button" class="btn sm ghost" data-act="paper">${V.paperBuy}</button></div></details></div>`;
 function detail(t){
   const h=t.hist,V=L(),K=V.kv,P=t.pot;
   const ev=h?[...h.pumps.map(p=>({...p,k:'up'})),...h.dumps.map(p=>({...p,k:'dn'}))].sort((a,b)=>b.from-a.from):[];
@@ -1772,9 +1789,8 @@ function detail(t){
   return `<div class="det"><div>
     <div class="ccw" id="ccw"><div class="ivh"><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv==='all'?V.perAll:iv.toUpperCase()}</button>`).join('')}</div>${chTools()}</div><div class="cc" id="ccsvg"></div><div class="cleg">${maLeg()}<span class="mute">${V.candles}</span></div></div>
     <div class="perf" id="perf">${perfCells([lch(t),h&&h.ch7,h&&h.ch30,h&&h.ch90,null,null])}</div>
-    <div class="dtabs" id="dtabs">${DTABS().map(([k,n])=>`<button type="button" data-tab="${k}" class="${k===DTAB?'on':''}">${n}</button>`).join('')}</div>
+    <div class="dtabs" id="dtabs">${(DTAB==='dt'||(DTAB==='fu'&&t.lite)?DTAB='ov':0,DTABS(t)).map(([k,n])=>`<button type="button" data-tab="${k}" class="${k===DTAB?'on':''}">${n}</button>`).join('')}</div>
     <div class="tp${DTAB==='ov'?' on':''}" data-tp="ov">
-    <div class="acts"><button class="btn sm ghost" data-act="watch">${WL.has(t.alphaId)?V.watching:V.watch}</button><button class="btn sm ghost" data-act="paper">${V.paperBuy}</button><button class="btn sm ghost" data-act="cmp">${CMP.includes(t.alphaId)?V.inCmp:V.compare}</button><details class="tga"><summary class="btn sm ghost">🔔 ${VI('Telegram alert','Báo qua Telegram')}</summary><div class="tgb"><label>${VI('Price','Giá')} $<input type="number" inputmode="decimal" step="any" min="0" data-tgp="${esc(t.symbol)}" value="${+(+lp(t)).toPrecision(3)}"></label><a class="btn sm ghost" target="_blank" rel="noopener" data-tgd="u">${VI('When it reaches','Khi lên tới')}</a><a class="btn sm ghost" target="_blank" rel="noopener" data-tgd="d">${VI('When it falls to','Khi xuống tới')}</a><a class="btn sm ghost" target="_blank" rel="noopener" data-tgw>${VI('Send my watchlist','Gửi danh sách theo dõi')} (${WL.size})</a><small class="mute">${VI('Opens the ZeroBots bot. Checked every 10 min. /stop deletes your data.','Mở bot ZeroBots. Kiểm tra mỗi 10 phút. Gõ /stop để xoá dữ liệu.')}</small></div></details></div>
     ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<4&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
     <details class="cm"><summary>${V.sumH}</summary>${esc(comment(t))}${aiNote(t)}</details>
     <div class="panel"><h4>${VI('Score per day (/20)','Điểm theo ngày (/20)')}</h4><div id="shH" data-id="${esc(t.alphaId)}">${scoreHist(t)}</div></div>
@@ -1784,7 +1800,7 @@ function detail(t){
     <div class="lk">${links.join('')}</div>
     </div>
     <div class="tp${DTAB==='cr'?' on':''}" data-tp="cr">${crit}</div>
-    <div class="tp${DTAB==='dt'?' on':''}" data-tp="dt">
+    <div class="tp${DTAB==='ov'?' on':''}" data-tp="ov">
     <div class="kv k4">
       ${cell(K.price,px(lp(t)))}${cell(K.ath,h?px(h.ath.price):'—')}${cell(K.fromAth,h?sp(h.fromAth):'—')}${cell(K.futVol,usd(t.futVol24h))}
       ${cell(K.liq,usd(t.liquidity))}${cell(K.holders,n0(t.holders))}${cell(K.fdv,usd(t.fdv))}${cell(K.circ,t.circRatio!=null?pc(t.circRatio*100):'—')}
@@ -2464,10 +2480,10 @@ function openById(id,keep,nav){
       <div class="dtn"><button type="button" class="ib" id="dpb" aria-label="Back">←</button>${ico(t)}<div class="dnm"><h1>${esc(t.symbol)}<span class="q">/USDT</span><button type="button" class="stb" data-act="star" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button><button type="button" class="shb" data-act="share" aria-label="${esc(V.share)}" title="${esc(V.share)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></h1><div class="sub">${esc(t.name||'')} · ${esc(t.chain)} ${anBadge(t)}${badges(t)}</div><div class="dlk" id="dlinks">${t.contract?`<button type="button" class="lcp" data-copy="${esc(t.contract)}" title="${esc(VI('Copy contract','Copy hợp đồng'))}">${esc(t.contract.slice(0,6)+'…'+t.contract.slice(-4))} ⧉</button>${EXPL[t.chainId]?`<a href="${EXPL[t.chainId]}${esc(t.contract)}" target="_blank" rel="noopener">${VI('Explorer','Explorer')} ↗</a>`:''}`:''}<span id="dsoc"></span></div></div></div>
       <div class="dpz"><div class="bp" data-p="${esc(t.alphaId)}">${px(lp(t))}</div><div class="chs"><span><small>24h</small><b data-c="${esc(t.alphaId)}">${pct(lch(t))}</b></span><span><small>1h</small><b>${pct(t.ch1h)}</b></span></div></div>
     </div>
-    <div class="dgr">
+    <div class="dhr">${dActs(t,V)}<div class="dgr">
       ${card(VI('24h high','Cao 24h'),px(t.hi24),' id="dhHi"')}${card(VI('24h low','Thấp 24h'),px(t.lo24),' id="dhLo"')}${card(VI('24h volume','KL 24h'),usd(t.volRaw??t.vol24h))}${card(V.kv.liq,usd(t.liquidity))}
-      ${card('MC',usd(lmc(t)),` data-m="${esc(t.alphaId)}"`)}${card('FDV',usd(t.fdv))}${card(V.kv.holders,t.holders!=null?nf(t.holders):'—')}${t.lite?'':card(esc(V.cols[25]),`${t.total}<span class="mute">/20</span>`,' class="lm"')}
-    </div></div>${detail(t)}`;
+      ${card('MC',usd(lmc(t)),` data-m="${esc(t.alphaId)}"`)}${card('FDV',usd(t.fdv))}${card(V.kv.holders,t.holders!=null?nf(t.holders):'—')}${card(VI('Age','Tuổi'),t.listingTime?`${Math.floor((Date.now()-t.listingTime)/DAY)} ${VI('days','ngày')}<small class="mute dls">${new Date(t.listingTime).toLocaleDateString(LOC(),{day:'2-digit',month:'2-digit',year:'2-digit'})}</small>`:'—')}
+    </div></div></div>${detail(t)}`;
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
   const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';frMount();
   const r=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(r)r.classList.add('open');
