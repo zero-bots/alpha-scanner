@@ -196,7 +196,7 @@ code{font:12px 'JetBrains Mono',monospace;color:var(--mute);word-break:break-all
 .star{background:none;border:0;color:var(--dim);font-size:16px;padding:0 2px;line-height:1}.star.on{color:var(--yel)}
 .kv.k4{grid-template-columns:repeat(4,1fr)}
 .iv{display:flex;gap:6px;margin:4px 0}.iv button{border:1px solid var(--line2);background:var(--card);color:var(--mute);border-radius:999px;padding:4px 11px;font:600 12px 'JetBrains Mono',monospace}.iv button.on{background:var(--lime);color:#000;border-color:var(--lime)}
-svg.cc{width:100%;height:240px;display:block;margin:4px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.cc{width:100%;height:clamp(300px,52vh,560px);display:block;margin:4px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}.ccm{display:grid;place-items:center;height:100%;color:var(--dim);font:12px 'JetBrains Mono',monospace}.ivh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ivh .mute{font-size:12px}details.cm>summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none}details.cm>summary::after{content:' ▾';color:var(--dim)}details.cm[open]>summary{margin-bottom:6px}
 svg.cc text{font:10px 'JetBrains Mono',monospace;fill:var(--dim)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .tg{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#37AEE2,#1E96C8);display:grid;place-items:center;box-shadow:0 10px 30px #229ed966,0 4px 12px #0008;transition:transform .2s,bottom .3s}
@@ -236,6 +236,7 @@ svg.spk{width:100%;height:46px;display:block}
 @media(min-width:1920px){table.sc{font-size:14px}.sc td{font-size:13.5px}}
 /* phones: key columns only (token, price, 24h, MC, total, potential); the rest are in the drawer */
 @media(max-width:767px){table.sc{min-width:0}#tbl .sc tr.r>td:nth-child(n+5):not(:nth-child(8)):not(:nth-child(26)):not(:nth-child(27)),#tbl .sc th:nth-child(n+5):not(:nth-child(8)):not(:nth-child(26)):not(:nth-child(27)){display:none}.sc td,.sc th{padding-left:7px;padding-right:7px}.sc td{font-size:12px}}
+@media(max-width:640px){#tbl .sc tr>*:nth-child(1),#tbl .sc tr>*:nth-child(8),#tbl .sc tr>*:nth-child(26),#tbl .sc tr>*:nth-child(27){display:none!important}#tbl .sc tr>td:nth-child(2){border-right:0!important;box-shadow:none!important}#tbl .sc{width:100%;table-layout:auto}#tbl .sc tr>*{position:static!important}#tbl .sc td:nth-child(n+3),#tbl .sc th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}#tbl .sc .tok small{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}}
 @media(max-width:1000px){.top5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.top5>*{scroll-snap-align:start}.rg{grid-template-columns:repeat(3,1fr)}.cks{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){header nav{display:none}header .sp{flex:1}.hero{grid-template-columns:1fr;padding-top:104px}.stage{display:none}.hero p{font-size:16px}.stats{grid-template-columns:1fr 1fr}.det{grid-template-columns:1fr}section{padding-top:56px}}
 @media(max-width:560px){.rg,.cks{grid-template-columns:1fr 1fr}.stat .n{font-size:30px}.kv{grid-template-columns:1fr 1fr}.sc th:nth-child(1),.sc td:nth-child(1){width:34px;padding-left:8px;padding-right:4px}.sc th:nth-child(2),.sc td:nth-child(2){left:34px}.tok small{display:none}.kv.k4{grid-template-columns:1fr 1fr}.live{padding:6px 9px}header .pill.ok{display:none}header .wrap{gap:8px}.zlogo{height:17px}.wm{font-size:10.5px;gap:6px;letter-spacing:.03em}.wm i{height:15px}header .live span{display:none}.lng{padding:0 9px}}
@@ -338,13 +339,15 @@ body.dpo .shell{grid-template-columns:236px minmax(0,1fr)!important}
 .dph .tn{display:flex;align-items:center;gap:10px}.dph .tn img,.dph .tn .ico{width:36px!important;height:36px!important}
 .dph h1{font:700 26px 'Space Grotesk',sans-serif;margin:0}.dph .sub{font-size:13px;color:var(--mute)}
 .dph .bp{font:700 28px 'JetBrains Mono',monospace}.dph .chs{display:flex;gap:14px;font:500 13px 'JetBrains Mono',monospace}.dph .chs span small{color:var(--dim);margin-right:4px}
+.dph>.det{order:10;flex-basis:100%;min-width:0}.dph .dst{order:9;flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 22px;font:500 13px 'JetBrains Mono',monospace}.dph .dst small{display:block;color:var(--dim);font:500 11px Inter,sans-serif}.dph .dst b{font-weight:600;color:var(--ink)}
 .dph .sc2{margin-left:auto;display:flex;gap:16px;align-items:center}.dph .sc2 b{font:700 30px 'JetBrains Mono',monospace;color:var(--lime)}.dph .sc2 small{display:block;color:var(--dim);font-size:11px}
 .dp .det{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(320px,3fr);gap:24px;padding:0!important}
 .dp .det>div:last-child{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 88px);overflow:auto;scrollbar-width:thin}
-.dp svg.cc{height:min(520px,60vh)}
+.dp .cc{height:clamp(320px,56vh,600px)}
 .dp .kv.k4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:1279px){body.dpo .shell{grid-template-columns:minmax(0,1fr)!important}body.dpo .scrim{display:none!important}}
 @media(max-width:900px){.dp .det{grid-template-columns:1fr}.dp .det>div:last-child{position:static;max-height:none}.dp .kv.k4{grid-template-columns:1fr 1fr}.dph .sc2{margin-left:0}}
+@media(max-width:640px){.dph{gap:8px 12px}.dph .bp{font-size:24px}.dph .chs{gap:10px;font-size:12px}.dph{position:relative}.dph .sc2{position:absolute;right:0;top:0;gap:10px}.dph .sc2 b{font-size:22px}#dpx{display:none}.dp{position:relative}.dph .dst{gap:6px 16px}.dph .dst span{min-width:28%}}
 details.ai summary{cursor:pointer;list-style:none;font:600 11.5px 'JetBrains Mono',monospace;color:var(--lime)}details.ai summary::-webkit-details-marker{display:none}details.ai summary::before{content:'▸ '}details.ai[open] summary::before{content:'▾ '}details.ai[open] summary{margin-bottom:6px}
 </style>
 </head>
@@ -509,7 +512,7 @@ en:{
   watch:'☆ Watch',watching:'★ Watching',share:'🔗 Share',compare:'+ Compare',inCmp:'✓ In compare',cmpMax:'Compare holds up to 3 coins',copied:'Link copied',
   futures:'Futures ↗',contract:'Contract',unlock:'Unlock schedule',
   kv:{fv7:'Futures vol 7d avg · /MC',onv:'On-chain vol 24h',mcr:'MC rank (Alpha)',mcfdv:'MC / FDV',price:'Price',ath:'ATH',fromAth:'Below ATH',futVol:'Futures vol 24h',liq:'Liquidity',holders:'Holders',fdv:'FDV',circ:'Circulating',listed:'Listed',oi:'Open interest',funding:'Funding',ls:'Long/short',smart:'Smart money',kol:'KOL holders',kolPct:'KOL hold',bn:'Binance users'},
-  candles:'Candles · Binance Futures',chErr:'Could not load candles',loading:'Loading…',
+  candles:'Candles · Binance Futures',sumH:'Summary',chErr:'Could not load candles',loading:'Loading…',
   hist:n=>`Pump / dump history (${n})`,noEv:'Nothing past the thresholds yet (+100% or −50% within 7 days).',pump:'▲ Pump',dump:'▼ Dump',days:n=>`${n} d`,
   core:n=>`Core 10 · ${n}/10`,strictH:n=>`Strict 10 · ${n}/10`,
   potLine:(s,p)=>`Potential <b style="color:var(--lime)">${s}/100</b> = criteria ${p.crit.toFixed(0)} + volume ${p.vol.toFixed(0)} + rebound ${p.rec.toFixed(0)} + momentum ${p.mom.toFixed(0)} + concentration ${p.conc.toFixed(0)} + unlock ${p.unl.toFixed(0)}`,
@@ -606,7 +609,7 @@ vi:{
   watch:'☆ Theo dõi',watching:'★ Đang theo dõi',share:'🔗 Chia sẻ',compare:'+ So sánh',inCmp:'✓ Đang so sánh',cmpMax:'Chỉ so sánh tối đa 3 coin',copied:'Đã sao chép link',
   futures:'Futures ↗',contract:'Hợp đồng',unlock:'Lịch unlock',
   kv:{fv7:'Vol Futures TB 7N · /MC',onv:'Vol on-chain 24h',mcr:'Hạng vốn hoá (Alpha)',mcfdv:'Vốn hoá / FDV',price:'Giá',ath:'Đỉnh',fromAth:'Cách đỉnh',futVol:'Vol Futures 24h',liq:'Thanh khoản',holders:'Holder',fdv:'FDV',circ:'Lưu hành',listed:'Ngày list',oi:'Open interest',funding:'Funding',ls:'Long/short',smart:'Smart money',kol:'Ví KOL',kolPct:'KOL giữ',bn:'Người dùng Binance'},
-  candles:'Nến · Binance Futures',chErr:'Không tải được nến',loading:'Đang tải…',
+  candles:'Nến · Binance Futures',sumH:'Tóm tắt',chErr:'Không tải được nến',loading:'Đang tải…',
   hist:n=>`Lịch sử pump / dump (${n})`,noEv:'Chưa có lần nào vượt ngưỡng (+100% hoặc −50% trong 7 ngày).',pump:'▲ Pump',dump:'▼ Dump',days:n=>`${n} ngày`,
   core:n=>`10 tiêu chí gốc · ${n}/10`,strictH:n=>`10 tiêu chí khắt khe · ${n}/10`,
   potLine:(s,p)=>`Điểm tiềm năng <b style="color:var(--lime)">${s}/100</b> = tiêu chí ${p.crit.toFixed(0)} + volume ${p.vol.toFixed(0)} + đà hồi ${p.rec.toFixed(0)} + đà tăng ${p.mom.toFixed(0)} + tập trung ${p.conc.toFixed(0)} + unlock ${p.unl.toFixed(0)}`,
@@ -737,37 +740,49 @@ function reasons(t){
   return r.slice(0,4);
 }
 
-// ---- candlestick chart (Binance Futures klines, live last candle) ----
-const IVS={'15m':96,'1h':96,'4h':90,'1d':120};
+// ---- candlestick chart: TradingView Lightweight Charts (Apache-2.0, self-hosted /vendor), Binance Futures klines ----
+// 'all' = daily candles since listing. Drag to pan, wheel/pinch to zoom, crosshair shows OHLC + volume.
+const IVS={'1h':500,'4h':500,'1d':500,'1w':300,'all':1500},IVK={all:'1d'};
+let LWC=null,CHART=null;
+const lwc=()=>LWC||(LWC=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/vendor/lwc-4.2.3.js';s.onload=()=>ok(window.LightweightCharts);s.onerror=no;document.head.appendChild(s)}));
 async function loadCandles(t,iv){
   const sym=t.futSyms[0];if(!sym)return;const m=futMult(sym);
   CH={id:t.alphaId,iv,k:null,t};drawCandles();
   document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv));
-  try{const r=await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${iv}&limit=${IVS[iv]}`);if(!r.ok)throw 0;const j=await r.json();
-    if(!CH||CH.id!==t.alphaId||CH.iv!==iv)return;CH.k=j.map(x=>[+x[0],x[1]/m,x[2]/m,x[3]/m,x[4]/m]);if(t.lp)live(CH.k,t.lp);}catch(e){if(CH&&CH.id===t.alphaId)CH.err=1}
-  drawCandles();
+  try{const [r]=await Promise.all([fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${IVK[iv]||iv}&limit=${IVS[iv]}`),lwc()]);if(!r.ok)throw 0;const j=await r.json();
+    if(!CH||CH.id!==t.alphaId||CH.iv!==iv)return;CH.k=j.map(x=>[+x[0],x[1]/m,x[2]/m,x[3]/m,x[4]/m,+x[7]]);if(t.lp)live(CH.k,t.lp);}catch(e){if(CH&&CH.id===t.alphaId)CH.err=1}
+  drawCandles(true);
 }
 function live(k,p){const c=k[k.length-1];c[4]=p;if(p>c[2])c[2]=p;if(p<c[3])c[3]=p}
 let drawQ=0;
-function drawCandles(){
+const cvar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function drawCandles(full){
   const el=$('#ccsvg');if(!el||!CH)return;
-  const k=CH.k,W=Math.max(300,Math.round(el.getBoundingClientRect().width)||600),H=Math.max(200,Math.round(el.getBoundingClientRect().height)||240),AX=70,T=18,B=14;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  if(!k||!k.length){el.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">${esc(CH.err?L().chErr:L().loading)}</text>`;return}
-  const hi=Math.max(...k.map(x=>x[2])),lo=Math.min(...k.map(x=>x[3]));
-  const y=v=>T+(hi===lo?.5:(hi-v)/(hi-lo))*(H-T-B),cw=(W-AX)/k.length,bw=Math.max(1,cw*.66);
-  let s='';
-  k.forEach((x,i)=>{const cx=i*cw+cw/2,up=x[4]>=x[1],c=up?'var(--grn)':'var(--coral)',y1=y(Math.max(x[1],x[4])),y2=y(Math.min(x[1],x[4]));
-    s+=`<line x1="${cx}" x2="${cx}" y1="${y(x[2])}" y2="${y(x[3])}" stroke="${c}"/><rect x="${cx-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1,y2-y1)}" fill="${c}"/>`});
-  if(CH.iv==='1d'&&CH.t.hist){
-    const at=ts=>k.findIndex(x=>Math.abs(x[0]-ts)<432e5);
-    for(const p of CH.t.hist.pumps){const i=at(p.to);if(i>=0)s+=`<text x="${i*cw+cw/2}" y="${y(k[i][2])-4}" text-anchor="middle" style="fill:var(--grn);font-size:11px">▲<title>Pump +${nf(p.pct,1)}%</title></text>`}
-    for(const p of CH.t.hist.dumps){const i=at(p.to);if(i>=0)s+=`<text x="${i*cw+cw/2}" y="${y(k[i][3])+12}" text-anchor="middle" style="fill:var(--coral);font-size:11px">▼<title>Dump ${nf(p.pct,1)}%</title></text>`}
+  const k=CH.k;
+  if(!k||!k.length||!window.LightweightCharts){if(CHART){CHART.c.remove();CHART=null}el.innerHTML=`<div class="ccm">${esc(CH.err?L().chErr:L().loading)}</div>`;return}
+  const up=cvar('--grn'),dn=cvar('--coral'),tm=x=>Math.floor(x[0]/1000);
+  const bars=k.map(x=>({time:tm(x),open:x[1],high:x[2],low:x[3],close:x[4]})),vol=k.map(x=>({time:tm(x),value:x[5],color:(x[4]>=x[1]?up:dn)+'66'}));
+  if(!full&&CHART&&CHART.el===el){CHART.s.update(bars[bars.length-1]);CHART.v.update(vol[vol.length-1]);return} // live tick: last candle only
+  if(CHART){CHART.c.remove();CHART=null}el.innerHTML='';
+  const LC=window.LightweightCharts,c=LC.createChart(el,{autoSize:true,layout:{background:{color:'transparent'},textColor:cvar('--dim'),fontFamily:"'JetBrains Mono',monospace",fontSize:11},
+    grid:{vertLines:{color:cvar('--grid')},horzLines:{color:cvar('--grid')}},rightPriceScale:{borderColor:cvar('--line')},timeScale:{borderColor:cvar('--line'),timeVisible:CH.iv==='1h'||CH.iv==='4h',rightOffset:4},
+    crosshair:{mode:LC.CrosshairMode.Normal},handleScroll:{vertTouchDrag:false}});
+  const s=c.addCandlestickSeries({upColor:up,downColor:dn,borderVisible:false,wickUpColor:up,wickDownColor:dn,priceFormat:{type:'custom',formatter:v=>v>0?px(v):'',minMove:1e-9}});
+  const v=c.addHistogramSeries({priceScaleId:'v',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
+  c.priceScale('v').applyOptions({scaleMargins:{top:.82,bottom:0}});s.priceScale().applyOptions({scaleMargins:{top:.08,bottom:.22}});
+  s.setData(bars);v.setData(vol);
+  if((CH.iv==='1d'||CH.iv==='all'||CH.iv==='1w')&&CH.t.hist){ // pump / dump markers from the price history
+    const day=x=>Math.floor(x/864e5)*86400,set=new Set(bars.map(b=>b.time)),mk=[];
+    const near=ts=>{let best=null;for(const b of bars)if(b.time<=day(ts))best=b.time;return best};
+    for(const e of CH.t.hist.pumps){const t0=near(e.to);if(t0!=null)mk.push({time:t0,position:'aboveBar',color:up,shape:'arrowDown',text:'+'+nf(e.pct,0)+'%'})}
+    for(const e of CH.t.hist.dumps){const t0=near(e.to);if(t0!=null)mk.push({time:t0,position:'belowBar',color:dn,shape:'arrowUp',text:nf(e.pct,0)+'%'})}
+    s.setMarkers(mk.filter(m=>set.has(m.time)).sort((a,b)=>a.time-b.time));
   }
-  const last=k[k.length-1][4],yl=y(last);
-  s+=`<line x1="0" x2="${W-AX}" y1="${yl}" y2="${yl}" stroke="var(--lime)" stroke-dasharray="3 3" opacity=".7"/><rect x="${W-AX+2}" y="${yl-8}" width="${AX-4}" height="16" rx="4" fill="var(--lime)"/><text x="${W-AX/2}" y="${yl+3.5}" text-anchor="middle" style="fill:#000">${esc(px(last))}</text>`;
-  s+=`<text x="${W-4}" y="${T-6}" text-anchor="end">${esc(px(hi))}</text><text x="${W-4}" y="${H-3}" text-anchor="end">${esc(px(lo))}</text>`;
-  el.innerHTML=s;
+  const n=bars.length,show=CH.iv==='all'?n:Math.min(n,innerWidth<700?60:120);
+  c.timeScale().setVisibleLogicalRange({from:n-show,to:n+3});
+  CHART={c,s,v,el};
 }
+function closeChart(){if(CHART){CHART.c.remove();CHART=null}}
 
 // ---- drawer extras: holders, CEX wallets, contract risk, depth, OI ----
 const BUBBLE={'56':'bsc','1':'eth','8453':'base','42161':'arbitrum','CT_501':'solana'};
@@ -948,10 +963,10 @@ function detail(t){
   const cell=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`,n0=v=>v==null?'—':nf(v);
   const ck=(s,i,name,txt)=>`<tr><td class="st ${s}">${s==='pass'?'✓':s==='fail'?'✗':'?'}</td><td>${i}. ${esc(name)}<br><span class="mute">${esc(txt)}</span></td></tr>`;
   return `<div class="det"><div>
+    ${t.futSyms[0]?`<div class="ivh"><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv==='all'?V.perAll:iv.toUpperCase()}</button>`).join('')}</div><span class="mute">${V.candles} ${esc(t.futSyms[0])}</span></div><div class="cc" id="ccsvg"></div>`:''}
     <div class="acts"><button class="btn sm ghost" data-act="watch">${WL.has(t.alphaId)?V.watching:V.watch}</button><button class="btn sm ghost" data-act="share">${V.share}</button><button class="btn sm ghost" data-act="cmp">${CMP.includes(t.alphaId)?V.inCmp:V.compare}</button><button class="btn sm ghost" data-act="paper">${V.paperBuy}</button></div>
     ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<4&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
-    <div class="cm">${esc(comment(t))}${aiNote(t)}</div>
-    ${t.futSyms[0]?`<div class="mute" style="font-size:12px">${V.candles} ${esc(t.futSyms[0])}</div><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv.toUpperCase()}</button>`).join('')}</div><svg class="cc" id="ccsvg" viewBox="0 0 600 240"></svg>`:''}
+    <details class="cm"><summary>${V.sumH}</summary>${esc(comment(t))}${aiNote(t)}</details>
     <div class="kv k4">
       ${cell(K.price,px(lp(t)))}${cell(K.ath,h?px(h.ath.price):'—')}${cell(K.fromAth,h?sp(h.fromAth):'—')}${cell(K.futVol,usd(t.futVol24h))}
       ${cell(K.liq,usd(t.liquidity))}${cell(K.holders,n0(t.holders))}${cell(K.fdv,usd(t.fdv))}${cell(K.circ,t.circRatio!=null?pc(t.circRatio*100):'—')}
@@ -1206,7 +1221,7 @@ function tick(arr){
     document.querySelectorAll(`[data-p="${id}"]`).forEach(el=>{el.innerHTML=px(p);if(p!==prev){el.classList.remove('fu','fd');void el.offsetWidth;el.classList.add(p>prev?'fu':'fd')}});
     document.querySelectorAll(`[data-c="${id}"]`).forEach(el=>el.innerHTML=pct(t.lch));
     document.querySelectorAll(`[data-m="${id}"]`).forEach(el=>el.textContent=usd(lmc(t)));
-    if(CH&&CH.k&&CH.id===t.alphaId){live(CH.k,p);if(!drawQ)drawQ=requestAnimationFrame(()=>{drawQ=0;drawCandles()})}
+    if(CH&&CH.k&&CH.id===t.alphaId){live(CH.k,p);if(!drawQ)drawQ=requestAnimationFrame(()=>{drawQ=0;drawCandles(false)})}
   }
 }
 let liveState='connecting';
@@ -1382,7 +1397,7 @@ $('#fchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!
   if(b.dataset.rms)F.smust=F.smust.filter(x=>x!==+b.dataset.rms);
   document.querySelectorAll('#must input').forEach(i=>i.checked=F.must.includes(+i.value));document.querySelectorAll('#smust input').forEach(i=>i.checked=F.smust.includes(+i.value));render()});
 $('#th').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(SORT===k)ASC=!ASC;else{SORT=k;ASC=false}render()});
-function closeDp(nav){const dp=$('#dp');if(dp.hidden)return;if(nav!==false&&history.state&&history.state.tok){history.back();return}dp.hidden=true;if(location.pathname.startsWith('/t/'))history.replaceState(null,'','/'+location.search);document.title=TITLE0;requestAnimationFrame(()=>scrollTo(0,SCRY));dp.dataset.for='';document.body.classList.remove('dpo');document.querySelectorAll('tr.r.open').forEach(x=>x.classList.remove('open'));CH=null}
+function closeDp(nav){const dp=$('#dp');if(dp.hidden)return;if(nav!==false&&history.state&&history.state.tok){history.back();return}dp.hidden=true;if(location.pathname.startsWith('/t/'))history.replaceState(null,'','/'+location.search);document.title=TITLE0;requestAnimationFrame(()=>scrollTo(0,SCRY));dp.dataset.for='';document.body.classList.remove('dpo');document.querySelectorAll('tr.r.open').forEach(x=>x.classList.remove('open'));CH=null;closeChart()}
 let SCRY=0;const TITLE0=document.title;
 function openById(id,keep,nav){
   const dp=$('#dp');
@@ -1392,12 +1407,13 @@ function openById(id,keep,nav){
   const h=t.hist,V=L();
   dp.innerHTML=`<div class="dph"><button type="button" class="ib" id="dpb" aria-label="Back">←</button><div class="tn">${ico(t)}<div><h1>${esc(t.symbol)}</h1><div class="sub">${esc(t.name||'')} · ${esc(t.chain)} ${anBadge(t)}${badges(t)}</div></div></div>
     <div><div class="bp" data-p="${esc(t.alphaId)}">${px(lp(t))}</div><div class="chs"><span><small>1h</small>${pct(t.ch1h)}</span><span><small>24h</small>${pct(lch(t))}</span><span><small>7d</small>${pct(h&&h.ch7)}</span><span><small>30d</small>${pct(h&&h.ch30)}</span></div></div>
+    <div class="dst"><span><small>MC</small><b data-m="${esc(t.alphaId)}">${usd(lmc(t))}</b></span><span><small>FDV</small><b>${usd(t.fdv)}</b></span><span><small>${V.kv.liq}</small><b>${usd(t.liquidity)}</b></span><span><small>${V.kv.holders}</small><b>${t.holders!=null?nf(t.holders):'—'}</b></span><span><small>${V.kv.futVol}</small><b>${usd(t.futVol24h)}</b></span></div>
     <div class="sc2"><div><small>${esc(V.cols[26])}</small><b>${t.pot.s}</b></div><div><small>${esc(V.cols[25])}</small><b style="color:var(--ink)">${t.total}<span class="mute" style="font-size:16px">/20</span></b></div><button type="button" class="ib" id="dpx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${detail(t)}`;
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
   const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';
   const r=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(r)r.classList.add('open');
   loadExtras(t);rtCalc(t);document.querySelectorAll('#rt input').forEach(i=>i.addEventListener('input',()=>rtCalc(t)));
-  if(t.futSyms[0]){const iv=CH&&CH.id===t.alphaId?CH.iv:'1d';if(CH&&CH.id===t.alphaId&&CH.k){drawCandles();document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv))}else loadCandles(t,iv)}
+  if(t.futSyms[0]){const iv=CH&&CH.id===t.alphaId?CH.iv:'1d';if(CH&&CH.id===t.alphaId&&CH.k){drawCandles(true);document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv))}else loadCandles(t,iv)}
 }
 function openRow(tr,keep){openById(tr.dataset.id,keep)}
 function openCoin(id){openById(id,true);const tr=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(tr&&innerWidth>=1280)tr.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -1426,7 +1442,7 @@ $('#copen').addEventListener('click',()=>{cmpTable();$('#cmpd').showModal()});
 $('#cclose').addEventListener('click',()=>$('#cmpd').close());
 $('#cmpd').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#cclear').addEventListener('click',()=>{CMP=[];cmpBar();document.querySelectorAll('[data-act="cmp"]').forEach(a=>a.textContent=L().compare)});
-$('#theme').addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('zb.alpha.theme',n)}catch(e){}});
+$('#theme').addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;if(CHART)drawCandles(true);try{localStorage.setItem('zb.alpha.theme',n)}catch(e){}});
 readURL();applyLang();load();
 </script>
 </body>
