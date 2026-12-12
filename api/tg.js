@@ -9,7 +9,7 @@ const T = {
   en: {
     pick: 'Choose your language:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).',
-    help: 'Commands:\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/alerts – coins pumping now and new Futures listings\n/lang – change language\n/help – this list',
+    help: 'Commands:\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/lang – change language\n/help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
     usage: 'Send a symbol, e.g. /coin MYX',
     down: 'Data is not available right now. Try again in a few minutes.',
@@ -27,7 +27,7 @@ const T = {
   vi: {
     pick: 'Chọn ngôn ngữ:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b> – công cụ lọc coin Binance Alpha.\nMình chấm mọi coin có cả Binance Alpha và Futures theo 20 tiêu chí (10 tiêu chí gốc + 10 tiêu chí khắt khe học từ các đợt pump Alpha trước đây).',
-    help: 'Lệnh:\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/alerts – coin đang pump và coin mới lên Futures\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
+    help: 'Lệnh:\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump và coin mới lên Futures\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
     notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
     usage: 'Gửi mã coin, ví dụ /coin MYX',
     down: 'Chưa lấy được dữ liệu. Thử lại sau ít phút.',
@@ -90,6 +90,19 @@ async function run(chat, l, text) {
   if (cmd === '/lang') return askLang(chat);
   if (cmd === '/criteria') {
     return send(chat, l, `<b>${L.critCore}</b>\n${L.CN.map((n, i) => `${i + 1}. ${n}`).join('\n')}\n\n<b>${L.critStrict}</b>\n${L.SN.map((n, i) => `S${i + 1}. ${n}`).join('\n')}`);
+  }
+  if (cmd === '/airdrops') {
+    let j = null;
+    try { const r = await fetch(SITE + '/api/airdrops', { signal: AbortSignal.timeout(25000) }); if (r.ok) j = await r.json(); } catch (e) { console.error('airdrops', e.message); }
+    if (!j || !j.rows) return send(chat, l, L.down);
+    const vi = l === 'vi', up = (j.upcoming || []).slice(0, 5), t = j.totals || {};
+    const fmt = (x) => new Date(x).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    const head = up.length
+      ? (vi ? '<b>Sắp lên Binance Alpha</b>\n' : '<b>Coming to Binance Alpha</b>\n') + up.map((r) => `• <b>${r.sym}</b> – ${fmt(r.t)}${r.points != null ? ` · ${r.points} pts` : ''}`).join('\n')
+      : (vi ? 'Danh sách Binance hiện chưa có airdrop Alpha nào sắp diễn ra.' : 'No upcoming Alpha airdrop in Binance\'s list right now.');
+    const last = j.rows.filter((r) => r.chg != null).slice(0, 5).map((r) => `• ${r.sym}: ${r.chg > 0 ? '+' : ''}${r.chg}%${vi ? ' từ lúc claim' : ' since claim'}`).join('\n');
+    const stat = t.priced ? (vi ? `\n\n${t.below}% trong ${t.priced} airdrop đang dưới giá claim.` : `\n\n${t.below}% of ${t.priced} airdrops trade below the claim price.`) : '';
+    return send(chat, l, `${head}\n\n<b>${vi ? '5 airdrop gần nhất' : 'Last 5 airdrops'}</b>\n${last}${stat}\n\n${siteLink(l, '&v=tge')}`);
   }
   if (cmd === '/top5' || cmd === '/coin' || cmd === '/alerts') {
     const d = await data();
