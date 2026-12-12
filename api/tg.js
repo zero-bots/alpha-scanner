@@ -1,0 +1,139 @@
+// Telegram webhook for the ZeroBots Alpha Radar bot.
+// Env: TG_BOT_TOKEN (BotFather token), TG_WEBHOOK_SECRET (same value passed to setWebhook as secret_token).
+// Optional: SITE_URL (default https://alpha.zerobots.network).
+const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network';
+// shortcut: per-instance memory, lost on cold start (the bot then asks the language again); move to a KV store if that annoys users.
+const LANGS = new Map();
+
+const T = {
+  en: {
+    pick: 'Choose your language:',
+    welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).',
+    help: 'Commands:\n/top5 – Top 5 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/lang – change language\n/help – this list',
+    notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
+    usage: 'Send a symbol, e.g. /coin MYX',
+    down: 'Data is not available right now. Try again in a few minutes.',
+    top5: 'Top 5 potential (scoring formula, not a price forecast):',
+    pot: 'potential', total: 'total', core: 'Core 10', strict: 'Strict 10', price: 'Price', mc: 'Market cap',
+    pumps: (p, d) => `Pumps (+100% ≤ 7 days): ${p} · Dumps (−50% ≤ 7 days): ${d}`,
+    more: 'Details & live chart', site: 'Open the screener',
+    critCore: 'Core 10', critStrict: 'Strict 10 (today\'s values, a pattern, not proof)',
+    disclaimer: 'Research only, not financial advice.',
+    CN: ['On Binance Alpha', 'On Binance Futures', 'Not on Binance Spot', 'Not on a Korean exchange', 'No pump since listing', 'Market cap $20M–$100M', 'Volume ≥ 50% of MC', 'Chart shows a rebound', 'No big unlock ahead', 'Top 10 wallets ≥ 50%'],
+    SN: ['Futures listed ≤ 365 days ago', '≥ 50% below ATH', 'Top 10 holders ≥ 80%', 'Liquidity ≤ 5% of MC', 'Open interest ≥ 20% of MC', 'Funding ≤ 0.005%', 'Futures volume ≥ 100% of MC', 'Long/short accounts ≤ 1.2', 'Market cap ≤ $60M', 'Holders ≥ 10,000'],
+  },
+  vi: {
+    pick: 'Chọn ngôn ngữ:',
+    welcome: '👋 <b>ZeroBots Alpha Radar</b> – công cụ lọc coin Binance Alpha.\nMình chấm mọi coin có cả Binance Alpha và Futures theo 20 tiêu chí (10 tiêu chí gốc + 10 tiêu chí khắt khe học từ các đợt pump Alpha trước đây).',
+    help: 'Lệnh:\n/top5 – Top 5 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
+    notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
+    usage: 'Gửi mã coin, ví dụ /coin MYX',
+    down: 'Chưa lấy được dữ liệu. Thử lại sau ít phút.',
+    top5: 'Top 5 tiềm năng (công thức chấm điểm, không phải dự báo giá):',
+    pot: 'tiềm năng', total: 'tổng', core: 'Gốc 10', strict: 'Khắt khe 10', price: 'Giá', mc: 'Vốn hoá',
+    pumps: (p, d) => `Pump (+100% ≤ 7 ngày): ${p} · Dump (−50% ≤ 7 ngày): ${d}`,
+    more: 'Chi tiết & biểu đồ realtime', site: 'Mở bảng giá',
+    critCore: '10 tiêu chí gốc', critStrict: '10 tiêu chí khắt khe (số liệu hôm nay, là khuôn mẫu, không phải bằng chứng)',
+    disclaimer: 'Chỉ để nghiên cứu, không phải lời khuyên đầu tư.',
+    CN: ['Có trên Binance Alpha', 'Có trên Binance Futures', 'Chưa có Binance Spot', 'Chưa có sàn Hàn Quốc', 'Chưa pump lần nào', 'Vốn hoá $20M–$100M', 'Volume ≥ 50% vốn hoá', 'Đồ thị có dấu hiệu hồi', 'Không sắp mở khoá lớn', 'Top 10 ví ≥ 50%'],
+    SN: ['Lên Futures ≤ 365 ngày', 'Thấp hơn đỉnh ≥ 50%', 'Top 10 holder ≥ 80%', 'Thanh khoản ≤ 5% vốn hoá', 'Open interest ≥ 20% vốn hoá', 'Funding ≤ 0,005%', 'Volume Futures ≥ 100% vốn hoá', 'Tỉ lệ long/short ≤ 1,2', 'Vốn hoá ≤ $60M', 'Holder ≥ 10.000'],
+  },
+};
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const loc = (l) => (l === 'vi' ? 'vi-VN' : 'en-US');
+const nf = (l, v, d = 0) => (+v).toLocaleString(loc(l), { minimumFractionDigits: d, maximumFractionDigits: d });
+const usd = (l, v) => (v == null ? '—' : v >= 1e9 ? '$' + nf(l, v / 1e9, 2) + 'B' : v >= 1e6 ? '$' + nf(l, v / 1e6, 1) + 'M' : '$' + nf(l, v / 1e3) + 'K');
+const price = (l, v) => (v == null ? '—' : '$' + (+v).toLocaleString(loc(l), { maximumSignificantDigits: 4 }));
+const mark = (s) => (s === 'pass' ? '✅' : s === 'fail' ? '❌' : '❔');
+
+async function tg(method, body) {
+  const r = await fetch(`https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/${method}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  if (!r.ok) console.error('telegram', method, r.status, await r.text());
+}
+const send = (chat, l, text, extra = {}) => tg('sendMessage', {
+  chat_id: chat, text: `${text}\n\n<i>${T[l].disclaimer}</i>`, parse_mode: 'HTML', disable_web_page_preview: true, ...extra,
+});
+const askLang = (chat, cmd = '') => tg('sendMessage', {
+  chat_id: chat, parse_mode: 'HTML',
+  text: `${T.en.pick} / ${T.vi.pick}\n\n<i>${T.en.disclaimer}\n${T.vi.disclaimer}</i>`,
+  reply_markup: { inline_keyboard: [[
+    // callback_data max 64 bytes: carry the pending command so nothing is lost when the cache is cold
+    { text: 'English', callback_data: ('l:en:' + cmd).slice(0, 64) },
+    { text: 'Tiếng Việt', callback_data: ('l:vi:' + cmd).slice(0, 64) },
+  ]] },
+});
+
+async function data() {
+  for (const p of ['/api/scan', '/data/snapshot.json']) {
+    try {
+      const r = await fetch(SITE + p, { signal: AbortSignal.timeout(25000) });
+      if (r.ok) { const j = await r.json(); if (j.tokens && j.tokens[0] && j.tokens[0].strict) return j; }
+    } catch (e) { console.error('data', p, e.message); }
+  }
+  return null;
+}
+
+const siteLink = (l, q = '') => `${SITE}/?lang=${l}${q}`;
+
+async function run(chat, l, text) {
+  const [cmd0, ...args] = text.trim().split(/\s+/);
+  const cmd = cmd0.toLowerCase().replace(/@.*$/, '');
+  const L = T[l];
+  if (cmd === '/start') return askLang(chat);
+  if (cmd === '/lang') return askLang(chat);
+  if (cmd === '/criteria') {
+    return send(chat, l, `<b>${L.critCore}</b>\n${L.CN.map((n, i) => `${i + 1}. ${n}`).join('\n')}\n\n<b>${L.critStrict}</b>\n${L.SN.map((n, i) => `S${i + 1}. ${n}`).join('\n')}`);
+  }
+  if (cmd === '/top5' || cmd === '/coin') {
+    const d = await data();
+    if (!d) return send(chat, l, L.down);
+    if (cmd === '/top5') {
+      const rows = (d.top5 || []).map((id) => d.tokens.find((t) => t.alphaId === id)).filter(Boolean)
+        .map((t, i) => `${i + 1}. <b>${esc(t.symbol)}</b> · ${t.total}/20 · ${L.pot} ${t.pot.s}/100\n   ${price(l, t.price)} · ${L.mc} ${usd(l, t.mc)}`);
+      return send(chat, l, `<b>${L.top5}</b>\n\n${rows.join('\n')}\n\n<a href="${siteLink(l)}#top5">${L.site}</a>`);
+    }
+    const q = (args[0] || '').replace(/^\$/, '').toUpperCase();
+    if (!q) return send(chat, l, L.usage);
+    const t = d.tokens.find((x) => x.symbol.toUpperCase() === q || x.ticker === q);
+    if (!t) return send(chat, l, esc(L.notFound(q)));
+    const h = t.hist;
+    const core = L.CN.map((n, i) => `${mark(t.checks['c' + (i + 1)].s)} ${n}`).join('\n');
+    const strict = L.SN.map((n, i) => `${mark(t.strict[i].s)} ${n}`).join('\n');
+    return send(chat, l, [
+      `<b>${esc(t.symbol)}</b> · ${esc(t.name)} (${esc(t.chain)})`,
+      `${L.price} ${price(l, t.price)} · ${L.mc} ${usd(l, t.mc)}`,
+      `<b>${t.total}/20</b> ${L.total} · ${L.pot} <b>${t.pot.s}/100</b>`,
+      h ? L.pumps(h.pumps.length, h.dumps.length) : '',
+      `\n<b>${L.core} · ${t.score}/10</b>\n${core}`,
+      `\n<b>${L.strict} · ${t.strictScore}/10</b>\n${strict}`,
+      `\n<a href="${siteLink(l, '&t=' + encodeURIComponent(t.symbol))}">${L.more}</a>`,
+    ].filter(Boolean).join('\n'));
+  }
+  return send(chat, l, `${L.welcome}\n\n${L.help}\n\n<a href="${siteLink(l)}">${L.site}</a>`);
+}
+
+export default async function handler(req, res) {
+  const secret = process.env.TG_WEBHOOK_SECRET;
+  if (req.method !== 'POST' || !secret || !process.env.TG_BOT_TOKEN || req.headers['x-telegram-bot-api-secret-token'] !== secret) {
+    return res.status(401).end();
+  }
+  try {
+    const u = req.body || {};
+    if (u.callback_query) {
+      const q = u.callback_query, m = /^l:(en|vi):?(.*)$/.exec(q.data || '');
+      await tg('answerCallbackQuery', { callback_query_id: q.id });
+      if (m && q.message) {
+        const chat = q.message.chat.id; LANGS.set(chat, m[1]);
+        await run(chat, m[1], m[2] && m[2] !== '/start' && m[2] !== '/lang' ? m[2] : '/help');
+      }
+    } else if (u.message && typeof u.message.text === 'string') {
+      const chat = u.message.chat.id, text = u.message.text, cmd = text.trim().split(/\s+/)[0].toLowerCase().replace(/@.*$/, '');
+      const l = LANGS.get(chat);
+      if (!l && cmd !== '/start' && cmd !== '/lang') await askLang(chat, text.trim());
+      else await run(chat, l || 'en', text);
+    }
+  } catch (e) { console.error('tg', e); }
+  res.status(200).json({ ok: true }); // always 200 so Telegram does not retry forever
+}

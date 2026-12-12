@@ -1,8 +1,9 @@
 {
-  "name": "zerobots-alpha-scanner",
+  "name": "zerobots-alpha-radar",
   "version": "1.0.0",
   "private": true,
+  "scripts": { "test": "node --test lib/", "snapshot": "node scripts/snapshot.mjs" },
   "type": "module",
-  "description": "Binance Alpha coin scanner (10 criteria) — alpha.zerobots.network",
+  "description": "ZeroBots Alpha Radar – Binance Alpha screener (20 criteria) – alpha.zerobots.network",
   "engines": { "node": ">=20" }
 }
