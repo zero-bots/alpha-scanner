@@ -330,6 +330,11 @@ body.dpo .shell{grid-template-columns:236px minmax(0,1fr)}
 .dempty{background:var(--card);border:1px dashed var(--line2);border-radius:16px;padding:22px;max-width:640px}
 .dt td:first-child,.dt th:first-child{text-align:left}.dt td{font-size:12.5px}.dt .tok>img{width:20px;height:20px;border-radius:50%}
 .dtot{font-size:12.5px;margin:0 0 10px}
+/* chain tabs: one-tap pills, scroll sideways on phones with no scrollbar */
+.cht{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;-webkit-overflow-scrolling:touch}.cht::-webkit-scrollbar{display:none}
+.cht button{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.cht button:hover{color:var(--ink)}.cht button.on{background:var(--lime,#C6FF3D);border-color:transparent;color:#0B0D10;font-weight:600}.cht button.on span{color:#0B0D10;opacity:.7}.cht i{width:8px;height:8px;border-radius:50%;flex:none}.cht .on i{box-shadow:0 0 0 1.5px #0B0D10}.cht span{font-variant-numeric:tabular-nums;font-size:12px}
+#mkCh{display:none}
 body.vdrops #top5,body.vdrops #rank,body.vdrops #mkt,body.vdrops #mstats,body.vdrops #tape{display:none!important}body.vdrops #drops{display:block}#drops[hidden]{display:none}
 /* token page (/t/SYMBOL) */
 body.dpo #top5,body.dpo #mkt,body.dpo #rank,body.dpo #drops,body.dpo #pumps,body.dpo #news,body.dpo #paper,body.dpo #how{display:none!important}
@@ -685,6 +690,7 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
   <section id="mkt">
     <div class="sechd"><h2 id="mkH"></h2><span class="mute" id="mkN"></span></div>
     <div class="mkbar"><div class="mktabs" id="mkTabs" role="tablist"></div></div>
+    <div class="cht" id="mkChT" role="tablist" aria-label="Chain"></div>
     <div class="mkbar mktool"><input class="in mkq" id="mkQ" type="search" autocomplete="off"><select class="in mksel" id="mkCh" aria-label="Chain"></select><button type="button" class="btn sm ghost mkfb" id="mkFb" aria-expanded="false" aria-controls="mkP"></button></div>
     <div class="mkchips" id="mkChips"></div>
     <div class="mkp" id="mkP" hidden><div class="mkpg" id="mkPg"></div><div class="mkpa"><button type="button" class="btn sm ghost" id="mkReset"></button><button type="button" class="btn sm" id="mkApply"></button></div></div>
@@ -749,6 +755,7 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
     <div class="tbar"><div class="vt"><b data-i="dropH"></b><span class="mute" id="dcnt"></span></div>
       <div class="seg" id="dtab"><button type="button" data-dt="up" data-i="dropUp"></button><button type="button" data-dt="hist" class="on" data-i="dropHist"></button></div>
       <select class="in dsel" id="dmon"></select><input class="in dsel" id="dq" autocomplete="off" data-ip="qPh2"><span class="sp"></span></div>
+    <div class="cht" id="dChT" role="tablist" aria-label="Chain"></div>
     <p class="mute dnote" data-i="dropNote"></p>
     <div id="dbody"></div>
   </section>
@@ -1566,10 +1573,12 @@ function drawDrops(){
   if(!DROPS)return;const V=L(),dash='<span class="mute">—</span>',m=$('#dmon').value,q=$('#dq').value.trim().toUpperCase();
   document.querySelectorAll('#dtab button').forEach(b=>b.classList.toggle('on',b.dataset.dt===DT));
   $('#dmon').hidden=$('#dq').hidden=DT!=='hist';
-  if(DT==='up'){const u=DROPS.upcoming||[];$('#dcnt').textContent=u.length;
+  const chOk=r=>MKS.ch==='All'||r.chain===MKS.ch;
+  if(DT==='up'){const u0=DROPS.upcoming||[];chTabs($('#dChT'),u0);const u=u0.filter(chOk);$('#dcnt').textContent=u.length;
     $('#dbody').innerHTML=u.length?`<div class="dcards">${u.map(r=>`<div class="dcard"><b>${esc(r.sym)}</b> <span class="mute">${esc(r.name||'')} · ${esc(r.chain||'')}</span><div class="cd" data-cd="${r.t}"></div><div class="mute">${new Date(r.t).toLocaleString(LOC(),{dateStyle:'medium',timeStyle:'short'})}${r.points!=null?' · '+r.points+' pts':''}</div></div>`).join('')}</div>${dUpd()}`
       :`<div class="dempty"><p>${esc(V.dropNone)}</p><a class="btn sm" href="https://www.binance.com/en/alpha" target="_blank" rel="noopener">${esc(V.dropOpen)}</a></div>`;cdTick();return}
-  let R=DROPS.rows.filter(r=>(!m||ym(r.t)===m)&&(!q||r.sym.toUpperCase().includes(q)||(r.name||'').toUpperCase().includes(q)));
+  const R0=DROPS.rows.filter(r=>(!m||ym(r.t)===m)&&(!q||r.sym.toUpperCase().includes(q)||(r.name||'').toUpperCase().includes(q)));chTabs($('#dChT'),R0);
+  let R=R0.filter(chOk);
   const k=DS.k;R=[...R].sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(typeof x==='string'?x.localeCompare(y):x-y)*(DS.a?1:-1)});
   const T=DROPS.totals||{};$('#dcnt').textContent=R.length+' / '+DROPS.rows.length;
   const v=x=>x==null?dash:usd(x);
@@ -2064,7 +2073,12 @@ function tgLinks(){const i=document.querySelector('[data-tgp]');if(!i)return;con
   for(const a of document.querySelectorAll('[data-tgw]'))a.href=B+(p.length>1?p:'w-'+s)}
 document.addEventListener('input',e=>{if(e.target.matches('[data-tgp]'))tgLinks()});document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.tga'))tgLinks()},true);
 // ---- Market table: every listed Binance Alpha token (from /api/list), Binance-Alpha-style filters ----
-let MK=store.get('zb.mk',[]),MKS={tab:'gain',ch:'All',q:'',k:'ch24h',a:0,n:50,f:{}};
+let MK=store.get('zb.mk',[]),MKS={tab:'gain',ch:QS.get('chain')||store.get('zb.ch','All'),q:'',k:'ch24h',a:0,n:50,f:{}};
+const CHC={BSC:'#F0B90B',Ethereum:'#8A92B2',Base:'#0052FF',Solana:'#14F195',Robinhood:'#CCFF00',Sui:'#4DA2FF',Arbitrum:'#28A0F0',TRON:'#FF060A',Sonic:'#FE9A4D'};
+// pills built from the chains present in rows; counts = rows each pill would show
+function chTabs(el,rows){const c={};for(const t of rows)if(t.chain)c[t.chain]=(c[t.chain]||0)+1;const cur=MKS.ch;
+  el.innerHTML=['All',...Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b)),...(cur!=='All'&&!c[cur]?[cur]:[])].map(k=>`<button type="button" role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}" data-ch="${esc(k)}">${k==='All'?VI('All chains','Tất cả'):`<i style="background:${CHC[k]||'#888'}"></i>${esc(k)}`} <span>${k==='All'?rows.length:c[k]||0}</span></button>`).join('')}
+function setCh(c){MKS.ch=c;MKS.n=50;store.set('zb.ch',c);const u=new URL(location);if(c==='All')u.searchParams.delete('chain');else u.searchParams.set('chain',c);history.replaceState(history.state,'',u)}
 const MKT={gain:['Gainers','Tăng mạnh'],lose:['Losers','Giảm mạnh'],vol:['Volume','Khối lượng'],nw:['New (90 d)','Mới niêm yết (90 ngày)'],hot:['Trending','Đang hot'],mul:['×2 / ×4','×2 / ×4']};
 const MKC=[['ch24h','24h %'],['price',null],['volRaw','Vol 24h'],['mc','MC'],['liquidity',null],['holders','Holder'],['trades',null],['listingTime',null],['score',null]];
 function mkSet(rows){const T=rows.filter(x=>x.symbol);if(!T.length)return;const first=!MK.length;MK=T;if(first)setTimeout(tape,0);if(PENDT){const fid=findSym(PENDT);PENDT=null;if(fid)openById(fid,true)}try{store.set('zb.mk',T.slice(0,500))}catch(_){}mkDraw()}
@@ -2099,7 +2113,7 @@ function mkDraw(){
   $('#mkH').textContent=VI('Binance Alpha market','Thị trường Binance Alpha');
   $('#mkN').textContent=VI(`${MK.length} listed tokens`,`${nf(MK.length)} token đang niêm yết`);
   $('#mkTabs').innerHTML=Object.entries(MKT).map(([k,v])=>`<button type="button" role="tab" aria-selected="${S.tab===k}" class="${S.tab===k?'on':''}" data-mkt="${k}">${VI(v[0],v[1])}</button>`).join('');
-  $('#mkCh').innerHTML=['All',...Object.keys(ch).sort((a,b)=>ch[b]-ch[a])].map(c=>`<option value="${esc(c)}"${S.ch===c?' selected':''}>${c==='All'?VI('All chains','Tất cả chuỗi'):esc(c)} (${c==='All'?MK.length:ch[c]})</option>`).join('');mkChipsDraw();
+  chTabs($('#mkChT'),mkFilter(MK,{...S,ch:'All'}));$('#mkCh').innerHTML=['All',...Object.keys(ch).sort((a,b)=>ch[b]-ch[a])].map(c=>`<option value="${esc(c)}"${S.ch===c?' selected':''}>${c==='All'?VI('All chains','Tất cả chuỗi'):esc(c)} (${c==='All'?MK.length:ch[c]})</option>`).join('');mkChipsDraw();
   if(document.activeElement!==$('#mkQ'))$('#mkQ').placeholder=VI('Search name or symbol','Tìm tên hoặc mã');
   let R=mkFilter(MK,S);
   const scoreOf=t=>{const d=DATA&&byId(t.alphaId);return d?d.total:null};
@@ -2115,7 +2129,9 @@ function mkDraw(){
   const ms=$('#mstats b'),bsc=ch.BSC||0;const tk=[...document.querySelectorAll('#mstats div')].find(x=>/token/i.test(x.textContent));if(tk)tk.querySelector('b').textContent=`${nf(MK.length)} · BSC ${nf(bsc)}`;
 }
 {let qt;$('#mkQ').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{MKS.q=e.target.value;MKS.n=50;mkDraw()},150)});
- $('#mkCh').addEventListener('change',e=>{MKS.ch=e.target.value;MKS.n=50;mkDraw()});
+ $('#mkCh').addEventListener('change',e=>{setCh(e.target.value);mkDraw()});
+ $('#mkChT').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;setCh(b.dataset.ch);mkDraw()});
+ $('#dChT').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;setCh(b.dataset.ch);drawDrops()});
  const pOpen=o=>{$('#mkP').hidden=!o;$('#mkFb').setAttribute('aria-expanded',o);if(o)mkPanel()};
  $('#mkFb').addEventListener('click',()=>pOpen($('#mkP').hidden));
  $('#mkApply').addEventListener('click',()=>{const f={};document.querySelectorAll('#mkPg [data-mkf]').forEach(i=>{if(i.type==='checkbox'){if(i.checked)f[i.dataset.mkf]=1}else if(i.value!==''&&isFinite(+i.value))f[i.dataset.mkf]=i.value});MKS.f=f;MKS.n=50;pOpen(false);mkDraw()});
