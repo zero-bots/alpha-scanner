@@ -642,6 +642,19 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 #apMulL{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}#apMulL small{color:var(--dim);font-size:12.5px;margin-right:4px}
 .apchip{padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--ink);text-decoration:none}.apchip:hover{border-color:var(--lime)}
 @media(max-width:860px){.apg{grid-template-columns:1fr!important}.apcard{padding:16px!important}.apres{padding:16px}.apin .apf{grid-template-columns:minmax(0,1fr) 130px}}
+.ft2{background:var(--card2,#ffffff05)}
+.ft2 h4{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+.fcols{padding-bottom:32px;border-bottom:1px solid var(--line)}
+.flinks a{display:inline-block;color:var(--ink);opacity:.8}.flinks a:hover{opacity:1;color:var(--lime)}
+.fgrp>small{font:600 11.5px Inter;color:var(--dim);text-transform:none}
+.fdis2{margin:32px 0 0;display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px 40px}
+.fdh h4{margin-bottom:8px}.fdh p{margin:0;font-size:13px;line-height:1.5}
+.fdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.fdi b{display:block;color:var(--ink);font-size:13.5px;font-weight:600;margin-bottom:4px}.fdi p{margin:0;font-size:13px;line-height:1.55}
+.fdx{grid-column:2;margin:0;font-size:12.5px;font-style:italic}
+.fbot{margin-top:32px!important}
+@media(max-width:900px){.fdis2{grid-template-columns:1fr}.fdx{grid-column:1}}
+@media(max-width:600px){.fdg{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
 <body>
@@ -802,10 +815,10 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
     <div class="fc1"><div class="wm" style="font-size:18px">ALPHA&nbsp;RADAR</div><div class="ftag">Binance Alpha Screener</div><p class="fdesc" id="fDesc"></p><div class="fby"><span id="fBy"></span> <img class="zlogo lg-d" src="/brand/zb-logo.svg" alt="ZeroBots" height="14"><img class="zlogo lg-l" src="/brand/zb-logo-light.svg" alt="ZeroBots" height="14"></div></div>
     <div><h4 id="fHP"></h4><ul class="flinks" id="fProd"></ul></div>
     <div><h4 id="fHC"></h4><div class="fcom" id="fCom"></div></div>
-    <div><h4 id="fHD"></h4><p class="fsrc" id="fSrc"></p><p class="fsrc" id="fRef"></p><p class="fsrc"><span id="upd"></span></p></div>
+    <div><h4 id="fHD"></h4><p class="fsrc" id="fSrc"></p><p class="fsrc" id="fRef"></p><p class="fsrc"><span id="upd"></span></p><p class="fsrc"><a href="/api/health" target="_blank" rel="noopener" id="fHealth"></a></p></div>
   </div>
-  <details class="fdis" open><summary id="fDisT"></summary><p id="fDis"></p></details>
-  <div class="fbot"><span id="fCopy"></span><span class="fpills"><i id="fP1"></i><i id="fP2"></i><i id="fP3"></i><button type="button" class="fbtn" id="fCvd" aria-pressed="false"></button><button type="button" class="fbtn" id="fLang"></button><button type="button" class="fbtn" id="fTop" aria-label="Back to top">↑</button></span></div>
+  <section class="fdis2" id="disclaimer" aria-labelledby="fDisT"><div class="fdh"><h4 id="fDisT"></h4><p id="fDisL"></p></div><div class="fdg" id="fDisG"></div><p class="fdx" id="fDis"></p></section>
+  <div class="fbot"><span id="fCopy"></span><span class="fpills"><button type="button" class="fbtn" id="fCvd" aria-pressed="false"></button><button type="button" class="fbtn" id="fLang"></button><button type="button" class="fbtn" id="fTop" aria-label="Back to top">↑</button></span></div>
 </div></footer></main>
 </div>
 <nav class="tabs" id="tabs"><a href="/" data-tab="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span id="tbHome"></span></a><button type="button" data-tab="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5"/></svg><span id="tbFind"></span></button><button type="button" data-tab="watch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span id="tbWatch"></span></button><button type="button" id="moreTab"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span data-i="tabMore"></span></button></nav>
@@ -2171,11 +2184,20 @@ function footDraw(){
     +G('ZeroBots',[['x','X','@zero_bots','https://x.com/zero_bots'],['tg','Telegram','@zerobots_news','https://t.me/zerobots_news'],['chat',VI('Group chat','Nhóm chat'),'@zerobots_chat','https://t.me/zerobots_chat']]);
   T('fSrc','Data sources: Binance Alpha, Binance Futures, Binance Spot, Upbit, Bithumb, Coinone, Korbit','Nguồn dữ liệu: Binance Alpha, Binance Futures, Binance Spot, Upbit, Bithumb, Coinone, Korbit');
   T('fRef','Prices refresh every 10s · Scores every 15 min','Giá cập nhật mỗi 10 giây · Điểm mỗi 15 phút');
-  T('fDisT','Disclaimer','Miễn trừ trách nhiệm');
-  T('fDis','Alpha Radar is an information tool only. Nothing on this site or in our Telegram/X channels is financial, investment, legal or tax advice, or a recommendation to buy, sell or hold any asset. Scores, Top 5 lists and AI notes are generated automatically from public market data and may be delayed, incomplete or wrong. Past pumps do not predict future prices. Crypto assets are highly volatile and you can lose all of your money. Alpha Radar and ZeroBots have not issued and do not sell any token; any token or airdrop claiming to be ours is a scam. We are not affiliated with Binance. Always do your own research (DYOR) and make your own decisions.',
-    'Alpha Radar chỉ là công cụ cung cấp thông tin. Mọi nội dung trên website và kênh Telegram/X không phải là lời khuyên tài chính, đầu tư, pháp lý hay thuế, cũng không phải khuyến nghị mua, bán hay nắm giữ bất kỳ tài sản nào. Điểm số, Top 5 và nhận xét AI được tạo tự động từ dữ liệu thị trường công khai, có thể chậm, thiếu hoặc sai. Coin từng pump không có nghĩa sẽ tăng tiếp. Tài sản crypto biến động rất mạnh, bạn có thể mất toàn bộ số tiền. Alpha Radar và ZeroBots không phát hành và không bán bất kỳ token nào; mọi token hay airdrop mạo danh chúng tôi đều là lừa đảo. Chúng tôi không liên kết với Binance. Hãy tự nghiên cứu (DYOR) và tự đưa ra quyết định.');
+  T('fDisT','Disclaimer','Miễn trừ trách nhiệm');T('fHealth','Data status','Tình trạng dữ liệu');
+  T('fDisL','Please read before using Alpha Radar.','Vui lòng đọc trước khi sử dụng Alpha Radar.');
+  $('#fDisG').innerHTML=[
+   ['Information only','Chỉ để cung cấp thông tin','Alpha Radar shows public market data and automatic scores so you can look things up faster. It is not a trading service.','Alpha Radar hiển thị dữ liệu thị trường công khai và điểm số tự động để bạn tra cứu nhanh hơn. Đây không phải dịch vụ giao dịch.'],
+   ['Not investment advice','Không phải lời khuyên đầu tư','Nothing on the site, the bot or our X/Telegram channels is financial, investment, legal or tax advice, or a call to buy, sell or hold anything.','Mọi nội dung trên website, bot và kênh X/Telegram không phải lời khuyên tài chính, đầu tư, pháp lý hay thuế, cũng không phải lời kêu gọi mua, bán hay giữ tài sản nào.'],
+   ['We issue no token','Không phát hành token','Alpha Radar and ZeroBots have no token, presale or airdrop. Any token or airdrop using our name is a scam.','Alpha Radar và ZeroBots không có token, không mở bán, không airdrop. Mọi token hay airdrop mang tên chúng tôi đều là lừa đảo.'],
+   ['Data can be wrong','Dữ liệu có thể sai','Prices, scores, Top 5 and AI notes are made automatically and can be late, missing or wrong. A coin that pumped before may not rise again.','Giá, điểm, Top 5 và nhận xét AI được tạo tự động, có thể chậm, thiếu hoặc sai. Coin từng tăng mạnh chưa chắc sẽ tăng lại.'],
+   ['High risk','Rủi ro cao','Crypto, and new Alpha tokens in particular, can drop sharply in minutes. Only use money you can afford to lose.','Crypto, nhất là token Alpha mới, có thể giảm rất mạnh trong vài phút. Chỉ dùng số tiền bạn chấp nhận mất.'],
+   ['Do your own research','Tự nghiên cứu, tự quyết định','Check the project, the contract and official Binance announcements yourself. Every decision and its result is yours.','Hãy tự kiểm tra dự án, hợp đồng và thông báo chính thức của Binance. Mọi quyết định và kết quả là của bạn.'],
+   ['Stay safe','Cảnh giác lừa đảo','We never DM first, never ask for your seed phrase, private key or money, and never ask you to connect a wallet.','Chúng tôi không bao giờ nhắn tin trước, không hỏi cụm từ khôi phục, khóa ví hay tiền, và không yêu cầu kết nối ví.'],
+   ['Independent','Độc lập','We are not affiliated with or endorsed by Binance. Brand names belong to their owners. Links to other sites are for convenience only.','Chúng tôi không liên kết và không được Binance bảo trợ. Tên thương hiệu thuộc về chủ sở hữu. Liên kết sang trang khác chỉ để tiện tra cứu.']
+  ].map(([te,tv,de,dv])=>`<div class="fdi"><b>${VI(te,tv)}</b><p>${VI(de,dv)}</p></div>`).join('');
+  T('fDis','By using this site you accept that you do so at your own risk.','Khi sử dụng website, bạn đồng ý tự chịu mọi rủi ro.');
   T('fCopy','© 2026 Alpha Radar · Built by ZeroBots','© 2026 Alpha Radar · Phát triển bởi ZeroBots');
-  T('fP1','Not financial advice','Không phải lời khuyên đầu tư');T('fP2','No token issued','Không phát hành token');T('fP3','Not affiliated with Binance','Không liên kết với Binance');
   $('#fLang').textContent=LANG==='en'?'VI':'EN';T('fCvd','Colour-blind colours','Màu cho người mù màu');$('#fCvd').setAttribute('aria-pressed',document.body.classList.contains('cvd'));$('#fLang').setAttribute('aria-label',VI('Switch to Vietnamese','Chuyển sang tiếng Anh'));
   const sd=$('#t5dis');if(sd)sd.textContent=VI('Information only · Not financial advice · DYOR','Chỉ để tham khảo · Không phải lời khuyên đầu tư · Tự nghiên cứu');
 }
