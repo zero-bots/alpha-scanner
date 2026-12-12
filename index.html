@@ -1261,7 +1261,7 @@ async function loadHolders(m){const el=$('#holdBox');if(!el)return;el.innerHTML=
   try{const H=await fetch(`/api/holders?info=1&chainId=${encodeURIComponent(m.chainId)}&ca=${encodeURIComponent(m.contract)}`).then(r=>{if(!r.ok)throw 0;return r.json()});
     if($('#dp').dataset.for!==m.alphaId)return;el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')} <small class="mute">· ${nf(H.holders??m.holders)} holder</small></h4>${holdBars(H,null)}</div>`}
   catch(_){el.innerHTML=`<div class="panel"><h4>${VI('Who holds it','Ai đang nắm giữ')}</h4><p class="mute">${VI('Binance did not answer, try again in a minute.','Binance chưa trả lời, thử lại sau một phút.')}</p></div>`}}
-function holdPanel(t){
+function holdPanel(t){if(t.lite)return '<div id="holdBox"></div>';
   const V=L(),H=t.hold||{},n0=v=>v==null?'—':nf(v),r=(l,a,b='')=>`<span>${l}</span><span>${a}</span><span class="mute">${b}</span>`;
   const bs=H.bundlerHoldingPercent==null&&H.sniperHoldingPercent==null?null:(H.bundlerHoldingPercent||0)+(H.sniperHoldingPercent||0);
   return `<div class="panel"><h4>${VI('Distribution','Phân bổ')}</h4>${holdBars({...H,top10HoldersPercentage:t.top10},null)}</div><div class="panel"><h4>${V.whoH}</h4><div class="hr">
@@ -1505,7 +1505,7 @@ function detail(t){
   if(BUBBLE[t.chainId])links.push(`<a class="btn sm ghost" href="https://app.bubblemaps.io/${BUBBLE[t.chainId]}/token/${esc(t.contract)}" target="_blank" rel="noopener">Bubblemaps ↗</a>`);
   const cell=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`,n0=v=>v==null?'—':nf(v);
   const ck=(s,i,name,txt)=>`<tr><td class="st ${s}">${s==='pass'?'✓':s==='fail'?'✗':'?'}</td><td>${i}. ${esc(name)}<br><span class="mute">${esc(txt)}</span></td></tr>`;
-  const crit=`<h3>${V.core(t.score)}</h3>
+  const crit=t.lite?NOFUT():`<h3>${V.core(t.score)}</h3>
     <table class="cks2">${V.CN.map((n,k)=>ck(t.checks['c'+(k+1)].s,k+1,n,coreText(t,k))).join('')}</table>
     <h3 style="margin-top:16px">${V.strictH(t.strictScore)}</h3>
     <table class="cks2">${V.SN.map((n,k)=>ck(t.strict[k].s,'S'+(k+1),n,strictText(t,k))).join('')}</table>
@@ -1543,7 +1543,7 @@ function detail(t){
       <div class="panel"><h4>${VI('Most-traded price zones (90 days)','Vùng giá giao dịch nhiều (90 ngày)')}</h4><div id="sgVp"><span class="mute">${V.loading}</span></div><div class="mute sgn">${VI('Volume profile from daily candles. Information only, not a buy or sell level.','Volume profile từ nến ngày. Chỉ để tham khảo, không phải mức mua bán.')}</div></div>
       <div class="panel"><h4>${VI('First hour after listing','Giờ đầu sau niêm yết')}</h4><div id="sgFh"><span class="mute">${V.loading}</span></div></div>
     </div>
-    <div class="tp${DTAB==='fu'?' on':''}" data-tp="fu">${t.futSyms[0]?`<p><a class="flk" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">${VI('View on Binance Futures','Xem trên Binance Futures')} ↗</a></p>`:''}${futPanel(t)||`<p class="mute">${VI('Not on Binance Futures','Chưa có trên Binance Futures')}</p>`}</div>
+    <div class="tp${DTAB==='fu'?' on':''}" data-tp="fu">${t.futSyms[0]?`<p><a class="flk" href="https://www.binance.com/en/futures/${esc(t.futSyms[0])}" target="_blank" rel="noopener">${VI('View on Binance Futures','Xem trên Binance Futures')} ↗</a></p>`:''}${futPanel(t)||NOFUT()}</div>
     <div class="tp${DTAB==='sf'?' on':''}" data-tp="sf"><div class="panel" id="riskp"><h4>${V.riskH}</h4><span class="mute">${V.loading}</span></div>${riskTool(t)}</div>
   </div><div class="crr">${crit}</div></div>`;
 }
@@ -2117,7 +2117,7 @@ let SCRY=0;const TITLE0=document.title;
 function openById(id,keep,nav){
   const dp=$('#dp');
   if(dp.dataset.for===id&&!dp.hidden)return;
-  const t=DATA&&byId(id);if(!t){const m=MK.find(x=>x.alphaId===id);if(m)openLite(m,nav);return}
+  let t=DATA&&byId(id);if(!t){const m=MK.find(x=>x.alphaId===id);if(!m)return;t=liteTok(m)} // one template for every coin; coins without Futures get neutral notes in the Futures/score slots
   document.querySelectorAll('tr.r.open').forEach(x=>x.classList.remove('open'));
   const h=t.hist,V=L();if(DTAB==='cr'&&innerWidth>900)DTAB='ov';
   const card=(l,v,x='')=>`<div><small>${l}</small><b${x}>${v}</b></div>`;
@@ -2127,16 +2127,19 @@ function openById(id,keep,nav){
     </div>
     <div class="dgr">
       ${card(VI('24h high','Cao 24h'),px(t.hi24),' id="dhHi"')}${card(VI('24h low','Thấp 24h'),px(t.lo24),' id="dhLo"')}${card(VI('24h volume','KL 24h'),usd(t.volRaw??t.vol24h))}${card(V.kv.liq,usd(t.liquidity))}
-      ${card('MC',usd(lmc(t)),` data-m="${esc(t.alphaId)}"`)}${card('FDV',usd(t.fdv))}${card(V.kv.holders,t.holders!=null?nf(t.holders):'—')}${card(esc(V.cols[25]),`${t.total}<span class="mute">/20</span>`,' class="lm"')}
+      ${card('MC',usd(lmc(t)),` data-m="${esc(t.alphaId)}"`)}${card('FDV',usd(t.fdv))}${card(V.kv.holders,t.holders!=null?nf(t.holders):'—')}${card(esc(V.cols[25]),t.lite?'—':`${t.total}<span class="mute">/20</span>`,' class="lm"')}
     </div></div>${detail(t)}`;
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
   const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';
   const r=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(r)r.classList.add('open');
-  loadExtras(t);loadPerf(t);loadSig(t);rtCalc(t);document.querySelectorAll('#rt input').forEach(i=>i.addEventListener('input',()=>rtCalc(t)));
+  loadExtras(t);loadPerf(t);loadSig(t);rtCalc(t);if(t.lite)loadHolders(t);document.querySelectorAll('#rt input').forEach(i=>i.addEventListener('input',()=>rtCalc(t)));
   {const iv=CH&&CH.id===t.alphaId?CH.iv:'1d';if(CH&&CH.id===t.alphaId&&CH.k){drawCandles(true);document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv))}else loadCandles(t,iv)}
 }
 const EXPN={BSC:'https://bscscan.com/token/',Ethereum:'https://etherscan.io/token/',Base:'https://basescan.org/token/',Arbitrum:'https://arbiscan.io/token/',Solana:'https://solscan.io/token/',Sui:'https://suivision.xyz/coin/',TRON:'https://tronscan.org/#/token20/',Sonic:'https://sonicscan.org/token/'};
 const BUBC={BSC:'bsc',Ethereum:'eth',Base:'base',Arbitrum:'arbitrum',Solana:'solana'};
+// a coin only on the Alpha list, shaped like a scanned coin so the same token page renders it
+const liteTok=m=>({...m,icon:iconSrc0(m.icon),vol24h:m.volRaw,mulPoint:m.mul,hotTag:m.hot,lite:true,hist:null,checks:null,strict:null,score:null,strictScore:null,total:null,pot:null,futSyms:[],hold:null,top10:null,ticker:m.symbol});
+const NOFUT=()=>`<p class="litenote">${VI('Not on Binance Futures yet: no Futures data (open interest, funding, long/short) and no 20-criteria score. Price, volume, holders and safety are live from Binance Alpha.','Chưa có trên Binance Futures: chưa có dữ liệu Futures (OI, funding, long/short) và chưa có điểm 20 tiêu chí. Giá, khối lượng, holder và an toàn lấy trực tiếp từ Binance Alpha.')}</p>`;
 function openLite(m,nav){
   const dp=$('#dp'),V=L(),id=m.alphaId;if(dp.dataset.for===id&&!dp.hidden)return;
   const card=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`,c=m.contract?encodeURIComponent(m.contract):'';
@@ -2161,7 +2164,8 @@ function openLite(m,nav){
 }
 $('#dp').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast(VI('Contract copied','Đã copy hợp đồng')))});
 // find a coin by symbol in the scored list first, then the full Alpha list
-const findSym=w=>{w=String(w).toUpperCase();const t=DATA&&DATA.tokens.find(x=>x.symbol.toUpperCase()===w||x.alphaId===w);if(t)return t.alphaId;const m=MK.find(x=>x.symbol.toUpperCase()===w||x.alphaId===w);return m?m.alphaId:null};
+const symK=v=>String(v).normalize('NFC').toUpperCase();
+const findSym=w=>{w=symK(w);const f=x=>symK(x.symbol)===w||x.alphaId===w||(x.contract&&x.contract.toLowerCase()===w.toLowerCase());const t=DATA&&DATA.tokens.find(f);if(t)return t.alphaId;const m=MK.find(f);return m?m.alphaId:null};
 let PENDT=null;
 function openRow(tr,keep){const go=()=>openById(tr.dataset.id,keep);if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()}
 function openCoin(id){openById(id,true);const tr=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(tr&&innerWidth>=1280)tr.scrollIntoView({behavior:'smooth',block:'center'})}
