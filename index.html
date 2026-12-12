@@ -757,6 +757,8 @@ img.chi{width:16px;height:16px;border-radius:50%;flex:none;vertical-align:-3px;m
 html[data-theme="light"] :is(.aitag,.aph i,.apseg button.on,.btn:not(.ghost),.fsoc:hover .fico,.mkn,.mktabs button.on,.mkch button.on,.seg button.on,.t5h .rk.r1,.toast,.iv button.on,.chip.on,.hmv button.on,.ib.on){color:#fff}
 .phc{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:150px;margin-top:10px;align-items:stretch}.phb{display:grid;grid-template-rows:1fr 1fr 14px;min-width:0}.phb i{display:block;width:100%;border-radius:3px}.phb .u{background:var(--grn);align-self:end;min-height:2px}.phb .d{background:var(--coral);align-self:start;min-height:2px;opacity:.8}.phb small{font:500 10px 'JetBrains Mono',monospace;color:var(--mute);text-align:center}
 .vts{margin:6px 0 0;padding-left:16px;font-size:13px;display:grid;gap:4px}.vts a{color:var(--ink)}
+.mstats .dl{display:block;text-transform:none;font:500 11px 'JetBrains Mono',monospace;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.mstats .dl .mute{display:none}}
 </style>
 </head>
 <body>
@@ -1935,7 +1937,8 @@ function t5why(t){const h=t.hist||{},p=t.pot.p,o=[];
 const knum=v=>v==null?'—':v>=1e6?nf(v/1e6,1)+'M':v>=1e4?nf(v/1e3,0)+'K':v>=1e3?nf(v/1e3,1)+'K':nf(v);
 // overview numbers: every Binance Alpha chain (live list), falling back to the scanned coins before it loads
 function mstatsDraw(){const A=MK.length?MK:(DATA?DATA.tokens:[]);if(!A.length)return;const ch=t=>MK.length?t.ch24h:lch(t),up=A.filter(t=>ch(t)>0).length,dn=A.filter(t=>ch(t)<0).length,g=A.filter(t=>ch(t)!=null).sort((a,b)=>ch(b)-ch(a))[0],nc=new Set(A.map(t=>t.chain)).size;
-  $('#mstats').innerHTML=`<div><small>${VI('Alpha 24h volume','Vol 24h Alpha')}</small><b>${usd(A.reduce((a,t)=>a+(t.volRaw??t.vol24h??0),0))}</b></div><div><small>${VI(`Tokens · ${nc} chains`,`Số token · ${nc} chuỗi`)}</small><b>${nf(A.length)}${DATA?` <span class="mute" style="font-size:.6em">· ${nf(DATA.tokens.length)} ${VI('on Futures','có Futures')}</span>`:''}</b></div><div><small>${VI('Up / down 24h','Tăng / giảm 24h')}</small><b><span class="up">${up}</span> / <span class="dn">${dn}</span></b></div><div>${g?`<small>${VI('Top gainer 24h','Tăng mạnh nhất 24h')}</small><b class="mg" data-o="${esc(g.alphaId)}">${esc(g.symbol)} ${pct(ch(g))}</b>`:''}</div>`}
+  const vol=A.reduce((a,t)=>a+(t.volRaw??t.vol24h??0),0),M=MK.length?MKT0:null,since=M?new Date(M.at).toLocaleString(LOC(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}):'',dl=(x)=>M?`<small class="dl" title="${esc(VI('Change since the daily snapshot of ','Thay đổi so với bản lưu lúc ')+since)}">${x} <span class="mute">${VI('vs','so với')} ${since}</span></small>`:'';
+  $('#mstats').innerHTML=`<div><small>${VI('Alpha 24h volume','Vol 24h Alpha')}</small><b>${usd(vol)}</b>${M&&M.vol?dl(pct((vol/M.vol-1)*100)):''}</div><div><small>${VI(`Tokens · ${nc} chains`,`Số token · ${nc} chuỗi`)}</small><b>${nf(A.length)}${DATA?` <span class="mute" style="font-size:.6em">· ${nf(DATA.tokens.length)} ${VI('on Futures','có Futures')}</span>`:''}</b>${M?dl((A.length-M.n>=0?'+':'')+(A.length-M.n)):''}</div><div><small>${VI('Up / down 24h','Tăng / giảm 24h')}</small><b><span class="up">${up}</span> / <span class="dn">${dn}</span></b>${M?dl(`${VI('was','trước')} ${M.up} / ${M.dn}`):''}</div><div>${g?`<small>${VI('Top gainer 24h','Tăng mạnh nhất 24h')}</small><b class="mg" data-o="${esc(g.alphaId)}">${esc(g.symbol)} ${pct(ch(g))}</b>`:''}</div>`}
 function top5(){
   const C=(DATA.top5||[]).map(byId).filter(Boolean);
   $('#t5').innerHTML=C.length?C.map((t,i)=>{const a=AI&&AI.coins&&AI.coins.find(x=>x.symbol===t.symbol);
@@ -2115,10 +2118,11 @@ function useData(j,cached){
 }
 // ---- daily snapshots (GitHub Actions → data/hist in the public repo) ----
 const HURL='https://raw.githubusercontent.com/zero-bots/alpha-scanner/main/data/hist/';
-let SERIES=null,PREV=null; // PREV: {day, m:{alphaId:row}} = newest snapshot from an earlier UTC day
+let SERIES=null,PREV=null,MKT0=null; // MKT0: whole-market totals from a daily snapshot at least 20 h old (u11)
+ // PREV: {day, m:{alphaId:row}} = newest snapshot from an earlier UTC day
 async function loadHist(){try{
   const [idx,ser]=await Promise.all([fetch(HURL+'index.json').then(r=>r.json()),fetch(HURL+'series.json').then(r=>r.json())]);SERIES=ser;
-  const today=new Date().toISOString().slice(0,10),d=(idx.days||[]).filter(x=>x<today).pop();
+  const today=new Date().toISOString().slice(0,10),d=(idx.days||[]).filter(x=>x<today).pop();MKT0=Object.values(idx.mkt||{}).filter(m=>m&&m.at<=Date.now()-20*36e5).sort((a,b)=>b.at-a.at)[0]||null;mstatsDraw();
   if(d){const j=await fetch(HURL+d+'.json').then(r=>r.json());PREV={day:d,m:Object.fromEntries(j.rows.map(r=>[r.id,r]))}}
   render();t5log();try{apCalc()}catch(_){}const e=$('#shH'),t=e&&byId(e.dataset.id);if(t)e.innerHTML=scoreHist(t)}catch(_){}}
 const smUp=t=>{const o=PREV&&PREV.m[t.alphaId],n=t.hold?.smartMoneyHolders??t.smartMoneyHolders;return o&&o.sm!=null&&n!=null?n-o.sm:null};
