@@ -751,6 +751,7 @@ body.present .shell{grid-template-columns:minmax(0,1fr)!important}body.present m
 #patt .hr{grid-template-columns:auto auto 1fr}#patt .hr a{color:var(--ink)}
 .ptr{position:fixed;left:50%;top:0;z-index:400;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transform:translate(-50%,-50px);transition:transform .2s;pointer-events:none;color:var(--mute);box-shadow:0 4px 14px #0003}.ptr.on{color:var(--lime);border-color:var(--lime)}.ptr.spin{transform:translate(-50%,16px);animation:ptrs .8s linear infinite}@keyframes ptrs{to{transform:translate(-50%,16px) rotate(360deg)}}@media(hover:hover){.ptr{display:none}}
 img.chi{width:16px;height:16px;border-radius:50%;flex:none;vertical-align:-3px;margin-right:6px}
+.revg{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px 14px;margin-top:8px;font-size:13px;align-items:baseline}.revg b{font:600 13px 'JetBrains Mono',monospace;text-align:right}.revg>.mute{text-align:right;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -1342,6 +1343,11 @@ async function loadExtras(t){
     const c=j.contract,yn=v=>v==null?'<span class="mute">n/a</span>':v?`<span class="dn">${V.yes}</span>`:`<span class="up">${V.no}</span>`,tx=v=>v==null?'<span class="mute">n/a</span>':pc(v*100,1);
     let h=`<h4>${V.riskH}</h4>`;
     if(j.links&&j.links.length&&isOpen(id)){const N={website:'Website',x:'X',twitter:'X',telegram:'Telegram',discord:'Discord',docs:'Docs',whitepaper:'Docs',github:'GitHub',medium:'Medium'};const e=$('#dsoc');if(e)e.innerHTML=j.links.filter(l=>N[l.label]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${N[l.label]} ↗</a>`).join('')}
+    {const R=j.llama,e=$('#rev');if(e&&isOpen(id)){if(!R)e.hidden=true;else{const row=(l,o)=>`<span>${l}</span><b>${o&&o.d1!=null?usd(o.d1):'—'}</b><b>${o&&o.d30!=null?usd(o.d30):'—'}</b><b>${o&&o.all!=null?usd(o.all):'—'}</b>`;
+      e.innerHTML=`<h4>${VI('Project revenue','Doanh thu dự án')} <span class="mute" style="font-weight:400">· ${esc(R.name)}${R.category?' · '+esc(R.category):''}</span></h4>
+      ${R.fees||R.rev?`<div class="revg"><span></span><span class="mute">24h</span><span class="mute">30d</span><span class="mute">${VI('All time','Từ đầu')}</span>${row(VI('Fees','Phí'),R.fees)}${row(VI('Revenue','Doanh thu'),R.rev)}</div>`:`<p class="mute" style="margin:6px 0">${VI('DefiLlama tracks this project but has no fee data for it.','DefiLlama có theo dõi dự án nhưng chưa có số liệu phí.')}</p>`}
+      ${R.tvl!=null?`<div class="mute" style="margin-top:6px">TVL <b style="color:var(--ink)">${usd(R.tvl)}</b></div>`:''}
+      <div class="mute" style="font-size:11px;margin-top:6px">${VI('Source: DefiLlama, matched by token contract. Fees = paid by users; revenue = kept by the project.','Nguồn: DefiLlama, khớp theo địa chỉ hợp đồng token. Phí = người dùng trả; doanh thu = phần dự án giữ lại.')}</div>`;e.hidden=false}}}
     if(j.audit){const A=j.audit,lv={LOW:['up',VI('Low risk','Rủi ro thấp')],MID:['y',VI('Medium risk','Rủi ro trung bình')],MEDIUM:['y',VI('Medium risk','Rủi ro trung bình')],HIGH:['dn',VI('High risk','Rủi ro cao')]}[A.level]||['mute',A.level||'—'],hits=A.groups.flatMap(g=>g.items.filter(i=>i.hit)),ok=A.groups.flatMap(g=>g.items.filter(i=>!i.hit));
       h+=`<div class="aud"><div class="audh"><b>Binance Wallet audit</b><span class="${lv[0]}">● ${lv[1]}</span><span class="mute">${VI('Tax','Thuế')} ${A.buyTax!=null?pc(A.buyTax*100,1):'—'} / ${A.sellTax!=null?pc(A.sellTax*100,1):'—'}</span></div>
       ${hits.length?`<ul class="audl">${hits.map(i=>`<li class="${i.type==='RISK'?'dn':'y'}" title="${esc(i.desc||'')}">⚠ ${esc(i.title)}</li>`).join('')}</ul>`:`<p class="up" style="margin:6px 0">✓ ${VI('No risk item flagged','Không có mục rủi ro nào')}</p>`}
@@ -1612,7 +1618,7 @@ function detail(t){
     ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<4&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
     <details class="cm"><summary>${V.sumH}</summary>${esc(comment(t))}${aiNote(t)}</details>
     <div class="panel"><h4>${VI('Score per day (/20)','Điểm theo ngày (/20)')}</h4><div id="shH" data-id="${esc(t.alphaId)}">${scoreHist(t)}</div></div>
-    <div class="panel" id="patt"><h4>${VI('Patterns','Đặc điểm')}</h4><div class="mute">…</div></div>
+    <div class="panel" id="patt"><h4>${VI('Patterns','Đặc điểm')}</h4><div class="mute">…</div></div><div class="panel" id="rev" hidden></div>
     <h3>${V.hist(ev.length)}</h3>
     ${ev.length?`<div class="evw"><table class="evt"><thead><tr><th>${VI('Move','Biến động')}</th><th>${VI('Dates','Thời gian')}</th><th class="evp">${VI('Price','Giá')}</th></tr></thead><tbody>${ev.map(e=>`<tr class="${e.k}"><td><b>${e.k==='up'?V.pump:V.dump}</b> <span class="${e.k}">${sp(e.pct)}</span></td><td>${dts(e.from)} → ${dts(e.to)} <span class="mute">· ${e.days}${VI('d',' ng')}</span></td><td class="evp">${px(e.k==='up'?e.low:e.high)} → ${px(e.k==='up'?e.high:e.low)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="mute">${V.noEv}</p>`}
     <div class="lk">${links.join('')}</div>
