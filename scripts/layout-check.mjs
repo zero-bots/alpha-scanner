@@ -1,0 +1,32 @@
+// Layout regression check (Playwright): node scripts/layout-check.mjs [base-url]
+// Fails if a Top card is narrower than 220px, an "Also watch" pill shows fewer than 3 ticker characters,
+// or the page scrolls sideways, at 1280/1440/1920/2560 and 390, light and dark.
+// Uses the `playwright` package; set PW=<path to playwright> if it is installed globally.
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PW || 'playwright');
+const base = process.argv[2] || 'https://alpha.zerobots.network';
+const fails = [];
+const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
+for (const w of [1280, 1440, 1920, 2560, 390]) for (const th of ['light', 'dark']) {
+  const p = await b.newPage({ viewport: { width: w, height: 1100 } });
+  await p.addInitScript((t) => { localStorage.setItem('zb.a2', '1'); localStorage.setItem('zb.alpha.theme', t); }, th);
+  await p.goto(base + '/');
+  await p.waitForSelector('#t5 .t5c', { timeout: 30000 }).catch(() => fails.push(`${w} ${th}: no Top cards`));
+  await p.waitForTimeout(1500);
+  const r = await p.evaluate(() => {
+    const cards = [...document.querySelectorAll('#t5 .t5c')].map((c) => Math.round(c.getBoundingClientRect().width));
+    const cv = document.createElement('canvas').getContext('2d');
+    const pills = [...document.querySelectorAll('#awStrip .awp b')].map((e) => { const st = getComputedStyle(e); cv.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; const t = e.textContent.trim(); return { t, ok: e.scrollWidth <= e.clientWidth + 1 || e.clientWidth >= cv.measureText(t.slice(0, 3) + '…').width - 1 }; });
+    return { cards, pills, hs: document.documentElement.scrollWidth > innerWidth };
+  });
+  const mobile = w < 700; // phone: one card per row, pills scroll sideways
+  if (!mobile) r.cards.forEach((c, i) => c < 220 && fails.push(`${w} ${th}: Top card #${i + 1} is ${c}px`));
+  r.pills.forEach((x) => !x.ok && fails.push(`${w} ${th}: pill ${x.t} shows < 3 characters`));
+  if (r.hs) fails.push(`${w} ${th}: horizontal scroll`);
+  console.log(w, th, 'cards', r.cards.join(','), 'pills', r.pills.length);
+  await p.close();
+}
+await b.close();
+if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
+console.log('layout ok');
