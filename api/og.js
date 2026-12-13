@@ -12,7 +12,7 @@ export async function GET(request) {
   if (q.get('drop')) { // airdrop card for /drop posts: /api/og?drop=1&k=new|claim&l=en|vi&s=SYM&t=ms&ty=fcfs|fixed[&n&p&a&sl&pr&lg]
     const num = (k) => (q.get(k) == null || !isFinite(+q.get(k)) ? null : +q.get(k));
     const lg = q.get('lg'), d = { kind: q.get('k') === 'claim' ? 'claim' : 'new', lang: q.get('l') === 'vi' ? 'vi' : 'en', sym: String(q.get('s') || '').slice(0, 20), name: (q.get('n') || '').slice(0, 40) || null,
-      t: num('t'), type: q.get('ty'), pts: num('p'), amt: num('a'), slots: num('sl'), price: num('pr'), logo: lg && /^https:\/\/[\w.-]+\.(bnbstatic|binance)\.com\//.test(lg) ? lg : null };
+      t: num('t'), type: q.get('ty'), pts: num('p'), amt: num('a'), slots: num('sl'), price: num('pr'), priceSrc: q.get('ps') === 'owner' ? 'owner' : null, logo: lg && /^https:\/\/[\w.-]+\.(bnbstatic|binance)\.com\//.test(lg) ? lg : null };
     if (!d.sym || !d.t) return new Response('bad drop', { status: 400 });
     return new ImageResponse(dropCard(d), { width: 1200, height: 675, fonts: await dropFonts(), headers: { 'Cache-Control': 'public, s-maxage=300' } });
   }
