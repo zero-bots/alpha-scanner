@@ -12,10 +12,10 @@ for (const w of [1280, 1440, 1920, 2560, 390]) for (const th of ['light', 'dark'
   const p = await b.newPage({ viewport: { width: w, height: 1100 } });
   await p.addInitScript((t) => { localStorage.setItem('zb.a2', '1'); localStorage.setItem('zb.alpha.theme', t); }, th);
   await p.goto(base + '/');
-  await p.waitForSelector('#t5 .t5c', { timeout: 30000 }).catch(() => fails.push(`${w} ${th}: no Top cards`));
+  await p.waitForSelector('#t5 > .t5', { timeout: 30000 }).catch(() => fails.push(`${w} ${th}: no Top cards`));
   await p.waitForTimeout(1500);
   const r = await p.evaluate(() => {
-    const cards = [...document.querySelectorAll('#t5 .t5c')].map((c) => Math.round(c.getBoundingClientRect().width));
+    const cards = [...document.querySelectorAll('#t5 > .t5')].map((c) => Math.round(c.getBoundingClientRect().width));
     const cv = document.createElement('canvas').getContext('2d');
     const pills = [...document.querySelectorAll('#awStrip .awp b')].map((e) => { const st = getComputedStyle(e); cv.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; const t = e.textContent.trim(); const w = e.getBoundingClientRect().width; return { t, ok: w + 1 >= Math.min(cv.measureText(t).width, cv.measureText(t.slice(0, 3) + '…').width) }; });
     return { cards, pills, hs: document.documentElement.scrollWidth > innerWidth };
