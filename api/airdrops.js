@@ -1,7 +1,19 @@
 // Alpha airdrops / TGEs: upcoming (listingTime in the future) + history with claim-hour price,
 // price now and ATH since listing. Public Binance sources only; cached 30 min at the edge.
 import { summarize, totals, isDrop } from '../lib/airdrops.mjs';
-import manual from '../data/airdrops-manual.json' with { type: 'json' };
+import manual0 from '../data/airdrops-manual.json' with { type: 'json' };
+import { load, storeOn } from '../lib/store.mjs';
+
+// points / tokens per user: hand-filled file + drops the owner posted with /drop (the drop wins: it is the newest)
+async function manualData() {
+  const m = { ...manual0 };
+  if (!storeOn()) return m;
+  try {
+    const { data } = await load();
+    for (const d of Object.values(data.drops || {})) if (d && d.status === 'posted' && d.sym) m[d.sym] = { ...(m[d.sym] || {}), points: d.pts ?? m[d.sym]?.points, amount: d.amt ?? m[d.sym]?.amount, via: 'drop' };
+  } catch (_) { /* store down: the hand-filled file alone */ }
+  return m;
+}
 
 const LIST = 'https://www.binance.com/bapi/defi/v1/public/wallet-direct/buw/wallet/cex/alpha/all/token/list';
 const KL = 'https://www.binance.com/bapi/defi/v1/public/alpha-trade/klines';
@@ -18,7 +30,7 @@ async function pool(items, n, fn) {
 
 export default async function handler(req, res) {
   try {
-    const list = await get(LIST);
+    const [list, manual] = await Promise.all([get(LIST), manualData()]);
     if (!list.length) throw new Error('empty');
     const now = Date.now(), drops = list.filter(isDrop);
     const upcoming = list.filter((t) => +t.listingTime > now).map((t) => summarize(t, [], [], manual)).sort((a, b) => a.t - b.t);
