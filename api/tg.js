@@ -228,8 +228,9 @@ async function dropCmd(chat, from, args) {
   if (r.error) return tg('sendMessage', { chat_id: chat, parse_mode: 'HTML', text: 'Cú pháp: <code>/drop MÃ ĐIỂM SỐ_LƯỢNG fcfs|fixed YYYY-MM-DD HH:MM [SỐ_SUẤT] [VN]</code>\nVí dụ: <code>/drop STRN 230 1500 fcfs 2026-12-13 12:00 5000</code>\nGiờ mặc định là UTC; thêm VN ở cuối nếu nhập giờ Việt Nam. Dùng - nếu chưa biết.' });
   const d = r.d, info = await lookup(d.sym);
   if (info) Object.assign(d, { sym: info.sym, name: info.name, logo: info.logo }, d.priceSrc === 'owner' ? {} : { price: info.price, priceSrc: info.priceSrc, priceAt: info.priceAt });
-  const id = (d.sym + '-' + d.t.toString(36)).replace(/[^\w-]/g, '').slice(0, 40) || 'd' + d.t.toString(36);
-  await mutate((s) => { s.drops = s.drops || {}; s.drops[id] = { ...d, status: 'pending', at: Date.now() }; }, 'drop ' + id);
+  let id = (d.sym + '-' + d.t.toString(36)).replace(/[^\w-]/g, '').slice(0, 40) || 'd' + d.t.toString(36);
+  // a repeat /drop for a drop already posted gets its own preview id, so the posted record (and its points/amount on /api/airdrops) is never reset to pending
+  await mutate((s) => { s.drops = s.drops || {}; const o = s.drops[id]; if (o && (o.status === 'posted' || o.status === 'posting')) id = (id + '-' + Date.now().toString(36)).slice(0, 48); s.drops[id] = { ...d, status: 'pending', at: Date.now() }; }, 'drop ' + id);
   const xa = xNew(d), xb = xClaim(d);
   await tgJ('sendPhoto', { chat_id: chat, photo: cardUrl(SITE, d, 'new', 'vi'), caption: '🇻🇳 VI · kênh Telegram\n\n' + tgNew(d), parse_mode: 'HTML',
     reply_markup: { inline_keyboard: [[{ text: '✅ Đăng lên kênh', callback_data: 'd:ok:' + id }, { text: '🗑 Huỷ', callback_data: 'd:no:' + id }]] } });
