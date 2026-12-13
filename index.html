@@ -1036,6 +1036,21 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 @media(max-width:700px){#dp .dgr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #dp .dtl{container-type:inline-size}@container (min-width:560px) and (max-width:800px){#dp .dgr2>div{padding:2px 4px 2px 7px!important}#dp .dgr2 b{font-size:11.5px!important;letter-spacing:-.04em}#dp .dgr2 small{font-size:10px!important}}
 @media(min-width:901px){.dp .det{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)!important}}
+/* v8: token header grid: icon spans name + meta rows; links start at the text column */
+#dp .dh2l{display:grid!important;grid-template-columns:var(--dic,56px) minmax(0,1fr);column-gap:12px;row-gap:0!important;align-items:start}
+#dp .dh2l>*{grid-column:2;min-width:0}
+#dp .dh2l>.dback{grid-column:1/-1;justify-self:start;margin:0 0 10px;padding-left:0}
+#dp .dh2l>.dtn{display:contents}
+#dp .dh2l>.dtn>:first-child{grid-column:1;grid-row:2/span 2;width:var(--dic,56px)!important;height:var(--dic,56px)!important;margin:0}
+#dp .dh2l>.dtn>.dnm{grid-column:2;grid-row:2;min-height:calc(var(--dic,56px) / 2);align-content:flex-start}
+#dp .dh2l>.dtn>.dnm h1{line-height:28px}
+#dp .dh2l>.dlk{grid-row:3;align-self:end;min-height:calc(var(--dic,56px) / 2);display:flex;align-items:flex-end;margin:0}
+#dp .dh2l>.dsoc{grid-row:4;margin-top:12px}
+@media(max-width:700px){#dp .dh2l{--dic:44px;column-gap:10px}#dp .dh2l>.dtn>.dnm h1{line-height:22px}}
+.dside2{margin-top:12px}.dside2:empty{display:none}.dpu ol{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:6px}
+.dpu li{display:grid;grid-template-columns:4.2em 1fr auto;gap:8px;align-items:baseline;font-size:12.5px}
+.dpu li a{color:inherit;text-decoration:none}.dpu li a:hover b{text-decoration:underline}.dpu li b{font:600 13.5px 'JetBrains Mono',monospace}.dpu li span{font-family:'JetBrains Mono',monospace;font-size:12px}
+.dpu p{margin:0;font-size:12px;border-top:1px solid var(--line);padding-top:8px}
 /* v5: Also watch pills share the strip width; on narrow screens the row scrolls (scrollbar hidden) */
 .awrow{container-type:inline-size}
 @media(min-width:701px){.awrow .awp{flex:1 1 0;min-width:0;justify-content:center;overflow:hidden}.awrow .awp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -1601,6 +1616,10 @@ function closeChart(){fsChart(false);const w=document.body.querySelector(':scope
 // ---- drawer extras: holders, CEX wallets, contract risk, depth, OI ----
 const BUBBLE={'56':'bsc','1':'eth','8453':'base','42161':'arbitrum','CT_501':'solana'};
 const fr=v=>v==null?'—':pc(v,2);                                       // Binance *HoldingPercent fields are already percents (0–100)
+const dPumps=t=>{const P=t.hist&&t.hist.pumps;if(!P||!P.length)return '';const top=[...P].sort((a,b)=>b.pct-a.pct).slice(0,4),last=P.reduce((m,p)=>p.to>m.to?p:m,P[0]),since=Math.floor((Date.now()-last.to)/DAY);
+  return `<aside class="dsum dpf dpu"><h5>${VI('Pump history','Lịch sử pump')}</h5><ol>${top.map(p=>`<li><b class="up">${sp(p.pct,0)}</b><span>${dts(p.from)} → ${dts(p.to)}</span><small class="mute">${p.days} ${VI(p.days===1?'day':'days','ngày')}</small></li>`).join('')}</ol><p class="mute">${VI(`${P.length} pumps in total · last ${since} d ago`,`Tổng ${P.length} lần pump · gần nhất ${since} ngày trước`)}</p></aside>`};
+const dPeers=t=>{const mc=lmc(t);if(!(mc>0)||typeof MK==='undefined')return '';const P=MK.filter(m=>m.symbol!==t.symbol&&m.chain===t.chain&&m.mc>=mc/2&&m.mc<=mc*2).sort((a,b)=>Math.abs(Math.log(a.mc/mc))-Math.abs(Math.log(b.mc/mc))).slice(0,4);if(P.length<2)return '';
+  return `<aside class="dsum dpf dpu"><h5>${VI(`Similar market cap on ${esc(t.chain)}`,`Cùng tầm vốn hoá trên ${esc(t.chain)}`)}</h5><ol>${P.sort((a,b)=>b.mc-a.mc).map(m=>`<li><a href="/t/${encodeURIComponent(m.symbol)}"><b>${esc(m.symbol)}</b></a><span>${usd(m.mc)}</span><small class="${m.ch24h>=0?'up':'dn'}">${sp(m.ch24h)}</small></li>`).join('')}</ol></aside>`};
 const pumped=t=>!t.hist?null:!!(t.hist.fame&&t.hist.last<t.hist.fame.peak*.4); // same rule as lib/scan.mjs pumpedBefore
 const rugPct=t=>{const H=t.hold||{},v=['devHoldingPercent','bundlerHoldingPercent','sniperHoldingPercent','insiderHoldingPercent'].map(k=>H[k]);return v.every(x=>x==null)?0:v.reduce((a,x)=>a+(x||0),0)};
 const squeeze=t=>t.funding!=null&&t.funding<=-0.0005&&t.oiCh3d!=null&&t.oiCh3d>0;
@@ -2692,7 +2711,7 @@ function openById(id,keep,nav){
   </div></div>${dSum(t)}</div>
   <div class="dstk" id="dstk">${ico(t)}<b class="dsn">${esc(t.symbol)}</b><span class="bp" data-p="${esc(t.alphaId)}">${px(lp(t))}</span><b class="dch" data-c="${esc(t.alphaId)}">${pct(lch(t))}</b><span class="dsm mute">MC <b data-m="${esc(t.alphaId)}">${usd(lmc(t))}</b></span><button type="button" class="btn sm ghost" data-act="watch">${WL.has(t.alphaId)?V.watching:V.watch}</button></div>
   ${detail(t)}`;
-  {const det=dp.querySelector('.det'),top=dp.querySelector('.dtop');if(det&&top&&det.children.length>1){det.firstElementChild.prepend(top.querySelector('.dtl'));det.lastElementChild.prepend(top.querySelector('.dside'));top.remove()}} // header into the chart column, side cards on top of the holders column: no gap in either
+  {const det=dp.querySelector('.det'),top=dp.querySelector('.dtop');if(det&&top&&det.children.length>1){det.firstElementChild.prepend(top.querySelector('.dtl'));det.lastElementChild.prepend(top.querySelector('.dside'));det.lastElementChild.append(top.querySelector('.dside2'));top.remove()}} // header into the chart column, side cards on top of the holders column: no gap in either
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
   const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';frMount();
   const r=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(r)r.classList.add('open');
@@ -2705,7 +2724,7 @@ function dSum(t){const h=t.hist||{},o=[],c=163.4,S=t.lite?null:(t.score||0)+(t.s
   if(!t.lite){if(t.oiCh1d!=null&&t.oiCh1d>=10)o.push('OI ↑ '+sp(t.oiCh1d,0));if(t.funding!=null&&t.funding<0)o.push(VI('Funding < 0','Funding âm'));if(t.futOnboard&&Date.now()-t.futOnboard<=30*DAY)o.push(VI('New on Futures','Mới lên Futures'))}
   if(t.hotTag)o.push('HOT');if(t.mulPoint>1)o.push(VI(`Points ×${t.mulPoint}`,`Điểm ×${t.mulPoint}`));
   const ring=S!=null?`<div class="dsc"><svg class="dring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" stroke-dasharray="${(c*S/20).toFixed(1)} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle">${S}</text></svg><div><b>${VI('Score','Điểm')} ${S}/20</b><small>${VI(`Core ${t.score}/10 · Strict ${t.strictScore}/10`,`Chính ${t.score}/10 · Chặt ${t.strictScore}/10`)}</small>${t.pot&&t.pot.s!=null?`<small>${VI('Top 6 potential','Tiềm năng Top 6')} ${t.pot.s}/100</small>`:''}</div></div>`:'';
-  return `<div class="dside"><aside class="dsum dpf" id="dperf" hidden></aside><aside class="dsum" id="dsum"${ring||o.length?'':' hidden'}>${ring}${o.length?`<div class="dsig">${o.slice(0,4).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<p class="dsf" id="dsumSf" hidden></p></aside></div>`}
+  return `<div class="dside"><aside class="dsum dpf" id="dperf" hidden></aside><aside class="dsum" id="dsum"${ring||o.length?'':' hidden'}>${ring}${o.length?`<div class="dsig">${o.slice(0,4).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<p class="dsf" id="dsumSf" hidden></p></aside></div><div class="dside dside2">${dPumps(t)}${dPeers(t)}</div>`}
 // token page extras: one-line risk bar from holder data, sticky mini bar, ATH from daily candles, hide stats that have no data
 function dExtra(t){const id=t.alphaId,V=L();
   const hideDash=()=>document.querySelectorAll('#dp .kv>div,#dp .dgr2>div').forEach(d=>{const b=d.querySelector('b');if(b)d.hidden=b.textContent.trim()==='—'});
