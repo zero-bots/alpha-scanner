@@ -206,7 +206,17 @@ const X_POLL_REPLY = () => (process.env.X_POLL_REPLY || 'on') !== 'off';
 async function lookup(sym) {
   try { const j = await fetch(SITE + '/api/list', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()); const T = j.tokens || j;
     const k = sym.normalize('NFC').toUpperCase(), t = T.find((x) => String(x.symbol).normalize('NFC').toUpperCase() === k);
-    return t ? { name: t.name || null, price: t.price != null ? +t.price : null, logo: t.icon ? (/^https?:/.test(t.icon) ? t.icon : 'https://bin.bnbstatic.com' + t.icon) : null, sym: t.symbol } : null;
+    const o = t ? { name: t.name || null, price: t.price != null && +t.price > 0 ? +t.price : null, logo: t.icon ? (/^https?:/.test(t.icon) ? t.icon : 'https://bin.bnbstatic.com' + t.icon) : null, sym: t.symbol, priceSrc: 'alpha', priceAt: Date.now() } : null;
+    if (o && o.price != null) return o;
+    const m = await futMark(t ? t.symbol : sym); // not on Alpha yet: Binance Futures (or pre-market) mark price
+    return m ? { ...(o || { sym: t ? t.symbol : sym.toUpperCase(), name: null, logo: null }), price: m.price, priceSrc: m.src, priceAt: Date.now() } : o;
+  } catch (e) { return null; }
+}
+async function futMark(sym) {
+  try { const j = await fetch(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${encodeURIComponent(String(sym).toUpperCase())}USDT`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json());
+    const p = +j.markPrice; if (!(p > 0)) return null;
+    const pre = await fetch(`https://fapi.binance.com/fapi/v1/exchangeInfo?symbol=${encodeURIComponent(String(sym).toUpperCase())}USDT`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json()).then((x) => (x.symbols || []).some((s) => /PRE/i.test(s.contractType || '') || /pre/i.test(s.underlyingSubType || ''))).catch(() => false);
+    return { price: p, src: pre ? 'premarket' : 'futures' };
   } catch (e) { return null; }
 }
 const tgJ = (m, b) => fetch(`https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then((r) => r.json());
@@ -217,7 +227,7 @@ async function dropCmd(chat, from, args) {
   const r = parseDrop(args);
   if (r.error) return tg('sendMessage', { chat_id: chat, parse_mode: 'HTML', text: 'Cú pháp: <code>/drop MÃ ĐIỂM SỐ_LƯỢNG fcfs|fixed YYYY-MM-DD HH:MM [SỐ_SUẤT] [VN]</code>\nVí dụ: <code>/drop STRN 230 1500 fcfs 2026-12-13 12:00 5000</code>\nGiờ mặc định là UTC; thêm VN ở cuối nếu nhập giờ Việt Nam. Dùng - nếu chưa biết.' });
   const d = r.d, info = await lookup(d.sym);
-  if (info) Object.assign(d, { sym: info.sym, name: info.name, price: info.price, logo: info.logo });
+  if (info) Object.assign(d, { sym: info.sym, name: info.name, logo: info.logo }, d.priceSrc === 'owner' ? {} : { price: info.price, priceSrc: info.priceSrc, priceAt: info.priceAt });
   const id = (d.sym + '-' + d.t.toString(36)).replace(/[^\w-]/g, '').slice(0, 40) || 'd' + d.t.toString(36);
   await mutate((s) => { s.drops = s.drops || {}; s.drops[id] = { ...d, status: 'pending', at: Date.now() }; }, 'drop ' + id);
   const xa = xNew(d), xb = xClaim(d);
