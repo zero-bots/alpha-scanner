@@ -17,7 +17,7 @@ for (const w of [1280, 1440, 1920, 2560, 390]) for (const th of ['light', 'dark'
   const r = await p.evaluate(() => {
     const cards = [...document.querySelectorAll('#t5 .t5c')].map((c) => Math.round(c.getBoundingClientRect().width));
     const cv = document.createElement('canvas').getContext('2d');
-    const pills = [...document.querySelectorAll('#awStrip .awp b')].map((e) => { const st = getComputedStyle(e); cv.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; const t = e.textContent.trim(); return { t, ok: e.scrollWidth <= e.clientWidth + 1 || e.clientWidth >= cv.measureText(t.slice(0, 3) + '…').width - 1 }; });
+    const pills = [...document.querySelectorAll('#awStrip .awp b')].map((e) => { const st = getComputedStyle(e); cv.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; const t = e.textContent.trim(); const w = e.getBoundingClientRect().width; return { t, ok: w + 1 >= Math.min(cv.measureText(t).width, cv.measureText(t.slice(0, 3) + '…').width) }; });
     return { cards, pills, hs: document.documentElement.scrollWidth > innerWidth };
   });
   const mobile = w < 700; // phone: one card per row, pills scroll sideways

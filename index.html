@@ -1039,7 +1039,8 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 /* v5: Also watch pills share the strip width; on narrow screens the row scrolls (scrollbar hidden) */
 .awrow{container-type:inline-size}
 @media(min-width:701px){.awrow .awp{flex:1 1 0;min-width:0;justify-content:center;overflow:hidden}.awrow .awp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-@container (max-width:1150px){.awp i{display:none}}@container (max-width:860px){.awp span{display:none}}
+@container (max-width:2000px){.awp span{display:none}}@container (max-width:1300px){.awp i{display:none}}
+@media(min-width:701px){.awrow{overflow-x:auto;scrollbar-width:none}.awrow::-webkit-scrollbar{display:none}.awrow .awp{flex:1 1 auto!important;overflow:visible!important}.awrow .awp b{flex:none;overflow:visible!important;text-overflow:clip!important}.awrow .awp i,.awrow .awp span{min-width:0;overflow:hidden;white-space:nowrap}} /* ticker never truncates: % and rank give way first */
 @media(max-width:700px){.awp i,.awp span{display:inline!important}}
 /* v5 (Kevin 13/12 09:46): header tile logo, height balanced with the search bar */
 .brandl .alogo{height:36px}@media(max-width:600px){.brandl .alogo{height:32px}}
