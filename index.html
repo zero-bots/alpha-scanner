@@ -1043,7 +1043,8 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 #dp .dh2l>.dtn{display:contents}
 #dp .dh2l>.dtn>:first-child{grid-column:1;grid-row:2/span 2;width:var(--dic,56px)!important;height:var(--dic,56px)!important;margin:0}
 #dp .dh2l>.dtn>.dnm{grid-column:2;grid-row:2;min-height:calc(var(--dic,56px) / 2);align-content:flex-start}
-#dp .dh2l>.dtn>.dnm h1{line-height:28px}
+#dp .dh2l>.dtn>.dnm h1{line-height:28px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dp .dh2l>.dtn>.dnm{flex-wrap:nowrap!important;overflow:hidden}#dp .dh2l>.dtn>.dnm>:not(h1){flex:none;white-space:nowrap}
 #dp .dh2l>.dlk{grid-row:3;align-self:end;min-height:calc(var(--dic,56px) / 2);display:flex;align-items:flex-end;margin:0}
 #dp .dh2l>.dsoc{grid-row:4;margin-top:12px}
 @media(max-width:700px){#dp .dh2l{--dic:44px;column-gap:10px}#dp .dh2l>.dtn>.dnm h1{line-height:22px}}
@@ -1054,7 +1055,7 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 /* v5: Also watch pills share the strip width; on narrow screens the row scrolls (scrollbar hidden) */
 .awrow{container-type:inline-size}
 @media(min-width:701px){.awrow .awp{flex:1 1 0;min-width:0;justify-content:center;overflow:hidden}.awrow .awp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-@container (max-width:2000px){.awp span{display:none}}@container (max-width:1300px){.awp i{display:none}}
+@container (max-width:1700px){.awp span{display:none}}@container (max-width:1300px){.awp i{display:none}}
 @media(min-width:701px){.awrow{overflow-x:auto;scrollbar-width:none}.awrow::-webkit-scrollbar{display:none}.awrow .awp{flex:1 1 auto!important;overflow:visible!important}.awrow .awp b{flex:none;overflow:visible!important;text-overflow:clip!important}.awrow .awp i,.awrow .awp span{min-width:0;overflow:hidden;white-space:nowrap}} /* ticker never truncates: % and rank give way first */
 @media(max-width:700px){.awp i,.awp span{display:inline!important}}
 /* v5 (Kevin 13/12 09:46): header tile logo, height balanced with the search bar */
