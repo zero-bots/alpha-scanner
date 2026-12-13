@@ -231,9 +231,11 @@ async function dropCmd(chat, from, args) {
   const id = (d.sym + '-' + d.t.toString(36)).replace(/[^\w-]/g, '').slice(0, 40) || 'd' + d.t.toString(36);
   await mutate((s) => { s.drops = s.drops || {}; s.drops[id] = { ...d, status: 'pending', at: Date.now() }; }, 'drop ' + id);
   const xa = xNew(d), xb = xClaim(d);
-  await tgJ('sendPhoto', { chat_id: chat, photo: cardUrl(SITE, d, 'new', 'vi'), caption: tgNew(d), parse_mode: 'HTML',
+  await tgJ('sendPhoto', { chat_id: chat, photo: cardUrl(SITE, d, 'new', 'vi'), caption: '🇻🇳 VI · kênh Telegram\n\n' + tgNew(d), parse_mode: 'HTML',
     reply_markup: { inline_keyboard: [[{ text: '✅ Đăng lên kênh', callback_data: 'd:ok:' + id }, { text: '🗑 Huỷ', callback_data: 'd:no:' + id }]] } });
-  await tg('sendMessage', { chat_id: chat, text: `${info ? '' : '⚠ Không thấy mã này trong danh sách Binance Alpha: không có tên, logo, giá DEX.\n\n'}X (nháp, chưa đăng) · ${xLen(xa)}/280:\n\n${xa}\n\n— nhắc 20 phút · ${xLen(xb)}/280:\n\n${xb}` });
+  // EN version (for X and English readers, UTC) with its own card; still a draft until ✅ and the X API is on
+  await tgJ('sendPhoto', { chat_id: chat, photo: cardUrl(SITE, d, 'new', 'en'), caption: `🇬🇧 EN · X draft, not posted · ${xLen(xa)}/280\n\n${xa}`.slice(0, 1024) });
+  await tg('sendMessage', { chat_id: chat, text: `${info ? '' : '⚠ Không thấy mã này trong danh sách Binance Alpha: không có tên, logo, giá DEX.\n\n'}${xLen(xa) > 280 ? '⚠ Bài X EN dài quá 280 ký tự, cần rút gọn.\n\n' : ''}— Bài X nhắc 20 phút (EN) · ${xLen(xb)}/280:\n\n${xb}\n\n✅ đăng bản VI lên kênh Telegram và xếp bản EN vào hàng chờ X (chưa đăng thật cho tới khi bật X).` });
 }
 async function dropOk(q, id) {
   const chat = q.message.chat.id;
