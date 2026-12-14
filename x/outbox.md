@@ -94,3 +94,18 @@ tg weekly:2026-12-14
 #BinanceAlpha · NFA
 
 ```
+
+## 2026-12-14T08:02:27.242Z
+
+```
+tg movers:2026-12-14
+--- dry movers:2026-12-14 (140 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $TAIKO +48.6% · MC $20.5M
+• $SKYAI +28.9% · MC $47.8M
+• $O +24.9% · MC $117.7M
+
+#BinanceAlpha · NFA
+
+```
