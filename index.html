@@ -1037,7 +1037,7 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 #dp .dtl{container-type:inline-size}@container (min-width:560px) and (max-width:800px){#dp .dgr2>div{padding:2px 4px 2px 7px!important}#dp .dgr2 b{font-size:11.5px!important;letter-spacing:-.04em}#dp .dgr2 small{font-size:10px!important}}
 @media(min-width:901px){.dp .det{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)!important}}
 /* v11: one-line summary on the token page */
-.d1l{margin:10px 0 6px;font:500 13.5px/1.45 Inter;color:var(--mute)}.d1l b{color:var(--ink)}
+.d1l{margin:0 0 12px;font:500 13.5px/1.45 Inter;color:var(--mute)}.d1l b{color:var(--ink)}
 /* v10b: open (ongoing) pump run in the fame table */
 .fon{font:600 10.5px Inter;color:var(--ink);background:color-mix(in srgb,var(--lime,#c6f432) 30%,transparent);border-radius:999px;padding:1px 6px;vertical-align:middle}
 .fnow{display:block;font:500 11px Inter;color:var(--mute)}
@@ -2003,7 +2003,6 @@ function detail(t){
   return `<div class="det"><div>
     <div class="ccw" id="ccw"><div class="ivh"><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv==='all'?V.perAll:iv.toUpperCase()}</button>`).join('')}</div>${chTools()}</div><div class="cc" id="ccsvg"></div><div class="cleg">${maLeg()}<span class="mute">${V.candles}</span></div></div>
     <div class="perf" id="perf">${perfCells([lch(t),h&&h.ch7,h&&h.ch30,h&&h.ch90,null,null])}</div>
-    ${oneLine(t)}
     <div class="dtabs" id="dtabs">${(DTAB==='dt'||(DTAB==='fu'&&t.lite)?DTAB='ov':0,DTABS(t)).map(([k,n])=>`<button type="button" data-tab="${k}" class="${k===DTAB?'on':''}">${n}</button>`).join('')}</div>
     <div class="tp${DTAB==='ov'?' on':''}" data-tp="ov">
     ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<4&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
@@ -2743,7 +2742,7 @@ function openById(id,keep,nav){
     <div class="dh2r"><small class="mute">${VI('Market cap','Vốn hoá')}</small><b class="dmcv" data-m="${esc(t.alphaId)}">${usd(lmc(t))}</b><span class="dmc2"><b class="dch" data-c="${esc(t.alphaId)}">${pct(lch(t))}</b> <span class="mute">24h</span></span><span class="dpx2 mute">${VI('Price','Giá')} <b class="bp" data-p="${esc(t.alphaId)}">${px(lp(t))}</b></span></div>
   </div>
   ${dActs(t,V)}
-  <div class="drisk" id="drisk" hidden></div>
+  <div class="drisk" id="drisk" hidden></div>${oneLine(t)}
   <div class="dgr dgr2">
       ${card(VI('24h high','Cao 24h'),px(t.hi24),' id="dhHi"')}${card(VI('24h low','Thấp 24h'),px(t.lo24),' id="dhLo"')}${card(VI('24h volume','KL 24h'),usd(t.volRaw??t.vol24h))}${card(V.kv.liq,usd(t.liquidity))}
       ${card('MC',usd(lmc(t)),` data-m="${esc(t.alphaId)}"`)}${card('FDV',usd(t.fdv))}${card(V.kv.holders,t.holders!=null?nf(t.holders):'—')}${card(VI('Age','Tuổi'),age!=null?`${age} ${VI('days','ngày')}`:'—')}
