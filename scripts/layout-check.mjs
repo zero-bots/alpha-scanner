@@ -1,7 +1,8 @@
 // Layout regression check (Playwright): node scripts/layout-check.mjs [base-url]
 // Fails if a Top card is narrower than 220px, an "Also watch" pill shows fewer than 3 ticker characters,
 // the page scrolls sideways, or the search box does not start at the content's left edge (≥1280),
-// at 1280/1440/1920/2560 and 390, light and dark, plus Focus mode at 1440 dark and 2560 light.
+// at 1280/1440/1920/2560 and 390, light and dark, plus Focus mode at 1440 dark and 2560 light;
+// also that the Filters modal and the Compare share popup show no scrollbars at 1440×900 and 2560×1440.
 // Uses the `playwright` package; set PW=<path to playwright> if it is installed globally.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -54,6 +55,37 @@ for (const [w, url, nav] of [1440, 2560].flatMap((w) => [[w, '/?fut=1', 'dist'],
   if (!r.cmpHead) fails.push(`${tag}: Compare has no heading`);
   if (r.hs) fails.push(`${tag}: horizontal scroll`);
   console.log(tag, r.sec, r.w.join('-'), r.chip, r.cmpHead);
+  await p.close();
+}
+// Filters modal (market table) and the Compare share popup: no scrollbars inside them at 1440×900 and 2560×1440
+for (const [w, h, fut] of [[1440, 900, 1], [1440, 900, 0], [2560, 1440, 1], [2560, 1440, 0]]) {
+  const p = await b.newPage({ viewport: { width: w, height: h } });
+  await p.addInitScript(() => { localStorage.setItem('zb.a2', '1'); localStorage.setItem('zb.focus', 'false'); });
+  await p.goto(base + (fut ? '/?fut=1' : '/'));
+  await p.waitForFunction(() => typeof DATA !== 'undefined' && DATA && DATA.tokens.length && MK.length, null, { timeout: 30000 }).catch(() => {});
+  await p.waitForTimeout(1000);
+  const tag = `${w}x${h} ${fut ? 'futures' : 'all'}`;
+  const m = await p.evaluate((fut) => {
+    MKS.fut = !!fut; mkDraw(); document.querySelector(`#mkFgs [data-fg="${MKFX()}"]`).click();
+    const e = document.querySelector('#mkP'), ok = !e.hidden && e.classList.contains('mkm');
+    return { ok, vs: e.scrollHeight > e.clientHeight + 1, hs: e.scrollWidth > e.clientWidth + 1, page: document.documentElement.scrollWidth > innerWidth };
+  }, fut);
+  if (!m.ok) fails.push(`${tag}: Filters did not open as a modal`);
+  if (m.vs || m.hs) fails.push(`${tag}: Filters modal has a scrollbar (v ${m.vs}, h ${m.hs})`);
+  if (m.page) fails.push(`${tag}: horizontal scroll with Filters open`);
+  await p.keyboard.press('Escape');
+  if (fut) {
+    await p.evaluate(() => { DATA.tokens.slice(0, 4).forEach((t) => toggleCmp(t.alphaId)); cmpShow(false); });
+    await p.waitForTimeout(3000);
+    await p.evaluate(() => document.querySelector('#cx').click());
+    await p.waitForTimeout(2500);
+    const s = await p.evaluate(() => { const d = document.querySelector('#shp'), db = d.querySelector('.db'); return { open: d.open, vs: db.scrollHeight > db.clientHeight + 1, hs: db.scrollWidth > db.clientWidth + 1, rows: new Set([...d.querySelectorAll('.shpk .btn')].map((x) => x.offsetTop)).size, brush: !document.querySelector('#shpBrW').hidden }; });
+    if (!s.open) fails.push(`${tag}: share popup did not open`);
+    if (s.vs || s.hs) fails.push(`${tag}: share popup has a scrollbar (v ${s.vs}, h ${s.hs})`);
+    if (s.rows !== 1) fails.push(`${tag}: share popup buttons on ${s.rows} rows`);
+    if (!s.brush) fails.push(`${tag}: share popup has no range brush`);
+    console.log(tag, 'filters', JSON.stringify(m), 'share', JSON.stringify(s));
+  } else console.log(tag, 'filters', JSON.stringify(m));
   await p.close();
 }
 await b.close();

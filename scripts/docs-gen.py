@@ -37,6 +37,22 @@ table.bt td:first-child{width:150px;white-space:nowrap}table.bt td{vertical-alig
 .faq details{border-bottom:1px solid var(--line);padding:10px 0}.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';color:var(--dim)}.faq details[open] summary::after{content:'−'}.faq details p{margin:8px 0 2px;color:var(--mute)}
 h2 a.anc,h3 a.anc{opacity:0;text-decoration:none;color:var(--dim);font-size:.8em;margin-left:4px}h2:hover a.anc,h3:hover a.anc{opacity:1}
 h3{font:600 17px/1.3 'Space Grotesk',sans-serif;margin:22px 0 6px;scroll-margin-top:90px}
+.wrap,.tbi{max-width:1760px!important;padding:0 32px!important}
+.hero{max-width:none!important;padding:40px 0 22px!important}
+.hero .lead{max-width:860px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 11.5px Inter,sans-serif!important;letter-spacing:.16em!important;color:color-mix(in srgb,var(--lime) 70%,var(--mute))!important}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--lime)}
+.grid{grid-template-columns:200px minmax(0,1fr)!important;gap:40px!important}
+section{margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:10px}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px 4px;background:var(--card)}
+.fcard h3{margin:0 0 4px!important;font-size:16px!important}
+.fcard p{margin:0 0 10px;font-size:14px;line-height:1.55}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;align-items:start}
+.two>div>h3{margin-top:4px}
+.two table.bt{table-layout:fixed;width:100%}.two table.bt td:first-child,.two table.bt th:first-child{width:36%;white-space:normal}.two table.bt td:first-child>*{display:inline-block;margin:2px 2px 2px 0}
+.faq{columns:2 440px;column-gap:36px}.faq details{break-inside:avoid}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}.wrap,.tbi{padding:0 16px!important}}
 @media(max-width:640px){table.bt td:first-child{width:32%;white-space:normal}table.bt td:first-child .why,table.bt td:first-child .rk{display:inline-block;margin:2px 0}}
 """
 
@@ -69,7 +85,9 @@ def badges():
         ('<span class="chip"><i></i>BTW ✕</span>', 'Chips', 'Chip', 'An active filter or a coin in Compare. ✕ removes it.', 'Bộ lọc đang bật hoặc coin trong So sánh. ✕ để bỏ.'),
     ]
     body = ''.join(f'<tr><td class="smp">{s}</td><td><b>{B(n1, n2)}</b><br><span class="mute">{B(m1, m2)}</span></td></tr>' for s, n1, n2, m1, m2 in rows)
-    return f'<div class="card tw"><table class="bt"><thead><tr><th>{B("Looks like", "Hình dạng")}</th><th>{B("Meaning", "Ý nghĩa")}</th></tr></thead><tbody>{body}</tbody></table></div>'
+    trs = body.split('</tr>')[:-1]; h = (len(trs) + 1) // 2
+    tb = lambda r: f'<div class="card tw"><table class="bt"><thead><tr><th>{B("Looks like", "Hình dạng")}</th><th>{B("Meaning", "Ý nghĩa")}</th></tr></thead><tbody>{"".join(x + "</tr>" for x in r)}</tbody></table></div>'
+    return f'<div class="two">{tb(trs[:h])}{tb(trs[h:])}</div>'
 
 FEAT = [
  ('top6', 'Top 6', 'Top 6',
@@ -79,11 +97,11 @@ FEAT = [
   'Every token listed on Binance Alpha (all chains), live every 10 seconds: price, 24h, 7-day sparkline, MC, volume, liquidity, holders. Click a column to sort; the column menu chooses columns. Click a row to open the token page.',
   'Mọi token trên Binance Alpha (mọi chain), cập nhật mỗi 10 giây: giá, 24 giờ, đường giá 7 ngày, vốn hoá, volume, thanh khoản, holder. Bấm tiêu đề cột để sắp xếp; menu cột để chọn cột hiện. Bấm một hàng để mở trang coin.'),
  ('screener', 'Screener and sidebar', 'Bảng lọc và thanh bên',
-  'Coins that have both Binance Alpha and Binance Futures, scored on 20 criteria. The sidebar holds ready-made views: Discover (Top 6, Squeeze Top 5, new listings, TGE, ×2/×4), Signals (Hunt mode, anomalies, Early money, Suspected wash, breakouts, funding, smart money, dev selling, KOLs), Liquidity, Holders, Safety and My (watchlist, wallet). The time buttons (1h · 24h · 7d · 30d · 90d · All) change the % column.',
-  'Các coin có cả Binance Alpha và Binance Futures, chấm theo 20 tiêu chí. Thanh bên có sẵn các mục: Khám phá (Top 6, Squeeze Top 5, coin mới, TGE, ×2/×4), Tín hiệu (Hunt mode, bất thường, Tiền vào sớm, Nghi wash, phá đỉnh, funding, smart money, dev bán, KOL), Thanh khoản, Holder, An toàn và Của tôi (watchlist, ví). Các nút thời gian (1h · 24h · 7d · 30d · 90d · All) đổi cột %.'),
+  'Coins that have both Binance Alpha and Binance Futures, scored on 20 criteria. The sidebar holds ready-made views: Discover (Top 6, Squeeze Top 5, all coins, TGE, ×2/×4), Signals (Hunt mode, anomalies, Early money, Suspected wash, breakouts, funding, smart money, dev selling, KOLs), Sort (new on Alpha, top market cap, new on Futures, most traded, gainers, losers, biggest and smallest LP), Liquidity, Holders, Safety and My (watchlist, wallet). Each item puts ?s=… in the address bar, so you can share it. The time buttons (1h · 24h · 7d · 30d · 90d · All) change the % column.',
+  'Các coin có cả Binance Alpha và Binance Futures, chấm theo 20 tiêu chí. Thanh bên có sẵn các mục: Khám phá (Top 6, Squeeze Top 5, tất cả coin, TGE, ×2/×4), Tín hiệu (Hunt mode, bất thường, Tiền vào sớm, Nghi wash, phá đỉnh, funding, smart money, dev bán, KOL), Sắp xếp (mới lên Alpha, vốn hoá lớn nhất, mới lên Futures, giao dịch nhiều, tăng mạnh, giảm mạnh, LP lớn và nhỏ nhất), Thanh khoản, Holder, An toàn và Của tôi (watchlist, ví). Mỗi mục ghi ?s=… lên thanh địa chỉ để bạn chia sẻ. Các nút thời gian (1h · 24h · 7d · 30d · 90d · All) đổi cột %.'),
  ('filters', 'Filters', 'Bộ lọc',
-  'Open Filters for number limits (MC, volume/MC, top 10 holders, holders, potential, funding, open interest, dev share…), chain, criteria that must pass, “Early money only” and the Wash choice (show all / hide suspected wash / only suspected wash). Every active filter shows as a chip with ✕. The link button copies a link to the exact view.',
-  'Mở Bộ lọc để đặt giới hạn số (vốn hoá, volume/vốn hoá, top 10 ví, holder, điểm tiềm năng, funding, OI, phần dev…), chain, tiêu chí bắt buộc đạt, “Chỉ coin tiền vào sớm” và ô Wash (hiện tất cả / ẩn nghi wash / chỉ nghi wash). Mỗi bộ lọc đang bật hiện thành chip có ✕. Nút link sao chép đường dẫn tới đúng góc nhìn này.'),
+  'Open Filters for number limits (MC, volume/MC, top 10 holders, holders, potential, funding, open interest, dev share…), chain, criteria that must pass, “Early money only” and the Wash choice (show all / hide suspected wash / only suspected wash). Every active filter shows as a chip with ✕. In the market table, “Filters” opens one window with every filter group, a live match count, Reset and Apply. The link button copies a link to the exact view.',
+  'Mở Bộ lọc để đặt giới hạn số (vốn hoá, volume/vốn hoá, top 10 ví, holder, điểm tiềm năng, funding, OI, phần dev…), chain, tiêu chí bắt buộc đạt, “Chỉ coin tiền vào sớm” và ô Wash (hiện tất cả / ẩn nghi wash / chỉ nghi wash). Mỗi bộ lọc đang bật hiện thành chip có ✕. Ở bảng thị trường, “Bộ lọc” mở một cửa sổ có mọi nhóm lọc, số coin khớp cập nhật ngay, Đặt lại và Áp dụng. Nút link sao chép đường dẫn tới đúng góc nhìn này.'),
  ('saved', 'Saved filters and Telegram alerts', 'Bộ lọc đã lưu và báo Telegram',
   '“Save filter” keeps a named filter in this browser; saved filters show as chips you can click. “Alert on Telegram” opens the bot with the same filter: it messages you when a new coin starts to match (checked every 10 minutes). The bot follows number filters and criteria only (not chain, search or a sidebar view).',
   '“Lưu bộ lọc” giữ bộ lọc có tên trong trình duyệt này; bộ lọc đã lưu hiện thành chip để bấm dùng lại. “Báo qua Telegram” mở bot với cùng bộ lọc: bot nhắn khi có coin mới khớp (kiểm tra mỗi 10 phút). Bot chỉ theo bộ lọc số và tiêu chí (không gồm chain, tìm kiếm hay mục ở thanh bên).'),
@@ -120,7 +138,7 @@ FEAT = [
 ]
 
 def feats():
-    return ''.join(f'<h3 id="{k}">{B(t1, t2)}<a class="anc" href="#{k}" aria-label="Link">#</a></h3>{P(d1, d2)}' for k, t1, t2, d1, d2 in FEAT)
+    return '<div class="fgrid">' + ''.join(f'<div class="fcard"><h3 id="{k}">{B(t1, t2)}<a class="anc" href="#{k}" aria-label="Link">#</a></h3>{P(d1, d2)}</div>' for k, t1, t2, d1, d2 in FEAT) + '</div>'
 
 CMDS = [
  ('/token STAR', 'Quick look-up (or just type STAR)', 'Tra nhanh (hoặc gõ luôn STAR)'),
@@ -154,10 +172,10 @@ def bot():
     s = ''.join(f'<tr><td class="cmd">/sub {a}</td><td>{B(b, v)}</td></tr>' for a, b, v in SUBS)
     return (P('Open <a href="https://t.me/ZeroBotsAlphaBot" target="_blank" rel="noopener">@ZeroBotsAlphaBot</a> and press Start. Every alert is opt-in, and /stop deletes everything the bot saved about you. Auto news goes to the <a href="https://t.me/BNBAlphaRadar" target="_blank" rel="noopener">@BNBAlphaRadar</a> channel.',
               'Mở <a href="https://t.me/ZeroBotsAlphaBot" target="_blank" rel="noopener">@ZeroBotsAlphaBot</a> và bấm Start. Mọi thông báo đều do bạn tự bật, và /stop xoá mọi thứ bot đã lưu về bạn. Tin tự động đăng ở kênh <a href="https://t.me/BNBAlphaRadar" target="_blank" rel="noopener">@BNBAlphaRadar</a>.')
-            + f'<div class="card tw"><table><thead><tr><th>{B("Command", "Lệnh")}</th><th>{B("What it does", "Chức năng")}</th></tr></thead><tbody>{c}</tbody></table></div>'
+            + f'<div class="two"><div><div class="card tw"><table><thead><tr><th>{B("Command", "Lệnh")}</th><th>{B("What it does", "Chức năng")}</th></tr></thead><tbody>{c}</tbody></table></div></div><div>'
             + f'<h3 id="sub">{B("/sub options", "Các lựa chọn /sub")}<a class="anc" href="#sub" aria-label="Link">#</a></h3>'
             + P('Turn one on with <code>/sub moves</code>, off with <code>/unsub moves</code>.', 'Bật bằng <code>/sub moves</code>, tắt bằng <code>/unsub moves</code>.')
-            + f'<div class="card tw"><table><tbody>{s}</tbody></table></div>')
+            + f'<div class="card tw"><table><tbody>{s}</tbody></table></div></div></div>')
 
 FAQ = [
  ('Is this financial advice?', 'Đây có phải lời khuyên đầu tư không?', 'No. Alpha Radar shows public data and a transparent score. It does not tell you to buy or sell.', 'Không. Alpha Radar hiển thị dữ liệu công khai và một điểm số minh bạch. Trang không khuyên bạn mua hay bán.'),
@@ -190,7 +208,7 @@ body = ''.join(f'<section id="{k}"><h2><span class="n">{i+1:02d}</span>{B(a, b)}
 script = F[F.index('<script>\n(function(){'):]
 script = script[:script.index("  const p=v=>v==null?'—':v+'%';")] + '})();\n</script>\n</body>\n</html>\n'
 out = (head + css + '</style>\n</head>\n<body>\n' + hdr + '\n<main class="wrap">\n<div class="hero">\n  <div class="eyebrow">Alpha Radar · Docs</div>\n'
-       + f'  <h1>{B("User guide", "Hướng dẫn sử dụng")}</h1>\n'
+       + f'  <h1>{B("User Guide", "Hướng dẫn sử dụng")}</h1>\n'
        + f'  <p class="lead">{B("Everything on the site explained: pages, badges, filters, scores and the Telegram bot.", "Giải thích mọi thứ trên trang: các trang, nhãn, bộ lọc, điểm số và bot Telegram.")}</p>\n</div>\n'
        + f'<div class="grid">\n<aside class="toc"><h4>{B("On this page", "Trong trang")}</h4>{toc}</aside>\n<article>\n<details class="tocm"><summary>{B("On this page", "Trong trang")}</summary>{toc}</details>\n'
        + body + '\n</article>\n</div>\n</main>\n' + foot + '\n' + script)
