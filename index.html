@@ -1036,6 +1036,11 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 @media(max-width:700px){#dp .dgr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #dp .dtl{container-type:inline-size}@container (min-width:560px) and (max-width:800px){#dp .dgr2>div{padding:2px 4px 2px 7px!important}#dp .dgr2 b{font-size:11.5px!important;letter-spacing:-.04em}#dp .dgr2 small{font-size:10px!important}}
 @media(min-width:901px){.dp .det{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)!important}}
+/* v11: compare chart */
+@media(max-width:700px){.cbar{bottom:var(--tabh,0px)!important;border-radius:14px 14px 0 0}body.cmp .cbar{transform:none}.cbar .wrap{height:56px;padding:0 12px}}
+#cmpd{width:min(1100px,96vw)}.cmpc{margin:0 0 14px}.cmph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}#ccv{width:100%;height:300px;display:block}
+.clg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font:500 12.5px Inter}.clg span{display:inline-flex;align-items:center;gap:6px}.clg i{width:10px;height:10px;border-radius:3px}.clg b{font:600 12.5px 'JetBrains Mono',monospace}.clg .up{color:var(--up)}.clg .dn{color:var(--dn,var(--coral))}
+#cbody{overflow:auto}
 /* v11: Top 6 track record */
 .trk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 8px}.trc{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}.trc small{font:600 11px Inter;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}.trc b{font:700 22px 'JetBrains Mono',monospace}.trc span{font-size:12.5px}
 /* v11: market table 7d sparkline + 24h row tint, focus mode */
@@ -1326,7 +1331,7 @@ en:{
   stats:['coins live on Binance Alpha','coins on both Alpha and Futures','coins passing ≥ 8 of strict 10','coins scoring ≥ 14/20'],
   match:(a,b)=>`${a} / ${b} coins match`,none:'No coin matches. Try loosening the filters.',loadErr:'Could not load data. Try again in a few minutes.',noTop5:'No coin qualifies for the Top 6 yet.',
   updated:d=>'Last updated '+d+' (local time)',saved:' · saved copy',pts:'/100 pts',
-  watch:'☆ Watch',watching:'★ Watching',share:'🔗 Share',compare:'+ Compare',inCmp:'✓ In compare',cmpMax:'Compare holds up to 3 coins',copied:'Link copied',
+  watch:'☆ Watch',watching:'★ Watching',share:'🔗 Share',compare:'+ Compare',inCmp:'✓ In compare',cmpMax:'Compare holds up to 20 coins',copied:'Link copied',
   futures:'Futures ↗',contract:'Contract',unlock:'Unlock schedule',
   kv:{fv7:'Futures vol 7d avg · /MC',onv:'On-chain vol 24h',mcr:'MC rank (Alpha)',mcfdv:'MC / FDV',price:'Price',ath:'ATH',fromAth:'Below ATH',futVol:'Futures vol 24h',liq:'Liquidity',holders:'Holders',fdv:'FDV',circ:'Circulating',listed:'Listed',oi:'Open interest',funding:'Funding',ls:'Long/short',smart:'Smart money',kol:'KOL holders',kolPct:'KOL hold',bn:'Binance users'},
   candles:'Candles · Binance Alpha',sumH:'Summary',chErr:'Could not load candles',loading:'Loading…',
@@ -1426,7 +1431,7 @@ vi:{
   stats:['coin đang có trên Binance Alpha','coin có cả Alpha và Futures','coin đạt ≥ 8/10 tiêu chí khắt khe','coin đạt ≥ 14/20 điểm'],
   match:(a,b)=>`${a} / ${b} coin khớp bộ lọc`,none:'Không có coin nào khớp bộ lọc. Thử nới điều kiện.',loadErr:'Không tải được dữ liệu. Thử lại sau ít phút.',noTop5:'Chưa có coin nào đủ điều kiện vào Top 6.',
   updated:d=>'Cập nhật lúc '+d+' (giờ máy bạn)',saved:' · bản lưu',pts:'/100 điểm',
-  watch:'☆ Theo dõi',watching:'★ Đang theo dõi',share:'🔗 Chia sẻ',compare:'+ So sánh',inCmp:'✓ Đang so sánh',cmpMax:'Chỉ so sánh tối đa 3 coin',copied:'Đã sao chép link',
+  watch:'☆ Theo dõi',watching:'★ Đang theo dõi',share:'🔗 Chia sẻ',compare:'+ So sánh',inCmp:'✓ Đang so sánh',cmpMax:'Chỉ so sánh tối đa 20 coin',copied:'Đã sao chép link',
   futures:'Futures ↗',contract:'Hợp đồng',unlock:'Lịch unlock',
   kv:{fv7:'Vol Futures TB 7N · /MC',onv:'Vol on-chain 24h',mcr:'Hạng vốn hoá (Alpha)',mcfdv:'Vốn hoá / FDV',price:'Giá',ath:'Đỉnh',fromAth:'Cách đỉnh',futVol:'Vol Futures 24h',liq:'Thanh khoản',holders:'Holder',fdv:'FDV',circ:'Lưu hành',listed:'Ngày list',oi:'Open interest',funding:'Funding',ls:'Long/short',smart:'Smart money',kol:'Ví KOL',kolPct:'KOL giữ',bn:'Người dùng Binance'},
   candles:'Nến · Binance Alpha',sumH:'Tóm tắt',chErr:'Không tải được nến',loading:'Đang tải…',
@@ -2422,7 +2427,7 @@ function ticker(){
   $('#mqr').innerHTML=s+s;$('#mq').hidden=false;
 }
 
-// ---- compare (up to 3) ----
+// ---- compare (2–20 coins): metrics table + overlaid % since start, one share image ----
 function cmpBar(){
   document.body.classList.toggle('cmp',CMP.length>0);
   $('#cchips').innerHTML=CMP.map(byId).filter(Boolean).map(t=>`<span class="pill ok">${esc(t.symbol)}<button data-rm="${esc(t.alphaId)}" aria-label="Remove">✕</button></span>`).join('');
@@ -2430,10 +2435,44 @@ function cmpBar(){
 function cmpTable(){
   const C=CMP.map(byId).filter(Boolean),V=L();
   const f=[t=>px(lp(t)),t=>pct(lch(t)),t=>usd(t.mc),t=>pm(t.volToMc)??'—',t=>{const r=ratio(t.oiUsd,t.mc);return r==null?'—':pc(r*100)},t=>fund(t.funding)??'—',t=>t.lsRatio!=null?nf(t.lsRatio,2):'—',t=>pc(t.top10,1)??'—',t=>t.holders!=null?nf(t.holders):'—',t=>t.smartMoneyHolders!=null?nf(t.smartMoneyHolders):'—',t=>t.kolHolders!=null?nf(t.kolHolders):'—',t=>t.hist?t.hist.pumps.length:'—',t=>t.hist?t.hist.dumps.length:'—',t=>t.hist?sp(t.hist.fromAth):'—',t=>t.score+'/10',t=>t.strictScore+'/10',t=>`<b>${t.total}/20</b>`,t=>`<span class="potc">${t.pot.s}</span>`];
-  $('#cbody').innerHTML=`<table class="cmpt"><tr><th></th>${C.map(t=>`<th><div class="tok" style="justify-content:flex-end">${ico(t)}<b>${esc(t.symbol)}</b></div></th>`).join('')}</tr>${V.cmpRows.map((n,i)=>`<tr><td>${n}</td>${C.map(t=>`<td>${f[i](t)}</td>`).join('')}</tr>`).join('')}</table>`;
+  $('#cbody').innerHTML=`<div class="cmpc"><div class="cmph"><div class="iv" id="cper">${['7d','30d','90d','1y'].map(k=>`<button type="button" data-cp="${k}" class="${k===CPER?'on':''}">${k.toUpperCase()}</button>`).join('')}</div><span style="flex:1"></span><button type="button" class="btn sm ghost" id="csave">${VI('Save image','Lưu ảnh')}</button><button type="button" class="btn sm" id="cx">${VI('Share to X','Chia sẻ lên X')}</button></div><canvas id="ccv" height="300"></canvas><div class="clg" id="clg"></div><p class="mute" style="font-size:11.5px;margin:4px 0 0">${VI('% change since the first daily close of the period (Binance Alpha daily candles).','% thay đổi so với giá đóng cửa ngày đầu kỳ (nến ngày Binance Alpha).')}</p></div><table class="cmpt"><tr><th></th>${C.map(t=>`<th><div class="tok" style="justify-content:flex-end">${ico(t)}<b>${esc(t.symbol)}</b></div></th>`).join('')}</tr>${V.cmpRows.map((n,i)=>`<tr><td>${n}</td>${C.map(t=>`<td>${f[i](t)}</td>`).join('')}</tr>`).join('')}</table>`;
 }
+
+const CMPMAX=20,CPAL=['#c6f432','#4cc9f0','#f72585','#ffb703','#8338ec','#06d6a0','#ef476f','#3a86ff','#fb8500','#90be6d','#e76f51','#2ec4b6','#ff70a6','#9b5de5','#00bbf9','#f15bb5','#fee440','#00f5d4','#adb5bd','#e9c46a'],CDAYS={'7d':7,'30d':30,'90d':90,'1y':365},CKL={};let CPER='30d',CSER=[];
+const cmpKl=id=>CKL[id]||(CKL[id]=fetch(`${AKL}?symbol=${encodeURIComponent(id)}USDT&interval=1d&limit=400`).then(r=>r.json()).then(j=>(j.data||[]).map(r=>[+r[0],+r[4]])).catch(()=>[]));
+async function cmpChart(){const C=CMP.map(byId).filter(Boolean),n=CDAYS[CPER];if(!$('#ccv'))return;
+  const K=await Promise.all(C.map(t=>cmpKl(t.alphaId)));
+  CSER=C.map((t,i)=>{const k=K[i].slice(-(n+1)).filter(x=>x[1]>0);return {sym:t.symbol,col:CPAL[i%CPAL.length],pts:k.length>1?k.map(x=>[x[0],(x[1]/k[0][1]-1)*100]):[]}});
+  const cv=$('#ccv');if(!cv)return;cmpPaint(cv,CSER,cv.clientWidth||600,300,getComputedStyle(document.documentElement));
+  $('#clg').innerHTML=CSER.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.sym)} <b class="${!s.pts.length?'mute':s.pts.at(-1)[1]>=0?'up':'dn'}">${s.pts.length?sp(s.pts.at(-1)[1]):VI('no data','chưa có dữ liệu')}</b></span>`).join('')}
+// draws the overlaid lines on a canvas (used on screen and for the share image)
+function cmpPaint(cv,S,W,H,cs,dpr=devicePixelRatio||1){cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const P=S.flatMap(s=>s.pts);if(!P.length)return;const ink=cs.getPropertyValue('--mute').trim()||'#888',ln=cs.getPropertyValue('--line').trim()||'#333';
+  let t0=Math.min(...P.map(x=>x[0])),t1=Math.max(...P.map(x=>x[0])),y0=Math.min(0,...P.map(x=>x[1])),y1=Math.max(0,...P.map(x=>x[1]));if(t1===t0)t1=t0+1;if(y1===y0)y1=y0+1;const pad=(y1-y0)*.06;y0-=pad;y1+=pad;
+  const L=52,R=12,T=10,B=24,X=t=>L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+  g.font="11px 'JetBrains Mono',monospace";g.fillStyle=ink;g.strokeStyle=ln;g.lineWidth=1;g.textAlign='right';g.textBaseline='middle';
+  for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v);g.beginPath();g.moveTo(L,y);g.lineTo(W-R,y);g.stroke();g.fillText((v>=0?'+':'')+v.toFixed(Math.abs(y1-y0)<20?1:0)+'%',L-6,y)}
+  g.setLineDash([4,4]);g.beginPath();g.moveTo(L,Y(0));g.lineTo(W-R,Y(0));g.strokeStyle=ink;g.stroke();g.setLineDash([]);
+  g.textAlign='center';g.textBaseline='top';const fd=t=>new Date(t).toLocaleDateString(LOC(),{day:'2-digit',month:'2-digit'});[t0,(t0+t1)/2,t1].forEach((t,i)=>{g.textAlign=['left','center','right'][i];g.fillText(fd(t),i===0?L:i===2?W-R:X(t),H-B+6)});
+  g.lineWidth=2;g.lineJoin='round';for(const s of S){if(!s.pts.length)continue;g.strokeStyle=s.col;g.beginPath();s.pts.forEach(([t,v],i)=>i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v)));g.stroke()}}
+// one image of the chart + legend, with a small footer: logo, site, handle
+async function cmpImage(){const cs=getComputedStyle(document.documentElement),dark=document.documentElement.dataset.theme!=='light',W=1200,CH=560,rows=Math.ceil(CSER.length/4),H=70+CH+rows*30+60,cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const g=cv.getContext('2d');g.scale(2,2);
+  g.fillStyle=cs.getPropertyValue('--bg').trim()||(dark?'#0b0d10':'#f6f7f9');g.fillRect(0,0,W,H);g.fillStyle=cs.getPropertyValue('--ink').trim()||'#fff';g.font="700 24px 'Space Grotesk',sans-serif";g.textBaseline='top';g.fillText(CSER.map(s=>s.sym).join(' · ').slice(0,80),32,26);
+  g.fillStyle=cs.getPropertyValue('--mute').trim();g.font="500 15px Inter,sans-serif";g.textAlign='right';g.fillText(VI(`% since start · ${CPER.toUpperCase()}`,`% từ đầu kỳ · ${CPER.toUpperCase()}`),W-32,32);g.textAlign='left';
+  const cc=document.createElement('canvas');cmpPaint(cc,CSER,W-48,CH,cs,2);g.drawImage(cc,24,70,W-48,CH);
+  g.font="600 16px 'JetBrains Mono',monospace";g.textBaseline='middle';CSER.forEach((s,i)=>{const x=32+(i%4)*290,y=70+CH+16+Math.floor(i/4)*30;g.fillStyle=s.col;g.fillRect(x,y-6,14,12);g.fillStyle=cs.getPropertyValue('--ink').trim();g.fillText(s.sym,x+22,y);if(s.pts.length){const v=s.pts.at(-1)[1];g.fillStyle=v>=0?(cs.getPropertyValue('--up').trim()||'#2ecc71'):(cs.getPropertyValue('--dn').trim()||'#e5484d');g.fillText((v>=0?'+':'')+v.toFixed(1)+'%',x+22+g.measureText(s.sym+'  ').width,y)}});
+  const lg=new Image();lg.src=dark?'/brand/alpha-logo-tile2.svg':'/brand/alpha-logo-tile2-light.svg';try{await lg.decode();const lh=20,lw=lg.naturalWidth/lg.naturalHeight*lh||100;g.globalAlpha=.75;g.drawImage(lg,32,H-36,lw,lh)}catch(_){}g.globalAlpha=.7;
+  g.fillStyle=cs.getPropertyValue('--mute').trim();g.font="500 13px Inter,sans-serif";g.textAlign='right';g.fillText('alpha.zerobots.network · @BNBAlphaRadar',W-32,H-26);g.globalAlpha=1;
+  return new Promise(r=>cv.toBlob(r,'image/png'))}
+document.addEventListener('click',async e=>{const b=e.target.closest('#cper [data-cp],#csave,#cx');if(!b)return;
+  if(b.dataset.cp){CPER=b.dataset.cp;document.querySelectorAll('#cper button').forEach(x=>x.classList.toggle('on',x===b));return cmpChart()}
+  const blob=await cmpImage();if(!blob)return;const name=`alpha-radar-compare-${CPER}.png`,file=new File([blob],name,{type:'image/png'}),txt=VI(`Comparing ${CSER.map(s=>'$'+s.sym).join(' ')} on Alpha Radar (${CPER.toUpperCase()})`,`So sánh ${CSER.map(s=>'$'+s.sym).join(' ')} trên Alpha Radar (${CPER.toUpperCase()})`);
+  if(b.id==='cx'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:txt});return}catch(_){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);
+  if(b.id==='cx'){open('https://x.com/intent/post?text='+encodeURIComponent(txt),'_blank','noopener');toast(VI('Image saved: attach it to your post','Đã lưu ảnh: đính kèm vào bài đăng'))}});
+addEventListener('resize',()=>{const cv=$('#ccv');if(cv&&$('#cmpd').open&&CSER.length)cmpPaint(cv,CSER,cv.clientWidth,300,getComputedStyle(document.documentElement))});
 function toggleCmp(id){
-  const i=CMP.indexOf(id);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=3)return toast(L().cmpMax);CMP.push(id)}
+  const i=CMP.indexOf(id);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=CMPMAX)return toast(L().cmpMax);CMP.push(id)}
   cmpBar();
 }
 
@@ -3149,7 +3188,7 @@ $('#t5').addEventListener('click',e=>{const c=e.target.closest('.t5');if(!c||c.c
 $('#t5ai').addEventListener('click',e=>{if(e.target.closest('[data-x]'))return t5ai(null);const g=e.target.closest('[data-go]');if(g&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(g.dataset.go)}});
 $('#t5').addEventListener('scroll',()=>{const o=$('#t5ai').dataset.for;if(o&&!$('#t5ai').hidden){const c=$('#t5').querySelector(`.t5[data-id="${CSS.escape(o)}"]`),pr=$('#t5ai').getBoundingClientRect(),cr=c.getBoundingClientRect();$('#t5ai').style.setProperty('--x',Math.max(16,Math.min(pr.width-16,cr.left+cr.width/2-pr.left))+'px')}},{passive:true});
 $('#cchips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){toggleCmp(b.dataset.rm);const a=document.querySelector(`#dp[data-for="${CSS.escape(b.dataset.rm)}"] [data-act="cmp"]`);if(a)a.textContent=L().compare}});
-$('#copen').addEventListener('click',()=>{cmpTable();$('#cmpd').showModal()});
+$('#copen').addEventListener('click',()=>{cmpTable();$('#cmpd').showModal();cmpChart()});
 $('#cclose').addEventListener('click',()=>$('#cmpd').close());
 $('#cmpd').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#cclear').addEventListener('click',()=>{CMP=[];cmpBar();document.querySelectorAll('[data-act="cmp"]').forEach(a=>a.textContent=L().compare)});
