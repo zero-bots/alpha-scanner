@@ -1164,7 +1164,9 @@ body:not(.sidec) .side h6:first-of-type{margin-top:6px!important}
 .shpbl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;min-height:28px}
 .shpbl small{font:500 12px Inter,sans-serif;color:var(--mute)}
 #shpBx[hidden],#shpBrW[hidden]{display:none!important}
-#cviz canvas{cursor:grab;touch-action:pan-y}body.czdr,body.czdr #cviz canvas{cursor:grabbing!important;user-select:none}
+#cviz canvas{cursor:grab;touch-action:pan-y}
+#cviz figure{position:relative}.czr{position:absolute;right:58px;bottom:3px;width:24px;height:22px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:600 14px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;opacity:.92}
+.czr[hidden]{display:none}.czr:hover{border-color:var(--lime)}@media(pointer:coarse){.czr{width:34px;height:28px;bottom:1px}}body.czdr,body.czdr #cviz canvas{cursor:grabbing!important;user-select:none}
 @media(pointer:coarse){.shpw i{width:30px}.shpw i[data-h=l]{left:-15px}.shpw i[data-h=r]{right:-15px}.shpw i::after{left:12px;width:6px;height:28px;margin-top:-14px}}
 #shp .shpk{flex-wrap:nowrap}
 #shp .shpk .btn{white-space:nowrap}
@@ -2519,13 +2521,13 @@ function cmpBar(){
   CPIN=-1;CHV=-1;cmpRender();
 }
 const CMPMAX=20,CPAL=['#c6f432','#4cc9f0','#f72585','#ffb703','#8338ec','#06d6a0','#ef476f','#3a86ff','#fb8500','#90be6d','#e76f51','#2ec4b6','#ff70a6','#9b5de5','#00bbf9','#f15bb5','#fee440','#00f5d4','#adb5bd','#e9c46a'],CDAYS={'7d':7,'30d':30,'90d':90,'1y':365},CKL={};
-var CPER='30d',CSER=[],CSERF=[],CWIN=null,CSZ='def',CTHM=null,CMPON=0,CHV=-1,CPIN=-1,CMODEU=null,CSCL='lin',CGON=false,CGMC={},CEXP='all',CACI=0;
+var CPER='30d',CSER=[],CSERF=[],CWIN=null,CPW={},CSYNC=false,CXI=-1,CSZ='def',CTHM=null,CMPON=0,CHV=-1,CPIN=-1,CMODEU=null,CSCL='lin',CGON=false,CGMC={},CEXP='all',CACI=0;
 const cmpKl=(id,iv='1d')=>CKL[id+iv]||(CKL[id+iv]=fetch(`${AKL}?symbol=${encodeURIComponent(id)}USDT&interval=${iv}&limit=${iv==='1d'?400:60}`).then(r=>r.json()).then(j=>(j.data||[]).map(r=>[+r[0],+r[1],+r[2],+r[3],+r[4]])).catch(()=>[]));
 const CLT={'#c6f432':'#65a30d','#fee440':'#ca8a04','#00f5d4':'#0d9488','#e9c46a':'#b7791f','#adb5bd':'#6b7280','#ffb703':'#d97706','#90be6d':'#4d7c0f'};// pale lines darkened on the light theme
 const cmpCol=i=>{const c=CPAL[i%CPAL.length];return document.documentElement.dataset.theme==='light'&&CLT[c]||c},txt=h=>String(h??'—').replace(/<[^>]+>/g,'');
 // one row per coin; the same columns feed the screen table and the share image (k: kept in the image)
 const CCOLS=()=>{const V=L(),R=V.cmpRows;return[
-  {n:R[0],f:t=>px(lp(t)),k:1},{n:R[1],f:t=>pct(lch(t)),k:1,s:t=>lch(t)},{n:'% '+CPER.toUpperCase(),f:(t,i)=>{const p=CSER[i]&&CSER[i].pts;return p&&p.length?pct(p.at(-1)[1]):'<span class="mute">—</span>'},k:1,s:(t,i)=>{const p=CSER[i]&&CSER[i].pts;return p&&p.length?p.at(-1)[1]:null}},
+  {n:R[0],f:t=>px(lp(t)),k:1},{n:R[1],f:t=>pct(lch(t)),k:1,s:t=>lch(t)},{n:'% '+CPER.toUpperCase(),f:(t,i)=>{const p=(czPP()?CSERF:CSER)[i]&&(czPP()?CSERF:CSER)[i].pts;return p&&p.length?pct(p.at(-1)[1]):'<span class="mute">—</span>'},k:1,s:(t,i)=>{const p=(czPP()?CSERF:CSER)[i]&&(czPP()?CSERF:CSER)[i].pts;return p&&p.length?p.at(-1)[1]:null}},
   {n:CGON?VI('MC (Binance Alpha)','Vốn hoá (Binance Alpha)'):R[2],f:t=>usd(t.mc),k:1},...(CGON?[{n:VI('MC (CoinGecko)','Vốn hoá (CoinGecko)'),f:t=>{const c=CGMC[t.alphaId];if(!c)return'';const g=mcGap(t.mc,c.mc);return usd(c.mc)+(g>2?` <span class="bdg y" title="${esc(cgWarn(t))}">${nf(g,1)}×</span>`:'')},t:t=>CGMC[t.alphaId]?usd(CGMC[t.alphaId].mc):'',k:1}]:[]),{n:VI('Alpha vol 24h / MC','Vol Alpha 24h / vốn hoá'),f:t=>pm(t.volToMc)??'—',k:1},{n:VI('Futures vol 24h / MC','Vol Futures 24h / vốn hoá'),f:t=>pm(ratio(t.futVol24h,t.mc))??'—'},{n:R[4],f:t=>{const r=ratio(t.oiUsd,t.mc);return r==null?'—':pc(r*100)}},{n:R[5],f:t=>fund(t.funding)??'—'},{n:R[6],f:t=>t.lsRatio!=null?nf(t.lsRatio,2):'—'},
   {n:R[7],f:t=>pc(t.top10,1)??'—',k:1},{n:R[8],f:t=>t.holders!=null?nf(t.holders):'—',k:1},{n:R[9],f:t=>t.smartMoneyHolders!=null?nf(t.smartMoneyHolders):'—'},{n:R[10],f:t=>t.kolHolders!=null?nf(t.kolHolders):'—'},
   {n:R[11],f:t=>t.hist?t.hist.pumps.length:'—',k:1},{n:R[12],f:t=>t.hist?t.hist.dumps.length:'—'},{n:R[13],f:t=>t.hist?sp(t.hist.fromAth):'—',k:1},{n:R[14],f:t=>t.score+'/10'},{n:R[15],f:t=>t.strictScore+'/10'},
@@ -2558,15 +2560,20 @@ const cmpTR=()=>{const T=CSER.flatMap(s=>s.k.map(x=>x[0]));return {T0:Math.min(.
 const cmpH=()=>innerWidth<700?240:340,CDL={L:6,R:6,T:22,B:18},cmpMode=()=>CMODEU||(CMP.length>=8?'sm':'ov');
 // time window (share brush, ?w=): cut every series to [t0,t1] and rebase % to the window start
 const cwd=t=>new Date(t).toLocaleDateString(VI('en-US','vi-VN'),{month:'short',day:'numeric',timeZone:'UTC'}),cwTxt=()=>cwd(CWIN[0])+' – '+cwd(CWIN[1]),cwISO=t=>new Date(t).toISOString().slice(0,10);
-const cwChip=()=>CWIN?`<button type="button" class="btn sm ghost on" id="cwin" title="${esc(VI('Show the full period','Xem cả kỳ'))}">↺ ${VI('Reset zoom','Bỏ phóng to')} · ${cwTxt()}</button>`:'';
+const cwChip=()=>{const pm=cmpMode()!=='ov',pp=czPP(),n=Object.keys(CPW).length;
+  return (pm?`<button type="button" class="btn sm ghost${CSYNC?' on':''}" id="csync" aria-pressed="${CSYNC}" title="${esc(VI('Zoom every chart together','Zoom mọi biểu đồ cùng lúc'))}">${CSYNC?'✓ ':''}${VI('Sync zoom','Đồng bộ zoom')}</button>`:'')
+   +(pp&&n?`<button type="button" class="btn sm ghost on" id="czall">↺ ${VI('Reset all','Bỏ zoom tất cả')}</button>`:'')
+   +(!pp&&CWIN?`<button type="button" class="btn sm ghost on" id="cwin" title="${esc(VI('Show the full period','Xem cả kỳ'))}">↺ ${VI('Reset zoom','Bỏ phóng to')} · ${cwTxt()}</button>`:'')};
+const czB=i=>`<button type="button" class="czr" data-czr="${i}" hidden title="${esc(VI('Reset zoom','Bỏ phóng to'))}" aria-label="${esc(VI('Reset zoom','Bỏ phóng to'))}">↺</button>`,
+  czBs=(f,i,pp)=>{const b=f.querySelector('.czr');if(b)b.hidden=!(pp&&CPW[CSER[i].sym])};
 // zoom/pan on the charts (all views share CWIN): wheel or trackpad pinch zooms the time axis around the cursor, drag pans, two fingers on touch
 // (one finger still scrolls the page); clamp: 5 candles (5 days for lines) … full period; redraw once per animation frame, table/legend/URL after a pause
-const cmpDom=()=>{const T=CSERF.flatMap(s=>s.pts.map(p=>p[0]));return T.length>1?[Math.min(...T),Math.max(...T)+864e5-1]:null};
+const cmpDom=i=>{const T=(i!=null&&czPP()&&CSERF[i]?[CSERF[i]]:CSERF).flatMap(s=>s.pts.map(p=>p[0]));return T.length>1?[Math.min(...T),Math.max(...T)+864e5-1]:null};
 let CZR=0,CZT=0,CZP=null,CZT2=null,CZDR=0;
-function cmpZoom(w){const D=cmpDom();if(!D)return;const st=cmpMode()==='cd'&&CSERF[0]&&CSERF[0].iv==='4h'?144e5:864e5,full=D[1]-D[0];let [a,b]=w;const sp=Math.min(full,Math.max(5*st,b-a));if(b-a!==sp){const c=(a+b)/2;a=c-sp/2;b=c+sp/2}
-  if(a<D[0]){b+=D[0]-a;a=D[0]}if(b>D[1]){a-=b-D[1];b=D[1]}CWIN=sp>=full-st/2?null:[Math.max(D[0],a),b];
-  if(!CZR)CZR=requestAnimationFrame(()=>{CZR=0;cmpWin();cmpDraw();const c=$('#cwinS');if(c)c.innerHTML=cwChip()});clearTimeout(CZT);CZT=setTimeout(()=>{if(CMPON&&CSER.length)cmpWinDone()},350)}
-const czFr=(x,cv)=>{const r=cv.getBoundingClientRect(),[L,R]=cmpMode()==='cd'?[CDL.L,CDL.R]:cmpMode()==='sm'?[4,4]:[52,12];return Math.min(1,Math.max(0,(x-r.left-L)/Math.max(1,r.width-L-R)))},czCur=()=>CWIN||cmpDom();
+function cmpZoom(w,i){const pp=i!=null&&czPP(),D=cmpDom(pp?i:null);if(!D)return;const st=cmpMode()==='cd'&&CSERF[0]&&CSERF[0].iv==='4h'?144e5:864e5,full=D[1]-D[0];let [a,b]=w;const sp=Math.min(full,Math.max(5*st,b-a));if(b-a!==sp){const c=(a+b)/2;a=c-sp/2;b=c+sp/2}
+  if(a<D[0]){b+=D[0]-a;a=D[0]}if(b>D[1]){a-=b-D[1];b=D[1]}const nw=sp>=full-st/2?null:[Math.max(D[0],a),b];if(pp){const k=CSERF[i].sym;if(nw)CPW[k]=nw;else delete CPW[k]}else CWIN=nw;
+  if(!CZR)CZR=requestAnimationFrame(()=>{CZR=0;cmpDraw()});clearTimeout(CZT);CZT=setTimeout(()=>{if(CMPON&&CSER.length)cmpWinDone()},350)}
+const czFr=(x,cv)=>{const r=cv.getBoundingClientRect(),[L,R]=cmpMode()==='cd'?[CDL.L,CDL.R]:cmpMode()==='sm'?[4,4]:[52,12];return Math.min(1,Math.max(0,(x-r.left-L)/Math.max(1,r.width-L-R)))},czCur=i=>i!=null&&czPP()?CPW[CSERF[i]&&CSERF[i].sym]||cmpDom(i):CWIN||cmpDom(),czI=cv=>{const f=cv.closest('figure');return f?+f.dataset.ci:null};
 function cmpWinDone(){const z=$('#cviz');if(z)z.dataset.m='';cmpDraw();cmpLg();cmpRows();const c=$('#cwinS');if(c)c.innerHTML=cwChip();history.replaceState(null,'','/'+cmpLink().replace(/^[^/]+\//,'')+location.hash)}
 // range brush (Compare page and share popup): mini-map of the full period; drag the window to move it, its edges to resize, empty space for a new one;
 // ←/→ move it a day (Shift: resize). o={series,get,set(w,final),hint}
@@ -2586,20 +2593,22 @@ function brMk(pre,o){const E=k=>document.getElementById(pre+k),bx=E('Br'),Wb=E('
   Wb.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const D=dom();if(!D)return;const X=D[1]+DAY-1,t=o.get()||[D[0],X],st=(e.key==='ArrowLeft'?-1:1)*DAY,w=e.shiftKey?[t[0],t[1]+st]:[t[0]+st,t[1]+st];if(w[0]<D[0]||w[1]>X||w[1]-w[0]<DAY)return;put(w[0]<=D[0]&&w[1]>=X?null:w,true);draw()});
   E('Bx').onclick=()=>{put(null,true);draw()};
   return {draw}}
-function cmpWin(){const I=p=>p[0]>=CWIN[0]&&p[0]<=CWIN[1];if(CWIN&&!CSERF.some(s=>s.pts.some(I)))CWIN=null;
-  CSER=!CWIN?CSERF:CSERF.map(s=>{const P=s.pts.filter(I),b=P.length?1+P[0][1]/100:1;return {...s,k:s.k.filter(I),pts:P.length>1?P.map(([t,v])=>[t,((1+v/100)/b-1)*100]):[]}})}
+const czPP=()=>!CSYNC&&cmpMode()!=='ov';
+function cmpWin(){const pp=czPP();if(CWIN&&!CSERF.some(s=>s.pts.some(p=>p[0]>=CWIN[0]&&p[0]<=CWIN[1])))CWIN=null;
+  CSER=CSERF.map(s=>{const W=pp?CPW[s.sym]:CWIN;if(!W)return s;const I=p=>p[0]>=W[0]&&p[0]<=W[1],P=s.pts.filter(I),b=P.length?1+P[0][1]/100:1;return {...s,k:s.k.filter(I),pts:P.length>1?P.map(([t,v])=>[t,((1+v/100)/b-1)*100]):[]}})}
+const cmpTRs=(s,T0,T1)=>{if(!czPP()||!s.k.length)return [T0,T1];const t=s.k.map(x=>x[0]);return [Math.min(...t),Math.max(...t)]};
 // share image in either theme without touching the page: read the :root and light rules from the stylesheet
 function cmpCS(th){if(th===(document.documentElement.dataset.theme==='light'?'light':'dark'))return getComputedStyle(document.documentElement);const V={};
   for(const sh of document.styleSheets){let R;try{R=sh.cssRules}catch(_){continue}for(const r of R)if(r.selectorText===':root'||(th==='light'&&r.selectorText==='html[data-theme="light"]'))for(const k of r.style)if(k.startsWith('--'))V[k]=r.style.getPropertyValue(k)}
   return {getPropertyValue:k=>V[k]||''}}
-function cmpDraw(){const z=$('#cviz');if(!z||!CSER.length)return;const cs=getComputedStyle(document.documentElement),hi=CPIN>=0?CPIN:CHV;
+function cmpDraw(){const z=$('#cviz');if(!z||!CSERF.length)return;cmpWin();const pp=czPP(),ch=$('#cwinS');if(ch){const h=cwChip();if(ch.innerHTML!==h)ch.innerHTML=h}const cs=getComputedStyle(document.documentElement),hi=CPIN>=0?CPIN:CHV;
   const cl=$('#cscl');if(cl)cl.hidden=cmpMode()!=='ov';
-  if(cmpMode()==='cd'){if(z.dataset.m!=='cd'||z.children.length!==CSER.length){z.dataset.m='cd';z.className='csm ccd';z.innerHTML=CSER.map((s,i)=>`<figure data-ci="${i}"><figcaption><i style="background:${s.col}"></i>${cico(s.t,i)}${esc(s.sym)}<b class="${!s.pts.length?'mute':s.pts.at(-1)[1]>=0?'up':'dn'}">${s.pts.length?sp(s.pts.at(-1)[1]):VI('no data','chưa có dữ liệu')}</b></figcaption><canvas></canvas></figure>`).join('')}
+  if(cmpMode()==='cd'){if(z.dataset.m!=='cd'||z.children.length!==CSER.length){z.dataset.m='cd';z.className='csm ccd';z.innerHTML=CSER.map((s,i)=>`<figure data-ci="${i}"><figcaption><i style="background:${s.col}"></i>${cico(s.t,i)}${esc(s.sym)}<b class="${!s.pts.length?'mute':s.pts.at(-1)[1]>=0?'up':'dn'}">${s.pts.length?sp(s.pts.at(-1)[1]):VI('no data','chưa có dữ liệu')}</b></figcaption><canvas></canvas>${czB(i)}</figure>`).join('')}
     const T=CSER.flatMap(s=>s.k.map(x=>x[0])),T0=Math.min(...T),T1=Math.max(...T),st=CSER[0].iv==='4h'?144e5:864e5;
-    z.querySelectorAll('figure').forEach((f,i)=>{f.classList.toggle('dim',hi>=0&&hi!==i);const cv=f.querySelector('canvas');cmpCandle(cv,CSER[i],cv.clientWidth||240,innerWidth<700?120:132,cs,T0,T1,st,CXT)});
+    z.querySelectorAll('figure').forEach((f,i)=>{f.classList.toggle('dim',hi>=0&&hi!==i);const cv=f.querySelector('canvas'),[a,b]=cmpTRs(CSER[i],T0,T1);cmpCandle(cv,CSER[i],cv.clientWidth||240,innerWidth<700?120:132,cs,a,b,st,pp&&i!==CXI?null:CXT);czBs(f,i,pp)});
     document.querySelectorAll('#clg [data-ci],#ctb tr').forEach(e=>e.classList.toggle('on',+e.dataset.ci===hi));return}
-  if(cmpMode()==='sm'){if(z.dataset.m!=='sm'||z.children.length!==CSER.length){z.dataset.m='sm';z.className='csm';z.innerHTML=CSER.map((s,i)=>`<figure data-ci="${i}"><figcaption><i style="background:${s.col}"></i>${cico(s.t,i)}${esc(s.sym)}<b class="${!s.pts.length?'mute':s.pts.at(-1)[1]>=0?'up':'dn'}">${s.pts.length?sp(s.pts.at(-1)[1]):'—'}</b></figcaption><canvas></canvas></figure>`).join('')}
-    z.querySelectorAll('figure').forEach((f,i)=>{f.classList.toggle('dim',hi>=0&&hi!==i);const cv=f.querySelector('canvas');cmpPaint(cv,[CSER[i]],cv.clientWidth||200,96,cs,undefined,{mini:1})});
+  if(cmpMode()==='sm'){if(z.dataset.m!=='sm'||z.children.length!==CSER.length){z.dataset.m='sm';z.className='csm';z.innerHTML=CSER.map((s,i)=>`<figure data-ci="${i}"><figcaption><i style="background:${s.col}"></i>${cico(s.t,i)}${esc(s.sym)}<b class="${!s.pts.length?'mute':s.pts.at(-1)[1]>=0?'up':'dn'}">${s.pts.length?sp(s.pts.at(-1)[1]):'—'}</b></figcaption><canvas></canvas>${czB(i)}</figure>`).join('')}
+    z.querySelectorAll('figure').forEach((f,i)=>{f.classList.toggle('dim',hi>=0&&hi!==i);const cv=f.querySelector('canvas');cmpPaint(cv,[CSER[i]],cv.clientWidth||200,96,cs,undefined,{mini:1});czBs(f,i,pp)});
     document.querySelectorAll('#clg [data-ci],#ctb tr').forEach(e=>e.classList.toggle('on',+e.dataset.ci===hi));return}
   if(z.dataset.m!=='ov'){z.dataset.m='ov';z.className='';z.innerHTML='<canvas id="ccv"></canvas>'}
   const cv=$('#ccv');cmpPaint(cv,CSER,cv.clientWidth||600,cmpH(),cs,undefined,{hi,log:CSCL==='log'});
@@ -2617,7 +2626,7 @@ function cmpCandle(cv,s,W,H,cs,T0,T1,st,xt,dpr=devicePixelRatio||1){cv.width=W*d
     const k=s.k.find(r=>Math.abs(r[0]-xt)<st/2);if(k){const lab=`${fd(k[0])}${s.iv==='4h'?' '+new Date(k[0]).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit',hour12:false}):''} · ${px(k[4])} ${sp((k[4]/k[1]-1)*100)}`;g.font="600 10px 'JetBrains Mono',monospace";const tw=g.measureText(lab).width+10,bx=Math.min(Math.max(L,x-tw/2),W-R-tw);g.fillStyle=cs.getPropertyValue('--card').trim()||'#111';g.globalAlpha=.92;g.fillRect(bx,T-2,tw,15);g.globalAlpha=1;g.strokeStyle=ln;g.strokeRect(bx+.5,T-1.5,tw-1,14);g.fillStyle=k[4]>=k[1]?up:dn;g.textAlign='left';g.fillText(lab,bx+5,T+5.5)}}}
 // crosshair: the pointer's time is shared by every candle panel
 var CXT=null,CXR=0;
-function cmpXt(e){const f=e.target.closest('.ccd canvas');if(!f){if(CXT!=null){CXT=null;cmpDraw()}return}const r=f.getBoundingClientRect(),T=CSER.flatMap(s=>s.k.map(x=>x[0]));if(!T.length)return;const T0=Math.min(...T),T1=Math.max(...T),st=CSER[0].iv==='4h'?144e5:864e5,n=Math.round((T1-T0)/st)+1,i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-CDL.L)/((r.width-CDL.L-CDL.R)/n))));
+function cmpXt(e){const f=e.target.closest('.ccd canvas');if(!f){if(CXT!=null){CXT=null;cmpDraw()}return}const fi=+f.closest('figure').dataset.ci,r=f.getBoundingClientRect(),T=(czPP()&&CSER[fi]?[CSER[fi]]:CSER).flatMap(s=>s.k.map(x=>x[0]));CXI=fi;if(!T.length)return;const T0=Math.min(...T),T1=Math.max(...T),st=CSER[0].iv==='4h'?144e5:864e5,n=Math.round((T1-T0)/st)+1,i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-CDL.L)/((r.width-CDL.L-CDL.R)/n))));
   const t=T0+i*st;if(t!==CXT){CXT=t;cancelAnimationFrame(CXR);CXR=requestAnimationFrame(cmpDraw)}}
 $('#cmps').addEventListener('pointermove',cmpXt);$('#cmps').addEventListener('pointerdown',cmpXt);
 // draws % lines on a canvas (screen, small multiples and the share image); o.hi dims every other line, o.mini drops the axis text
@@ -2634,15 +2643,15 @@ function cmpPaint(cv,S,W,H,cs,dpr=devicePixelRatio||1,o={}){cv.width=W*dpr;cv.he
   S.forEach((s,i)=>{if(!s.pts.length||i===hi)return;g.globalAlpha=hi>=0?.14:1;g.lineWidth=S.length>10?1.6:2;line(s)});g.globalAlpha=1;
   if(hi>=0&&S[hi]&&S[hi].pts.length){g.lineWidth=3.2;line(S[hi]);const [t,v]=S[hi].pts.at(-1);g.fillStyle=S[hi].col;g.beginPath();g.arc(X(t),Y(v),4,0,7);g.fill()}}
 // share image: chart, table or both, with a small footer (logo, site, handle)
-async function cmpImage(kind){const th=CTHM||(document.documentElement.dataset.theme==='light'?'light':'dark'),cs=cmpCS(th),dark=th!=='light',cmpCol=i=>{const c=CPAL[i%CPAL.length];return !dark&&CLT[c]||c},CSER=window.CSER.map((s,i)=>({...s,col:cmpCol(i)})),C=CMP.map(byId).filter(Boolean),K=CCOLS().filter(c=>c.k),Z=/^(\d+)x(\d+)$/.exec(CSZ),per=CWIN?cwTxt():CPER.toUpperCase();let W=1200;
+async function cmpImage(kind){const th=CTHM||(document.documentElement.dataset.theme==='light'?'light':'dark'),cs=cmpCS(th),dark=th!=='light',cmpCol=i=>{const c=CPAL[i%CPAL.length];return !dark&&CLT[c]||c},CSER=window.CSER.map((s,i)=>({...s,col:cmpCol(i)})),C=CMP.map(byId).filter(Boolean),K=CCOLS().filter(c=>c.k),Z=/^(\d+)x(\d+)$/.exec(CSZ),per=!czPP()&&CWIN?cwTxt():CPER.toUpperCase();let W=1200;
   const ink=cs.getPropertyValue('--ink').trim()||'#fff',mute=cs.getPropertyValue('--mute').trim()||'#888',up=cs.getPropertyValue('--up').trim()||'#2ecc71',dn=cs.getPropertyValue('--dn').trim()||cs.getPropertyValue('--coral').trim()||'#e5484d',ln=cs.getPropertyValue('--line').trim()||'#333';
-  const IM=await Promise.all(C.map(icoImg)),chart=kind!=='table',table=kind!=='chart',cdi=chart&&cmpMode()==='cd'&&CIMG==='cd',cn=CSER.length,cc=cn<=3?cn:cn===4?2:cn<=6?3:cn<=8?4:5,PH=cn>10?130:160,CH=cdi?Math.ceil(cn/cc)*(PH+34):kind==='all'?420:560,lgR=cdi?0:Math.ceil(CSER.length/4),RH=C.length>12?28:32,TH=table?40+C.length*RH+16:0,H=70+(chart?CH+lgR*30+16:0)+TH+60;
+  const IM=await Promise.all(C.map(icoImg)),chart=kind!=='table',table=kind!=='chart',cdc=cmpMode()==='cd'&&CIMG==='cd',cdi=chart&&(cdc||cmpMode()==='sm'||cmpMode()==='cd'&&czPP()&&Object.keys(CPW).length>0),cn=CSER.length,cc=cn<=3?cn:cn===4?2:cn<=6?3:cn<=8?4:5,PH=cn>10?130:160,CH=cdi?Math.ceil(cn/cc)*(PH+34):kind==='all'?420:560,lgR=cdi?0:Math.ceil(CSER.length/4),RH=C.length>12?28:32,TH=table?40+C.length*RH+16:0,H=70+(chart?CH+lgR*30+16:0)+TH+60;
   if(Z)W=Math.max(1200,Math.round(H*Z[1]/Z[2]));
   const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const g=cv.getContext('2d');g.scale(2,2);
   g.fillStyle=cs.getPropertyValue('--bg').trim()||(dark?'#0b0d10':'#f6f7f9');g.fillRect(0,0,W,H);g.fillStyle=ink;g.font="700 24px 'Space Grotesk',sans-serif";g.textBaseline='top';g.fillText(CSER.length>8?CSER.slice(0,7).map(s=>s.sym).join(' · ')+VI(' + '+(CSER.length-7)+' more',' + '+(CSER.length-7)+' coin nữa'):CSER.map(s=>s.sym).join(' · '),32,26);
-  g.fillStyle=mute;g.font="500 15px Inter,sans-serif";g.textAlign='right';g.fillText(VI(`Alpha Radar compare · ${per}`,`So sánh trên Alpha Radar · ${per}`)+(cdi?VI(' · candles',' · nến'):chart&&CSCL==='log'?VI(' · log scale',' · thang log'):''),W-32,32);g.textAlign='left';let y=70;
+  g.fillStyle=mute;g.font="500 15px Inter,sans-serif";g.textAlign='right';g.fillText(VI(`Alpha Radar compare · ${per}`,`So sánh trên Alpha Radar · ${per}`)+(cdi?(cdc?VI(' · candles',' · nến'):''):chart&&CSCL==='log'?VI(' · log scale',' · thang log'):''),W-32,32);g.textAlign='left';let y=70;
   if(cdi){const {T0,T1,st}=cmpTR(),pw=(W-48-(cc-1)*14)/cc;CSER.forEach((s,i)=>{const x=24+(i%cc)*(pw+14),yy=y+Math.floor(i/cc)*(PH+34);icoPaint(g,IM[i],x+4,yy+2,18,s.col,s.sym);g.fillStyle=ink;g.font="700 15px 'JetBrains Mono',monospace";g.textAlign='left';g.textBaseline='middle';g.fillText(s.sym,x+28,yy+11);
-      if(s.pts.length){const v=s.pts.at(-1)[1];g.fillStyle=v>=0?up:dn;g.textAlign='right';g.fillText((v>=0?'+':'')+v.toFixed(1)+'%',x+pw-4,yy+11)}const pc=document.createElement('canvas');cmpCandle(pc,s,pw,PH,cs,T0,T1,st,null,2);g.drawImage(pc,x,yy+24,pw,PH)});y+=CH+16}
+      if(s.pts.length){const v=s.pts.at(-1)[1];g.fillStyle=v>=0?up:dn;g.textAlign='right';g.fillText((v>=0?'+':'')+v.toFixed(1)+'%',x+pw-4,yy+11)}const pc=document.createElement('canvas');if(cdc){const [a,b]=cmpTRs(s,T0,T1);cmpCandle(pc,s,pw,PH,cs,a,b,st,null,2)}else cmpPaint(pc,[s],pw,PH,cs,2,{mini:1,log:CSCL==='log'});g.drawImage(pc,x,yy+24,pw,PH)});y+=CH+16}
   else if(chart){const cc=document.createElement('canvas');cmpPaint(cc,CSER,W-48,CH,cs,2,{log:CSCL==='log'});g.drawImage(cc,24,y,W-48,CH);y+=CH;
     g.font="600 16px 'JetBrains Mono',monospace";g.textBaseline='middle';CSER.forEach((s,i)=>{const x=32+(i%4)*290,yy=y+16+Math.floor(i/4)*30;g.fillStyle=s.col;g.fillRect(x,yy-6,14,12);icoPaint(g,IM[i],x+20,yy-9,18,s.col,s.sym);g.font="600 16px 'JetBrains Mono',monospace";g.textAlign='left';g.textBaseline='middle';g.fillStyle=ink;g.fillText(s.sym,x+44,yy);if(s.pts.length){const v=s.pts.at(-1)[1];g.fillStyle=v>=0?up:dn;g.fillText((v>=0?'+':'')+v.toFixed(1)+'%',x+44+g.measureText(s.sym+'  ').width,yy)}});y+=lgR*30+16}
   if(table){const c0=150,cw=(W-64-c0)/K.length;g.textBaseline='middle';g.font="600 12px Inter,sans-serif";g.fillStyle=mute;g.textAlign='left';g.fillText(VI('Coin','Coin'),32,y+20);g.textAlign='right';
@@ -2664,11 +2673,14 @@ $('#cq').addEventListener('keydown',e=>{const o=[...document.querySelectorAll('#
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!o.length)return;CACI=(CACI+(e.key==='ArrowDown'?1:-1)+o.length)%o.length;cmpAc()}
   else if(e.key==='Enter'){e.preventDefault();if(o[CACI])cmpPick(o[CACI].dataset.ca)}else if(e.key==='Escape'){$('#cq').value='';cmpAc()}});
 $('#cq').addEventListener('blur',()=>setTimeout(()=>{if(!$('#cmps').contains(document.activeElement)||document.activeElement===document.body){$('#cac').hidden=true;$('#cq').setAttribute('aria-expanded','false')}},150));
-$('#cmps').addEventListener('click',e=>{const b=e.target.closest('[data-ca],[data-crm],#cwin,#cclr,#cshut,#ccg,#cper [data-v],#cmode [data-v],#cscl [data-v],#clg [data-ci],#ctb tr,.csm figure');if(!b)return;
+$('#cmps').addEventListener('click',e=>{const b=e.target.closest('[data-ca],[data-crm],#cwin,#csync,#czall,[data-czr],#cclr,#cshut,#ccg,#cper [data-v],#cmode [data-v],#cscl [data-v],#clg [data-ci],#ctb tr,.csm figure');if(!b)return;
   if(b.dataset.ca)return cmpPick(b.dataset.ca);if(b.dataset.crm)return toggleCmp(b.dataset.crm);
   if(b.id==='cclr'){CMP=[];CPIN=-1;return cmpBar()}if(b.id==='cshut'){CMPON=0;$('#cmps').hidden=true;return}
-  if(b.id==='cwin'){CWIN=null;return cmpRender()}
-  if(b.closest('#cper')){CPER=b.dataset.v;CWIN=null;return cmpRender()}
+  if(b.id==='cwin'){CWIN=null;return cmpWinDone()}
+  if(b.id==='czall'){CPW={};return cmpWinDone()}
+  if(b.id==='csync'){CSYNC=!CSYNC;return cmpWinDone()}
+  if(b.dataset.czr!=null){const s=CSERF[+b.dataset.czr];if(s)delete CPW[s.sym];return cmpWinDone()}
+  if(b.closest('#cper')){CPER=b.dataset.v;CWIN=null;CPW={};return cmpRender()}
   if(b.closest('#cmode')){CMODEU=b.dataset.v;document.querySelectorAll('#cmode button').forEach(x=>x.classList.toggle('on',x===b));return CMODEU==='cd'?cmpChart():cmpDraw()}
   if(b.id==='ccg'){CGON=!CGON;return cmpRender()}
   if(b.closest('#cscl')){CSCL=b.dataset.v;document.querySelectorAll('#cscl button').forEach(x=>x.classList.toggle('on',x===b));return cmpDraw()}
@@ -2676,20 +2688,21 @@ $('#cmps').addEventListener('click',e=>{const b=e.target.closest('[data-ca],[dat
 $('#cmps').addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const b=e.target.closest('#clg [data-ci],#ctb tr,.csm figure');const i=b?+b.dataset.ci:-1;if(i!==CHV){CHV=i;cmpDraw()}});
 $('#cmps').addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;if(CHV>=0||CXT!=null){CHV=-1;CXT=null;cmpDraw()}});
 $('#cmps').addEventListener('click',e=>{if(e.target.closest('#csave,#cx'))cmpShare()});
-$('#cmps').addEventListener('wheel',e=>{const cv=e.target.closest('#cviz canvas'),W=cv&&czCur();if(!W)return;e.preventDefault();const sp=W[1]-W[0],px=e.deltaMode===1?33:1;
-  if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){const d=e.deltaX*px/cv.clientWidth*sp;return cmpZoom([W[0]+d,W[1]+d])}
-  const f=czFr(e.clientX,cv),t=W[0]+f*sp,ns=sp*Math.exp(e.deltaY*px*(e.ctrlKey?.01:.0015));cmpZoom([t-f*ns,t+(1-f)*ns])},{passive:false});
-$('#cmps').addEventListener('pointerdown',e=>{const cv=e.target.closest('#cviz canvas');if(!cv||e.pointerType==='touch'||e.button)return;CZP={x:e.clientX,W:czCur(),w:cv.clientWidth,m:0}});
-addEventListener('pointermove',e=>{if(!CZP)return;const dx=e.clientX-CZP.x;if(!CZP.m&&Math.abs(dx)<4)return;CZP.m=1;document.body.classList.add('czdr');const d=-dx/CZP.w*(CZP.W[1]-CZP.W[0]);cmpZoom([CZP.W[0]+d,CZP.W[1]+d])});
+$('#cmps').addEventListener('wheel',e=>{const cv=e.target.closest('#cviz canvas'),i=cv&&czI(cv),W=cv&&czCur(i);if(!W)return;e.preventDefault();const sp=W[1]-W[0],px=e.deltaMode===1?33:1;
+  if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){const d=e.deltaX*px/cv.clientWidth*sp;return cmpZoom([W[0]+d,W[1]+d],i)}
+  const f=czFr(e.clientX,cv),t=W[0]+f*sp,ns=sp*Math.exp(e.deltaY*px*(e.ctrlKey?.01:.0015));cmpZoom([t-f*ns,t+(1-f)*ns],i)},{passive:false});
+$('#cmps').addEventListener('pointerdown',e=>{const cv=e.target.closest('#cviz canvas');if(!cv||e.pointerType==='touch'||e.button)return;const i=czI(cv);CZP={x:e.clientX,W:czCur(i),w:cv.clientWidth,m:0,i}});
+addEventListener('pointermove',e=>{if(!CZP)return;const dx=e.clientX-CZP.x;if(!CZP.m&&Math.abs(dx)<4)return;CZP.m=1;document.body.classList.add('czdr');const d=-dx/CZP.w*(CZP.W[1]-CZP.W[0]);cmpZoom([CZP.W[0]+d,CZP.W[1]+d],CZP.i)});
 addEventListener('pointerup',()=>{if(CZP&&CZP.m)CZDR=1;CZP=null;document.body.classList.remove('czdr')});
 $('#cmps').addEventListener('click',e=>{if(CZDR){CZDR=0;e.stopPropagation();e.preventDefault()}},true);
-$('#cmps').addEventListener('touchstart',e=>{const cv=e.target.closest('#cviz canvas');if(!cv||e.touches.length!==2){CZT2=null;return}const [a,b]=e.touches,m=(a.clientX+b.clientX)/2,W=czCur();if(!W)return;CZT2={cv,d:Math.max(20,Math.abs(a.clientX-b.clientX)),m,W,f:czFr(m,cv)};e.preventDefault()},{passive:false});
-$('#cmps').addEventListener('touchmove',e=>{if(!CZT2||e.touches.length!==2)return;e.preventDefault();const [a,b]=e.touches,m=(a.clientX+b.clientX)/2,{W,f,cv}=CZT2,sp=W[1]-W[0],ns=sp*CZT2.d/Math.max(20,Math.abs(a.clientX-b.clientX)),t=W[0]+f*sp-(m-CZT2.m)/Math.max(1,cv.clientWidth)*ns;cmpZoom([t-f*ns,t+(1-f)*ns])},{passive:false});
+$('#cmps').addEventListener('touchstart',e=>{const cv=e.target.closest('#cviz canvas');if(!cv||e.touches.length!==2){CZT2=null;return}const [a,b]=e.touches,m=(a.clientX+b.clientX)/2,i=czI(cv),W=czCur(i);if(!W)return;CZT2={i,cv,d:Math.max(20,Math.abs(a.clientX-b.clientX)),m,W,f:czFr(m,cv)};e.preventDefault()},{passive:false});
+$('#cmps').addEventListener('touchmove',e=>{if(!CZT2||e.touches.length!==2)return;e.preventDefault();const [a,b]=e.touches,m=(a.clientX+b.clientX)/2,{W,f,cv,i}=CZT2,sp=W[1]-W[0],ns=sp*CZT2.d/Math.max(20,Math.abs(a.clientX-b.clientX)),t=W[0]+f*sp-(m-CZT2.m)/Math.max(1,cv.clientWidth)*ns;cmpZoom([t-f*ns,t+(1-f)*ns],i)},{passive:false});
 $('#cmps').addEventListener('touchend',e=>{if(e.touches.length<2)CZT2=null});
 // share text + deep link (restores coins, period, view, scale and image content)
-function cmpLink(){const M={ov:'overlay',sm:'grid',cd:'candles'};return `alpha.zerobots.network/compare?c=${CMP.map(byId).filter(Boolean).map(t=>encodeURIComponent(t.symbol)).join(',')}&p=${CPER}&m=${M[cmpMode()]}&s=${CSCL}&v=${CEXP}${CWIN?`&w=${cwISO(CWIN[0])}_${cwISO(CWIN[1])}`:''}`}
+const cwUp=t=>Math.ceil(t/864e5)*864e5,d8=t=>cwISO(t).replace(/-/g,''),cmpWQ=()=>{if(czPP()){const E=Object.entries(CPW).filter(([k])=>CSERF.some(s=>s.sym===k));return E.length?'&w='+E.map(([k,[a,b]])=>encodeURIComponent(k)+':'+d8(cwUp(a))+'-'+d8(b)).join(','):''}return CWIN?`&w=${cwISO(cwUp(CWIN[0]))}_${cwISO(CWIN[1])}`:''};
+function cmpLink(){const M={ov:'overlay',sm:'grid',cd:'candles'};return `alpha.zerobots.network/compare?c=${CMP.map(byId).filter(Boolean).map(t=>encodeURIComponent(t.symbol)).join(',')}&p=${CPER}&m=${M[cmpMode()]}&s=${CSCL}&v=${CEXP}${cmpWQ()}`}
 function cmpPost(){const S=CMP.map(byId).filter(Boolean).map(t=>t.symbol),n=S.length,lk=cmpLink(),tg=k=>S.slice(0,k).map(ctag).join(' ')+(k<n?VI(` +${n-k} more`,` +${n-k} coin nữa`):'');return xFit(k=>VI(`Comparing ${tg(k)} on Alpha Radar 👇`,`So sánh ${tg(k)} trên Alpha Radar 👇`)+'\n'+lk,n)}
-function cmpShare(){shpOpen({title:VI('Share comparison','Chia sẻ so sánh'),make:()=>cmpImage(CEXP),text:cmpPost,link:cmpLink,name:()=>`alpha-radar-compare-${CPER}-${CEXP}${CSZ==='def'?'':'-'+CSZ}.png`,brush:{series:()=>CSERF,get:()=>CWIN,set:w=>{CWIN=w;cmpWin();cmpWinDone()}},opts:[
+function cmpShare(){shpOpen({title:VI('Share comparison','Chia sẻ so sánh'),make:()=>cmpImage(CEXP),text:cmpPost,link:cmpLink,name:()=>`alpha-radar-compare-${CPER}-${CEXP}${CSZ==='def'?'':'-'+CSZ}.png`,brush:{series:()=>czPP()?[]:CSERF,get:()=>CWIN,set:w=>{CWIN=w;cmpWin();cmpWinDone()}},opts:[
   {id:'z',get:()=>CSZ,set:v=>{CSZ=v},items:()=>[['def',VI('Default size','Cỡ mặc định')],['1600x900','1600×900'],['1200x675','1200×675'],['1080x1080','1080×1080']]},
   {id:'t',get:()=>CTHM||(document.documentElement.dataset.theme==='light'?'light':'dark'),set:v=>{CTHM=v},items:()=>[['dark',VI('Dark image','Ảnh tối')],['light',VI('Light image','Ảnh sáng')]]},
   {id:'v',get:()=>CEXP,set:v=>{CEXP=v},items:()=>[['all',VI('Chart + table','Biểu đồ + bảng')],['chart',VI('Chart only','Chỉ biểu đồ')],['table',VI('Table only','Chỉ bảng')]]},
@@ -2699,7 +2712,9 @@ function cmpShare(){shpOpen({title:VI('Share comparison','Chia sẻ so sánh'),m
 var CPEND=0;
 function cmpFromURL(){if(location.pathname.replace(/\/+$/,'')!=='/compare')return;const q=new URLSearchParams(location.search),W=(q.get('c')||'').split(',').map(x=>x.trim()).filter(Boolean),ids=[...new Set(W.map(findSym).filter(id=>id&&byId(id)))].slice(0,CMPMAX),M={overlay:'ov',grid:'sm',candles:'cd'};
   if(ids.length<W.length&&!MK.length&&!CPEND){CPEND=1;return}CPEND=0;
-  if(CDAYS[q.get('p')])CPER=q.get('p');if(M[q.get('m')])CMODEU=M[q.get('m')];if(['lin','log'].includes(q.get('s')))CSCL=q.get('s');if(['all','chart','table'].includes(q.get('v')))CEXP=q.get('v');{const w=/^(\d{4}-\d\d-\d\d)_(\d{4}-\d\d-\d\d)$/.exec(q.get('w')||''),a=w&&Date.parse(w[1]),b=w&&Date.parse(w[2]);CWIN=w&&a<=b?[a,b+864e5-1]:null}
+  if(CDAYS[q.get('p')])CPER=q.get('p');if(M[q.get('m')])CMODEU=M[q.get('m')];if(['lin','log'].includes(q.get('s')))CSCL=q.get('s');if(['all','chart','table'].includes(q.get('v')))CEXP=q.get('v');{const wq=q.get('w')||'',w=/^(\d{4}-\d\d-\d\d)_(\d{4}-\d\d-\d\d)$/.exec(wq),a=w&&Date.parse(w[1]),b=w&&Date.parse(w[2]),u=x=>Date.UTC(+x.slice(0,4),+x.slice(4,6)-1,+x.slice(6,8));CWIN=w&&a<=b?[a,b+864e5-1]:null;CPW={};
+    // per-panel: SYM:yyyymmdd-yyyymmdd,…; a shared window on Candles/Small multiples means Sync was on
+    wq.split(',').forEach(x=>{const m=/^(.+):(\d{8})-(\d{8})$/.exec(x);if(m&&u(m[2])<=u(m[3]))CPW[decodeURIComponent(m[1])]=[u(m[2]),u(m[3])+864e5-1]});CSYNC=!!CWIN&&CMODEU!=='ov'}
   history.replaceState(null,'','/');CMP=ids;cmpBar();if(ids.length)setTimeout(()=>cmpShow(true),400)}
 
 // CoinGecko market cap (display only, scoring keeps Binance Alpha MC); fetched from our API, cached there 6 h. No match = nothing shown.
