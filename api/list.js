@@ -8,6 +8,7 @@ export const pick = (x) => ({ alphaId: x.alphaId, price: num(x.price), mc: num(x
   symbol: x.symbol, name: x.name, chain: x.chainName, chainId: x.chainId, icon: x.iconUrl || null, contract: x.contractAddress || null, listingTime: num(x.listingTime), dec: num(x.decimals), trades: num(x.count24h), hot: !!x.hotTag, mul: num(x.mulPoint), cex: !!x.listingCex });
 
 import newsHandler from '../lib/news.mjs';
+import cgmcHandler from '../lib/cgmc.mjs';
 
 // GET /api/list?fk=SYMBOL → Binance Futures 1d candles (limit 1500), passed through. Only USDT perpetual symbols.
 async function futKlines(req, res) {
@@ -24,6 +25,7 @@ async function futKlines(req, res) {
 export default async function handler(req, res) {
   if (req.query && req.query.news) return newsHandler(req, res); // /api/news rewrite (Hobby plan: 12 functions max)
   if (req.query && req.query.health) return health(req, res); // /api/health rewrite
+  if (req.query && req.query.cgmc) return cgmcHandler(req, res); // /api/cgmc rewrite: CoinGecko market cap, 6 h CDN cache
   if (req.query && req.query.fk) return futKlines(req, res); // daily Futures candles for the Squeeze job (GitHub runners cannot reach fapi)
   try {
     const j = await fetch(URL_, { headers: { accept: 'application/json' } }).then((r) => r.json());

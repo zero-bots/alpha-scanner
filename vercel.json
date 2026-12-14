@@ -32,6 +32,10 @@
       "destination": "/api/tg?setup=1"
     },
     {
+      "source": "/api/cgmc",
+      "destination": "/api/list?cgmc=1"
+    },
+    {
       "source": "/api/news",
       "destination": "/api/list?news=1"
     },

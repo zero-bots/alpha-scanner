@@ -6,3 +6,6 @@ function sig2(v) {
   const r = +v.toPrecision(2), d = Math.max(0, 1 - Math.floor(Math.log10(Math.abs(r)))); // decimals from the rounded value: 9.96 → 10, not 10.0
   return r.toFixed(Math.min(d, 20));
 }
+
+// Binance Alpha MC vs CoinGecko MC: how many times one is the other (≥ 1), or null when either is missing. Over 2 the page warns.
+function mcGap(a, b) { return a > 0 && b > 0 ? Math.max(a, b) / Math.min(a, b) : null; }
