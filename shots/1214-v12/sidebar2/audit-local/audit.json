@@ -1,0 +1,3442 @@
+[
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "top5",
+  "cur": "top5",
+  "on": [
+   "top5"
+  ],
+  "url": "/?s=top5",
+  "rankVis": false,
+  "rows": 6,
+  "cnt": "6 / 134 coins match",
+  "n": 6,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Top 6 ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "sqz",
+  "cur": "sqz",
+  "on": [
+   "sqz"
+  ],
+  "url": "/?s=top5",
+  "rankVis": false,
+  "rows": 6,
+  "cnt": "6 / 134 coins match",
+  "n": 6,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Pump history",
+   "Listings & launches",
+   "Top 6 track record"
+  ],
+  "hs": false,
+  "chips": "Squeeze Top 5 ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "all",
+  "cur": "all",
+  "on": [
+   "all"
+  ],
+  "url": "/",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "tge",
+  "cur": "tge",
+  "on": [
+   "tge"
+  ],
+  "url": "/",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Pump history",
+   "Listings & launches",
+   "Top 6 track record"
+  ],
+  "hs": false,
+  "chips": "TGE / Airdrop ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "mul",
+  "cur": "mul",
+  "on": [
+   "mul"
+  ],
+  "url": "/?s=mul",
+  "rankVis": true,
+  "rows": 9,
+  "cnt": "9 / 134 coins match",
+  "n": 9,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Points ×2 / ×4 ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "hunt",
+  "cur": "hunt",
+  "on": [
+   "hunt"
+  ],
+  "url": "/?s=mul",
+  "rankVis": false,
+  "rows": 9,
+  "cnt": "9 / 134 coins match",
+  "n": 9,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Hunt mode Collecting data: 1 of 15 min. Keep this "
+  ],
+  "hs": false,
+  "chips": "Hunt mode (15 min) ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "anom",
+  "cur": "anom",
+  "on": [
+   "anom"
+  ],
+  "url": "/?s=anom",
+  "rankVis": true,
+  "rows": 34,
+  "cnt": "34 / 134 coins match",
+  "n": 34,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Anomalies ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "early",
+  "cur": "early",
+  "on": [
+   "early"
+  ],
+  "url": "/?s=early",
+  "rankVis": true,
+  "rows": 2,
+  "cnt": "2 / 134 coins match",
+  "n": 2,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Early money ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "wash",
+  "cur": "wash",
+  "on": [
+   "wash"
+  ],
+  "url": "/?s=wash",
+  "rankVis": true,
+  "rows": 5,
+  "cnt": "5 / 134 coins match",
+  "n": 5,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Suspected wash ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "brk",
+  "cur": "brk",
+  "on": [
+   "brk"
+  ],
+  "url": "/?s=brk",
+  "rankVis": true,
+  "rows": 3,
+  "cnt": "3 / 134 coins match",
+  "n": 3,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "7d breakout ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "fundX",
+  "cur": "fundX",
+  "on": [
+   "fundX"
+  ],
+  "url": "/?s=fundX",
+  "rankVis": true,
+  "rows": 5,
+  "cnt": "5 / 134 coins match",
+  "n": 5,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Funding outliers ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "squeeze",
+  "cur": "squeeze",
+  "on": [
+   "squeeze"
+  ],
+  "url": "/?s=squeeze",
+  "rankVis": true,
+  "rows": 2,
+  "cnt": "2 / 134 coins match",
+  "n": 2,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Squeeze? ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "smart",
+  "cur": "smart",
+  "on": [
+   "smart"
+  ],
+  "url": "/?s=smart",
+  "rankVis": true,
+  "rows": 78,
+  "cnt": "78 / 134 coins match",
+  "n": 78,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smart money holds ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "smUp",
+  "cur": "smUp",
+  "on": [
+   "smUp"
+  ],
+  "url": "/?s=smUp",
+  "rankVis": true,
+  "rows": 15,
+  "cnt": "15 / 134 coins match",
+  "n": 15,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smart money rising ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "devDn",
+  "cur": "devDn",
+  "on": [
+   "devDn"
+  ],
+  "url": "/?s=devDn",
+  "rankVis": true,
+  "rows": 1,
+  "cnt": "1 / 134 coins match",
+  "n": 1,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Dev selling ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "kol",
+  "cur": "kol",
+  "on": [
+   "kol"
+  ],
+  "url": "/?s=kol",
+  "rankVis": true,
+  "rows": 120,
+  "cnt": "120 / 134 coins match",
+  "n": 120,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "KOLs holding ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "newA",
+  "cur": "all",
+  "on": [
+   "newA"
+  ],
+  "url": "/?s=newA",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "mcTop",
+  "cur": "all",
+  "on": [
+   "mcTop"
+  ],
+  "url": "/?s=mcTop",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "newF",
+  "cur": "newF",
+  "on": [
+   "newF"
+  ],
+  "url": "/?s=newF",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "New on Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "traded",
+  "cur": "traded",
+  "on": [
+   "traded"
+  ],
+  "url": "/?s=traded",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Most traded ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "gain",
+  "cur": "gain",
+  "on": [
+   "gain"
+  ],
+  "url": "/?s=gain",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Gainers ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "lose",
+  "cur": "lose",
+  "on": [
+   "lose"
+  ],
+  "url": "/?s=lose",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Losers ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "liqBig",
+  "cur": "liqBig",
+  "on": [
+   "liqBig"
+  ],
+  "url": "/?s=liqBig",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Biggest LP ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "liqSmall",
+  "cur": "liqSmall",
+  "on": [
+   "liqSmall"
+  ],
+  "url": "/?s=liqSmall",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smallest LP ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "thin",
+  "cur": "thin",
+  "on": [
+   "thin"
+  ],
+  "url": "/?s=thin",
+  "rankVis": true,
+  "rows": 45,
+  "cnt": "45 / 134 coins match",
+  "n": 45,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Thin LP ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "deep",
+  "cur": "deep",
+  "on": [
+   "deep"
+  ],
+  "url": "/?s=deep",
+  "rankVis": true,
+  "rows": 17,
+  "cnt": "17 / 134 coins match",
+  "n": 17,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Deep LP ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "whale",
+  "cur": "whale",
+  "on": [
+   "whale"
+  ],
+  "url": "/?s=whale",
+  "rankVis": true,
+  "rows": 64,
+  "cnt": "64 / 134 coins match",
+  "n": 64,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Whale-held ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "dist",
+  "cur": "dist",
+  "on": [
+   "dist"
+  ],
+  "url": "/?s=dist",
+  "rankVis": true,
+  "rows": 7,
+  "cnt": "7 / 134 coins match",
+  "n": 7,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Distributed ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "float",
+  "cur": "float",
+  "on": [
+   "float"
+  ],
+  "url": "/?s=float",
+  "rankVis": true,
+  "rows": 50,
+  "cnt": "50 / 134 coins match",
+  "n": 50,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Low float ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "never",
+  "cur": "never",
+  "on": [
+   "never"
+  ],
+  "url": "/?s=never",
+  "rankVis": true,
+  "rows": 74,
+  "cnt": "74 / 134 coins match",
+  "n": 74,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Never pumped ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "watch",
+  "cur": "watch",
+  "on": [
+   "watch"
+  ],
+  "url": "/?s=watch",
+  "rankVis": false,
+  "rows": 0,
+  "cnt": "0 / 134 coins match",
+  "n": 0,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Watchlist ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "dark",
+  "fut": 0,
+  "pwa": 0,
+  "k": "wallet",
+  "cur": "wallet",
+  "on": [
+   "wallet"
+  ],
+  "url": "/?s=watch",
+  "rankVis": false,
+  "rows": 0,
+  "cnt": "0 / 134 coins match",
+  "n": 0,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "My wallet BSC"
+  ],
+  "hs": false,
+  "chips": "My wallet ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "top5",
+  "cur": "top5",
+  "on": [
+   "top5"
+  ],
+  "url": "/?fut=1&s=top5",
+  "rankVis": false,
+  "rows": 6,
+  "cnt": "6 / 134 coins match",
+  "n": 6,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Top 6 ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "sqz",
+  "cur": "sqz",
+  "on": [
+   "sqz"
+  ],
+  "url": "/?fut=1&s=top5",
+  "rankVis": false,
+  "rows": 6,
+  "cnt": "6 / 134 coins match",
+  "n": 6,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Pump history",
+   "Listings & launches",
+   "Top 6 track record"
+  ],
+  "hs": false,
+  "chips": "Squeeze Top 5 ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "all",
+  "cur": "all",
+  "on": [
+   "all"
+  ],
+  "url": "/?fut=1",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "tge",
+  "cur": "tge",
+  "on": [
+   "tge"
+  ],
+  "url": "/?fut=1",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Pump history",
+   "Listings & launches",
+   "Top 6 track record"
+  ],
+  "hs": false,
+  "chips": "TGE / Airdrop ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "mul",
+  "cur": "mul",
+  "on": [
+   "mul"
+  ],
+  "url": "/?fut=1&s=mul",
+  "rankVis": true,
+  "rows": 9,
+  "cnt": "9 / 134 coins match",
+  "n": 9,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Points ×2 / ×4 ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "hunt",
+  "cur": "hunt",
+  "on": [
+   "hunt"
+  ],
+  "url": "/?fut=1&s=mul",
+  "rankVis": false,
+  "rows": 9,
+  "cnt": "9 / 134 coins match",
+  "n": 9,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Hunt mode Collecting data: 1 of 15 min. Keep this "
+  ],
+  "hs": false,
+  "chips": "Hunt mode (15 min) ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "anom",
+  "cur": "anom",
+  "on": [
+   "anom"
+  ],
+  "url": "/?fut=1&s=anom",
+  "rankVis": true,
+  "rows": 34,
+  "cnt": "34 / 134 coins match",
+  "n": 34,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Anomalies ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "early",
+  "cur": "early",
+  "on": [
+   "early"
+  ],
+  "url": "/?fut=1&s=early",
+  "rankVis": true,
+  "rows": 2,
+  "cnt": "2 / 134 coins match",
+  "n": 2,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Early money ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "wash",
+  "cur": "wash",
+  "on": [
+   "wash"
+  ],
+  "url": "/?fut=1&s=wash",
+  "rankVis": true,
+  "rows": 5,
+  "cnt": "5 / 134 coins match",
+  "n": 5,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Suspected wash ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "brk",
+  "cur": "brk",
+  "on": [
+   "brk"
+  ],
+  "url": "/?fut=1&s=brk",
+  "rankVis": true,
+  "rows": 3,
+  "cnt": "3 / 134 coins match",
+  "n": 3,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "7d breakout ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "fundX",
+  "cur": "fundX",
+  "on": [
+   "fundX"
+  ],
+  "url": "/?fut=1&s=fundX",
+  "rankVis": true,
+  "rows": 5,
+  "cnt": "5 / 134 coins match",
+  "n": 5,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Funding outliers ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "squeeze",
+  "cur": "squeeze",
+  "on": [
+   "squeeze"
+  ],
+  "url": "/?fut=1&s=squeeze",
+  "rankVis": true,
+  "rows": 2,
+  "cnt": "2 / 134 coins match",
+  "n": 2,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Squeeze? ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "smart",
+  "cur": "smart",
+  "on": [
+   "smart"
+  ],
+  "url": "/?fut=1&s=smart",
+  "rankVis": true,
+  "rows": 78,
+  "cnt": "78 / 134 coins match",
+  "n": 78,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smart money holds ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "smUp",
+  "cur": "smUp",
+  "on": [
+   "smUp"
+  ],
+  "url": "/?fut=1&s=smUp",
+  "rankVis": true,
+  "rows": 15,
+  "cnt": "15 / 134 coins match",
+  "n": 15,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smart money rising ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "devDn",
+  "cur": "devDn",
+  "on": [
+   "devDn"
+  ],
+  "url": "/?fut=1&s=devDn",
+  "rankVis": true,
+  "rows": 1,
+  "cnt": "1 / 134 coins match",
+  "n": 1,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Dev selling ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "kol",
+  "cur": "kol",
+  "on": [
+   "kol"
+  ],
+  "url": "/?fut=1&s=kol",
+  "rankVis": true,
+  "rows": 120,
+  "cnt": "120 / 134 coins match",
+  "n": 120,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "KOLs holding ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "newA",
+  "cur": "all",
+  "on": [
+   "newA"
+  ],
+  "url": "/?fut=1&s=newA",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "mcTop",
+  "cur": "all",
+  "on": [
+   "mcTop"
+  ],
+  "url": "/?fut=1&s=mcTop",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "newF",
+  "cur": "newF",
+  "on": [
+   "newF"
+  ],
+  "url": "/?fut=1&s=newF",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "New on Futures ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "traded",
+  "cur": "traded",
+  "on": [
+   "traded"
+  ],
+  "url": "/?fut=1&s=traded",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Most traded ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "gain",
+  "cur": "gain",
+  "on": [
+   "gain"
+  ],
+  "url": "/?fut=1&s=gain",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Gainers ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "lose",
+  "cur": "lose",
+  "on": [
+   "lose"
+  ],
+  "url": "/?fut=1&s=lose",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Losers ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "liqBig",
+  "cur": "liqBig",
+  "on": [
+   "liqBig"
+  ],
+  "url": "/?fut=1&s=liqBig",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Biggest LP ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "liqSmall",
+  "cur": "liqSmall",
+  "on": [
+   "liqSmall"
+  ],
+  "url": "/?fut=1&s=liqSmall",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smallest LP ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "thin",
+  "cur": "thin",
+  "on": [
+   "thin"
+  ],
+  "url": "/?fut=1&s=thin",
+  "rankVis": true,
+  "rows": 45,
+  "cnt": "45 / 134 coins match",
+  "n": 45,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Thin LP ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "deep",
+  "cur": "deep",
+  "on": [
+   "deep"
+  ],
+  "url": "/?fut=1&s=deep",
+  "rankVis": true,
+  "rows": 17,
+  "cnt": "17 / 134 coins match",
+  "n": 17,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Deep LP ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "whale",
+  "cur": "whale",
+  "on": [
+   "whale"
+  ],
+  "url": "/?fut=1&s=whale",
+  "rankVis": true,
+  "rows": 64,
+  "cnt": "64 / 134 coins match",
+  "n": 64,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Whale-held ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "dist",
+  "cur": "dist",
+  "on": [
+   "dist"
+  ],
+  "url": "/?fut=1&s=dist",
+  "rankVis": true,
+  "rows": 7,
+  "cnt": "7 / 134 coins match",
+  "n": 7,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Distributed ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "float",
+  "cur": "float",
+  "on": [
+   "float"
+  ],
+  "url": "/?fut=1&s=float",
+  "rankVis": true,
+  "rows": 50,
+  "cnt": "50 / 134 coins match",
+  "n": 50,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Low float ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "never",
+  "cur": "never",
+  "on": [
+   "never"
+  ],
+  "url": "/?fut=1&s=never",
+  "rankVis": true,
+  "rows": 74,
+  "cnt": "74 / 134 coins match",
+  "n": 74,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Never pumped ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "watch",
+  "cur": "watch",
+  "on": [
+   "watch"
+  ],
+  "url": "/?fut=1&s=watch",
+  "rankVis": false,
+  "rows": 0,
+  "cnt": "0 / 134 coins match",
+  "n": 0,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Watchlist ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 1440,
+  "th": "light",
+  "fut": 1,
+  "pwa": 0,
+  "k": "wallet",
+  "cur": "wallet",
+  "on": [
+   "wallet"
+  ],
+  "url": "/?fut=1&s=watch",
+  "rankVis": false,
+  "rows": 0,
+  "cnt": "0 / 134 coins match",
+  "n": 0,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "My wallet BSC"
+  ],
+  "hs": false,
+  "chips": "My wallet ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "top5",
+  "cur": "top5",
+  "on": [
+   "top5"
+  ],
+  "url": "/?s=top5",
+  "rankVis": false,
+  "rows": 6,
+  "cnt": "6 / 134 coins match",
+  "n": 6,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Top 6 ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "sqz",
+  "cur": "sqz",
+  "on": [
+   "sqz"
+  ],
+  "url": "/?s=top5",
+  "rankVis": false,
+  "rows": 6,
+  "cnt": "6 / 134 coins match",
+  "n": 6,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Pump history",
+   "Listings & launches",
+   "Top 6 track record"
+  ],
+  "hs": false,
+  "chips": "Squeeze Top 5 ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "all",
+  "cur": "all",
+  "on": [
+   "all"
+  ],
+  "url": "/",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "tge",
+  "cur": "tge",
+  "on": [
+   "tge"
+  ],
+  "url": "/",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Pump history",
+   "Listings & launches",
+   "Top 6 track record"
+  ],
+  "hs": false,
+  "chips": "TGE / Airdrop ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "mul",
+  "cur": "mul",
+  "on": [
+   "mul"
+  ],
+  "url": "/?s=mul",
+  "rankVis": true,
+  "rows": 9,
+  "cnt": "9 / 134 coins match",
+  "n": 9,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Points ×2 / ×4 ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "hunt",
+  "cur": "hunt",
+  "on": [
+   "hunt"
+  ],
+  "url": "/?s=mul",
+  "rankVis": false,
+  "rows": 9,
+  "cnt": "9 / 134 coins match",
+  "n": 9,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Hunt mode Collecting data: 1 of 15 min. Keep this "
+  ],
+  "hs": false,
+  "chips": "Hunt mode (15 min) ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "anom",
+  "cur": "anom",
+  "on": [
+   "anom"
+  ],
+  "url": "/?s=anom",
+  "rankVis": true,
+  "rows": 34,
+  "cnt": "34 / 134 coins match",
+  "n": 34,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Anomalies ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "early",
+  "cur": "early",
+  "on": [
+   "early"
+  ],
+  "url": "/?s=early",
+  "rankVis": true,
+  "rows": 2,
+  "cnt": "2 / 134 coins match",
+  "n": 2,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Early money ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "wash",
+  "cur": "wash",
+  "on": [
+   "wash"
+  ],
+  "url": "/?s=wash",
+  "rankVis": true,
+  "rows": 5,
+  "cnt": "5 / 134 coins match",
+  "n": 5,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Suspected wash ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "brk",
+  "cur": "brk",
+  "on": [
+   "brk"
+  ],
+  "url": "/?s=brk",
+  "rankVis": true,
+  "rows": 3,
+  "cnt": "3 / 134 coins match",
+  "n": 3,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "7d breakout ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "fundX",
+  "cur": "fundX",
+  "on": [
+   "fundX"
+  ],
+  "url": "/?s=fundX",
+  "rankVis": true,
+  "rows": 5,
+  "cnt": "5 / 134 coins match",
+  "n": 5,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Funding outliers ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "squeeze",
+  "cur": "squeeze",
+  "on": [
+   "squeeze"
+  ],
+  "url": "/?s=squeeze",
+  "rankVis": true,
+  "rows": 2,
+  "cnt": "2 / 134 coins match",
+  "n": 2,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Squeeze? ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "smart",
+  "cur": "smart",
+  "on": [
+   "smart"
+  ],
+  "url": "/?s=smart",
+  "rankVis": true,
+  "rows": 78,
+  "cnt": "78 / 134 coins match",
+  "n": 78,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smart money holds ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "smUp",
+  "cur": "smUp",
+  "on": [
+   "smUp"
+  ],
+  "url": "/?s=smUp",
+  "rankVis": true,
+  "rows": 15,
+  "cnt": "15 / 134 coins match",
+  "n": 15,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smart money rising ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "devDn",
+  "cur": "devDn",
+  "on": [
+   "devDn"
+  ],
+  "url": "/?s=devDn",
+  "rankVis": true,
+  "rows": 1,
+  "cnt": "1 / 134 coins match",
+  "n": 1,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Dev selling ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "kol",
+  "cur": "kol",
+  "on": [
+   "kol"
+  ],
+  "url": "/?s=kol",
+  "rankVis": true,
+  "rows": 120,
+  "cnt": "120 / 134 coins match",
+  "n": 120,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "KOLs holding ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "newA",
+  "cur": "all",
+  "on": [
+   "newA"
+  ],
+  "url": "/?s=newA",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "mcTop",
+  "cur": "all",
+  "on": [
+   "mcTop"
+  ],
+  "url": "/?s=mcTop",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "newF",
+  "cur": "newF",
+  "on": [
+   "newF"
+  ],
+  "url": "/?s=newF",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "New on Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "traded",
+  "cur": "traded",
+  "on": [
+   "traded"
+  ],
+  "url": "/?s=traded",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Most traded ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "gain",
+  "cur": "gain",
+  "on": [
+   "gain"
+  ],
+  "url": "/?s=gain",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Gainers ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "lose",
+  "cur": "lose",
+  "on": [
+   "lose"
+  ],
+  "url": "/?s=lose",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Losers ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "liqBig",
+  "cur": "liqBig",
+  "on": [
+   "liqBig"
+  ],
+  "url": "/?s=liqBig",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Biggest LP ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "liqSmall",
+  "cur": "liqSmall",
+  "on": [
+   "liqSmall"
+  ],
+  "url": "/?s=liqSmall",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smallest LP ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "thin",
+  "cur": "thin",
+  "on": [
+   "thin"
+  ],
+  "url": "/?s=thin",
+  "rankVis": true,
+  "rows": 45,
+  "cnt": "45 / 134 coins match",
+  "n": 45,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Thin LP ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "deep",
+  "cur": "deep",
+  "on": [
+   "deep"
+  ],
+  "url": "/?s=deep",
+  "rankVis": true,
+  "rows": 17,
+  "cnt": "17 / 134 coins match",
+  "n": 17,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Deep LP ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "whale",
+  "cur": "whale",
+  "on": [
+   "whale"
+  ],
+  "url": "/?s=whale",
+  "rankVis": true,
+  "rows": 64,
+  "cnt": "64 / 134 coins match",
+  "n": 64,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Whale-held ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "dist",
+  "cur": "dist",
+  "on": [
+   "dist"
+  ],
+  "url": "/?s=dist",
+  "rankVis": true,
+  "rows": 7,
+  "cnt": "7 / 134 coins match",
+  "n": 7,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Distributed ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "float",
+  "cur": "float",
+  "on": [
+   "float"
+  ],
+  "url": "/?s=float",
+  "rankVis": true,
+  "rows": 50,
+  "cnt": "50 / 134 coins match",
+  "n": 50,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Low float ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "never",
+  "cur": "never",
+  "on": [
+   "never"
+  ],
+  "url": "/?s=never",
+  "rankVis": true,
+  "rows": 74,
+  "cnt": "74 / 134 coins match",
+  "n": 74,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Never pumped ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "watch",
+  "cur": "watch",
+  "on": [
+   "watch"
+  ],
+  "url": "/?s=watch",
+  "rankVis": false,
+  "rows": 0,
+  "cnt": "0 / 134 coins match",
+  "n": 0,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Watchlist ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "light",
+  "fut": 0,
+  "pwa": 1,
+  "k": "wallet",
+  "cur": "wallet",
+  "on": [
+   "wallet"
+  ],
+  "url": "/?s=watch",
+  "rankVis": false,
+  "rows": 0,
+  "cnt": "0 / 134 coins match",
+  "n": 0,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "My wallet BSC"
+  ],
+  "hs": false,
+  "chips": "My wallet ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "top5",
+  "cur": "top5",
+  "on": [
+   "top5"
+  ],
+  "url": "/?fut=1&s=top5",
+  "rankVis": false,
+  "rows": 6,
+  "cnt": "6 / 134 coins match",
+  "n": 6,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Top 6 ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "sqz",
+  "cur": "sqz",
+  "on": [
+   "sqz"
+  ],
+  "url": "/?fut=1&s=top5",
+  "rankVis": false,
+  "rows": 6,
+  "cnt": "6 / 134 coins match",
+  "n": 6,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Pump history",
+   "Listings & launches",
+   "Top 6 track record"
+  ],
+  "hs": false,
+  "chips": "Squeeze Top 5 ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "all",
+  "cur": "all",
+  "on": [
+   "all"
+  ],
+  "url": "/?fut=1",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "tge",
+  "cur": "tge",
+  "on": [
+   "tge"
+  ],
+  "url": "/?fut=1",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Pump history",
+   "Listings & launches",
+   "Top 6 track record"
+  ],
+  "hs": false,
+  "chips": "TGE / Airdrop ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "mul",
+  "cur": "mul",
+  "on": [
+   "mul"
+  ],
+  "url": "/?fut=1&s=mul",
+  "rankVis": true,
+  "rows": 9,
+  "cnt": "9 / 134 coins match",
+  "n": 9,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Points ×2 / ×4 ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "hunt",
+  "cur": "hunt",
+  "on": [
+   "hunt"
+  ],
+  "url": "/?fut=1&s=mul",
+  "rankVis": false,
+  "rows": 9,
+  "cnt": "9 / 134 coins match",
+  "n": 9,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Hunt mode Collecting data: 1 of 15 min. Keep this "
+  ],
+  "hs": false,
+  "chips": "Hunt mode (15 min) ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "anom",
+  "cur": "anom",
+  "on": [
+   "anom"
+  ],
+  "url": "/?fut=1&s=anom",
+  "rankVis": true,
+  "rows": 34,
+  "cnt": "34 / 134 coins match",
+  "n": 34,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Anomalies ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "early",
+  "cur": "early",
+  "on": [
+   "early"
+  ],
+  "url": "/?fut=1&s=early",
+  "rankVis": true,
+  "rows": 2,
+  "cnt": "2 / 134 coins match",
+  "n": 2,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Early money ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "wash",
+  "cur": "wash",
+  "on": [
+   "wash"
+  ],
+  "url": "/?fut=1&s=wash",
+  "rankVis": true,
+  "rows": 5,
+  "cnt": "5 / 134 coins match",
+  "n": 5,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Suspected wash ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "brk",
+  "cur": "brk",
+  "on": [
+   "brk"
+  ],
+  "url": "/?fut=1&s=brk",
+  "rankVis": true,
+  "rows": 3,
+  "cnt": "3 / 134 coins match",
+  "n": 3,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "7d breakout ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "fundX",
+  "cur": "fundX",
+  "on": [
+   "fundX"
+  ],
+  "url": "/?fut=1&s=fundX",
+  "rankVis": true,
+  "rows": 5,
+  "cnt": "5 / 134 coins match",
+  "n": 5,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Funding outliers ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "squeeze",
+  "cur": "squeeze",
+  "on": [
+   "squeeze"
+  ],
+  "url": "/?fut=1&s=squeeze",
+  "rankVis": true,
+  "rows": 2,
+  "cnt": "2 / 134 coins match",
+  "n": 2,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Squeeze? ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "smart",
+  "cur": "smart",
+  "on": [
+   "smart"
+  ],
+  "url": "/?fut=1&s=smart",
+  "rankVis": true,
+  "rows": 78,
+  "cnt": "78 / 134 coins match",
+  "n": 78,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smart money holds ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "smUp",
+  "cur": "smUp",
+  "on": [
+   "smUp"
+  ],
+  "url": "/?fut=1&s=smUp",
+  "rankVis": true,
+  "rows": 15,
+  "cnt": "15 / 134 coins match",
+  "n": 15,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smart money rising ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "devDn",
+  "cur": "devDn",
+  "on": [
+   "devDn"
+  ],
+  "url": "/?fut=1&s=devDn",
+  "rankVis": true,
+  "rows": 1,
+  "cnt": "1 / 134 coins match",
+  "n": 1,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Dev selling ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "kol",
+  "cur": "kol",
+  "on": [
+   "kol"
+  ],
+  "url": "/?fut=1&s=kol",
+  "rankVis": true,
+  "rows": 120,
+  "cnt": "120 / 134 coins match",
+  "n": 120,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "KOLs holding ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "newA",
+  "cur": "all",
+  "on": [
+   "newA"
+  ],
+  "url": "/?fut=1&s=newA",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "mcTop",
+  "cur": "all",
+  "on": [
+   "mcTop"
+  ],
+  "url": "/?fut=1&s=mcTop",
+  "rankVis": false,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "newF",
+  "cur": "newF",
+  "on": [
+   "newF"
+  ],
+  "url": "/?fut=1&s=newF",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "New on Futures ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "traded",
+  "cur": "traded",
+  "on": [
+   "traded"
+  ],
+  "url": "/?fut=1&s=traded",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Most traded ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "gain",
+  "cur": "gain",
+  "on": [
+   "gain"
+  ],
+  "url": "/?fut=1&s=gain",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Gainers ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "lose",
+  "cur": "lose",
+  "on": [
+   "lose"
+  ],
+  "url": "/?fut=1&s=lose",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Losers ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "liqBig",
+  "cur": "liqBig",
+  "on": [
+   "liqBig"
+  ],
+  "url": "/?fut=1&s=liqBig",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Biggest LP ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "liqSmall",
+  "cur": "liqSmall",
+  "on": [
+   "liqSmall"
+  ],
+  "url": "/?fut=1&s=liqSmall",
+  "rankVis": true,
+  "rows": 134,
+  "cnt": "134 / 134 coins match",
+  "n": 134,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Smallest LP ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "thin",
+  "cur": "thin",
+  "on": [
+   "thin"
+  ],
+  "url": "/?fut=1&s=thin",
+  "rankVis": true,
+  "rows": 45,
+  "cnt": "45 / 134 coins match",
+  "n": 45,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Thin LP ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "deep",
+  "cur": "deep",
+  "on": [
+   "deep"
+  ],
+  "url": "/?fut=1&s=deep",
+  "rankVis": true,
+  "rows": 17,
+  "cnt": "17 / 134 coins match",
+  "n": 17,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Deep LP ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "whale",
+  "cur": "whale",
+  "on": [
+   "whale"
+  ],
+  "url": "/?fut=1&s=whale",
+  "rankVis": true,
+  "rows": 64,
+  "cnt": "64 / 134 coins match",
+  "n": 64,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Whale-held ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "dist",
+  "cur": "dist",
+  "on": [
+   "dist"
+  ],
+  "url": "/?fut=1&s=dist",
+  "rankVis": true,
+  "rows": 7,
+  "cnt": "7 / 134 coins match",
+  "n": 7,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Distributed ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "float",
+  "cur": "float",
+  "on": [
+   "float"
+  ],
+  "url": "/?fut=1&s=float",
+  "rankVis": true,
+  "rows": 50,
+  "cnt": "50 / 134 coins match",
+  "n": 50,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Low float ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "never",
+  "cur": "never",
+  "on": [
+   "never"
+  ],
+  "url": "/?fut=1&s=never",
+  "rankVis": true,
+  "rows": 74,
+  "cnt": "74 / 134 coins match",
+  "n": 74,
+  "bad": 0,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Never pumped ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "watch",
+  "cur": "watch",
+  "on": [
+   "watch"
+  ],
+  "url": "/?fut=1&s=watch",
+  "rankVis": false,
+  "rows": 0,
+  "cnt": "0 / 134 coins match",
+  "n": 0,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "Top 6 potential",
+   "Binance Alpha market",
+   "Pump history"
+  ],
+  "hs": false,
+  "chips": "Watchlist ✕|Futures ✕",
+  "errs": ""
+ },
+ {
+  "w": 390,
+  "th": "dark",
+  "fut": 1,
+  "pwa": 0,
+  "k": "wallet",
+  "cur": "wallet",
+  "on": [
+   "wallet"
+  ],
+  "url": "/?fut=1&s=watch",
+  "rankVis": false,
+  "rows": 0,
+  "cnt": "0 / 134 coins match",
+  "n": 0,
+  "bad": null,
+  "futBad": null,
+  "FUTF": false,
+  "h": [
+   "My wallet BSC"
+  ],
+  "hs": false,
+  "chips": "My wallet ✕|Futures ✕",
+  "errs": ""
+ }
+]
