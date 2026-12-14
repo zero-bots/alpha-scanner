@@ -1,0 +1,691 @@
+symbol,name,chain,kind,listed,first_candle,alpha_end,spot_from,last_candle,buy_close,price_today,price_today_source,value_of_100,sell90_ath_value,dca_invested,dca_value,source,flag
+PREDICT,"Predict",BSC,spot,2026-12-11,2026-12-11,2026-12-11,2026-12-12,2026-12-14,0.61778982,0.676,last close 2026-12-14,109.42,124.24,400,374.59,binance-alpha+binance-spot,
+STRN,"Saturn",BSC,alpha,2026-12-09,2026-12-09,2026-12-14,,2026-12-14,0.11498352,0.06745,last close 2026-12-14,58.66,90.00,600,494.84,binance-alpha,
+SHARE,"ShareX",BSC,alpha,2026-11-24,2026-11-24,2026-12-14,,2026-12-14,0.05953683,0.06283996,last close 2026-12-14,105.55,94.99,2100,2166.69,binance-alpha,
+CLEAR,"Clearpool",Ethereum,alpha,2026-11-20,2026-11-20,2026-12-14,,2026-12-14,0.0209,0.01445867,last close 2026-12-14,69.18,95.17,2500,2141.15,binance-alpha,
+WARD,"Warden",BSC,alpha,2026-10-29,2026-10-29,2026-12-14,,2026-12-14,0.00412775,0.00139112,last close 2026-12-14,33.70,90.00,4700,3786.31,binance-alpha,
+AXIS,"Axis Robotics",Base,alpha,2026-10-21,2026-10-21,,,2026-12-14,0.26963510909232696,0.0607945991697013,last close 2026-12-14,22.55,108.32,5500,3589.47,geckoterminal:base:AXIS / USDC 0.01%,
+DNA,"NeoSoul",BSC,alpha,2026-10-16,2026-10-16,2026-12-14,,2026-12-14,0.28925987,0.13805,last close 2026-12-14,47.73,90.00,6000,5032.74,binance-alpha,
+DRV,"Derive",Base,alpha,2026-10-14,2026-10-14,,,2026-12-14,0.41789315273982097,0.296848014011661,last close 2026-12-14,71.03,90.00,6200,5553.31,geckoterminal:base:DRV / USDC 0.027%,
+CT,"Concrete",BSC,alpha,2026-09-30,2026-09-30,2026-12-14,,2026-12-14,0.41456623,0.13692789,last close 2026-12-14,33.03,109.18,7600,6437.83,binance-alpha,
+XDP,"Doppler Finance",Base,alpha,2026-09-28,2026-09-28,,,2026-12-14,0.0216926509120272,0.00947014767757531,last close 2026-12-14,43.66,98.77,7800,4649.72,geckoterminal:base:xdp / USDC 0.01%,
+GSTOCK,"Gstock",BSC,alpha,2026-09-25,2026-09-25,2026-12-14,,2026-12-14,0.02322238,0.00065095,last close 2026-12-14,2.80,97.74,8100,2493.34,binance-alpha,
+BREW,"BREW",BSC,alpha,2026-09-25,2026-09-25,2026-12-14,,2026-12-14,0.0146,0.00087955,last close 2026-12-14,6.02,90.00,8100,4522.91,binance-alpha,
+APM,"apM Fashion",BSC,alpha,2026-09-17,2026-09-17,2026-12-14,,2026-12-14,0.00614451,0.005166,last close 2026-12-14,84.08,92.64,8900,11044.58,binance-alpha,
+DGAI,"DGrid AI",BSC,alpha,2026-09-16,2026-09-16,2026-12-14,,2026-12-14,0.91622835,0.85071096,last close 2026-12-14,92.85,106.73,9000,9028.78,binance-alpha,
+NES,"Nesa",BSC,alpha,2026-09-10,2026-09-10,2026-12-14,,2026-12-14,0.1458078,0.1079981,last close 2026-12-14,74.07,186.16,9600,7121.96,binance-alpha,
+MEME,"A Meme Coin",Robinhood,alpha,2026-09-09,2026-09-09,,,2026-12-14,0.0624886878115202,0.004782613721868109,last close 2026-12-14,7.65,90.00,9700,7577.26,geckoterminal:robinhood:MEME / amc,
+4Stock,"4Stock",BSC,alpha,2026-09-09,2026-09-09,2026-12-14,,2026-12-14,0.033066,0.000905,last close 2026-12-14,2.74,90.00,9700,4095.05,binance-alpha,
+CNPY,"Canopy",BSC,alpha,2026-09-07,2026-09-07,2026-12-14,,2026-12-14,0.19336232,0.05069279,last close 2026-12-14,26.22,271.09,9900,3640.15,binance-alpha,
+AI,"Artificial Inu",Robinhood,alpha,2026-09-04,2026-09-04,,,2026-12-14,0.21322426584526696,0.0228777917219735,last close 2026-12-14,10.73,136.61,10200,5807.20,geckoterminal:robinhood:AI / NVDA,
+UP,"up",Robinhood,alpha,2026-09-04,2026-09-04,,,2026-12-14,0.640306352149568,0.10562126717634698,last close 2026-12-14,16.50,111.09,10200,6381.79,geckoterminal:robinhood:UP / WETH 1%,
+CASHCAT,"Cash Cat",Robinhood,alpha,2026-09-04,2026-09-04,,,2026-12-14,0.24696687381667198,0.049251162114740496,last close 2026-12-14,19.94,92.86,10200,6244.71,geckoterminal:robinhood:CASHCAT / WETH 0.3%,
+TAC,"TAC",BSC,alpha,2026-09-04,2026-09-04,2026-12-14,,2026-12-14,0.00262856,0.00094899,last close 2026-12-14,36.10,90.00,10200,7802.18,binance-alpha,
+CP,"Cluster Protocol",Base,alpha,2026-09-04,2026-09-04,,,2026-12-14,0.030829471336962195,0.00424481763927553,last close 2026-12-14,13.77,94.20,10200,5486.04,geckoterminal:base:CP / USDC,
+PONS,"Pons",Robinhood,alpha,2026-09-02,2026-09-02,,,2026-12-14,0.45603138130948095,0.138745575832884,last close 2026-12-14,30.42,181.73,10400,7136.10,geckoterminal:robinhood:PONS / WETH 1%,
+FLORK,"FLORK",BSC,alpha,2026-09-02,2026-09-02,2026-12-14,,2026-12-14,0.02010009,0.00107021,last close 2026-12-14,5.32,116.59,10400,5008.56,binance-alpha,
+DEBIT,"Teller",BSC,alpha,2026-08-26,2026-08-26,2026-12-14,,2026-12-14,1.11071,0.4215,last close 2026-12-14,37.95,342.32,11100,4951.85,binance-alpha,
+TMX,"TermMax",BSC,alpha,2026-08-25,2026-08-25,2026-12-14,,2026-12-14,0.147,0.001998,last close 2026-12-14,1.36,103.23,11200,5173.23,binance-alpha,
+牛来,"牛来",BSC,spot,2026-08-18,2026-08-18,2026-09-09,2026-09-10,2026-12-14,0.04179316,0.03273,last close 2026-12-14,78.31,290.59,11900,6732.88,binance-alpha+binance-spot,
+KII,"KiiChain",BSC,alpha,2026-08-14,2026-08-14,2026-12-14,,2026-12-14,0.0698249,0.07996226,last close 2026-12-14,114.52,117.88,12300,12816.56,binance-alpha,
+DOS,"DAPPOS",BSC,alpha,2026-08-10,2026-08-10,2026-12-14,,2026-12-14,0.41325069,0.05219666,last close 2026-12-14,12.63,90.00,12700,4393.46,binance-alpha,
+QUID,"Squid",Base,alpha,2026-08-04,2026-08-04,,,2026-12-14,0.1233931346665,0.0361002639310085,last close 2026-12-14,29.26,90.00,13300,8534.45,geckoterminal:base:QUID / USDC 0.01%,
+GRVT,"GRVT",BSC,alpha,2026-07-30,2026-07-30,2026-12-14,,2026-12-14,0.24323085,0.12498765,last close 2026-12-14,51.39,121.14,13800,9364.18,binance-alpha,
+MarsCoin,"MarsCoin",BSC,spot,2026-07-30,2026-07-30,2026-09-04,2026-09-05,2026-12-14,0.02884449,0.0378,last close 2026-12-14,131.05,751.34,13800,10203.23,binance-alpha+binance-spot,
+AEON,"AEON",BSC,alpha,2026-07-27,2026-07-27,2026-12-14,,2026-12-14,0.09944593,0.01196091,last close 2026-12-14,12.03,103.82,14100,5276.79,binance-alpha,
+DATAIP,"DATA Network",BSC,alpha,2026-07-02,2026-07-02,2026-12-14,,2026-12-14,0.30245447,0.05870247,last close 2026-12-14,19.41,92.17,16600,6865.57,binance-alpha,
+CAP,"Cap",BSC,alpha,2026-06-26,2026-06-26,2026-12-14,,2026-12-14,0.02932308,0.13022431,last close 2026-12-14,444.10,399.69,17200,48383.39,binance-alpha,
+NES,"Nesa",BSC,delisted,2026-06-24,2026-06-24,2026-09-05,,2026-09-05,0.277,0.0003124752215355892,binance-wallet list price (on-chain) 2026-12-14,0.11,96.74,7400,22.74,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ARX,"Arcium",BSC,alpha,2026-06-22,2026-06-22,2026-12-14,,2026-12-14,0.29723677,0.15346685,last close 2026-12-14,51.63,99.97,17600,15360.15,binance-alpha,
+RE,"Re Protocol",Ethereum,spot,2026-06-18,2026-06-18,2026-06-18,2026-06-19,2026-12-14,0.4400001,0.1672,last close 2026-12-14,38.00,205.53,18000,8244.89,binance-alpha+binance-spot,
+O,"o1.exchange",BSC,alpha,2026-06-17,2026-06-17,2026-12-14,,2026-12-14,0.65938407,0.82663179,last close 2026-12-14,125.36,126.24,18100,28926.08,binance-alpha,
+H,"Humanity",Ethereum,alpha,2026-06-17,2026-06-17,2026-12-14,,2026-12-14,0.24,0.004696,last close 2026-12-14,1.96,90.00,18100,3149.39,binance-alpha,
+QAIT,"Sealcoin",BSC,alpha,2026-05-28,2026-05-28,2026-12-14,,2026-12-14,0.0168,0.00043079,last close 2026-12-14,2.56,156.29,20100,4904.65,binance-alpha,
+CTR,"Citrea",Base,alpha,2026-05-26,2026-06-15,,,2026-12-14,0.0120751455705432,0.0160804261187656,last close 2026-12-14,133.17,138.63,18300,26765.57,geckoterminal:base:CTR / USDC 0.019%,bought at first available close 2026-06-15 (listed 2026-05-26)
+SLX,"Solstice",BSC,alpha,2026-05-25,2026-05-25,2026-12-14,,2026-12-14,0.20753575,0.02145227,last close 2026-12-14,10.34,251.25,20400,7182.36,binance-alpha,
+NEX,"Nexus",BSC,alpha,2026-05-20,2026-05-20,2026-12-14,,2026-12-14,0.000005402,5.1e-7,last close 2026-12-14,9.44,95.63,20900,10448.63,binance-alpha,
+ZEST,"Zest Protocol",BSC,alpha,2026-05-19,2026-05-19,2026-12-14,,2026-12-14,0.14457496,0.10976019,last close 2026-12-14,75.92,185.90,21000,14192.59,binance-alpha,
+BABYSHARK,"BabyShark",BSC,alpha,2026-05-14,2026-05-14,2026-12-14,,2026-12-14,0.041,0.00059229,last close 2026-12-14,1.44,90.00,21500,4180.85,binance-alpha,
+PHAROS,"Pharos",Base,alpha,2026-05-13,2026-12-02,,,2026-12-14,0.6601060583973309,0.691997799330963,last close 2026-12-14,104.83,102.29,1300,1434.19,geckoterminal:base:PROS / USDC 0.002%,bought at first available close 2026-12-02 (listed 2026-05-13)
+SHARE,"ShareX Token",BSC,delisted,2026-05-08,2026-05-08,2026-11-24,,2026-11-24,0.58567542,0.01985317702838411,binance-wallet list price (on-chain) 2026-12-14,3.39,422.59,20100,1156.27,binance-alpha,no Binance candles after 2026-11-24; on-chain price
+BILL,"Billions Network",BSC,alpha,2026-05-04,2026-05-04,2026-12-14,,2026-12-14,0.04700796,0.00367632,last close 2026-12-14,7.82,398.80,22500,7429.30,binance-alpha,
+AIGENSYN,"Gensyn",Ethereum,spot,2026-04-29,2026-04-29,2026-05-14,2026-05-15,2026-12-14,0.05173272,0.01087,last close 2026-12-14,21.01,90.00,23000,12289.97,binance-alpha+binance-spot,
+ACN,"AITECH Cloud Network",Ethereum,alpha,2026-04-29,2026-04-29,2026-12-14,,2026-12-14,0.0111,0.00224757,last close 2026-12-14,20.25,119.93,23000,10539.10,binance-alpha,
+CHIP,"USD.AI",Arbitrum,spot,2026-04-21,2026-04-21,2026-04-21,2026-04-22,2026-12-14,0.05837793,0.01926,last close 2026-12-14,32.99,173.96,23800,12964.82,binance-alpha+binance-spot,
+OPG,"OpenGradient",BSC,spot,2026-04-21,2026-04-21,2026-05-22,2026-05-23,2026-12-14,0.38316191,0.1423,last close 2026-12-14,37.14,90.00,23800,25584.86,binance-alpha+binance-spot,
+XOMon,"Exxon Mobil (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+VRTon,"Vertiv (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+UNHon,"UnitedHealth (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+UBERon,"Uber (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+TCOMon,"Trip.com Group (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+SNOWon,"Snowflake (Ondo)",BSC,stock,2026-04-16,2026-10-12,,,2026-12-14,351.23122986350097,280.31215233616297,last close 2026-12-14,79.81,93.24,3700,3532.14,geckoterminal:bsc:SNOWon/JPF pancakeswap,bought at first available close 2026-10-12 (listed 2026-04-16)
+SMCIon,"Super Micro Computer (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+SHOPon,"Shopify (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+RIVNon,"Rivian Automotive (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+QCOMon,"Qualcomm (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+QBTSon,"D-Wave Quantum (Ondo)",BSC,stock,2026-04-16,2026-10-09,,,2026-12-10,13.989447509564899,9.003721,binance-wallet list price (on-chain) 2026-12-14,64.36,90.00,1800,1516.00,geckoterminal:bsc:QBTSon/USDT uniswap,bought at first available close 2026-10-09 (listed 2026-04-16); no Binance candles after 2026-12-10; on-chain price
+PSQon,"ProShares Short QQQ (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+PFEon,"Pfizer (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+PBRon,"Petrobras (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+OKLOon,"Oklo (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+NVOon,"Novo Nordisk (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+MRVLon,"Marvell Technology (Ondo)",BSC,stock,2026-04-16,2026-07-18,,,2026-12-14,147.39150573087198,126.95938740377798,last close 2026-12-14,86.14,145.59,4200,2889.07,geckoterminal:bsc:MRVLon/USDT uniswap,bought at first available close 2026-07-18 (listed 2026-04-16)
+MRNAon,"Moderna (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+MPon,"MP Materials (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+MARAon,"MARA Holdings (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+LRCXon,"Lam Research (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+LMTon,"Lockheed (Ondo)",BSC,stock,2026-04-16,2026-07-10,,,2026-12-14,508.725351081083,507.58552848442196,last close 2026-12-14,99.78,90.00,300,299.69,geckoterminal:bsc:LMTon/USDT uniswap,bought at first available close 2026-07-10 (listed 2026-04-16)
+LLYon,"Eli Lilly (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+KOon,"Coca-Cola (Ondo)",BSC,stock,2026-04-16,2026-06-11,,,2026-12-14,84.4157437663169,95.8832791400189,last close 2026-12-14,113.58,109.48,11000,11443.11,geckoterminal:bsc:KOon/USDT uniswap,bought at first available close 2026-06-11 (listed 2026-04-16)
+IVVon,"iShares Core S&P 500 ETF (Ondo)",BSC,stock,2026-04-16,2026-04-26,,,2026-10-07,3522.69672285931,719.8033603165851,binance-wallet list price (on-chain) 2026-12-14,20.43,90.00,1500,2488.72,geckoterminal:bsc:IVVon/USDT uniswap,bought at first available close 2026-04-26 (listed 2026-04-16); no Binance candles after 2026-10-07; on-chain price
+IEMGon,"iShares Core MSCI Emerging Markets ETF (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+HIMSon,"Hims & Hers Health (Ondo)",BSC,stock,2026-04-16,2026-09-25,,,2026-12-14,29.300326300986395,12.2562737265416,last close 2026-12-14,41.83,126.34,4800,2949.96,geckoterminal:bsc:HIMSon/JPF pancakeswap,bought at first available close 2026-09-25 (listed 2026-04-16)
+GRABon,"Grab Holdings (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+GMEon,"GameStop (Ondo)",BSC,stock,2026-04-16,2026-08-03,,,2026-12-14,19.1088482734331,21.159011588444198,last close 2026-12-14,110.73,133.38,13300,12279.74,geckoterminal:bsc:GMEon/USDT pancakeswap,bought at first available close 2026-08-03 (listed 2026-04-16)
+EEMon,"iShares MSCI Emerging Markets ETF (Ondo)",BSC,stock,2026-04-16,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+XMN,"xMoney Token",Sui,spot,2026-04-15,2026-04-15,2026-12-14,,2026-12-14,0.00621409,0.00015,last close 2026-12-14,2.41,90.00,24400,6479.94,binance-alpha,
+ST,"Sentio",BSC,alpha,2026-04-15,2026-04-15,2026-12-14,,2026-12-14,0.08810586,0.00706259,last close 2026-12-14,8.02,98.22,24400,12735.29,binance-alpha,
+GENIUS,"Genius",BSC,spot,2026-04-13,2026-04-13,2026-05-22,2026-05-23,2026-12-14,0.5362863,0.2517,last close 2026-12-14,46.93,125.49,24600,17475.90,binance-alpha+binance-spot,
+CRMon,"Salesforce (Ondo)",BSC,stock,2026-04-13,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+COSTon,"Costco (Ondo)",BSC,stock,2026-04-13,2026-11-17,,,2026-12-14,1109.0640586478598,1076.6532148965398,last close 2026-12-14,97.08,94.01,1300,1259.08,geckoterminal:bsc:COSTon/JPF pancakeswap,bought at first available close 2026-11-17 (listed 2026-04-13)
+COPon,"ConocoPhillips (Ondo)",BSC,stock,2026-04-13,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+BILIon,"Bilibili (Ondo)",BSC,stock,2026-04-13,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+BIDUon,"Baidu (Ondo)",BSC,stock,2026-04-13,2026-12-07,,,2026-12-13,64.77929774737969,63.54344177695549,last close 2026-12-13,98.09,90.00,500,495.19,geckoterminal:bsc:BIDUon/USDT uniswap,bought at first available close 2026-12-07 (listed 2026-04-13)
+ASMLon,"ASML Holding NV (Ondo)",BSC,stock,2026-04-13,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+APPon,"AppLovin (Ondo)",BSC,stock,2026-04-13,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+ANETon,"Arista Networks (Ondo)",BSC,stock,2026-04-13,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+ACNon,"Accenture (Ondo)",BSC,stock,2026-04-13,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+AMATon,"Applied Materials (Ondo)",BSC,stock,2026-04-13,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+REMXon,"VanEck Rare Earth and Strategic Metals ETF (Ondo)",BSC,stock,2026-04-10,2026-10-04,,,2026-12-14,65.6118324244338,41.4835840045376,last close 2026-12-14,63.23,90.00,6000,5109.46,geckoterminal:bsc:REMXon/BNB uniswap,bought at first available close 2026-10-04 (listed 2026-04-10)
+PYPLon,"PayPal (Ondo)",BSC,stock,2026-04-10,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+OXYon,"Occidental Petroleum (Ondo)",BSC,stock,2026-04-10,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+ONDSon,"Ondas Holdings (Ondo)",BSC,stock,2026-04-10,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+NFLXon,"Netflix (Ondo)",BSC,stock,2026-04-10,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+IRENon,"IREN (Ondo)",BSC,stock,2026-04-10,2026-09-28,,,2026-12-14,1.04052308025878,0.8803725298440399,last close 2026-12-14,84.61,90.03,4900,4561.65,geckoterminal:bsc:IRENon/JPF pancakeswap,bought at first available close 2026-09-28 (listed 2026-04-10)
+CVXon,"Chevron (Ondo)",BSC,stock,2026-04-10,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+BMNRon,"BitMine Immersion Technologies (Ondo)",BSC,stock,2026-04-10,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+ARMon,"Arm Holdings plc (Ondo)",BSC,stock,2026-04-10,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+USOon,"United States Oil Fund (Ondo)",BSC,stock,2026-04-10,2026-09-14,,,2026-12-14,162.068568183445,136.939011685063,last close 2026-12-14,84.49,93.77,8400,7717.67,geckoterminal:bsc:USOon/USDT uniswap,bought at first available close 2026-09-14 (listed 2026-04-10)
+TSMon,"Taiwan Semiconductor Manufacturing (Ondo)",BSC,stock,2026-04-09,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+TQQQon,"ProShares UltraPro QQQ (Ondo)",BSC,stock,2026-04-09,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+SQQQon,"ProShares UltraPro Short QQQ (Ondo)",BSC,stock,2026-04-09,2026-08-03,,,2026-12-14,41.93505472008609,47.5866865520046,last close 2026-12-14,113.48,110.13,11700,13698.58,geckoterminal:bsc:SQQQon/USDT pancakeswap,bought at first available close 2026-08-03 (listed 2026-04-09)
+PDDon,"PDD Holdings (Ondo)",BSC,stock,2026-04-09,2026-09-08,,,2026-12-14,79.38519518201599,86.9158105812228,last close 2026-12-14,109.49,103.94,9800,10512.32,geckoterminal:bsc:PDDon/USDT pancakeswap,bought at first available close 2026-09-08 (listed 2026-04-09)
+PALLon,"abrdn Physical Palladium Shares ETF (Ondo)",BSC,stock,2026-04-09,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+GLDon,"SPDR Gold Shares (Ondo)",BSC,stock,2026-04-09,2026-06-12,,,2026-12-14,507.38938204238497,336.41293834127896,last close 2026-12-14,66.30,90.00,13500,12074.99,geckoterminal:bsc:GLDon/USDT uniswap,bought at first available close 2026-06-12 (listed 2026-04-09)
+COPXon,"Global X Copper Miners ETF (Ondo)",BSC,stock,2026-04-09,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+AVGOon,"Broadcom (Ondo)",BSC,stock,2026-04-09,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+AMDon,"AMD (Ondo)",BSC,stock,2026-04-09,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+ADBEon,"Adobe (Ondo)",BSC,stock,2026-04-09,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+CHECK,"Checkmate",Base,alpha,2026-04-02,2026-06-15,,,2026-12-14,0.0651543497763476,0.0053297004968075,last close 2026-12-14,8.18,90.00,18300,8663.13,geckoterminal:base:CHECK / USDC 0.25%,bought at first available close 2026-06-15 (listed 2026-04-02)
+EDGE,"edgeX",BSC,alpha,2026-03-31,2026-03-31,2026-12-14,,2026-12-14,0.6582576,0.16381808,last close 2026-12-14,24.89,206.62,25900,10296.69,binance-alpha,
+R2,"R2 Protocol",BSC,alpha,2026-03-30,2026-03-30,2026-12-14,,2026-12-14,0.01312163,0.007111,last close 2026-12-14,54.19,90.00,26000,92836.22,binance-alpha,
+BASED,"Based",BSC,alpha,2026-03-30,2026-03-30,2026-12-14,,2026-12-14,0.11883186,0.04391621,last close 2026-12-14,36.96,124.88,26000,17690.27,binance-alpha,
+PRL,"Perle",BSC,alpha,2026-03-25,2026-03-25,2026-12-14,,2026-12-14,0.16385436,0.05587121,last close 2026-12-14,34.10,247.75,26500,11349.05,binance-alpha,
+PLAY,"PlaysOut",Base,alpha,2026-03-23,2026-06-15,,,2026-12-14,0.030659991819759,0.0057012607760678095,last close 2026-12-14,18.60,121.31,18300,6228.33,geckoterminal:base:PLAY / USDC 0.01%,bought at first available close 2026-06-15 (listed 2026-03-23)
+CYS,"Cysic",BSC,alpha,2026-03-20,2025-12-11,2026-12-14,,2026-12-14,0.23425667,0.0387259,last close 2026-12-14,16.53,642.53,36900,7542.85,binance-alpha,
+KAT,"Katana",BSC,spot,2026-03-18,2026-03-18,2026-03-18,2026-03-19,2026-12-14,0.01765,0.00227,last close 2026-12-14,12.86,126.20,27200,12526.22,binance-alpha+binance-spot,
+CFG,"Centrifuge",Ethereum,spot,2026-03-16,2026-03-16,2026-03-16,2026-03-17,2026-12-14,0.205,0.0476,last close 2026-12-14,23.22,136.36,27400,10171.88,binance-alpha+binance-spot,
+UP,"Unitas",BSC,alpha,2026-03-13,2026-03-13,2026-12-14,,2026-12-14,0.06352246,0.11103597,last close 2026-12-14,174.80,735.85,27700,14642.15,binance-alpha,
+SN3,"Nebula3",BSC,delisted,2026-03-11,2026-03-11,2026-09-04,,2026-09-04,0.016,0.000004977709357416033,binance-wallet list price (on-chain) 2026-12-14,0.03,90.00,17800,173.49,binance-alpha,dead (<1% of listing)
+龙虾,"龙虾",BSC,alpha,2026-03-10,2026-03-10,2026-12-14,,2026-12-14,0.01225934,0.00960531,last close 2026-12-14,78.35,1747.54,28000,20590.66,binance-alpha,
+Freedom of Money,"Freedom of Money",BSC,alpha,2026-03-10,2026-03-10,2026-12-14,,2026-12-14,0.00925502,0.0007142,last close 2026-12-14,7.72,197.12,28000,7603.48,binance-alpha,
+LAB,"LAB",BSC,alpha,2026-03-10,2025-10-14,2026-12-14,,2026-12-14,0.13220253,0.02109871,last close 2026-12-14,15.96,13421.51,42700,9253.41,binance-alpha,
+SIGMA,"SigmaDotMoney",BSC,alpha,2026-03-10,2025-10-21,2026-12-14,,2026-12-14,0.03259,0.00322021,last close 2026-12-14,9.88,254.71,42000,20311.74,binance-alpha,
+AIA,"DeAgentAI",BSC,alpha,2026-03-10,2025-12-15,2026-12-14,,2026-12-14,0.22552151,0.04484283,last close 2026-12-14,19.88,98.45,36500,22986.29,binance-alpha,
+MAGMA,"Magma Finance",Sui,alpha,2026-03-06,2025-12-16,2026-12-14,,2026-12-14,0.138,0.20044127,last close 2026-12-14,145.25,524.32,36400,39344.46,binance-alpha,
+OPN,"Opinion",BSC,spot,2026-03-05,2026-03-05,2026-03-05,2026-03-06,2026-12-14,0.47866101,0.0254,last close 2026-12-14,5.31,90.00,28500,11429.40,binance-alpha+binance-spot,
+IN,"INFINIT",BSC,alpha,2026-03-05,2025-08-07,2026-12-14,,2026-12-14,0.09235259,0.01672237,last close 2026-12-14,18.11,186.94,49500,16841.34,binance-alpha,
+BLUAI,"Bluwhale",BSC,alpha,2026-03-05,2025-10-21,2026-12-14,,2026-12-14,0.01853024,0.00621679,last close 2026-12-14,33.55,152.67,42000,31907.32,binance-alpha,
+ROBO,"Fabric Protocol",BSC,spot,2026-03-04,2026-02-27,2026-03-04,2026-03-05,2026-12-14,0.04036476,0.0025,last close 2026-12-14,6.19,125.96,29100,7903.09,binance-alpha+binance-spot,
+BSB,"Block Street",BSC,alpha,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,0.12700001,0.06347649,last close 2026-12-14,49.98,782.32,28600,14042.13,binance-alpha,
+IAUon,"iShares Gold Trust (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,96.64,70.71,last close 2026-12-14,73.17,90.99,28600,25144.72,binance-alpha,
+BABAon,"Alibaba (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,133.7,88.02,last close 2026-12-14,65.83,98.58,28600,22287.01,binance-alpha,
+MSTRon,"MicroStrategy (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,145.66,61.96,last close 2026-12-14,42.54,120.83,28600,14936.48,binance-alpha,
+MUon,"Micron Technology (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,401.15,799.48,last close 2026-12-14,199.30,275.70,28600,32168.65,binance-alpha,
+PLTRon,"Palantir Technologies (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,153.07,179.59,last close 2026-12-14,117.33,122.59,28600,33565.36,binance-alpha,
+INTCon,"Intel (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,45.72,54.48,last close 2026-12-14,119.16,274.13,28600,19747.06,binance-alpha,
+SLVon,"iShares Silver Trust (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,74.5,38.3,last close 2026-12-14,51.41,96.83,28600,19450.89,binance-alpha,
+ORCLon,"Oracle (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,152.59,103.04,last close 2026-12-14,67.53,142.55,28600,20471.32,binance-alpha,
+COINon,"Coinbase (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,209.07,100.16,last close 2026-12-14,47.91,92.60,28600,17856.29,binance-alpha,
+HOODon,"Robinhood Markets (Ondo)",BSC,stock,2026-03-04,2026-03-04,2026-12-14,,2026-12-14,82.63,68.72,last close 2026-12-14,83.17,137.40,28600,22567.83,binance-alpha,
+BTW,"Bitway",BSC,alpha,2026-03-02,2026-03-02,2026-12-14,,2026-12-14,0.00830999,4.18024689,last close 2026-12-14,50303.87,48448.78,28800,2790410.76,binance-alpha,
+LYN,"Everlyn AI",BSC,delisted,2026-02-25,2025-10-06,2026-12-14,,2026-12-14,0.2755406,0.01782427,last close 2026-12-14,6.47,116.61,43500,18862.81,binance-alpha,
+GUA,"SUPERFORTUNE",BSC,alpha,2026-02-24,2025-11-27,2026-12-14,,2026-12-14,0.14289531,0.0346,last close 2026-12-14,24.21,1025.76,38300,19119.03,binance-alpha,
+SPYon,"SPDR S&P 500 ETF (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,685.01,709.44,last close 2026-12-14,103.57,102.77,29400,28466.48,binance-alpha,
+QQQon,"Invesco QQQ (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,608,648.99,last close 2026-12-14,106.74,112.58,29400,28025.67,binance-alpha,
+TSLAon,"Tesla (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,409.42,354.43,last close 2026-12-14,86.57,98.51,29400,27628.02,binance-alpha,
+MSFTon,"Microsoft (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,389.17,439.75,last close 2026-12-14,113.00,128.60,29400,29376.12,binance-alpha,
+METAon,"Meta Platforms (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,635.71,692.58,last close 2026-12-14,108.95,110.11,29400,32732.13,binance-alpha,
+CRCLon,"Circle Internet Group (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,61.07,45.01,last close 2026-12-14,73.70,195.34,29400,16859.14,binance-alpha,
+AAPLon,"Apple (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,270.56,340.06,last close 2026-12-14,125.69,119.58,29400,32779.46,binance-alpha,
+GOOGLon,"Alphabet Class A (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,311,273.49,last close 2026-12-14,87.94,116.92,29400,24327.59,binance-alpha,
+AMZNon,"Amazon (Ondo)",BSC,stock,2026-02-24,2026-02-24,2026-12-14,,2026-12-14,208.72,250,last close 2026-12-14,119.78,120.52,29400,29830.33,binance-alpha,
+TRUTH,"Swarm Network",Sui,alpha,2026-02-20,2025-10-01,2026-12-14,,2026-12-14,0.01460768,0.00593096,last close 2026-12-14,40.60,260.22,44000,20236.38,binance-alpha,
+VELVET,"Velvet",BSC,alpha,2026-02-18,2025-07-10,2026-12-14,,2026-12-14,0.0642,0.06498499,last close 2026-12-14,101.22,2649.03,52300,33541.16,binance-alpha,
+IP,"Story",BSC,delisted,2026-02-12,2026-02-12,2026-07-02,,2026-07-02,1.1235,0.01029803386082591,binance-wallet list price (on-chain) 2026-12-14,0.92,96.07,14100,287.82,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ESP,"Espresso",Arbitrum,spot,2026-02-12,2026-02-12,2026-02-12,2026-02-13,2026-12-14,0.0720195,0.09097,last close 2026-12-14,126.31,225.05,30600,35656.66,binance-alpha+binance-spot,
+NVDAon,"NVIDIA (Ondo)",BSC,stock,2026-02-12,2026-02-24,2026-12-14,,2026-12-14,192.76,128.19,last close 2026-12-14,66.50,112.20,29400,19299.18,binance-alpha,bought at first available close 2026-02-24 (listed 2026-02-12)
+COAI,"ChainOpera AI",BSC,alpha,2026-02-09,2025-09-25,2026-12-14,,2026-12-14,0.22239835,0.17317429,last close 2026-12-14,77.87,8838.20,44600,23810.45,binance-alpha,
+STABLE,"Stable",BSC,alpha,2026-02-06,2025-12-08,2026-12-14,,2026-12-14,0.02150974,0.01229847,last close 2026-12-14,57.18,171.15,37200,18258.69,binance-alpha,
+RNBW,"Rainbow",Base,alpha,2026-02-05,2026-06-15,,,2026-12-14,0.014447930332294499,0.00948061177673459,last close 2026-12-14,65.62,191.89,18300,11147.74,geckoterminal:base:RNBW / USDC 1%,bought at first available close 2026-06-15 (listed 2026-02-05)
+ICNT,"Impossible Cloud Network",Base,alpha,2026-02-05,2026-04-20,,,2026-12-14,0.38518407019697193,0.41004311731399395,last close 2026-12-14,106.45,100.02,18300,36240.50,geckoterminal:base:ICNT / USDC 0.05%,bought at first available close 2026-04-20 (listed 2026-02-05)
+JCT,"Janction",BSC,alpha,2026-02-05,2025-11-10,2026-12-14,,2026-12-14,0.00692277,0.00084357,last close 2026-12-14,12.19,147.72,40000,14664.48,binance-alpha,
+WARD,"Warden Protocol",BSC,delisted,2026-02-04,2026-02-04,2026-10-29,,2026-10-29,0.08546563,0.00003699315284801761,binance-wallet list price (on-chain) 2026-12-14,0.04,141.07,26800,229.24,binance-alpha,dead (<1% of listing)
+TRIA,"Tria",BSC,alpha,2026-02-03,2026-02-03,2026-12-14,,2026-12-14,0.01909133,0.00231469,last close 2026-12-14,12.12,234.22,31500,11613.31,binance-alpha,
+ELON,"Echelon",BSC,delisted,2026-02-02,2026-02-02,2026-12-14,,2026-12-14,0.62112493,0.01786,last close 2026-12-14,2.88,90.00,31600,9524.70,binance-alpha,
+ZAMA,"Zama",BSC,spot,2026-02-02,2026-02-02,2026-02-02,2026-02-03,2026-12-14,0.03870159,0.03481,last close 2026-12-14,89.94,236.50,31600,30956.84,binance-alpha+binance-spot,
+INX,"Infinex",BSC,alpha,2026-01-30,2026-01-30,2026-12-14,,2026-12-14,0.02130132,0.00321057,last close 2026-12-14,15.07,90.00,31900,14834.65,binance-alpha,
+KIN,"Kindred Labs",BSC,delisted,2026-01-30,2026-01-30,2026-10-09,,2026-10-09,0.02329,0.0001872396958391065,binance-wallet list price (on-chain) 2026-12-14,0.80,148.26,25300,1390.44,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+PIGGY,"Piggycell",BSC,alpha,2026-01-29,2026-01-29,2026-12-14,,2026-12-14,0.07354842,0.00800126,last close 2026-12-14,10.88,93.26,32000,12745.26,binance-alpha,
+BIRB,"Moonbirds",Solana,alpha,2026-01-28,2026-01-28,2026-12-14,,2026-12-14,0.3405,0.06647106,last close 2026-12-14,19.52,90.00,32100,26671.23,binance-alpha,
+ARTX,"ULTILAND",BSC,alpha,2026-01-28,2025-11-21,2026-12-14,,2026-12-14,0.18237925,0.10196152,last close 2026-12-14,55.91,312.32,38900,29715.60,binance-alpha,
+BTG,"Openverse Network",BSC,alpha,2026-01-28,2025-10-02,2026-12-14,,2026-12-14,5.12502295,0.6429058,last close 2026-12-14,12.54,315.91,43900,23408.96,binance-alpha,
+NAORIS,"Naoris Protocol",BSC,alpha,2026-01-28,2025-07-31,2026-12-14,,2026-12-14,0.05416822,0.0211776,last close 2026-12-14,39.10,199.41,50200,33594.94,binance-alpha,
+XPIN,"XPIN Network",BSC,alpha,2026-01-27,2025-08-22,2026-12-14,,2026-12-14,0.00054548,0.00066938,last close 2026-12-14,122.71,1415.00,48000,26069.07,binance-alpha,
+WMTX,"WorldMobileToken",BSC,delisted,2026-01-26,2026-01-26,2026-12-14,,2026-12-14,0.0537444,0.01506647,last close 2026-12-14,28.03,157.58,32300,16024.13,binance-alpha,
+PENGUIN,"Nietzschean Penguin",Solana,delisted,2026-01-24,2026-01-24,2026-09-04,,2026-09-04,0.13646699,0.001415037063717017,binance-wallet list price (on-chain) 2026-12-14,1.04,90.00,22400,14004.28,binance-alpha,no Binance candles after 2026-09-04; on-chain price
+memes,"memes will continue",BSC,delisted,2026-01-24,2026-01-24,2026-10-23,,2026-10-23,0.01165315,0.000048163067972943856,binance-wallet list price (on-chain) 2026-12-14,0.41,94.66,27300,1743.20,binance-alpha,dead (<1% of listing)
+SPACE,"Spacecoin",BSC,delisted,2026-01-23,2026-01-23,2026-12-14,,2026-12-14,0.01754392,0.00375817,last close 2026-12-14,21.42,94.36,32600,22307.90,binance-alpha,
+FIGHT,"FIGHT",BSC,alpha,2026-01-22,2026-01-22,2026-12-14,,2026-12-14,0.02384891,0.0404623,last close 2026-12-14,169.66,152.69,32700,328801.10,binance-alpha,
+SENT,"Sentient",BSC,spot,2026-01-22,2026-01-22,2026-01-22,2026-01-23,2026-12-14,0.02497001,0.02253,last close 2026-12-14,90.23,172.97,32700,42396.75,binance-alpha+binance-spot,
+SKR,"Seeker",Solana,alpha,2026-01-22,2026-01-22,2026-12-14,,2026-12-14,0.04299977,0.00833783,last close 2026-12-14,19.39,90.00,32700,21604.75,binance-alpha,
+GWEI,"ETHGas",BSC,alpha,2026-01-21,2026-01-21,2026-12-14,,2026-12-14,0.02675,0.01029552,last close 2026-12-14,38.49,609.36,32800,12070.54,binance-alpha,
+1,"Ucan fix life in1day",BSC,alpha,2026-01-20,2026-01-20,2026-12-14,,2026-12-14,0.01391429,0.000242,last close 2026-12-14,1.74,90.00,32900,20995.55,binance-alpha,
+哭哭马,"错版马",BSC,delisted,2026-01-20,2026-01-20,2026-10-23,,2026-10-23,0.00310112,0.00006525865295926349,binance-wallet list price (on-chain) 2026-12-14,2.10,146.67,27700,1832.38,binance-alpha,no Binance candles after 2026-10-23; on-chain price
+ACU,"Acurast",BSC,alpha,2026-01-20,2026-01-20,2026-12-14,,2026-12-14,0.0893858,0.09170608,last close 2026-12-14,102.60,288.89,32900,30483.60,binance-alpha,
+ELSA,"HeyElsa",Base,alpha,2026-01-20,2026-06-15,,,2026-12-14,0.0485210453544232,0.105328286842165,last close 2026-12-14,217.08,215.60,18300,34437.42,geckoterminal:base:ELSA / USDC 0.01%,bought at first available close 2026-06-15 (listed 2026-01-20)
+ROLL,"RollX",Base,alpha,2026-01-16,2026-06-15,,,2026-12-14,0.0728365251619678,0.051510709037377894,last close 2026-12-14,70.72,286.73,18300,12169.17,geckoterminal:base:ROLL / USDC 0.01%,bought at first available close 2026-06-15 (listed 2026-01-16)
+FUN,"Sport.fun",Base,alpha,2026-01-15,2026-06-15,,,2026-12-14,0.033766678875298696,0.00949813779756944,last close 2026-12-14,28.13,92.17,18300,10158.47,geckoterminal:base:FUN / USDC 1%,bought at first available close 2026-06-15 (listed 2026-01-15)
+FOGO,"FOGO",BSC,delisted,2026-01-15,2026-01-15,2026-01-15,,2026-01-15,0.0456456,0.03925744772749083,binance-wallet list price (on-chain) 2026-12-14,86.00,90.00,100,86.00,binance-alpha,no Binance candles after 2026-01-15; on-chain price; no 24h volume, price may be stale
+OWL,"Owlto Finance",BSC,delisted,2026-01-15,2026-01-15,2026-10-23,,2026-10-23,0.079,0.00038698850864077273,binance-wallet list price (on-chain) 2026-12-14,0.49,122.09,28200,6711.00,binance-alpha,dead (<1% of listing)
+雪球,"雪球",BSC,alpha,2026-01-15,2026-01-15,2026-12-14,,2026-12-14,0.07019404,0.01609158,last close 2026-12-14,22.92,90.00,33400,88836.23,binance-alpha,
+人生K线,"人生K线",BSC,alpha,2026-01-15,2026-01-15,2026-12-14,,2026-12-14,0.00643357,0.00034801,last close 2026-12-14,5.41,108.99,33400,18294.15,binance-alpha,
+Sight,"Empire of Sight",BSC,delisted,2026-01-14,2026-01-14,2026-04-30,,2026-04-30,0.00482614,0.000004313990327082242,binance-wallet list price (on-chain) 2026-12-14,0.09,90.00,10700,99.60,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+黑马,"黑马",BSC,alpha,2026-01-13,2026-01-13,2026-12-14,,2026-12-14,0.0111043,0.00029413,last close 2026-12-14,2.65,90.00,33600,22547.28,binance-alpha,
+老子,"老子",BSC,alpha,2026-01-13,2026-01-13,2026-12-14,,2026-12-14,0.00793487,0.000302,last close 2026-12-14,3.81,90.00,33600,16758.27,binance-alpha,
+CAI,"CharacterX",BSC,delisted,2026-01-12,2026-01-12,2026-10-09,,2026-10-09,0.2,0.0007994342781871089,binance-wallet list price (on-chain) 2026-12-14,0.40,90.00,27100,924.54,binance-alpha,dead (<1% of listing)
+DN,"DeepNode",BSC,delisted,2026-01-09,2026-01-09,2026-10-09,,2026-10-09,1.37,0.004806163378997057,binance-wallet list price (on-chain) 2026-12-14,0.35,95.91,27400,2105.18,binance-alpha,dead (<1% of listing)
+BLESS,"Bless",BSC,alpha,2026-01-08,2025-09-23,2026-12-14,,2026-12-14,0.08194895,0.01186567,last close 2026-12-14,14.48,213.78,44800,60972.84,binance-alpha,
+我踏马来了,"我踏马来了",BSC,alpha,2026-01-08,2026-01-08,2026-12-14,,2026-12-14,0.00907343,0.00618089,last close 2026-12-14,68.12,583.79,34100,21963.90,binance-alpha,
+ZTC,"Zenchain",BSC,alpha,2026-01-07,2026-01-07,2026-12-14,,2026-12-14,0.006168,0.00050497,last close 2026-12-14,8.19,90.00,34200,27370.72,binance-alpha,
+BREV,"Brevis",BSC,spot,2026-01-06,2026-01-06,2026-01-06,2026-01-07,2026-12-14,0.41959076,0.0524,last close 2026-12-14,12.49,93.41,34300,19676.89,binance-alpha+binance-spot,
+ESIM,"Depinsim",BSC,alpha,2026-01-05,2026-01-05,2026-12-14,,2026-12-14,0.11963633,0.0135,last close 2026-12-14,11.28,90.00,34400,30120.41,binance-alpha,
+AIAV,"AI Avatar",BSC,delisted,2026-01-02,2026-01-02,2026-09-04,,2026-09-04,0.152,0.00008988603953453595,binance-wallet list price (on-chain) 2026-12-14,0.06,90.00,24600,793.14,binance-alpha,dead (<1% of listing)
+Q,"Quack AI",BSC,alpha,2025-12-31,2025-09-02,2026-12-14,,2026-12-14,0.00922044,0.02386368,last close 2026-12-14,258.81,1965.08,46900,62870.43,binance-alpha,
+OOOO,"oooo",BSC,delisted,2025-12-30,2025-12-30,2026-03-12,,2026-03-12,0.04916722,0.000006650266744473089,binance-wallet list price (on-chain) 2026-12-14,0.01,90.00,7300,29.34,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+TIMI,"MetaArena",BSC,delisted,2025-12-29,2025-11-09,2026-09-04,,2026-09-04,0.04503861,0.00004332199663857691,binance-wallet list price (on-chain) 2026-12-14,0.10,199.83,30000,1321.10,binance-alpha,dead (<1% of listing)
+COLLECT,"Collect on Fanable",BSC,alpha,2025-12-27,2025-12-27,2026-12-14,,2026-12-14,0.03797671,0.03104122,last close 2026-12-14,81.74,253.63,35300,29335.31,binance-alpha,
+SENTIS,"SentismAI",BSC,alpha,2025-12-26,2025-11-05,2026-12-14,,2026-12-14,0.03545,0.02253449,last close 2026-12-14,63.57,1140.93,40500,16377.83,binance-alpha,
+KGEN,"KGeN",BSC,alpha,2025-12-25,2025-10-07,2026-12-14,,2026-12-14,0.2752,0.06240878,last close 2026-12-14,22.68,165.68,43400,17237.81,binance-alpha,
+UB,"Unibase",BSC,alpha,2025-12-24,2025-09-12,2026-12-14,,2026-12-14,0.02647861,0.07201198,last close 2026-12-14,271.96,780.53,45900,59701.32,binance-alpha,
+BEAT,"Audiera",BSC,alpha,2025-12-23,2025-11-01,2026-12-14,,2026-12-14,0.0818055,0.04122475,last close 2026-12-14,50.39,9263.63,40900,8610.51,binance-alpha,
+TTD,"TradeTide",BSC,delisted,2025-12-20,2025-12-20,2026-06-30,,2026-06-30,0.03418495,0.00015056521768025782,binance-wallet list price (on-chain) 2026-12-14,0.44,90.00,19300,2796.97,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ZKP,"zkPass",BSC,spot,2025-12-19,2025-12-19,2026-01-07,2026-01-08,2026-12-14,0.10934837,0.0239,last close 2026-12-14,21.86,136.86,36100,15945.81,binance-alpha+binance-spot,
+RTX,"RateX",BSC,alpha,2025-12-19,2025-12-19,2026-12-14,,2026-12-14,2.02114249,0.12332174,last close 2026-12-14,6.10,165.12,36100,6869.53,binance-alpha,
+VOOI,"VOOI",BSC,alpha,2025-12-18,2025-12-18,2026-12-14,,2026-12-14,0.0622999,0.00521447,last close 2026-12-14,8.37,90.00,36200,25479.02,binance-alpha,
+LISA,"AgentLISA",BSC,alpha,2025-12-18,2025-12-18,2026-12-14,,2026-12-14,0.14880003,0.0027,last close 2026-12-14,1.81,117.43,36200,41855.85,binance-alpha,
+IR,"Infrared Finance",BSC,alpha,2025-12-17,2025-12-17,2026-12-14,,2026-12-14,0.23794834,0.0013,last close 2026-12-14,0.55,103.45,36300,6849.91,binance-alpha,
+THQ,"Theoriq",Base,alpha,2025-12-16,2026-12-09,,,2026-12-14,0.00410604463892174,0.0044468747859004905,last close 2026-12-14,108.30,103.39,500,505.10,geckoterminal:base:OTHQ / USDC 2%,bought at first available close 2026-12-09 (listed 2025-12-16)
+AIOT,"OKZOO",BSC,alpha,2025-12-15,2025-04-25,2026-12-14,,2026-12-14,0.09954185,0.0745224,last close 2026-12-14,74.87,1640.70,59900,64545.75,binance-alpha,
+RAVE,"RaveDAO",BSC,alpha,2025-12-12,2025-12-12,2026-12-14,,2026-12-14,0.43320463,0.06072166,last close 2026-12-14,14.02,4586.04,36800,9181.33,binance-alpha,
+US,"Talus Network",Sui,alpha,2025-12-11,2025-12-11,2026-12-14,,2026-12-14,0.018882,0.00215,last close 2026-12-14,11.39,276.45,36900,12755.81,binance-alpha,
+BTX,"BeatSwap",BSC,delisted,2025-12-11,2025-12-11,2026-12-14,,2026-12-14,0.04051348,0.0038775,last close 2026-12-14,9.57,90.00,36900,11016.69,binance-alpha,
+LAVA,"Lava Network",Arbitrum,alpha,2025-12-10,2025-12-10,2026-12-14,,2026-12-14,0.17462,0.01052042,last close 2026-12-14,6.02,91.48,37000,18178.96,binance-alpha,
+DOYR,"DOYR",BSC,alpha,2025-12-10,2025-12-10,2026-12-14,,2026-12-14,0.00685304,0.000188,last close 2026-12-14,2.74,90.00,37000,22335.31,binance-alpha,
+WET,"Humidifi",Solana,alpha,2025-12-09,2025-12-09,2026-12-14,,2026-12-14,0.17982,0.03397041,last close 2026-12-14,18.89,145.65,37100,17787.14,binance-alpha,
+NIGHT,"Midnight",BSC,spot,2025-12-09,2025-12-09,2026-03-11,2026-03-12,2026-12-14,0.0423,0.03715,last close 2026-12-14,87.83,238.13,37100,39017.13,binance-alpha+binance-spot,
+POWER,"Power Protocol",BSC,alpha,2025-12-05,2025-12-05,2026-12-14,,2026-12-14,0.10900002,0.11872499,last close 2026-12-14,108.92,1561.24,37500,45617.59,binance-alpha,
+ESPORTS,"Yooldo",BSC,alpha,2025-12-04,2025-07-19,2026-12-14,,2026-12-14,0.07968783,0.00720428,last close 2026-12-14,9.04,892.23,51400,11531.73,binance-alpha,
+H,"Humanity Protocol",BSC,delisted,2025-12-03,2025-06-25,2026-06-17,,2026-06-17,0.03805876,1.6941996380741977e-7,binance-wallet list price (on-chain) 2026-12-14,0.00,1689.83,35800,0.08,binance-alpha,dead (<1% of listing)
+TAKE,"OVERTAKE",BSC,alpha,2025-12-02,2025-08-25,2026-12-14,,2026-12-14,0.06826416,0.04537619,last close 2026-12-14,66.47,572.59,47700,55254.99,binance-alpha,
+RLS,"Rayls",BSC,alpha,2025-12-01,2025-12-01,2026-12-14,,2026-12-14,0.02527297,0.00090832,last close 2026-12-14,3.59,101.97,37900,12960.14,binance-alpha,
+SQD,"Subsquid",BSC,alpha,2025-11-30,2025-06-02,2026-12-14,,2026-12-14,0.22437371,0.00974664,last close 2026-12-14,4.34,102.07,56100,13822.14,binance-alpha,
+GAIX,"GaiAI Token",BSC,delisted,2025-11-29,2025-11-29,2026-12-14,,2026-12-14,0.05671619,0.0078,last close 2026-12-14,13.75,332.01,38100,44472.33,binance-alpha,
+VSN,"Vision",Arbitrum,alpha,2025-11-27,2025-11-27,2026-12-14,,2026-12-14,0.08890576,0.03533925,last close 2026-12-14,39.75,98.02,38300,30300.17,binance-alpha,
+TOWN,"Alt.town",BSC,delisted,2025-11-27,2025-11-27,2026-06-30,,2026-06-30,0.00194,0.0000103275965723367,binance-wallet list price (on-chain) 2026-12-14,0.53,90.00,21600,473.46,binance-alpha,dead (<1% of listing)
+SOON,"SOON",BSC,spot,2025-11-26,2025-05-23,2026-12-14,,2026-12-14,0.45667792,0.2325134,last close 2026-12-14,50.91,541.76,57100,59210.48,binance-alpha,
+PORT3,"Port3 Network",BSC,delisted,2025-11-26,2025-11-26,2026-01-29,,2026-01-29,0.00648374,0.00032111870529861884,binance-wallet list price (on-chain) 2026-12-14,4.95,90.00,6500,977.93,binance-alpha,no Binance candles after 2026-01-29; on-chain price
+IRYS,"Irys",BSC,alpha,2025-11-25,2025-11-25,2026-12-14,,2026-12-14,0.0297,0.0112981,last close 2026-12-14,38.04,231.11,38500,21770.25,binance-alpha,
+BNBHolder,"币安Holder",BSC,alpha,2025-11-25,2025-11-25,2026-12-14,,2026-12-14,0.00728,0.00031015,last close 2026-12-14,4.26,90.00,38500,15844.60,binance-alpha,
+恶俗企鹅,"三维威廉泰尔企鹅",BSC,delisted,2025-11-25,2025-11-25,2026-05-29,,2026-05-29,0.00466944,0.00003652932969574858,binance-wallet list price (on-chain) 2026-12-14,0.78,217.41,18600,836.36,binance-alpha,dead (<1% of listing)
+SSS,"Sparkle Token",BSC,delisted,2025-11-24,2025-11-24,2026-03-12,,2026-03-12,0.01183613,0.000003629897448807044,binance-wallet list price (on-chain) 2026-12-14,0.03,90.00,10900,30.76,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+KO,"Kyuzo's Friends",BSC,delisted,2025-11-23,2025-11-23,2026-10-09,,2026-10-09,0.0179,0.0006951594233822966,binance-wallet list price (on-chain) 2026-12-14,3.88,615.25,32100,2563.38,binance-alpha,no Binance candles after 2026-10-09; on-chain price
+DIGI,"MineD",BSC,delisted,2025-11-22,2025-11-22,2026-05-29,,2026-05-29,0.0002286,7.537473945035611e-8,binance-wallet list price (on-chain) 2026-12-14,0.03,90.00,18900,272.75,binance-alpha,dead (<1% of listing)
+BOB,"Build on Bitcoin",BSC,alpha,2025-11-20,2025-11-20,2026-12-14,,2026-12-14,0.0174,0.0012101,last close 2026-12-14,6.95,144.15,39000,9598.99,binance-alpha,
+GAIB,"GAIB",BSC,alpha,2025-11-19,2025-11-19,2026-12-14,,2026-12-14,0.17628545,0.00985,last close 2026-12-14,5.59,90.00,39100,19296.47,binance-alpha,
+DGRAM,"Datagram Network",BSC,delisted,2025-11-18,2025-11-18,2026-06-30,,2026-06-30,0.00936,0.0000028765321172585787,binance-wallet list price (on-chain) 2026-12-14,0.03,90.00,22500,478.28,binance-alpha,dead (<1% of listing)
+PLAYSOLANA,"Play Solana",Solana,delisted,2025-11-14,2025-11-16,2026-05-29,,2026-05-29,0.00825522,0.0001524599825156645,binance-wallet list price (on-chain) 2026-12-14,1.85,90.00,19500,1436.04,binance-alpha,no Binance candles after 2026-05-29; on-chain price
+PIEVERSE,"Pieverse",BSC,alpha,2025-11-14,2025-11-14,2026-12-14,,2026-12-14,0.13316309,4.98304845,last close 2026-12-14,3742.06,3367.86,39600,290097.12,binance-alpha,
+PLANCK,"Planck",BSC,delisted,2025-11-13,2025-11-13,2026-03-12,,2026-03-12,0.18,0.000015508113876136776,binance-wallet list price (on-chain) 2026-12-14,0.01,90.00,12000,31.86,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+CROSS,"ONEchain",BSC,alpha,2025-11-12,2025-07-04,2026-12-14,,2026-12-14,0.06393311,0.09947274,last close 2026-12-14,155.59,531.16,52900,46621.21,binance-alpha,
+ALLO,"Allora",BSC,spot,2025-11-11,2025-11-11,2025-11-11,2025-11-12,2026-12-14,0.7835,0.1469,last close 2026-12-14,18.75,90.00,39900,40414.58,binance-alpha+binance-spot,
+ARIAIP,"Aria Protocol",BSC,delisted,2025-11-07,2025-11-07,2026-05-14,,2026-05-14,0.14801,0.00016662716165969505,binance-wallet list price (on-chain) 2026-12-14,0.11,90.00,18900,481.21,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ELIZAOS,"elizaOS",BSC,delisted,2025-11-07,2025-11-07,2026-10-23,,2026-10-23,0.00985,0.0002032109286515895,binance-wallet list price (on-chain) 2026-12-14,2.06,92.53,35100,13247.08,binance-alpha,no Binance candles after 2026-10-23; on-chain price
+FOLKS,"Folks Finance",BSC,alpha,2025-11-06,2025-11-06,2026-12-14,,2026-12-14,4.11962892,2.34694858,last close 2026-12-14,56.97,742.79,40400,48898.74,binance-alpha,
+UAI,"UnifAI Network",BSC,alpha,2025-11-06,2025-11-06,2026-12-14,,2026-12-14,0.1000133,0.02748378,last close 2026-12-14,27.48,718.43,40400,7594.31,binance-alpha,
+LONG,"Belong",BSC,delisted,2025-11-06,2025-11-06,2026-05-14,,2026-05-14,0.06143912,0.00009357478152000183,binance-wallet list price (on-chain) 2026-12-14,0.15,100.78,19000,672.63,binance-alpha,dead (<1% of listing)
+TRUST,"Intuition",Base,alpha,2025-11-05,2026-05-24,,,2026-12-14,0.0730099066516516,0.07888291834243909,last close 2026-12-14,108.04,101.34,18300,26994.94,geckoterminal:base:TRUST / USDC 0.3%,bought at first available close 2026-05-24 (listed 2025-11-05)
+MMT,"MMT",Sui,spot,2025-11-04,2025-11-04,2025-11-04,2025-11-05,2026-12-14,0.34516549,0.1119,last close 2026-12-14,32.42,195.30,40600,29293.48,binance-alpha+binance-spot,
+TYCOON,"Dino Tycoon",BSC,delisted,2025-11-04,2025-11-04,2026-05-29,,2026-05-29,0.04577074,0.00020388746221316358,binance-wallet list price (on-chain) 2026-12-14,0.45,96.45,20700,1146.53,binance-alpha,dead (<1% of listing)
+KITE,"Kite",BSC,spot,2025-11-03,2025-11-03,2025-11-03,2025-11-04,2026-12-14,0.13153326,0.0687,last close 2026-12-14,52.23,205.61,40700,22443.25,binance-alpha+binance-spot,
+TITN,"THORWallet",Base,alpha,2025-11-03,2026-10-22,,,2026-12-14,0.00947404679005009,0.012943866242483199,last close 2026-12-14,136.62,145.14,5100,5788.72,geckoterminal:base:TITN / USDC 0.047%,bought at first available close 2026-10-22 (listed 2025-11-03)
+LITKEY,"Lit Protocol",BSC,delisted,2025-11-02,2025-11-02,2026-05-14,,2026-05-14,0.0872,0.0017589460625217726,binance-wallet list price (on-chain) 2026-12-14,2.02,90.00,19400,3116.13,binance-alpha,no Binance candles after 2026-05-14; on-chain price; no 24h volume, price may be stale
+BAY,"Marina Protocol",BSC,alpha,2025-11-01,2025-11-01,2026-12-14,,2026-12-14,0.1512,0.01868706,last close 2026-12-14,12.36,102.34,40900,33036.98,binance-alpha,
+NB,"Nubila Network",BSC,alpha,2025-10-31,2025-10-31,2026-12-14,,2026-12-14,0.10107,0.000473,last close 2026-12-14,0.47,93.05,41000,22260.20,binance-alpha,
+BANK,"Lorenzo Governance Token",BSC,spot,2025-10-30,2025-04-18,2025-11-13,2025-11-14,2026-12-14,0.04227725,0.0105,last close 2026-12-14,24.84,808.31,60600,16052.86,binance-alpha+binance-spot,
+BOS,"BitcoinOS",BSC,delisted,2025-10-29,2025-10-29,2026-09-04,,2026-09-04,0.00863602,0.00001259301374641738,binance-wallet list price (on-chain) 2026-12-14,0.15,90.00,31100,3034.18,binance-alpha,dead (<1% of listing)
+PIGGY,"Piggycell",BSC,delisted,2025-10-28,2025-10-28,2026-01-29,,2026-01-29,1.6,0.000481242752107755,binance-wallet list price (on-chain) 2026-12-14,0.03,126.62,9400,123.48,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+COMMON,"Common",BSC,delisted,2025-10-27,2025-10-27,2026-05-14,,2026-05-14,0.02053472,0.00005695648750242738,binance-wallet list price (on-chain) 2026-12-14,0.28,90.00,20000,1916.23,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+42,"Semantic Layer",BSC,alpha,2025-10-27,2025-10-27,2026-12-14,,2026-12-14,0.15593264,0.00191,last close 2026-12-14,1.22,90.00,41400,21698.90,binance-alpha,
+XNAP,"SNAPX",BSC,delisted,2025-10-27,2025-10-27,2026-01-29,,2026-01-29,0.045001,0.000005048748353098918,binance-wallet list price (on-chain) 2026-12-14,0.01,90.00,9500,29.85,binance-alpha,dead (<1% of listing)
+AIO,"OLAXBT",BSC,alpha,2025-10-26,2025-09-08,2026-12-14,,2026-12-14,0.107,0.02194407,last close 2026-12-14,20.51,163.75,46300,15379.92,binance-alpha,
+B2,"BSquared Network",BSC,alpha,2025-10-25,2025-04-30,2026-12-14,,2026-12-14,0.528,0.38018168,last close 2026-12-14,72.00,346.34,59400,42429.39,binance-alpha,
+AT,"APRO",BSC,spot,2025-10-24,2025-10-24,2025-11-27,2025-11-28,2026-12-14,0.43752768,0.0569,last close 2026-12-14,13.00,99.53,41700,17645.17,binance-alpha+binance-spot,
+ON,"Orochi Network",BSC,alpha,2025-10-24,2025-10-24,2026-12-14,,2026-12-14,0.2510747,0.07297709,last close 2026-12-14,29.07,143.62,41700,27513.10,binance-alpha,
+MET,"Meteora",Solana,spot,2025-10-23,2025-10-23,2025-11-13,2025-11-14,2026-12-14,0.55327998,0.1566,last close 2026-12-14,28.30,90.00,41800,33071.36,binance-alpha+binance-spot,
+APR,"aPriori",BSC,alpha,2025-10-23,2025-10-23,2026-12-14,,2026-12-14,0.61111865,0.02028142,last close 2026-12-14,3.32,90.00,41800,8836.07,binance-alpha,
+TURTLE,"Turtle",BSC,spot,2025-10-22,2025-10-22,2025-10-22,2025-10-23,2026-12-14,0.2332,0.0237,last close 2026-12-14,10.16,90.00,41900,22784.46,binance-alpha+binance-spot,
+SVSA,"SavannaSurvival",BSC,delisted,2025-10-20,2025-10-20,2026-04-30,,2026-04-30,0.01646,0.000002801923070357146,binance-wallet list price (on-chain) 2026-12-14,0.02,90.00,19300,30.91,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+MYX,"MYX Finance",BSC,spot,2025-10-19,2025-05-06,2026-12-14,,2026-12-14,0.09603708,0.03027125,last close 2026-12-14,31.52,16293.29,58800,14104.25,binance-alpha,
+RVV,"REVIVE",BSC,delisted,2025-10-18,2025-10-18,2026-09-04,,2026-09-04,0.00852371,0.000012810401589232135,binance-wallet list price (on-chain) 2026-12-14,0.15,144.02,32200,1910.36,binance-alpha,dead (<1% of listing)
+MERL,"Merlin Chain",BSC,spot,2025-10-18,2025-05-20,2026-12-14,,2026-12-14,0.09219647,0.02620372,last close 2026-12-14,28.42,533.58,57400,36152.67,binance-alpha,
+ZBT,"ZEROBASE",BSC,spot,2025-10-17,2025-10-17,2025-10-17,2025-10-18,2026-12-14,0.75,0.0504,last close 2026-12-14,6.72,90.00,42400,23281.10,binance-alpha+binance-spot,
+SUBHUB,"SubHub",BSC,delisted,2025-10-17,2025-10-17,2026-03-12,,2026-03-12,0.0423,0.00001941319442399639,binance-wallet list price (on-chain) 2026-12-14,0.05,90.00,14700,277.57,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ANOME,"Anome",BSC,alpha,2025-10-17,2025-10-17,2026-12-14,,2026-12-14,0.1345,0.00339693,last close 2026-12-14,2.53,113.93,42400,7523.12,binance-alpha,
+RECALL,"Recall",Base,alpha,2025-10-15,2026-10-22,,,2026-12-14,0.034616980575797,0.0168559761841983,last close 2026-12-14,48.69,100.96,5400,3743.28,geckoterminal:base:RECALL / USDC 0.083%,bought at first available close 2026-10-22 (listed 2025-10-15)
+WBAI,"Whitebridge Network",BSC,delisted,2025-10-15,2025-10-15,2026-04-30,,2026-04-30,0.0625,0.0007077624459696085,binance-wallet list price (on-chain) 2026-12-14,1.13,90.00,19800,3229.17,binance-alpha,no Binance candles after 2026-04-30; on-chain price
+YB,"Yield Basis",BSC,spot,2025-10-15,2025-10-15,2025-10-15,2025-10-16,2026-12-14,0.78509668,0.0642,last close 2026-12-14,8.18,90.00,42600,25282.26,binance-alpha+binance-spot,
+CLO,"Yei Finance",BSC,alpha,2025-10-14,2025-10-14,2026-12-14,,2026-12-14,0.58238031,0.03378231,last close 2026-12-14,5.80,118.60,42700,15986.55,binance-alpha,
+ENSO,"Enso",BSC,spot,2025-10-14,2025-10-14,2025-10-14,2025-10-15,2026-12-14,4.09916137,0.317,last close 2026-12-14,7.73,90.00,42700,17627.88,binance-alpha+binance-spot,
+修仙,"修仙",BSC,alpha,2025-10-13,2025-10-13,2026-12-14,,2026-12-14,0.01851886,0.00035783,last close 2026-12-14,1.93,90.00,42800,19811.05,binance-alpha,
+哈基米,"哈基米",BSC,alpha,2025-10-13,2025-10-13,2026-12-14,,2026-12-14,0.036,0.01150015,last close 2026-12-14,31.94,152.82,42800,31372.35,binance-alpha,
+CORL,"Coral Finance",BSC,delisted,2025-10-12,2025-10-12,2026-05-14,,2026-05-14,0.09125,0.000013027025583018648,binance-wallet list price (on-chain) 2026-12-14,0.01,90.00,21500,177.12,binance-alpha,dead (<1% of listing)
+CDL,"Creditlink",BSC,delisted,2025-10-11,2025-10-11,2026-10-09,,2026-10-09,0.05987978,0.001787067310514585,binance-wallet list price (on-chain) 2026-12-14,2.98,191.24,36400,9945.73,binance-alpha,no Binance candles after 2026-10-09; on-chain price
+EUL,"Euler Finance",Ethereum,spot,2025-10-10,2025-10-10,2025-10-13,2025-10-14,2026-12-14,8.2,0.725,last close 2026-12-14,8.84,127.87,43100,23618.94,binance-alpha+binance-spot,
+客服小何,"客服小何",BSC,alpha,2025-10-09,2025-10-09,2026-12-14,,2026-12-14,0.0245,0.00136844,last close 2026-12-14,5.59,90.00,43200,25634.34,binance-alpha,
+PUP,"PUP",BSC,delisted,2025-10-09,2025-10-09,2026-06-30,,2026-06-30,0.0138,0.00010014326754868655,binance-wallet list price (on-chain) 2026-12-14,0.73,90.00,26500,2694.46,binance-alpha,dead (<1% of listing)
+WAL,"Walrus",Sui,spot,2025-10-09,2025-10-09,2025-10-10,2025-10-11,2026-12-14,0.3716,0.01921,last close 2026-12-14,5.17,90.00,43200,17881.42,binance-alpha+binance-spot,
+PIPE,"Pipe Network",Solana,alpha,2025-10-08,2025-10-08,2026-12-14,,2026-12-14,0.22870255,0.0073156,last close 2026-12-14,3.20,90.00,43300,17509.47,binance-alpha,
+SLX,"SLIMEX",BSC,delisted,2025-10-08,2025-10-08,2026-10-09,,2026-10-09,0.01688812,0.00002449720121670646,binance-wallet list price (on-chain) 2026-12-14,0.15,90.00,36700,540.59,binance-alpha,dead (<1% of listing)
+币安人生,"币安人生",BSC,spot,2025-10-07,2025-10-07,2026-01-07,2026-01-08,2026-12-14,0.30081051,0.4693,last close 2026-12-14,156.01,244.98,43400,108945.36,binance-alpha+binance-spot,
+KLINK,"Klink Finance",BSC,delisted,2025-10-07,2025-10-07,2026-05-14,,2026-05-14,0.09296958,0.000027321561605277756,binance-wallet list price (on-chain) 2026-12-14,0.03,116.17,22000,661.09,binance-alpha,dead (<1% of listing)
+PALU,"Palu",BSC,alpha,2025-10-07,2025-10-07,2026-12-14,,2026-12-14,0.115,0.000642,last close 2026-12-14,0.56,90.00,43400,20788.75,binance-alpha,
+CYPR,"Cypher",Base,delisted,2025-10-05,2025-10-05,,,2026-01-02,0.20751063426906796,0.00008443261215672014,binance-wallet list price (on-chain) 2026-12-14,0.04,90.00,6700,8.20,geckoterminal:base:CYPR / USDC 4.8%,dead (<1% of listing); no 24h volume, price may be stale
+P,"PoP Planet",BSC,alpha,2025-10-03,2025-10-03,2026-12-14,,2026-12-14,0.09120026,0.0086995,last close 2026-12-14,9.54,121.38,43800,30647.27,binance-alpha,
+GIGGLE,"Giggle Fund",BSC,spot,2025-10-03,2025-10-03,2025-10-25,2025-10-26,2026-12-14,89.4505,17.2,last close 2026-12-14,19.23,261.50,43800,21314.25,binance-alpha+binance-spot,
+EVAA,"EVAA",BSC,alpha,2025-10-03,2025-10-03,2026-12-14,,2026-12-14,6.84235125,0.53446619,last close 2026-12-14,7.81,249.28,43800,31701.91,binance-alpha,
+2Z,"DoubleZero",Solana,spot,2025-10-02,2025-10-02,2025-10-02,2025-10-03,2026-12-14,1.19794491,0.01324,last close 2026-12-14,1.11,90.00,43900,10511.78,binance-alpha+binance-spot,
+4,"4",BSC,alpha,2025-10-02,2025-10-02,2026-12-14,,2026-12-14,0.13027164,0.00788729,last close 2026-12-14,6.05,167.37,43900,26924.49,binance-alpha,
+STRIKE,"StrikeBit AI",BSC,delisted,2025-10-01,2025-10-01,2026-10-09,,2026-10-09,0.0205,0.000025964999517823902,binance-wallet list price (on-chain) 2026-12-14,0.13,189.87,37400,165.48,binance-alpha,dead (<1% of listing)
+VFY,"zkVerify",Base,alpha,2025-09-30,2026-10-22,,,2026-12-14,0.0059445359601347095,0.0028657238362422197,last close 2026-12-14,48.21,90.00,5300,3777.69,geckoterminal:base:VFY / ZEN 0.039%,bought at first available close 2026-10-22 (listed 2025-09-30)
+EDEN,"OpenEden",BSC,spot,2025-09-30,2025-09-30,2025-09-30,2025-10-01,2026-12-14,1.1,0.16088,last close 2026-12-14,14.63,90.00,44100,140582.74,binance-alpha+binance-spot,
+FF,"Falcon Finance",BSC,spot,2025-09-29,2025-09-29,2025-09-29,2025-09-30,2026-12-14,0.58,0.03898,last close 2026-12-14,6.72,90.00,44200,19941.79,binance-alpha+binance-spot,
+XAN,"Anoma",BSC,alpha,2025-09-29,2025-09-29,2026-12-14,,2026-12-14,0.238,0.00917631,last close 2026-12-14,3.86,90.00,44200,36005.09,binance-alpha,
+MTP,"Multiple Network",BSC,delisted,2025-09-29,2025-09-29,2026-09-04,,2026-09-04,0.00312589,0.000011960136333697984,binance-wallet list price (on-chain) 2026-12-14,0.38,90.00,34100,1304.42,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+SERAPH,"SERAPH",BSC,delisted,2025-09-28,2025-06-09,2026-09-04,,2026-09-04,0.18906349,0.0017562872713089578,binance-wallet list price (on-chain) 2026-12-14,0.93,137.20,45300,10069.93,binance-alpha,dead (<1% of listing)
+LIGHT,"Bitlight Labs",BSC,alpha,2025-09-27,2025-09-27,2026-12-14,,2026-12-14,0.80930001,0.22381192,last close 2026-12-14,27.66,440.78,44400,45913.65,binance-alpha,
+GOATED,"GOAT Network",BSC,alpha,2025-09-27,2025-09-27,2026-12-14,,2026-12-14,0.12441044,0.01004368,last close 2026-12-14,8.07,90.00,44400,25415.54,binance-alpha,
+HANA,"Hana Network",BSC,alpha,2025-09-26,2025-09-26,2026-12-14,,2026-12-14,0.06207379,0.01479852,last close 2026-12-14,23.84,126.15,44500,30996.42,binance-alpha,
+MIRA,"Mira Network",BSC,spot,2025-09-26,2025-09-26,2025-09-26,2025-09-27,2026-12-14,1.25,0.04723,last close 2026-12-14,3.78,90.00,44500,32546.18,binance-alpha+binance-spot,
+XPL,"Plasma",BSC,spot,2025-09-25,2025-09-25,2025-09-25,2025-09-26,2026-12-14,0.86992625,0.02598,last close 2026-12-14,2.99,168.53,44600,12271.03,binance-alpha+binance-spot,
+GAIN,"Griffin AI",BSC,delisted,2025-09-24,2025-09-24,2025-10-01,,2025-10-01,0.00940065,0.0000016327335576474783,binance-wallet list price (on-chain) 2026-12-14,0.02,246.26,800,0.11,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+GAIN,"GriffinAI",BSC,alpha,2025-09-24,2025-10-07,2026-12-14,,2026-12-14,0.05085336,0.00069434,last close 2026-12-14,1.37,90.00,42900,24034.87,binance-alpha,bought at first available close 2025-10-07 (listed 2025-09-24)
+RIVER,"River",BSC,alpha,2025-09-22,2025-09-22,2026-12-14,,2026-12-14,2.02175121,0.86658331,last close 2026-12-14,42.86,3818.84,44900,16151.96,binance-alpha,
+0G,"0G",BSC,spot,2025-09-22,2025-09-22,2025-09-22,,2025-09-22,5.32,0.07922995396534022,binance-wallet list price (on-chain) 2026-12-14,1.49,90.00,100,1.49,binance-alpha,no Binance candles after 2025-09-22; on-chain price
+NUMI,"NUMINE",BSC,alpha,2025-09-21,2025-09-21,2026-12-14,,2026-12-14,0.121456,0.02315861,last close 2026-12-14,19.07,135.87,45000,36731.75,binance-alpha,
+FROGGIE,"Froggie",BSC,alpha,2025-09-20,2025-09-20,2026-12-14,,2026-12-14,0.05,0.00605816,last close 2026-12-14,12.12,92.04,45100,54142.85,binance-alpha,
+AOP,"Ark Of Panda",BSC,alpha,2025-09-19,2025-09-19,2026-12-14,,2026-12-14,0.05068409,0.00435622,last close 2026-12-14,8.59,152.27,45200,7950.34,binance-alpha,
+DL,"Dill",BSC,alpha,2025-09-19,2025-09-19,2026-12-14,,2026-12-14,0.01235347,0.00114825,last close 2026-12-14,9.29,108.40,45200,28067.66,binance-alpha,
+JOJO,"JOJOWORLD",BSC,delisted,2025-09-19,2025-09-19,2026-05-29,,2026-05-29,0.09776628,0.00008383273358523057,binance-wallet list price (on-chain) 2026-12-14,0.09,261.12,25300,263.72,binance-alpha,dead (<1% of listing)
+ASTER,"Aster",BSC,spot,2025-09-19,2025-09-19,2025-10-06,2025-10-07,2026-12-14,0.88409701,0.3889,last close 2026-12-14,43.99,235.31,45200,24837.01,binance-alpha+binance-spot,
+BARD,"Lombard",BSC,spot,2025-09-18,2025-09-18,2025-09-18,2025-09-19,2026-12-14,1.311,0.0682,last close 2026-12-14,5.20,116.62,45300,15220.95,binance-alpha+binance-spot,
+AIA,"DeAgentAI",BSC,delisted,2025-09-18,2025-09-18,2025-12-11,,2025-12-11,0.39664807,0.0026551232477799907,binance-wallet list price (on-chain) 2026-12-14,0.67,1679.07,8500,35.94,binance-alpha,dead (<1% of listing)
+MAIGA,"Maiga.ai",BSC,delisted,2025-09-17,2025-09-17,2026-09-04,,2026-09-04,0.07081097,0.00014149539867209512,binance-wallet list price (on-chain) 2026-12-14,0.20,133.46,35300,992.80,binance-alpha,dead (<1% of listing)
+STBL,"STBL",BSC,alpha,2025-09-16,2025-09-16,2026-12-14,,2026-12-14,0.1255,0.01727449,last close 2026-12-14,13.76,407.46,45500,23901.79,binance-alpha,
+VLR,"Velora",BSC,delisted,2025-09-16,2025-09-16,2026-04-30,,2026-04-30,0.02682,0.00023869746983977712,binance-wallet list price (on-chain) 2026-12-14,0.89,90.00,22700,4094.47,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ZKC,"Boundless",BSC,spot,2025-09-15,2025-09-15,2025-09-15,2025-09-16,2026-12-14,1.78260491,0.0183,last close 2026-12-14,1.03,90.00,45600,14632.84,binance-alpha+binance-spot,
+ALEO,"Aleo",BSC,alpha,2025-09-14,2025-09-14,2026-12-14,,2026-12-14,0.22929687,0.01700001,last close 2026-12-14,7.41,144.44,45700,20153.79,binance-alpha,
+ZEUS,"Zeus Network",BSC,alpha,2025-09-13,2025-09-13,2026-12-14,,2026-12-14,0.164,0.00386897,last close 2026-12-14,2.36,90.00,45800,33760.66,binance-alpha,
+AA,"ARAI",BSC,delisted,2025-09-12,2025-09-12,2026-10-23,,2026-10-23,0.06977,0.0013654837155673695,binance-wallet list price (on-chain) 2026-12-14,1.96,215.99,40700,5262.73,binance-alpha,no Binance candles after 2026-10-23; on-chain price
+PINGPONG,"PINGPONG",BSC,delisted,2025-09-11,2025-09-11,2026-05-14,,2026-05-14,0.0577546,0.000009019295724236182,binance-wallet list price (on-chain) 2026-12-14,0.02,228.14,24600,198.75,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+HOLO,"Holoworld AI",BSC,spot,2025-09-11,2025-09-11,2025-09-11,2025-09-12,2026-12-14,0.75,0.0338,last close 2026-12-14,4.51,90.00,46000,22912.55,binance-alpha+binance-spot,
+LINEA,"Linea",Linea,spot,2025-09-10,2025-09-10,2025-09-10,2025-09-11,2026-12-14,0.03032458,0.001723,last close 2026-12-14,5.68,97.70,46100,23278.20,binance-alpha+binance-spot,
+POP,"Zypher Network",BSC,alpha,2025-09-10,2025-09-10,2026-12-14,,2026-12-14,0.00784627,0.000052,last close 2026-12-14,0.66,137.05,46100,5978.48,binance-alpha,
+AVNT,"Avantis",Base,spot,2025-09-09,2025-09-15,,2025-09-15,2026-12-14,1.2448,0.0526,last close 2026-12-14,4.23,170.83,45600,17224.37,binance-spot,bought at first available close 2025-09-15 (listed 2025-09-09)
+SWTCH,"Switchboard",Solana,delisted,2025-09-09,2025-09-09,2026-05-14,,2026-05-14,0.15583819,0.000009290622736825449,binance-wallet list price (on-chain) 2026-12-14,0.01,91.77,24800,25.09,binance-alpha,dead (<1% of listing)
+MIRROR," Black Mirror",Base,delisted,2025-09-08,2025-11-18,,,2026-11-26,0.00470671717498942,0.000017342133786693378,binance-wallet list price (on-chain) 2026-12-14,0.37,90.00,3100,52.31,geckoterminal:base:MIRROR / USDC 88%,bought at first available close 2025-11-18 (listed 2025-09-08); dead (<1% of listing); no 24h volume, price may be stale
+OPEN,"OpenLedger",BSC,spot,2025-09-08,2025-09-08,2025-09-08,2025-09-09,2026-12-14,0.556,0.0679,last close 2026-12-14,12.21,180.71,46300,19583.81,binance-alpha+binance-spot,
+SAROS,"Saros",Solana,delisted,2025-09-07,2025-09-07,2026-09-04,,2026-09-04,0.3495,0.000054096634262945386,binance-wallet list price (on-chain) 2026-12-14,0.02,106.92,36300,2555.30,binance-alpha,dead (<1% of listing)
+STAR,"Starpower Network",BSC,alpha,2025-09-06,2025-09-06,2026-12-14,,2026-12-14,0.04321475,0.03525819,last close 2026-12-14,81.59,471.39,46500,22970.70,binance-alpha,
+SHARDS,"WORLDSHARDS",BSC,delisted,2025-09-05,2025-09-05,2026-03-12,,2026-03-12,0.03485216,0.0000014004568344221901,binance-wallet list price (on-chain) 2026-12-14,0.00,90.00,18900,132.29,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+BOOST,"Boost",BSC,delisted,2025-09-05,2025-09-05,2026-01-29,,2026-01-29,0.072515,0.000010807586353772917,binance-wallet list price (on-chain) 2026-12-14,0.01,224.10,14700,40.87,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+TRADOOR,"Tradoor",BSC,alpha,2025-09-04,2025-09-04,2026-12-14,,2026-12-14,1.3835,0.59133362,last close 2026-12-14,42.74,549.67,46700,32880.62,binance-alpha,
+GATA,"Gata",BSC,delisted,2025-09-04,2025-09-04,2026-05-14,,2026-05-14,0.0394196,0.00012935751533741472,binance-wallet list price (on-chain) 2026-12-14,0.33,161.25,25300,762.81,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+U,"Union",BSC,delisted,2025-09-04,2025-09-04,2026-09-04,,2026-09-04,0.01119514,0.00005858836308861699,binance-wallet list price (on-chain) 2026-12-14,0.52,177.98,36600,1941.48,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+PTB,"Portal To Bitcoin",BSC,delisted,2025-09-03,2025-09-03,2026-10-23,,2026-10-23,0.02597314,0.000005454827743019148,binance-wallet list price (on-chain) 2026-12-14,0.02,239.52,41600,195.08,binance-alpha,dead (<1% of listing)
+MCH,"Moonchain",BSC,delisted,2025-09-03,2025-09-03,2025-10-28,,2025-10-28,0.050334,0.000016977913835020663,binance-wallet list price (on-chain) 2026-12-14,0.03,90.00,5600,8.43,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+BOT,"HyperBot",BSC,delisted,2025-09-03,2025-09-03,2026-03-12,,2026-03-12,0.046,0.00013629648600251246,binance-wallet list price (on-chain) 2026-12-14,0.30,305.22,19100,648.75,binance-alpha,dead (<1% of listing)
+SOMI,"Somnia",BSC,spot,2025-09-02,2025-09-02,2025-09-02,2025-09-03,2026-12-14,0.62926987,0.147,last close 2026-12-14,23.36,236.66,46900,39532.70,binance-alpha+binance-spot,
+FOREST,"Forest",BSC,alpha,2025-09-01,2025-09-01,2026-12-14,,2026-12-14,0.03603684,0.02379314,last close 2026-12-14,66.02,443.87,47000,37761.08,binance-alpha,
+WOD,"World of Dypians",BSC,alpha,2025-08-31,2025-08-31,2026-12-14,,2026-12-14,0.055,0.01361464,last close 2026-12-14,24.75,231.55,47100,65991.65,binance-alpha,
+ZENT,"Zentry",BSC,alpha,2025-08-30,2025-08-30,2026-12-14,,2026-12-14,0.00855,0.00113898,last close 2026-12-14,13.32,136.72,47200,19538.87,binance-alpha,
+CELB,"CeluvPlay",BSC,delisted,2025-08-29,2025-08-29,2025-11-25,,2025-11-25,0.00662,0.0000022293299236970812,binance-wallet list price (on-chain) 2026-12-14,0.03,90.00,8900,89.06,binance-alpha,dead (<1% of listing)
+XLAB,"Dexlab",BSC,delisted,2025-08-29,2025-08-29,2026-04-30,,2026-04-30,0.0000096,8.928080407588095e-9,binance-wallet list price (on-chain) 2026-12-14,0.09,90.00,24500,456.42,binance-alpha,dead (<1% of listing)
+HEMI,"Hemi",BSC,spot,2025-08-29,2025-08-29,2025-09-23,2025-09-24,2026-12-14,0.02044747,0.00244,last close 2026-12-14,11.93,756.62,47300,15137.18,binance-alpha+binance-spot,
+MITO,"Mitosis",BSC,spot,2025-08-28,2025-08-28,2025-08-29,2025-08-30,2026-12-14,0.21607226,0.00315,last close 2026-12-14,1.46,130.46,47400,7091.38,binance-alpha+binance-spot,
+BLUM,"Blum",BSC,delisted,2025-08-28,2025-08-28,2026-10-09,,2026-10-09,0.03963329,0.0004547676441159815,binance-wallet list price (on-chain) 2026-12-14,1.15,145.72,40800,5349.30,binance-alpha,no Binance candles after 2026-10-09; on-chain price; no 24h volume, price may be stale
+BTR,"BTR token",BSC,alpha,2025-08-27,2025-08-27,2026-12-14,,2026-12-14,0.07933592,0.04245815,last close 2026-12-14,53.52,243.71,47500,53164.68,binance-alpha,
+TOWN,"Alt.town",BSC,delisted,2025-08-26,2025-08-26,2025-10-27,,2025-10-27,0.01654939,0.000016074115845461335,binance-wallet list price (on-chain) 2026-12-14,0.10,90.00,6300,67.69,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+MTP,"Multiple Network",BSC,delisted,2025-08-25,2025-08-25,2025-09-29,,2025-09-29,0.03914354,0.000007245767202397214,binance-wallet list price (on-chain) 2026-12-14,0.02,99.79,3600,6.57,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+FST,"FreeStyle Classic",BSC,delisted,2025-08-24,2025-08-24,2026-03-12,,2026-03-12,0.03770495,0.00003809345640225421,binance-wallet list price (on-chain) 2026-12-14,0.10,371.57,20100,417.53,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+DORA,"DORA",BSC,delisted,2025-08-23,2025-08-23,2026-10-23,,2026-10-23,0.2228,0.0017443399128332687,binance-wallet list price (on-chain) 2026-12-14,0.78,134.65,42700,7090.41,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ARIA,"AriaAI",BSC,alpha,2025-08-21,2025-08-21,2026-12-14,,2026-12-14,0.07483,0.1791791,last close 2026-12-14,239.45,942.83,48100,150004.69,binance-alpha,
+AKE,"AKE",BSC,alpha,2025-08-21,2025-08-21,2026-12-14,,2026-12-14,0.00058426,0.00048435,last close 2026-12-14,82.90,9964.46,48100,43975.34,binance-alpha,
+YZY,"YZY",Solana,alpha,2025-08-21,2025-08-21,2026-12-14,,2026-12-14,0.83310976,0.28942554,last close 2026-12-14,34.74,90.00,48100,42493.55,binance-alpha,
+SAPIEN,"Sapien",Base,spot,2025-08-20,2025-08-20,2025-11-06,2025-11-07,2026-12-14,0.21313617,0.0388,last close 2026-12-14,18.20,132.88,48200,22169.39,binance-alpha+binance-spot,
+DGC,"DecentralGPT",BSC,delisted,2025-08-20,2025-08-20,2026-03-12,,2026-03-12,0.00005741,1.5335323035000025e-8,binance-wallet list price (on-chain) 2026-12-14,0.03,90.00,20500,443.65,binance-alpha,dead (<1% of listing)
+BAS,"BNB Attestation",BSC,alpha,2025-08-19,2025-08-19,2026-12-14,,2026-12-14,0.00723499,0.01040301,last close 2026-12-14,143.79,1761.62,48300,47954.74,binance-alpha,
+DAM,"Reservoir",BSC,alpha,2025-08-18,2025-08-18,2026-12-14,,2026-12-14,0.09577997,0.00152075,last close 2026-12-14,1.59,127.27,48400,12028.76,binance-alpha,
+RICE,"RICE AI",BSC,alpha,2025-08-18,2025-08-18,2026-12-14,,2026-12-14,0.06274972,0.0038322,last close 2026-12-14,6.11,319.72,48400,30086.26,binance-alpha,
+WILD,"Wilder World",BSC,alpha,2025-08-17,2025-08-17,2026-12-14,,2026-12-14,0.5072664,0.00744,last close 2026-12-14,1.47,90.00,48500,16747.32,binance-alpha,
+MLK,"MiL.k",BSC,alpha,2025-08-16,2025-08-16,2026-12-14,,2026-12-14,0.155,0.02577566,last close 2026-12-14,16.63,92.72,48600,24943.74,binance-alpha,
+TCOM,"TCOM Global",BSC,alpha,2025-08-15,2025-08-15,2026-12-14,,2026-12-14,0.0297,0.00816879,last close 2026-12-14,27.50,305.82,48700,30798.03,binance-alpha,
+PUBLIC,"PublicAI",BSC,alpha,2025-08-15,2025-08-15,2026-12-14,,2026-12-14,0.06989582,0.00232,last close 2026-12-14,3.32,92.91,48700,13553.99,binance-alpha,
+AIBOT,"CherryAI",BSC,delisted,2025-08-14,2025-08-14,2025-11-25,,2025-11-25,0.0185,0.000022740002581418402,binance-wallet list price (on-chain) 2026-12-14,0.12,90.00,10400,188.76,binance-alpha,dead (<1% of listing)
+OVL,"Overlay Protocol",BSC,delisted,2025-08-14,2025-08-14,2026-04-30,,2026-04-30,0.25018519,0.005253232903122396,binance-wallet list price (on-chain) 2026-12-14,2.10,109.26,26000,2998.39,binance-alpha,no Binance candles after 2026-04-30; on-chain price
+WAI,"WORLD3",BSC,alpha,2025-08-12,2025-08-12,2026-12-14,,2026-12-14,0.04125153,0.00510154,last close 2026-12-14,12.37,145.18,49000,15876.89,binance-alpha,
+SLAY,"SatLayer",BSC,delisted,2025-08-11,2025-08-11,2026-04-30,,2026-04-30,0.06790307,0.0001102651624636569,binance-wallet list price (on-chain) 2026-12-14,0.16,90.00,26300,1128.82,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+XCX,"Xeleb Protocol",BSC,alpha,2025-08-11,2025-08-11,2026-12-14,,2026-12-14,0.0717,0.00102,last close 2026-12-14,1.42,96.17,49100,13150.60,binance-alpha,
+GAME,"GameBuild",BSC,alpha,2025-08-10,2025-08-10,2026-12-14,,2026-12-14,0.00398926,0.00065,last close 2026-12-14,16.29,90.00,49200,25832.69,binance-alpha,
+BSU,"Baby Shark Universe",BSC,delisted,2025-08-09,2025-08-09,2026-05-14,,2026-05-14,0.099,0.049113467824029644,binance-wallet list price (on-chain) 2026-12-14,49.61,299.07,27900,15091.31,binance-alpha,no Binance candles after 2026-05-14; on-chain price; no 24h volume, price may be stale
+K,"Sidekick",BSC,delisted,2025-08-08,2025-08-08,2026-05-29,,2026-05-29,0.253,0.00011198289028985686,binance-wallet list price (on-chain) 2026-12-14,0.04,92.50,29500,2551.30,binance-alpha,dead (<1% of listing)
+X,"TaleX",BSC,alpha,2025-08-07,2025-08-07,2026-12-14,,2026-12-14,0.0319,0.01493572,last close 2026-12-14,46.82,152.35,49500,84510.02,binance-alpha,
+FIR,"Fireverse",BSC,delisted,2025-08-06,2025-08-06,2026-05-14,,2026-05-14,0.07656,0.00031928449933153004,binance-wallet list price (on-chain) 2026-12-14,0.42,152.82,28200,1384.78,binance-alpha,dead (<1% of listing)
+PROVE,"Succinct",BSC,spot,2025-08-05,2025-08-05,2025-08-05,2025-08-06,2026-12-14,0.8579,0.0952,last close 2026-12-14,11.10,168.33,49700,18202.48,binance-alpha+binance-spot,
+TOWNS,"Towns",BSC,delisted,2025-08-05,2025-08-05,2025-08-05,,2025-08-05,0.06833502,0.000801101628236529,binance-wallet list price (on-chain) 2026-12-14,1.17,90.00,100,1.17,binance-alpha,no Binance candles after 2025-08-05; on-chain price
+SUP,"Superp",BSC,delisted,2025-08-05,2025-08-05,2026-10-09,,2026-10-09,0.05459217,0.0001010531850270577,binance-wallet list price (on-chain) 2026-12-14,0.19,230.71,43100,1490.54,binance-alpha,dead (<1% of listing)
+DARKSTAR,"DarkStar",BSC,delisted,2025-08-04,2025-08-04,2026-04-30,,2026-04-30,0.10593825,0.0000063578755807495976,binance-wallet list price (on-chain) 2026-12-14,0.01,130.18,27000,113.04,binance-alpha,dead (<1% of listing)
+CYC,"Cycle Network",BSC,alpha,2025-08-04,2025-08-04,2026-12-14,,2026-12-14,0.06289006,0.04036932,last close 2026-12-14,64.19,146.86,49800,141802.98,binance-alpha,
+MM,"MOMOFUN",BSC,delisted,2025-08-03,2025-08-03,2026-04-30,,2026-04-30,0.0043467,2.0184047549172755e-7,binance-wallet list price (on-chain) 2026-12-14,0.00,112.99,27100,189.16,binance-alpha,dead (<1% of listing)
+AIO,"OLAXBT",BSC,delisted,2025-08-02,2025-08-02,2025-09-01,,2025-09-01,0.05535593,0.00006326861381676043,binance-wallet list price (on-chain) 2026-12-14,0.11,157.09,3100,2.70,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+TOSHI,"Toshi",BSC,alpha,2025-08-01,2025-08-01,2026-12-14,,2026-12-14,0.00050688,0.00006485,last close 2026-12-14,12.79,186.90,50100,18897.94,binance-alpha,
+MIA,"MIA",BSC,alpha,2025-08-01,2025-08-01,2026-12-14,,2026-12-14,0.05717322,0.00676169,last close 2026-12-14,11.83,122.83,50100,18403.14,binance-alpha,
+PLAY,"PlaysOut",BSC,delisted,2025-07-31,2025-07-31,2026-03-23,,2026-03-23,0.03550263,0.00005592382597989191,binance-wallet list price (on-chain) 2026-12-14,0.16,316.42,23600,37.41,binance-alpha,dead (<1% of listing)
+RHEA,"Rhea Finance",BSC,alpha,2025-07-30,2025-07-30,2026-12-14,,2026-12-14,0.03595357,0.02240453,last close 2026-12-14,62.32,502.52,50300,64590.67,binance-alpha,
+GAIA,"Gaia",BSC,delisted,2025-07-30,2025-07-30,2026-10-09,,2026-10-09,0.09087658,0.0011111320129050754,binance-wallet list price (on-chain) 2026-12-14,1.22,120.75,43700,5460.35,binance-alpha,no Binance candles after 2026-10-09; on-chain price
+TREE,"Treehouse",BSC,spot,2025-07-29,2025-07-29,2025-07-29,2025-07-30,2026-12-14,1.31,0.0217,last close 2026-12-14,1.66,90.00,50400,18070.78,binance-alpha+binance-spot,
+DELABS,"Delabs Games",BSC,delisted,2025-07-28,2025-07-28,2026-05-14,,2026-05-14,0.01497823,0.00004855606901987907,binance-wallet list price (on-chain) 2026-12-14,0.32,105.22,29100,480.62,binance-alpha,dead (<1% of listing)
+USELESS,"USELESS COIN",BSC,alpha,2025-07-28,2025-07-28,2026-12-14,,2026-12-14,0.3390206,0.08020221,last close 2026-12-14,23.66,111.47,50500,52682.48,binance-alpha,
+VRA,"Verasity",BSC,delisted,2025-07-27,2025-07-27,2026-10-09,,2026-10-09,0.001796,0.00000286971523547434,binance-wallet list price (on-chain) 2026-12-14,0.16,90.00,44000,5297.64,binance-alpha,dead (<1% of listing)
+PHY,"DePHY Network",BSC,delisted,2025-07-26,2025-07-26,2026-04-30,,2026-04-30,0.0787248,0.000033670802442402396,binance-wallet list price (on-chain) 2026-12-14,0.04,90.00,27900,540.37,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+LN,"Lnfi Network",BSC,delisted,2025-07-25,2025-07-25,2026-05-29,,2026-05-29,0.03413496,0.005055988841970885,binance-wallet list price (on-chain) 2026-12-14,14.81,92.28,30900,15294.03,binance-alpha,no Binance candles after 2026-05-29; on-chain price; no 24h volume, price may be stale
+PUNDIAI,"Pundi AI",BSC,alpha,2025-07-25,2025-07-25,2026-12-14,,2026-12-14,4.76452267,0.15142078,last close 2026-12-14,3.18,96.00,50800,14372.97,binance-alpha,
+ASP,"Aspecta",BSC,alpha,2025-07-24,2025-07-24,2026-12-14,,2026-12-14,0.20172,0.007334,last close 2026-12-14,3.64,98.17,50900,17641.68,binance-alpha,
+XNY,"XnY",BSC,alpha,2025-07-23,2025-07-23,2026-12-14,,2026-12-14,0.0041,0.00369942,last close 2026-12-14,90.23,570.71,51000,35409.33,binance-alpha,
+COA,"Alliance Games",BSC,delisted,2025-07-23,2025-07-23,2026-03-12,,2026-03-12,0.01750612,0.000018389622536444205,binance-wallet list price (on-chain) 2026-12-14,0.11,90.00,23300,168.81,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+YALA,"Yala",BSC,delisted,2025-07-22,2025-07-22,2026-04-30,,2026-04-30,0.237777,0.00000324975028298568,binance-wallet list price (on-chain) 2026-12-14,0.00,158.07,28300,42.00,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ZKWASM,"ZKWASM",BSC,delisted,2025-07-22,2025-07-22,2026-05-14,,2026-05-14,0.04902314,0.00005362854486653592,binance-wallet list price (on-chain) 2026-12-14,0.11,172.94,29700,196.19,binance-alpha,dead (<1% of listing)
+TA,"Trusta.AI",BSC,alpha,2025-07-21,2025-07-21,2026-12-14,,2026-12-14,0.11746927,0.09220569,last close 2026-12-14,78.49,122.11,51200,93773.82,binance-alpha,
+UPTOP,"UPTOP",BSC,delisted,2025-07-20,2025-07-20,2026-01-29,,2026-01-29,0.02744,0.00007621289933770535,binance-wallet list price (on-chain) 2026-12-14,0.28,90.00,19400,394.79,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+G,"GIANTS",Solana,delisted,2025-07-18,2025-07-18,2026-01-29,,2026-01-29,0.0006326,0.0000010370295274637313,binance-wallet list price (on-chain) 2026-12-14,0.16,95.42,19600,161.70,binance-alpha,dead (<1% of listing)
+TAKER,"Taker Protocol",BSC,delisted,2025-07-18,2025-07-18,2026-05-14,,2026-05-14,0.0461,0.00003509955450350383,binance-wallet list price (on-chain) 2026-12-14,0.08,90.00,30100,211.92,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ERA,"Caldera",BSC,spot,2025-07-17,2025-07-17,2025-07-17,2025-07-18,2026-12-14,1,0.0456,last close 2026-12-14,4.56,131.45,51600,19672.11,binance-alpha+binance-spot,
+ORDER,"Orderly Network",BSC,alpha,2025-07-17,2025-07-17,2026-12-14,,2026-12-14,0.08900068,0.02316107,last close 2026-12-14,26.02,439.31,51600,22765.70,binance-alpha,
+RION,"Hyperion",BSC,alpha,2025-07-16,2025-07-16,2026-12-14,,2026-12-14,0.86751209,0.02542327,last close 2026-12-14,2.93,95.28,51700,8968.84,binance-alpha,
+TAC,"TAC",BSC,delisted,2025-07-15,2025-07-15,2026-09-04,,2026-09-04,0.02045292,9.802815904362852e-7,binance-wallet list price (on-chain) 2026-12-14,0.00,274.89,41700,7.68,binance-alpha,dead (<1% of listing)
+PUMP,"Pump.fun",Solana,spot,2025-07-14,2025-07-15,2025-09-11,2025-09-12,2026-12-14,0.00684601,0.002469,last close 2026-12-14,36.06,113.41,51800,50198.95,binance-alpha+binance-spot,
+C,"Chainbase",BSC,spot,2025-07-14,2025-07-14,2025-07-18,2025-07-19,2026-12-14,0.12967643,0.0506,last close 2026-12-14,39.02,353.96,51900,32283.92,binance-alpha+binance-spot,
+SPA,"Sperax",BSC,alpha,2025-07-13,2025-07-13,2026-12-14,,2026-12-14,0.01109,0.00151982,last close 2026-12-14,13.70,128.31,52000,23387.74,binance-alpha,
+PEAQ,"peaq",BSC,alpha,2025-07-12,2025-07-12,2026-12-14,,2026-12-14,0.07337681,0.02013133,last close 2026-12-14,27.44,170.11,52100,39042.83,binance-alpha,
+TALE,"PrompTale AI",BSC,delisted,2025-07-11,2025-07-11,2026-09-04,,2026-09-04,0.0358,0.00013415362267476467,binance-wallet list price (on-chain) 2026-12-14,0.37,90.00,42100,3296.55,binance-alpha,dead (<1% of listing)
+SUNDOG,"Sundog",TRON,alpha,2025-07-11,2025-07-11,2026-12-14,,2026-12-14,0.06084757,0.00057316,last close 2026-12-14,0.94,97.78,52200,8494.22,binance-alpha,
+PePe,"PePe",TRON,alpha,2025-07-11,2025-07-11,2026-12-14,,2026-12-14,0.0876943,0.00066,last close 2026-12-14,0.75,90.00,52200,17507.63,binance-alpha,
+NFT,"AINFT",TRON,spot,2025-07-11,2025-07-11,2026-12-14,,2026-12-14,4.579e-7,1.656e-7,last close 2026-12-14,36.17,100.73,52200,28303.04,binance-alpha,
+RCADE,"RCADE",BSC,delisted,2025-07-09,2025-07-09,2026-04-30,,2026-04-30,0.0019,0.0000024866574465495807,binance-wallet list price (on-chain) 2026-12-14,0.13,90.90,29600,921.55,binance-alpha,dead (<1% of listing)
+TANSSI,"TANSSI",Ethereum,delisted,2025-07-09,2025-07-09,2026-04-30,,2026-04-30,0.05992807,0.00011592613496091363,binance-wallet list price (on-chain) 2026-12-14,0.19,106.92,29600,2120.87,binance-alpha,dead (<1% of listing)
+OIK,"Space Nation",BSC,delisted,2025-07-08,2025-07-08,2026-06-30,,2026-06-30,0.04762506,0.000058678068943879,binance-wallet list price (on-chain) 2026-12-14,0.12,94.90,35800,1256.90,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+BOOM,"Boom",BSC,delisted,2025-07-08,2025-07-08,2026-05-29,,2026-05-29,0.0377857,0.0000318202517491546,binance-wallet list price (on-chain) 2026-12-14,0.08,100.12,32600,542.13,binance-alpha,dead (<1% of listing)
+PAL,"Palio",BSC,delisted,2025-07-07,2025-07-07,2026-05-29,,2026-05-29,0.02674725,0.0002966548599787821,binance-wallet list price (on-chain) 2026-12-14,1.11,90.00,32700,3581.82,binance-alpha,no Binance candles after 2026-05-29; on-chain price
+MPLX,"Metaplex",BSC,alpha,2025-07-06,2025-07-06,2026-12-14,,2026-12-14,0.10245236,0.04341147,last close 2026-12-14,42.37,288.68,52700,52992.92,binance-alpha,
+AIN,"Infinity Ground",BSC,alpha,2025-07-05,2025-07-05,2026-12-14,,2026-12-14,0.04958548,0.06601882,last close 2026-12-14,133.14,528.10,52800,51999.23,binance-alpha,
+M,"MemeCore",BSC,alpha,2025-07-03,2025-07-03,2026-12-14,,2026-12-14,0.05311184,0.59203709,last close 2026-12-14,1114.70,7604.33,53000,31786.56,binance-alpha,
+PFVS,"Puffverse",BSC,delisted,2025-07-03,2025-07-03,2026-03-12,,2026-03-12,0.0141536,0.00002210333238061687,binance-wallet list price (on-chain) 2026-12-14,0.16,90.00,25300,228.47,binance-alpha,dead (<1% of listing)
+ECHO,"Echo Protocol",BSC,delisted,2025-07-02,2025-07-02,2026-05-14,,2026-05-14,0.01949005,0.00018429927027218066,binance-wallet list price (on-chain) 2026-12-14,0.95,261.66,31700,410.25,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+EGL1,"EGL1",BSC,alpha,2025-07-01,2025-07-01,2026-12-14,,2026-12-14,0.06783678,0.00677252,last close 2026-12-14,9.98,150.58,53200,19533.69,binance-alpha,
+BGSC,"BUGSCOIN",BSC,alpha,2025-07-01,2025-07-01,2026-12-14,,2026-12-14,0.00668575,0.00166251,last close 2026-12-14,24.87,126.66,53200,88770.46,binance-alpha,
+NODE,"NodeOps",BSC,alpha,2025-06-30,2025-06-30,2026-12-14,,2026-12-14,0.0537528,0.00191,last close 2026-12-14,3.55,195.47,53300,10891.69,binance-alpha,
+FUEL,"FUEL",BSC,alpha,2025-06-29,2025-06-29,2026-12-14,,2026-12-14,0.00726145,0.00055811,last close 2026-12-14,7.69,118.74,53400,25353.09,binance-alpha,
+REKT,"Rekt",BSC,alpha,2025-06-28,2025-06-28,2026-12-14,,2026-12-14,2.751e-7,5.15e-8,last close 2026-12-14,18.72,452.78,53500,18700.75,binance-alpha,
+MORE,"Moonveil",BSC,delisted,2025-06-27,2025-06-27,2026-01-29,,2026-01-29,0.02538606,0.000001421998119180876,binance-wallet list price (on-chain) 2026-12-14,0.01,406.52,21700,4.19,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+CESS,"CESS Network",BSC,alpha,2025-06-27,2025-06-27,2026-12-14,,2026-12-14,0.00273322,0.00105434,last close 2026-12-14,38.58,287.53,53600,26104.59,binance-alpha,
+SAHARA,"Sahara AI",BSC,spot,2025-06-26,2025-06-26,2025-06-26,2025-06-27,2026-12-14,0.1425,0.00369,last close 2026-12-14,2.59,93.37,53700,12738.51,binance-alpha+binance-spot,
+XO,"Xociety Token",Sui,delisted,2025-06-26,2025-06-26,2026-04-30,,2026-04-30,0.005,0.000010283535090679586,binance-wallet list price (on-chain) 2026-12-14,0.21,167.28,30900,667.87,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+NEWT,"Newton (NEWT)",BSC,spot,2025-06-24,2025-06-24,2025-06-24,2025-06-25,2026-12-14,0.5229583,0.03222,last close 2026-12-14,6.16,99.37,53900,24822.46,binance-alpha+binance-spot,
+DMC,"DeLorean",Sui,alpha,2025-06-24,2025-06-24,2026-12-14,,2026-12-14,0.00811786,0.00018,last close 2026-12-14,2.22,109.02,53900,15495.05,binance-alpha,
+MGO,"MGO",BSC,alpha,2025-06-24,2025-06-24,2026-12-14,,2026-12-14,0.02011937,0.00967371,last close 2026-12-14,48.08,146.43,53900,43680.71,binance-alpha,
+CARV,"CARV",BSC,alpha,2025-06-23,2025-06-23,2026-12-14,,2026-12-14,0.241,0.0216016,last close 2026-12-14,8.96,125.01,54000,20464.06,binance-alpha,
+BULLA,"BULLA",BSC,alpha,2025-06-22,2025-06-22,2026-12-14,,2026-12-14,0.073,0.00592866,last close 2026-12-14,8.12,419.18,54100,19544.09,binance-alpha,
+BRIC,"BRIC",BSC,delisted,2025-06-21,2025-06-21,2026-01-29,,2026-01-29,0.01765432,0.000692532337464056,binance-wallet list price (on-chain) 2026-12-14,3.92,195.12,22300,2884.51,binance-alpha,no Binance candles after 2026-01-29; on-chain price
+LOT,"League of Traders",BSC,alpha,2025-06-20,2025-06-20,2026-12-14,,2026-12-14,0.0325,0.00340521,last close 2026-12-14,10.48,90.00,54300,22831.10,binance-alpha,
+AVAIL,"Avail (Wormhole)",BSC,alpha,2025-06-20,2025-06-20,2026-12-14,,2026-12-14,0.02386,0.00111617,last close 2026-12-14,4.68,90.98,54300,15670.77,binance-alpha,
+MAT,"Matchain",BSC,alpha,2025-06-19,2025-06-19,2026-12-14,,2026-12-14,1.77626784,0.019002,last close 2026-12-14,1.07,102.66,54400,17068.24,binance-alpha,
+BEE,"DAOBase",BSC,alpha,2025-06-18,2025-06-18,2026-12-14,,2026-12-14,0.0227,0.02126777,last close 2026-12-14,93.69,422.02,54500,81872.55,binance-alpha,
+TAG,"Tagger",BSC,alpha,2025-06-18,2025-06-18,2026-12-14,,2026-12-14,0.00021721,0.00072119,last close 2026-12-14,332.02,655.41,54500,68194.73,binance-alpha,
+Janitor,"Janitor",BSC,delisted,2025-06-18,2025-06-18,2026-05-14,,2026-05-14,0.01470561,0.000012968428717565294,binance-wallet list price (on-chain) 2026-12-14,0.09,109.99,33100,937.87,binance-alpha,dead (<1% of listing)
+BOMB,"Bombie",BSC,delisted,2025-06-17,2025-06-17,2026-01-29,,2026-01-29,0.00314968,0.0000012508632933501038,binance-wallet list price (on-chain) 2026-12-14,0.04,90.00,22700,105.98,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+SPK,"Spark",BSC,spot,2025-06-17,2025-06-17,2025-06-17,2025-06-18,2026-12-14,0.071,0.012787,last close 2026-12-14,18.01,224.03,54600,29321.68,binance-alpha+binance-spot,
+ULTI,"Ultiverse Token",BSC,delisted,2025-06-16,2025-06-16,2026-03-12,,2026-03-12,0.00202,0.000002957584701478408,binance-wallet list price (on-chain) 2026-12-14,0.15,94.54,27000,249.74,binance-alpha,dead (<1% of listing)
+VELO,"Velo Protocol",BSC,spot,2025-06-16,2025-06-16,2026-12-14,,2026-12-14,0.01289275,0.00183183,last close 2026-12-14,14.21,139.35,54700,21310.44,binance-alpha,
+F,"SynFutures",BSC,spot,2025-06-15,2025-06-15,2025-10-25,2025-10-26,2026-12-14,0.0101,0.00184,last close 2026-12-14,18.22,223.06,54800,21225.15,binance-alpha+binance-spot,
+DEGEN,"Degen",Base,alpha,2025-06-14,2026-06-15,,,2026-12-14,0.0014461300582057897,0.000489451233484375,last close 2026-12-14,33.85,118.60,18300,9212.17,geckoterminal:base:DEGEN / WETH 0.3%,bought at first available close 2026-06-15 (listed 2025-06-14)
+ROAM,"Roam",BSC,alpha,2025-06-13,2025-06-13,2026-12-14,,2026-12-14,0.18010654,0.01278441,last close 2026-12-14,7.10,90.00,55000,39337.71,binance-alpha,
+SGC,"SGC",BSC,delisted,2025-06-13,2025-06-13,2026-03-12,,2026-03-12,0.00292026,0.000001494849413040565,binance-wallet list price (on-chain) 2026-12-14,0.05,90.00,27300,120.49,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+PUNDIAI,"PUNDI AI",BSC,delisted,2025-06-12,2025-06-12,2025-07-25,,2025-07-25,7.52,0.13617516498708668,binance-wallet list price (on-chain) 2026-12-14,1.81,98.55,4400,176.73,binance-alpha,no Binance candles after 2025-07-25; on-chain price; no 24h volume, price may be stale
+IDOL,"MEET48 Token",BSC,alpha,2025-06-11,2025-06-11,2026-12-14,,2026-12-14,0.01685605,0.02644508,last close 2026-12-14,156.89,218.26,55200,76819.92,binance-alpha,
+RESOLV,"Resolv",BSC,delisted,2025-06-10,2025-06-10,2025-06-11,,2025-06-11,0.35,0.011711565795119769,binance-wallet list price (on-chain) 2026-12-14,3.35,104.14,200,6.24,binance-alpha,no Binance candles after 2025-06-11; on-chain price; no 24h volume, price may be stale
+HOME,"Defi App",BSC,spot,2025-06-10,2025-06-10,2025-06-12,2025-06-13,2026-12-14,0.03432766,0.00327,last close 2026-12-14,9.53,151.07,55300,14684.00,binance-alpha+binance-spot,
+SKATE,"Skate",BSC,delisted,2025-06-09,2025-06-09,2026-04-30,,2026-04-30,0.065,0.0008909321722907728,binance-wallet list price (on-chain) 2026-12-14,1.37,90.00,32600,4878.84,binance-alpha,no Binance candles after 2026-04-30; on-chain price
+OL,"Open Loot",BSC,alpha,2025-06-08,2025-06-08,2026-12-14,,2026-12-14,0.04029099,0.0017,last close 2026-12-14,4.22,119.97,55500,10907.82,binance-alpha,
+AB,"AB",BSC,alpha,2025-06-07,2025-06-07,2026-12-14,,2026-12-14,0.0106208,0.00052943,last close 2026-12-14,4.98,131.60,55600,20087.83,binance-alpha,
+FLY,"fly.trade",Sonic,alpha,2025-06-06,2025-12-12,,,2026-12-14,0.189579122585063,0.05966937052594959,last close 2026-12-14,31.47,173.95,18300,6356.87,geckoterminal:sonic:eliteRingsScUSD/FLY equalizer,bought at first available close 2025-12-12 (listed 2025-06-06)
+CUDIS,"CUDIS",BSC,delisted,2025-06-05,2025-06-05,2026-10-09,,2026-10-09,0.122334,0.000077037906518393,binance-wallet list price (on-chain) 2026-12-14,0.06,113.28,49200,771.95,binance-alpha,dead (<1% of listing)
+POKT,"Pocket Network",Base,alpha,2025-06-04,2026-06-15,,,2026-12-14,0.0084121000276995,0.00407635988290632,last close 2026-12-14,48.46,103.72,18300,10764.82,geckoterminal:base:POKT/WETH aerodrome,bought at first available close 2026-06-15 (listed 2025-06-04)
+CA,"Caila",BSC,delisted,2025-06-04,2025-06-04,2025-10-28,,2025-10-28,0.01381823,0.000011302959184534282,binance-wallet list price (on-chain) 2026-12-14,0.08,90.00,14700,81.10,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+FLOCK,"FLock.io",Base,alpha,2025-06-04,2026-06-15,,,2026-12-14,0.0412143268797216,0.026182069294407098,last close 2026-12-14,63.53,189.21,18300,13173.16,geckoterminal:base:FLOCK/USDC uniswap,bought at first available close 2026-06-15 (listed 2025-06-04)
+LA,"Lagrange",BSC,spot,2025-06-04,2025-06-04,2025-07-09,2025-07-10,2026-12-14,0.95,0.0299,last close 2026-12-14,3.15,131.21,55900,14772.37,binance-alpha+binance-spot,
+BDXN,"Bondex Token",BSC,delisted,2025-06-03,2025-06-03,2026-09-04,,2026-09-04,0.06291846,0.00019940788607461564,binance-wallet list price (on-chain) 2026-12-14,0.32,130.74,45900,5152.27,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ZRC,"Zircuit",BSC,spot,2025-06-03,2025-06-03,2026-12-14,,2026-12-14,0.02850768,0.00075171,last close 2026-12-14,2.64,151.22,56000,23146.81,binance-alpha,
+EDGEN,"LayerEdge",BSC,delisted,2025-06-02,2025-06-02,2026-04-30,,2026-04-30,0.02208898,0.00014254351402747092,binance-wallet list price (on-chain) 2026-12-14,0.65,90.00,33300,1217.50,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+TAIKO,"Taiko Token",BSC,alpha,2025-05-31,2025-05-31,2026-12-14,,2026-12-14,0.61407262,0.06553796,last close 2026-12-14,10.67,90.00,56300,30271.56,binance-alpha,
+ASRR,"Assisterr AI",BSC,delisted,2025-05-30,2025-05-30,2025-10-28,,2025-10-28,0.32,0.00017106032998672328,binance-wallet list price (on-chain) 2026-12-14,0.05,110.92,15200,26.28,binance-alpha,dead (<1% of listing)
+RDO,"RDO Token",BSC,delisted,2025-05-29,2025-05-29,2026-03-12,,2026-03-12,0.00768,0.000005111763667191937,binance-wallet list price (on-chain) 2026-12-14,0.07,112.18,28800,501.71,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+SOPH,"Sophon",BSC,spot,2025-05-28,2025-05-28,2025-05-28,2025-05-29,2026-12-14,0.091,0.00067,last close 2026-12-14,0.74,90.00,56600,7658.41,binance-alpha+binance-spot,
+PFVS,"Puffverse Token",Ethereum,delisted,2025-05-27,2025-05-27,2025-07-03,,2025-07-03,0.07403038,0.0000145219785670485,binance-wallet list price (on-chain) 2026-12-14,0.02,90.00,3800,2.49,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+ELDE,"Elderglade",BSC,delisted,2025-05-27,2025-05-27,2026-03-12,,2026-03-12,0.23045239,0.00002316117929786447,binance-wallet list price (on-chain) 2026-12-14,0.01,90.00,29000,230.23,binance-alpha,dead (<1% of listing)
+HUMA,"Huma Finance",BSC,spot,2025-05-26,2025-05-26,2025-05-26,2025-05-27,2026-12-14,0.098,0.00487,last close 2026-12-14,4.97,90.00,56800,13566.16,binance-alpha+binance-spot,
+OBT,"Orbiter Token",BSC,alpha,2025-05-24,2025-05-24,2026-12-14,,2026-12-14,0.01193857,0.00140835,last close 2026-12-14,11.80,90.00,57000,28459.40,binance-alpha,
+RWA,"Allo",BSC,spot,2025-05-22,2025-05-22,2026-12-14,,2026-12-14,0.010675,0.00062222,last close 2026-12-14,5.83,136.01,57200,18573.76,binance-alpha,
+B,"BUILDon",BSC,alpha,2025-05-21,2025-05-21,2026-12-14,,2026-12-14,0.11926166,0.0794332,last close 2026-12-14,66.60,539.45,57300,23638.56,binance-alpha,
+TGT,"TOKYO GAMES TOKEN",BSC,delisted,2025-05-21,2025-05-21,2026-03-12,,2026-03-12,0.13812922,0.00005698954471613927,binance-wallet list price (on-chain) 2026-12-14,0.04,90.00,29600,585.31,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+XTER,"Xterio",BSC,spot,2025-05-19,2025-05-19,2026-12-14,,2026-12-14,0.26443477,0.00656645,last close 2026-12-14,2.48,93.26,57500,22737.85,binance-alpha,
+REX,"REX",BSC,delisted,2025-05-17,2025-05-17,2026-04-30,,2026-04-30,0.01958,0.00000979525754962234,binance-wallet list price (on-chain) 2026-12-14,0.05,292.91,34900,1139.65,binance-alpha,dead (<1% of listing)
+MIRAI,"Project MIRAI",Solana,delisted,2025-05-16,2025-07-02,2025-12-19,,2025-12-19,0.00731263,0.00018505393155631374,binance-wallet list price (on-chain) 2026-12-14,2.53,101.21,17100,1308.79,binance-alpha,bought at first available close 2025-07-02 (listed 2025-05-16); no Binance candles after 2025-12-19; on-chain price
+AGT,"Alaya Governance Token",BSC,alpha,2025-05-16,2025-05-16,2026-12-14,,2026-12-14,0.0199,0.03589289,last close 2026-12-14,180.37,396.57,57800,279504.45,binance-alpha,
+NS,"SuiNS Token",Sui,alpha,2025-05-16,2025-05-16,2026-12-14,,2026-12-14,0.25196084,0.0040555,last close 2026-12-14,1.61,91.45,57800,12283.13,binance-alpha,
+NXPC,"NXPC",BSC,spot,2025-05-15,2025-05-15,2025-05-15,2025-05-16,2026-12-14,3.24174089,0.0999,last close 2026-12-14,3.08,90.00,57900,18675.92,binance-alpha+binance-spot,
+PORT3,"Port3 Network",BSC,delisted,2025-05-14,2025-05-14,2025-11-25,,2025-11-25,0.0287,5e-36,binance-wallet list price (on-chain) 2026-12-14,0.00,241.36,19600,0.00,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+PRAI,"Privasea AI",BSC,delisted,2025-05-14,2025-05-14,2026-05-14,,2026-05-14,0.0895,0.0005795626938209124,binance-wallet list price (on-chain) 2026-12-14,0.65,90.00,36600,4769.41,binance-alpha,dead (<1% of listing)
+HIPPO,"sudeng",Sui,delisted,2025-05-14,2025-05-14,2026-05-29,,2026-05-29,0.00345148,0.00004940414238568924,binance-wallet list price (on-chain) 2026-12-14,1.43,202.98,38100,2631.76,binance-alpha,no Binance candles after 2026-05-29; on-chain price
+BLUE,"Bluefin",Sui,alpha,2025-05-14,2025-05-14,2026-12-14,,2026-12-14,0.11692731,0.00433018,last close 2026-12-14,3.70,115.10,58000,15042.39,binance-alpha,
+NAVX,"NAVX Token",Sui,alpha,2025-05-13,2025-05-13,2026-12-14,,2026-12-14,0.0732434,0.004129,last close 2026-12-14,5.64,90.00,58100,19115.37,binance-alpha,
+SCA,"Scallop",Sui,alpha,2025-05-13,2025-05-13,2026-12-14,,2026-12-14,0.187,0.00266666,last close 2026-12-14,1.43,90.00,58100,11697.06,binance-alpha,
+RDAC,"Redacted",Base,delisted,2025-05-13,2025-07-09,,,2026-12-14,0.0057384206790813295,0.000022307598271464597,last close 2026-12-14,0.39,164.10,10400,660.51,geckoterminal:base:$RDAC/USDC uniswap,bought at first available close 2025-07-09 (listed 2025-05-13)
+PUFFER,"PUFFER",BSC,alpha,2025-05-12,2025-05-12,2026-12-14,,2026-12-14,0.27,0.01407422,last close 2026-12-14,5.21,90.00,58200,25329.32,binance-alpha,
+MOODENG,"Moo Deng",Solana,spot,2025-05-11,2025-07-02,2026-12-14,,2026-12-14,0.1815139,0.02480399,last close 2026-12-14,13.67,117.17,53100,24066.89,binance-alpha,bought at first available close 2025-07-02 (listed 2025-05-11)
+GOAT,"Goatseus Maximus",Solana,spot,2025-05-11,2025-07-02,2026-12-14,,2026-12-14,0.11215979,0.00991992,last close 2026-12-14,8.84,124.83,53100,24648.73,binance-alpha,bought at first available close 2025-07-02 (listed 2025-05-11)
+DOOD,"Doodles",BSC,spot,2025-05-09,2025-05-09,2026-12-14,,2026-12-14,0.00836614,0.00110795,last close 2026-12-14,13.24,131.28,58500,26366.37,binance-alpha,
+SXT,"Space and Time",Base,spot,2025-05-08,2025-05-09,,2025-05-09,2026-12-14,0.129,0.00664,last close 2026-12-14,5.15,107.16,58500,24628.04,binance-spot,
+gorilla,"gorilla",BSC,delisted,2025-05-08,2025-05-08,2026-05-14,,2026-05-14,0.0076,0.00006742734308498688,binance-wallet list price (on-chain) 2026-12-14,0.89,101.84,37200,2772.10,binance-alpha,dead (<1% of listing)
+OBOL,"Obol Network",Ethereum,alpha,2025-05-07,2025-05-07,2026-12-14,,2026-12-14,0.26989661,0.00160676,last close 2026-12-14,0.60,103.15,58700,14291.70,binance-alpha,
+ZKJ,"Polyhedra Network",BSC,spot,2025-05-07,2025-05-07,2026-12-14,,2026-12-14,2.1381,0.00650766,last close 2026-12-14,0.30,93.34,58700,22440.47,binance-alpha,
+Jager,"Jager Hunter",BSC,alpha,2025-05-05,2025-05-05,2025-05-08,,2025-05-08,2.462e-9,5.621217977810851e-10,binance-wallet list price (on-chain) 2026-12-14,22.83,90.00,400,146.23,binance-alpha,no Binance candles after 2025-05-08; on-chain price
+DONKEY,"donkey",BSC,delisted,2025-05-05,2025-05-05,2026-05-14,,2026-05-14,0.01211382,0.00005629250381762772,binance-wallet list price (on-chain) 2026-12-14,0.46,495.26,37500,1096.68,binance-alpha,dead (<1% of listing)
+BOOP,"BOOP",BSC,alpha,2025-05-05,2025-05-05,2026-12-14,,2026-12-14,0.30533108,0.00408,last close 2026-12-14,1.34,90.00,58900,32717.96,binance-alpha,
+House,"Housecoin",Solana,delisted,2025-05-01,2025-07-02,2025-10-28,,2025-10-28,0.02112018,0.0003664196913362381,binance-wallet list price (on-chain) 2026-12-14,1.73,141.48,11900,406.03,binance-alpha,bought at first available close 2025-07-02 (listed 2025-05-01); no Binance candles after 2025-10-28; on-chain price
+gork,"New XAI gork",Solana,delisted,2025-05-01,2025-07-02,2025-12-19,,2025-12-19,0.00602848,0.000339937590398808,binance-wallet list price (on-chain) 2026-12-14,5.64,251.22,17100,1756.49,binance-alpha,bought at first available close 2025-07-02 (listed 2025-05-01); no Binance candles after 2025-12-19; on-chain price
+Anon,"HeyAnon",Sonic,alpha,2025-05-01,2026-06-14,,,2026-12-14,0.3796043590373939,0.180539451122686,last close 2026-12-14,47.56,135.19,18300,11869.79,geckoterminal:sonic:WAGMI/Anon wagmi,bought at first available close 2026-06-14 (listed 2025-05-01)
+BEETS,"Beets",Sonic,alpha,2025-05-01,2026-06-15,,,2026-12-14,0.0018375723521393496,0.0018792276702646999,last close 2026-12-14,102.27,248.99,18300,16762.17,geckoterminal:sonic:BEETS/stS beets,bought at first available close 2026-06-15 (listed 2025-05-01)
+SHADOW,"Shadow",Sonic,alpha,2025-05-01,2026-06-11,,,2026-12-14,1.0461582102913298,0.9959220548943919,last close 2026-12-14,95.20,90.00,18300,18163.13,geckoterminal:sonic:SHADOW/USDC shadow-exchange,bought at first available close 2026-06-11 (listed 2025-05-01)
+HAEDAL,"Haedal",BSC,spot,2025-04-29,2025-04-29,2025-05-21,2025-05-22,2026-12-14,0.09875851,0.01461,last close 2026-12-14,14.79,246.24,59500,26673.30,binance-alpha+binance-spot,
+MILK,"MilkyWay",BSC,spot,2025-04-29,2025-04-29,2026-03-12,,2026-03-12,0.127,0.000022467340978811176,binance-wallet list price (on-chain) 2026-12-14,0.02,106.02,31800,121.46,binance-alpha,dead (<1% of listing); no 24h volume, price may be stale
+SIGN,"Sign",BSC,spot,2025-04-28,2025-04-28,2025-04-28,2025-04-29,2026-12-14,0.06951644,0.00906,last close 2026-12-14,13.03,149.93,59600,29267.47,binance-alpha+binance-spot,
+DOLO,"Dolomite",Ethereum,spot,2025-04-24,2025-04-24,2025-08-27,2025-08-28,2026-12-14,0.07,0.01443,last close 2026-12-14,20.61,419.66,60000,24694.38,binance-alpha+binance-spot,
+ZORA,"Zora",Base,alpha,2025-04-23,2026-06-15,,,2026-12-14,0.00854622905113333,0.0036245561729004597,last close 2026-12-14,42.41,98.52,18300,11164.16,geckoterminal:base:ZORA/USDC uniswap,bought at first available close 2026-06-15 (listed 2025-04-23)
+HYPER,"Hyperlane",BSC,spot,2025-04-22,2025-04-23,,2025-04-23,2026-12-14,0.2238,0.0324,last close 2026-12-14,14.48,234.01,60100,20085.84,binance-spot,
+SKYAI,"SKYAI",BSC,spot,2025-04-22,2025-04-23,2026-12-14,,2026-12-14,0.04528502,0.05665109,last close 2026-12-14,125.10,1439.99,60100,80275.23,binance-alpha,
+TROLL,"TROLL",Solana,alpha,2025-04-22,2025-07-02,2026-12-14,,2026-12-14,0.02378323,0.0196039,last close 2026-12-14,82.43,1037.39,53100,32881.30,binance-alpha,bought at first available close 2025-07-02 (listed 2025-04-22)
+Wizard,"Wizard Gang",Solana,delisted,2025-04-22,2025-07-02,2026-01-29,,2026-01-29,0.000917,0.0000588089573841795,binance-wallet list price (on-chain) 2026-12-14,6.41,664.08,21200,1106.63,binance-alpha,bought at first available close 2025-07-02 (listed 2025-04-22); no Binance candles after 2026-01-29; on-chain price
+EPT,"Balance",BSC,delisted,2025-04-21,2025-04-21,2026-10-09,,2026-10-09,0.01592445,0.00017878499554927125,binance-wallet list price (on-chain) 2026-12-14,1.12,90.00,53700,10019.70,binance-alpha,no Binance candles after 2026-10-09; on-chain price; no 24h volume, price may be stale
+SPX,"SPX6900",Ethereum,spot,2025-04-21,2025-04-28,2026-12-14,,2026-12-14,0.62303952,0.2376134,last close 2026-12-14,38.14,309.41,59600,29949.18,binance-alpha,bought at first available close 2025-04-28 (listed 2025-04-21)
+Mog,"Mog Coin",Ethereum,alpha,2025-04-21,2025-04-21,2026-12-14,,2026-12-14,4.579e-7,6.44e-8,last close 2026-12-14,14.06,374.07,60300,21557.04,binance-alpha,
+POPCAT,"Popcat",Solana,spot,2025-04-21,2025-07-02,2026-12-14,,2026-12-14,0.323,0.02412662,last close 2026-12-14,7.47,135.07,53100,20663.50,binance-alpha,bought at first available close 2025-07-02 (listed 2025-04-21)
+CULT,"Milady Cult Coin",Ethereum,alpha,2025-04-21,2025-04-21,2026-12-14,,2026-12-14,0.00070241,0.00009804,last close 2026-12-14,13.96,269.33,60300,26956.27,binance-alpha,
+GM,"GOMBLE",BSC,delisted,2025-04-17,2025-04-17,2026-05-14,,2026-05-14,0.0366303,0.004994089596352482,binance-wallet list price (on-chain) 2026-12-14,13.63,143.81,39300,31146.72,binance-alpha,no Binance candles after 2026-05-14; on-chain price; no 24h volume, price may be stale
+DARK,"Dark Eclipse",Solana,delisted,2025-04-17,2025-07-02,2025-12-19,,2025-12-19,0.00291881,0.00004247476683536918,binance-wallet list price (on-chain) 2026-12-14,1.46,246.68,17100,327.67,binance-alpha,bought at first available close 2025-07-02 (listed 2025-04-17); no Binance candles after 2025-12-19; on-chain price
+FAIR3,"Fair and Free",BSC,spot,2025-04-14,2025-04-15,2026-04-30,,2026-04-30,0.01717359,0.00030143731696669827,binance-wallet list price (on-chain) 2026-12-14,1.76,222.29,38100,1611.77,binance-alpha,no Binance candles after 2026-04-30; on-chain price; no 24h volume, price may be stale
+PROMPT,"Wayfinder",Ethereum,alpha,2025-04-10,2025-04-20,2026-12-14,,2026-12-14,0.28167412,0.0093,last close 2026-12-14,3.30,127.75,60400,16210.71,binance-alpha,bought at first available close 2025-04-20 (listed 2025-04-10)
+FHE,"Mind Network",BSC,alpha,2025-04-10,2025-04-17,2026-12-14,,2026-12-14,0.07030206,0.01914131,last close 2026-12-14,27.23,295.59,60700,39457.93,binance-alpha,bought at first available close 2025-04-17 (listed 2025-04-10)
+RFC,"Retard Finder Coin",Solana,delisted,2025-04-08,2025-07-02,2025-12-19,,2025-12-19,0.00716065,0.00009560866876046414,binance-wallet list price (on-chain) 2026-12-14,1.34,379.88,17100,474.88,binance-alpha,bought at first available close 2025-07-02 (listed 2025-04-08); no Binance candles after 2025-12-19; on-chain price
+STO,"StakeStone",BSC,spot,2025-04-03,2025-04-20,2025-05-02,2025-05-03,2026-12-14,0.11045955,0.0167,last close 2026-12-14,15.12,365.10,60400,16991.99,binance-alpha+binance-spot,bought at first available close 2025-04-20 (listed 2025-04-03)
+ZETA,"Zeta",Ethereum,alpha,2025-04-02,2025-09-16,2026-12-14,,2026-12-14,0.19024688,0.02346577,last close 2026-12-14,12.33,93.86,45500,22018.57,binance-alpha,bought at first available close 2025-09-16 (listed 2025-04-02)
+SAFE,"Safe Token",Ethereum,alpha,2025-04-02,2025-04-17,2026-12-14,,2026-12-14,0.41175839,0.05696694,last close 2026-12-14,13.84,140.32,60700,24348.23,binance-alpha,bought at first available close 2025-04-17 (listed 2025-04-02)
+PUMPBTC,"pumpBTC Governance Token",BSC,delisted,2025-04-01,2025-04-17,2026-12-14,,2026-12-14,0.17268359,0.0057174,last close 2026-12-14,3.31,111.08,60700,21769.52,binance-alpha,bought at first available close 2025-04-17 (listed 2025-04-01)
+GRASS,"Grass",Solana,spot,2025-04-01,2025-07-02,2026-12-14,,2026-12-14,1.12284114,0.30907129,last close 2026-12-14,27.53,99.00,53100,42217.92,binance-alpha,bought at first available close 2025-07-02 (listed 2025-04-01)
+ATH,"Aethir Token",Ethereum,spot,2025-04-01,2025-04-18,2026-12-14,,2026-12-14,0.02767542,0.00267715,last close 2026-12-14,9.67,211.98,60600,20065.30,binance-alpha,bought at first available close 2025-04-18 (listed 2025-04-01)
+MEW,"cat in a dogs world",Solana,spot,2025-04-01,2025-07-02,2026-12-14,,2026-12-14,0.0027324,0.00025524,last close 2026-12-14,9.34,139.05,53100,22283.24,binance-alpha,bought at first available close 2025-07-02 (listed 2025-04-01)
+BIGTIME,"Big Time",Ethereum,spot,2025-04-01,2025-04-11,,2025-04-11,2026-12-14,0.07437,0.00396,last close 2026-12-14,5.32,107.28,61300,18894.09,binance-spot,bought at first available close 2025-04-11 (listed 2025-04-01)
+Ghibli,"Ghiblification",Solana,delisted,2025-03-27,2025-07-02,2026-04-30,,2026-04-30,0.00173054,0.00003707694183421468,binance-wallet list price (on-chain) 2026-12-14,2.14,188.68,30300,1414.76,binance-alpha,bought at first available close 2025-07-02 (listed 2025-03-27); no Binance candles after 2026-04-30; on-chain price
+Ghibli,"GhibliCZ",BSC,delisted,2025-03-27,2025-07-14,2026-04-30,,2026-04-30,0.00115,0.00003341531395160455,binance-wallet list price (on-chain) 2026-12-14,2.91,175.50,29100,1445.74,binance-alpha,bought at first available close 2025-07-14 (listed 2025-03-27); no Binance candles after 2026-04-30; on-chain price
+KILO,"KiloEx",BSC,alpha,2025-03-27,2025-04-18,2026-12-14,,2026-12-14,0.04399888,0.00160902,last close 2026-12-14,3.66,121.71,60600,16454.22,binance-alpha,bought at first available close 2025-04-18 (listed 2025-03-27)
+PARTI,"PARTI Token",BSC,spot,2025-03-25,2025-03-26,,2025-03-26,2026-12-14,0.3433,0.0329,last close 2026-12-14,9.58,99.12,62900,34045.86,binance-spot,
+BUBB,"Bubb",BSC,delisted,2025-03-24,2025-04-17,2026-04-30,,2026-04-30,0.00255698,0.000021226531666636643,binance-wallet list price (on-chain) 2026-12-14,0.83,306.22,37900,1275.30,binance-alpha,bought at first available close 2025-04-17 (listed 2025-03-24); dead (<1% of listing); no 24h volume, price may be stale
+AGON,"AGON Agent",BSC,delisted,2025-03-24,2025-04-19,2026-03-12,,2026-03-12,0.00940118,0.000020353403552493146,binance-wallet list price (on-chain) 2026-12-14,0.22,90.00,32800,1093.69,binance-alpha,bought at first available close 2025-04-19 (listed 2025-03-24); dead (<1% of listing)
+TAT,"Tell A Tale",BSC,delisted,2025-03-22,2025-07-14,2026-03-12,,2026-03-12,0.00143,0.000020514585022877588,binance-wallet list price (on-chain) 2026-12-14,1.43,166.34,24200,721.00,binance-alpha,bought at first available close 2025-07-14 (listed 2025-03-22); no Binance candles after 2026-03-12; on-chain price
+quq,"quq",BSC,alpha,2025-03-22,2025-07-13,2026-12-14,,2026-12-14,0.00480222,0.00158324,last close 2026-12-14,32.97,90.15,52000,40564.54,binance-alpha,bought at first available close 2025-07-13 (listed 2025-03-22)
+AFT,"AIFlow Token",BSC,delisted,2025-03-21,2025-04-17,2026-03-12,,2026-03-12,0.02734493,0.000017112083523337472,binance-wallet list price (on-chain) 2026-12-14,0.06,316.78,33000,558.98,binance-alpha,bought at first available close 2025-04-17 (listed 2025-03-21); dead (<1% of listing)
+BNB Card,"BNB Card",BSC,delisted,2025-03-21,2025-04-17,2026-03-12,,2026-03-12,0.00190954,0.00002211606289476066,binance-wallet list price (on-chain) 2026-12-14,1.16,221.52,33000,575.98,binance-alpha,bought at first available close 2025-04-17 (listed 2025-03-21); no Binance candles after 2026-03-12; on-chain price
+Mubarakah,"Mubarakah",BSC,alpha,2025-03-21,2025-07-14,2026-12-14,,2026-12-14,0.00203437,0.00023,last close 2026-12-14,11.31,154.84,51900,22639.26,binance-alpha,bought at first available close 2025-07-14 (listed 2025-03-21)
+PLUME,"Plume",Ethereum,spot,2025-03-21,2025-04-18,2025-08-18,2025-08-19,2026-12-14,0.16410144,0.00841,last close 2026-12-14,5.12,110.79,60600,27716.72,binance-alpha+binance-spot,bought at first available close 2025-04-18 (listed 2025-03-21)
+BR,"Bedrock",BSC,spot,2025-03-20,2025-04-10,2026-12-14,,2026-12-14,0.06613375,0.30252013,last close 2026-12-14,457.44,1620.14,61400,217988.67,binance-alpha,bought at first available close 2025-04-10 (listed 2025-03-20)
+TUT,"Tutorial",BSC,spot,2025-03-18,2025-03-27,,2025-03-27,2026-12-14,0.04777,0.00964,last close 2026-12-14,20.18,379.52,62800,34227.30,binance-spot,bought at first available close 2025-03-27 (listed 2025-03-18)
+mubarak,"mubarak",BSC,spot,2025-03-15,2025-03-27,,2025-03-27,2026-12-14,0.1062,0.02722,last close 2026-12-14,25.63,90.00,62800,82874.97,binance-spot,bought at first available close 2025-03-27 (listed 2025-03-15)
+BMT,"Bubblemaps",BSC,spot,2025-03-11,2025-03-18,,2025-03-18,2026-12-14,0.267,0.0132,last close 2026-12-14,4.94,90.00,63700,34824.58,binance-spot,bought at first available close 2025-03-18 (listed 2025-03-11)
+jellyjelly,"jelly-my-jelly",Solana,spot,2025-02-26,2025-07-02,2026-12-14,,2026-12-14,0.02411389,0.05216606,last close 2026-12-14,216.33,1051.99,53100,60187.32,binance-alpha,bought at first available close 2025-07-02 (listed 2025-02-26)
+PAIN,"PAIN",Solana,delisted,2025-02-26,2025-07-01,2025-10-28,,2025-10-28,1.06455105,0.28115708452079685,binance-wallet list price (on-chain) 2026-12-14,26.41,136.28,12000,2642.95,binance-alpha,bought at first available close 2025-07-01 (listed 2025-02-26); no Binance candles after 2025-10-28; on-chain price
+VINU,"Vita Inu",BSC,delisted,2025-02-26,2025-04-17,2026-06-30,,2026-06-30,1.197e-8,3.577384757230645e-10,binance-wallet list price (on-chain) 2026-12-14,2.99,175.04,44000,3243.32,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-26); no Binance candles after 2026-06-30; on-chain price
+AVL,"AVL",BSC,alpha,2025-02-26,2025-04-17,2026-12-14,,2026-12-14,0.218,0.01000404,last close 2026-12-14,4.59,123.01,60700,16574.20,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-26)
+B3,"B3",Base,alpha,2025-02-21,2026-10-22,,,2026-12-14,0.0006897606979583069,0.000367251586319387,last close 2026-12-14,53.24,91.61,5400,4181.32,geckoterminal:base:B3/WETH aero,bought at first available close 2026-10-22 (listed 2025-02-21)
+FLUID,"Fluid",Ethereum,alpha,2025-02-21,2025-04-14,2026-12-14,,2026-12-14,3.8,0.9737579,last close 2026-12-14,25.63,182.81,61000,28102.60,binance-alpha,bought at first available close 2025-04-14 (listed 2025-02-21)
+VVV,"Venice Token",Base,alpha,2025-02-21,2026-10-22,,,2026-12-14,26.179864463129697,22.6756064211428,last close 2026-12-14,86.61,100.68,5400,5390.75,geckoterminal:base:VVV/WETH aero,bought at first available close 2026-10-22 (listed 2025-02-21)
+TOKEN,"TokenFi",BSC,alpha,2025-02-21,2025-04-17,2026-12-14,,2026-12-14,0.01319424,0.00101071,last close 2026-12-14,7.66,177.84,60700,18658.36,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-21)
+CPOOL,"Clearpool",Ethereum,delisted,2025-02-21,2025-04-17,2026-11-20,,2026-11-20,0.13258293,0.014780861171817034,binance-wallet list price (on-chain) 2026-12-14,11.15,144.88,58300,24655.91,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-21); no Binance candles after 2026-11-20; on-chain price
+DRIFT,"Drift",Solana,alpha,2025-02-21,2025-07-02,2026-12-14,,2026-12-14,0.38136167,0.00683366,last close 2026-12-14,1.79,215.58,53100,12559.28,binance-alpha,bought at first available close 2025-07-02 (listed 2025-02-21)
+BNBXBT,"BNBXBT",BSC,delisted,2025-02-19,2025-04-17,2026-05-29,,2026-05-29,0.00115932,0.00003020268256948378,binance-wallet list price (on-chain) 2026-12-14,2.61,230.09,40800,1847.82,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-19); no Binance candles after 2026-05-29; on-chain price
+SIREN,"SIREN",BSC,delisted,2025-02-19,2025-04-17,2026-12-14,,2026-12-14,0.0461143,0.0212353,last close 2026-12-14,46.05,4646.87,60700,23016.30,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-19)
+PERRY,"Perry",BSC,delisted,2025-02-19,2025-04-21,2025-12-19,,2025-12-19,0.00114797,0.00006180964431860229,binance-wallet list price (on-chain) 2026-12-14,5.38,171.38,24300,1532.02,binance-alpha,bought at first available close 2025-04-21 (listed 2025-02-19); no Binance candles after 2025-12-19; on-chain price; no 24h volume, price may be stale
+Broccoli,"Broccoli",BSC,alpha,2025-02-19,2025-04-17,2026-12-14,,2026-12-14,0.03890243,0.0041,last close 2026-12-14,10.54,144.42,60700,40116.97,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-19)
+Broccoli,"CZ'S DOG",BSC,spot,2025-02-19,2025-03-27,,2025-03-27,2026-12-14,0.06902,0.01069,last close 2026-12-14,15.49,90.00,62800,36825.31,binance-spot,bought at first available close 2025-03-27 (listed 2025-02-19)
+BROCCOLI,"Broccoli",BSC,alpha,2025-02-19,2025-04-17,2026-12-14,,2026-12-14,0.00771974,0.00201692,last close 2026-12-14,26.13,194.40,60700,58805.31,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-19)
+SHELL,"MyShell Token",BSC,spot,2025-02-13,2025-02-27,,2025-02-27,2026-12-14,0.5979,0.04,last close 2026-12-14,6.69,90.00,65600,62575.96,binance-spot,bought at first available close 2025-02-27 (listed 2025-02-13)
+GPS,"GoPlus Security",Base,spot,2025-02-13,2025-03-04,,2025-03-04,2026-12-14,0.068,0.00697,last close 2026-12-14,10.25,90.00,65100,45688.41,binance-spot,bought at first available close 2025-03-04 (listed 2025-02-13)
+KMNO,"Kamino",Solana,spot,2025-02-13,2025-05-06,,2025-05-06,2026-12-14,0.08137,0.01844,last close 2026-12-14,22.66,103.42,58800,34342.83,binance-spot,bought at first available close 2025-05-06 (listed 2025-02-13)
+VIRTUAL,"Virtuals Protocol",Base,spot,2025-02-13,2025-04-11,,2025-04-11,2026-12-14,0.528,0.2624,last close 2026-12-14,49.70,416.85,61300,21048.54,binance-spot,bought at first available close 2025-04-11 (listed 2025-02-13)
+AERO,"Aerodrome",Base,spot,2025-02-13,2026-06-15,,,2026-12-14,0.425140711614597,0.3364564637786969,last close 2026-12-14,79.14,199.01,18300,12216.08,geckoterminal:base:AERO/USDC aerodrome,bought at first available close 2026-06-15 (listed 2025-02-13)
+MORPHO,"Morpho Token",Ethereum,spot,2025-02-13,2025-04-17,2025-10-03,2025-10-04,2026-12-14,0.94225326,1.367,last close 2026-12-14,145.08,277.47,60700,49175.46,binance-alpha+binance-spot,bought at first available close 2025-04-17 (listed 2025-02-13)
+ONDO,"Ondo",Ethereum,spot,2025-02-13,2025-04-11,,2025-04-11,2026-12-14,0.8938,0.2131,last close 2026-12-14,23.84,115.10,61300,30389.53,binance-spot,bought at first available close 2025-04-11 (listed 2025-02-13)
+STRDY,"Sturdy Token",Ethereum,delisted,2025-02-11,2025-04-18,2025-04-28,,2025-04-28,0.64125829,0.004934422638860309,binance-wallet list price (on-chain) 2026-12-14,0.77,95.49,1100,8.08,binance-alpha,bought at first available close 2025-04-18 (listed 2025-02-11); dead (<1% of listing); no 24h volume, price may be stale
+MLG,"360noscope420blazeit",Solana,delisted,2025-02-11,2026-06-15,,,2026-12-14,0.0007884953602377134,0.000296112651905829,last close 2026-12-14,37.55,111.15,18300,8963.16,geckoterminal:solana:MLG/SOL raydium,bought at first available close 2026-06-15 (listed 2025-02-11)
+OLAS,"Autonolas",Ethereum,alpha,2025-02-11,2025-04-17,2026-12-14,,2026-12-14,0.27520219,0.030622,last close 2026-12-14,11.13,108.41,60700,33881.38,binance-alpha,bought at first available close 2025-04-17 (listed 2025-02-11)
+TST,"Test Token",BSC,spot,2025-02-08,2025-02-09,,2025-02-09,2026-12-14,0.2245,0.01025,last close 2026-12-14,4.57,90.00,67400,39197.99,binance-spot,
+ALON,"alon",Solana,delisted,2025-01-24,2025-07-02,2025-10-28,,2025-10-28,0.01257602,0.0012884497559106764,binance-wallet list price (on-chain) 2026-12-14,10.25,104.14,11900,2927.27,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-24); no Binance candles after 2025-10-28; on-chain price
+BID,"CreatorBid",BSC,alpha,2025-01-23,2025-04-17,2026-12-14,,2026-12-14,0.03703812,0.00321727,last close 2026-12-14,8.69,402.27,60700,18955.33,binance-alpha,bought at first available close 2025-04-17 (listed 2025-01-23)
+BUZZ,"Hive AI",Solana,delisted,2025-01-23,2025-07-02,2025-12-19,,2025-12-19,0.00719586,0.0001899478429214782,binance-wallet list price (on-chain) 2026-12-14,2.64,588.80,17100,846.12,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-23); no Binance candles after 2025-12-19; on-chain price
+VINE,"Vine Coin",Solana,alpha,2025-01-23,2025-07-02,2026-12-14,,2026-12-14,0.03152817,0.00678773,last close 2026-12-14,21.53,404.33,53100,24679.00,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-23)
+TRISIG,"TRI SIGMA",Solana,delisted,2025-01-22,2025-07-02,2025-07-16,,2025-07-16,0.00147159,0.000017247870767664536,binance-wallet list price (on-chain) 2026-12-14,1.17,114.50,1500,16.00,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-22); no Binance candles after 2025-07-16; on-chain price
+MAXONSOL,"MAX",Solana,delisted,2025-01-22,2025-07-02,2025-10-28,,2025-10-28,0.00228169,0.000051226982529748446,binance-wallet list price (on-chain) 2026-12-14,2.25,599.46,11900,160.38,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-22); no Binance candles after 2025-10-28; on-chain price
+LLM,"Large Language Model",Solana,delisted,2025-01-16,2025-07-02,2025-07-16,,2025-07-16,0.00152868,0.00005608075203343816,binance-wallet list price (on-chain) 2026-12-14,3.67,103.03,1500,52.49,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-16); no Binance candles after 2025-07-16; on-chain price
+SEKOIA,"sekoia by Virtuals",Base,delisted,2025-01-16,2026-03-04,,,2026-12-14,0.000163202756392,0.000028971171749771293,last close 2026-12-14,17.75,112.67,18300,6098.18,geckoterminal:base:SEKOIA/VVV sushiswap,bought at first available close 2026-03-04 (listed 2025-01-16)
+PYTHIA,"PYTHIA",Solana,delisted,2025-01-16,2025-07-02,2026-10-09,,2026-10-09,0.0340194,0.00008037635994904232,binance-wallet list price (on-chain) 2026-12-14,0.24,320.59,46500,331.99,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-16); dead (<1% of listing)
+GRIFT,"ORBIT",Solana,delisted,2025-01-15,2025-07-02,2025-10-28,,2025-10-28,0.00766255,0.00008813412888789452,binance-wallet list price (on-chain) 2026-12-14,1.15,94.24,11900,298.43,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-15); no Binance candles after 2025-10-28; on-chain price
+VITA,"VitaDAO Token",Ethereum,alpha,2025-01-15,2025-04-20,2026-12-14,,2026-12-14,0.8234607,0.1,last close 2026-12-14,12.14,235.13,60400,17289.57,binance-alpha,bought at first available close 2025-04-20 (listed 2025-01-15)
+Aimonica,"Aimonica Brands",Solana,delisted,2025-01-15,2025-07-02,2025-10-28,,2025-10-28,0.00157737,0.00002535137445531932,binance-wallet list price (on-chain) 2026-12-14,1.61,202.58,11900,207.03,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-15); no Binance candles after 2025-10-28; on-chain price
+VADER,"VaderAI by Virtuals",Base,delisted,2025-01-09,2026-06-15,,,2026-12-14,0.0022283104594610597,0.000446001916319924,last close 2026-12-14,20.02,90.00,18300,8576.42,geckoterminal:base:VADER/VIRTUAL uniswap,bought at first available close 2026-06-15 (listed 2025-01-09)
+VERTAI,"Vertical AI",Ethereum,delisted,2025-01-09,2026-06-15,,,2026-12-14,0.022390339907414097,0.00582328726794552,last close 2026-12-14,26.01,90.00,18300,9974.00,geckoterminal:eth:VERTAI/WETH uniswap,bought at first available close 2026-06-15 (listed 2025-01-09)
+FAI,"FAI",Base,delisted,2025-01-09,2026-06-15,,,2026-12-14,0.0024583359332861995,0.0012271581172985599,last close 2026-12-14,49.92,116.54,18300,10677.63,geckoterminal:base:FAI/WETH aerodrome,bought at first available close 2026-06-15 (listed 2025-01-09)
+LMT,"LIMITUS",Solana,delisted,2025-01-08,2025-07-02,2025-10-28,,2025-10-28,0.01049975,0.00002032828326811573,binance-wallet list price (on-chain) 2026-12-14,0.19,109.67,11900,159.24,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-08); dead (<1% of listing)
+$PAAL,"PAAL AI",Ethereum,alpha,2025-01-08,2025-04-17,2026-12-14,,2026-12-14,0.13403766,0.00461193,last close 2026-12-14,3.44,117.90,60700,21931.12,binance-alpha,bought at first available close 2025-04-17 (listed 2025-01-08)
+SNAI,"SwarmNode.ai",Solana,delisted,2025-01-08,2025-07-02,2025-12-19,,2025-12-19,0.00527278,0.00005368869524708949,binance-wallet list price (on-chain) 2026-12-14,1.02,217.85,17100,203.26,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-08); no Binance candles after 2025-12-19; on-chain price
+HAT,"TOP HAT",Solana,delisted,2025-01-07,2025-07-02,2025-10-28,,2025-10-28,0.00058353,0.00003092859958249492,binance-wallet list price (on-chain) 2026-12-14,5.30,195.78,11900,454.03,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-07); no Binance candles after 2025-10-28; on-chain price
+AIXCB,"aixCB by Virtuals",Base,delisted,2025-01-07,2026-06-04,,,2026-12-14,0.00010166742773858499,0.000014061332589507399,last close 2026-12-14,13.83,234.00,18300,5676.66,geckoterminal:base:AIXCB/WETH aerodrome,bought at first available close 2026-06-04 (listed 2025-01-07)
+NEUR,"neur.sh",Solana,delisted,2025-01-07,2025-07-02,2025-07-16,,2025-07-16,0.00122544,0.00004312230019407666,binance-wallet list price (on-chain) 2026-12-14,3.52,114.16,1500,48.27,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-07); no Binance candles after 2025-07-16; on-chain price
+FREYA,"Freya by Virtuals",Base,delisted,2025-01-06,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+pippin,"Pippin",Solana,alpha,2025-01-06,2025-07-02,2026-12-14,,2026-12-14,0.01751997,0.00961039,last close 2026-12-14,54.85,4169.10,53100,21981.95,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-06)
+OPUS,"Claude Opus",Solana,delisted,2025-01-06,2026-06-12,,,2026-12-14,0.000030888443814200254,0.000021995868224834372,last close 2026-12-14,71.21,146.24,18300,11468.33,geckoterminal:solana:OPUS/SOL raydium,bought at first available close 2026-06-12 (listed 2025-01-06)
+ELIZA,"Eliza",Solana,delisted,2025-01-03,2026-06-14,,,2026-12-14,0.00012456696560533297,0.00006954273955043777,last close 2026-12-14,55.83,125.18,18300,10468.85,geckoterminal:solana:ELIZA/SOL raydium,bought at first available close 2026-06-14 (listed 2025-01-03)
+METAV,"METAVERSE",Solana,delisted,2025-01-03,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+swarms,"swarms",Solana,alpha,2025-01-02,2025-07-02,2026-12-14,,2026-12-14,0.0293,0.00643963,last close 2026-12-14,21.98,101.85,53100,34759.02,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-02)
+TAOCAT,"TAOCat by Virtuals",Base,delisted,2025-01-02,2025-08-19,,,2026-12-13,0.000008078640875710608,0.000014414144291680398,last close 2026-12-13,178.42,310.31,18300,16006.05,geckoterminal:base:TAOCAT/SkiBonk+ sushiswap,bought at first available close 2025-08-19 (listed 2025-01-02)
+degenai,"Degen Spartan AI",Solana,delisted,2025-01-02,2025-07-02,2025-10-28,,2025-10-28,0.00205979,0.000057291525774855197,binance-wallet list price (on-chain) 2026-12-14,2.78,512.24,11900,264.33,binance-alpha,bought at first available close 2025-07-02 (listed 2025-01-02); no Binance candles after 2025-10-28; on-chain price
+COCO,"COCO COIN",BSC,delisted,2024-12-30,2026-06-08,,,2026-12-14,0.0000048327077744558595,0.0000034221534751465095,last close 2026-12-14,70.81,93.32,18300,16872.20,geckoterminal:bsc:COCO/USDT pancakeswap,bought at first available close 2026-06-08 (listed 2024-12-30)
+vvaifu,"Dasha",Solana,delisted,2024-12-30,2025-07-02,2025-10-28,,2025-10-28,0.00227848,0.00013557524240244165,binance-wallet list price (on-chain) 2026-12-14,5.95,168.78,11900,780.99,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-30); no Binance candles after 2025-10-28; on-chain price
+MIRA,"Mira",Solana,delisted,2024-12-30,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+SKI,"SKI MASK DOG",Base,delisted,2024-12-30,2026-06-15,,,2026-12-14,0.0054958673468528995,0.00151023255506273,last close 2026-12-14,27.48,104.61,18300,9631.21,geckoterminal:base:SKI/WETH uniswap,bought at first available close 2026-06-15 (listed 2024-12-30)
+ALCH,"Alchemist AI",Solana,spot,2024-12-30,2025-07-02,2026-12-14,,2026-12-14,0.12871908,0.02072389,last close 2026-12-14,16.10,148.80,53100,19027.44,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-30)
+arc,"AI Rig Complex",Solana,alpha,2024-12-27,2025-07-02,2026-12-14,,2026-12-14,0.03179709,0.02625767,last close 2026-12-14,82.58,292.68,53100,38522.91,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-27)
+WHY,"why",BSC,delisted,2024-12-27,2025-04-17,2026-05-14,,2026-05-14,6.38e-8,1.2103971518687083e-9,binance-wallet list price (on-chain) 2026-12-14,1.90,90.00,39300,5046.86,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-27); no Binance candles after 2026-05-14; on-chain price
+APU,"Apu Apustaja",Ethereum,alpha,2024-12-27,2025-04-17,2026-12-14,,2026-12-14,0.00014703,0.0000076,last close 2026-12-14,5.17,184.88,60700,15635.47,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-27)
+HAPPY,"Happy Cat",Solana,delisted,2024-12-27,2025-07-02,2025-10-28,,2025-10-28,0.00164614,0.000056189528679723216,binance-wallet list price (on-chain) 2026-12-14,3.41,116.90,11900,516.69,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-27); no Binance candles after 2025-10-28; on-chain price
+FWOG,"FWOG",Solana,delisted,2024-12-27,2025-07-02,2026-01-29,,2026-01-29,0.04248147,0.002664234166218967,binance-wallet list price (on-chain) 2026-12-14,6.27,130.23,21200,2973.68,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-27); no Binance candles after 2026-01-29; on-chain price
+EVAN,"Evan",Solana,delisted,2024-12-26,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+BITCOIN,"HarryPotterObamaSonic10Inu",Ethereum,alpha,2024-12-26,2025-04-17,2026-12-14,,2026-12-14,0.04500043,0.00827143,last close 2026-12-14,18.38,263.28,60700,22074.41,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-26)
+VISTA,"Ethervista",Ethereum,delisted,2024-12-26,2026-03-31,,,2026-12-13,1.5794847799122298,0.0705268630944198,last close 2026-12-13,4.47,120.40,18300,2449.45,geckoterminal:eth:VISTA/WETH ethervista,bought at first available close 2026-03-31 (listed 2024-12-26)
+AVAAI,"AVA AI",Solana,alpha,2024-12-26,2025-07-02,2026-12-14,,2026-12-14,0.03091157,0.00752098,last close 2026-12-14,24.33,157.22,53100,43601.47,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-26)
+AITECH,"AITECH",BSC,spot,2024-12-26,2025-04-17,2026-04-29,,2026-04-29,0.0205604,0.000054541310724490475,binance-wallet list price (on-chain) 2026-12-14,0.27,317.52,37800,148.96,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-26); dead (<1% of listing)
+GAME,"GAME by Virtuals",Base,delisted,2024-12-24,2026-06-15,,,2026-12-14,0.0057595385648275795,0.00166174748666752,last close 2026-12-14,28.85,146.56,18300,8048.83,geckoterminal:base:GAME/VIRTUAL uniswap,bought at first available close 2026-06-15 (listed 2024-12-24)
+UFD,"Unicorn Fart Dust",Solana,delisted,2024-12-24,2025-07-02,2026-01-29,,2026-01-29,0.02335224,0.004135828942947193,binance-wallet list price (on-chain) 2026-12-14,17.71,198.30,21200,5311.48,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-24); no Binance candles after 2026-01-29; on-chain price
+GEL,"Gelato",Ethereum,delisted,2024-12-24,2025-08-20,,,2026-12-14,0.0597259086559721,0.000860966162471787,last close 2026-12-14,1.44,106.69,18300,9981.95,geckoterminal:eth:GEL/WETH uniswap,bought at first available close 2025-08-20 (listed 2024-12-24)
+GOUT,"GOUT",BSC,delisted,2024-12-24,2026-06-15,,,2026-12-14,0.00000620078206198513,0.0000059070596240294994,last close 2026-12-14,95.26,146.46,18300,17791.04,geckoterminal:bsc:GOUT/USDT pancakeswap,bought at first available close 2026-06-15 (listed 2024-12-24)
+YNE,"yesnoerror",Solana,delisted,2024-12-24,2025-07-02,2025-10-28,,2025-10-28,0.00214245,0.00009503619963123806,binance-wallet list price (on-chain) 2026-12-14,4.44,352.87,11900,299.53,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-24); no Binance candles after 2025-10-28; on-chain price
+ZEREBRO,"zerebro",Solana,alpha,2024-12-23,2025-07-02,2026-12-14,,2026-12-14,0.03026215,0.02425261,last close 2026-12-14,80.14,154.74,53100,66337.44,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-23)
+COOKIE,"Cookie DAO",BSC,spot,2024-12-23,2025-01-10,,2025-01-10,2026-12-14,0.5809,0.00575,last close 2026-12-14,0.99,91.77,70400,18537.86,binance-spot,bought at first available close 2025-01-10 (listed 2024-12-23)
+WHALES,"Whales Market",Solana,delisted,2024-12-23,2026-06-14,,,2026-12-14,0.008973333801325926,0.0045323229871339875,last close 2026-12-14,50.51,142.23,18300,10457.28,geckoterminal:solana:WHALES/SOL raydium,bought at first available close 2026-06-14 (listed 2024-12-23)
+ORDER,"Orderly Network",Ethereum,delisted,2024-12-23,2025-04-17,2025-07-17,,2025-07-17,0.0939493,0.022960740620082517,binance-wallet list price (on-chain) 2026-12-14,24.44,114.57,9200,2396.40,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-23); no Binance candles after 2025-07-17; on-chain price
+BANANAS31,"Banana For Scale",BSC,spot,2024-12-20,2025-03-27,,2025-03-27,2026-12-14,0.006567,0.005532,last close 2026-12-14,84.24,510.25,62800,60430.34,binance-spot,bought at first available close 2025-03-27 (listed 2024-12-20)
+KOGE,"48 Club Token",BSC,spot,2024-12-20,2025-04-17,2026-12-14,,2026-12-14,52.35338877,45.98324405,last close 2026-12-14,87.83,119.73,60700,55850.17,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-20)
+BOB,"Build On BNB",BSC,alpha,2024-12-20,2025-04-16,2026-12-14,,2026-12-14,3.886e-9,3.733e-9,last close 2026-12-14,96.06,2718.83,60800,17476.72,binance-alpha,bought at first available close 2025-04-16 (listed 2024-12-20)
+MGP,"Magpie Token",BSC,alpha,2024-12-20,2025-04-18,2026-12-14,,2026-12-14,0.02597984,0.00081502,last close 2026-12-14,3.14,213.74,60600,15764.04,binance-alpha,bought at first available close 2025-04-18 (listed 2024-12-20)
+PSTAKE,"pSTAKE Finance",Ethereum,delisted,2024-12-20,,,,,,,,0.00,0.00,0,0.00,none,no price found → 0
+GNON,"numogram",Solana,delisted,2024-12-20,2025-07-02,2025-07-16,,2025-07-16,0.00155,0.0000666260732694319,binance-wallet list price (on-chain) 2026-12-14,4.30,94.56,1500,65.02,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-20); no Binance candles after 2025-07-16; on-chain price
+Shoggoth,"Shoggoth",Solana,delisted,2024-12-20,2025-07-02,2026-01-29,,2026-01-29,0.0062208,0.00035297461809210976,binance-wallet list price (on-chain) 2026-12-14,5.67,100.51,21200,2845.69,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-20); no Binance candles after 2026-01-29; on-chain price
+LUCE,"Official Mascot of the Holy Year",Solana,delisted,2024-12-20,2025-07-02,2025-10-28,,2025-10-28,0.0051894,0.00019463173617255232,binance-wallet list price (on-chain) 2026-12-14,3.75,98.68,11900,860.10,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-20); no Binance candles after 2025-10-28; on-chain price
+ODOS,"Odos",Base,delisted,2024-12-20,2026-06-15,,,2026-12-14,0.000746364540637051,0.00000298147174552108,last close 2026-12-14,0.40,233.08,18300,1432.72,geckoterminal:base:ODOS/WETH uniswap,bought at first available close 2026-06-15 (listed 2024-12-20)
+FROG,"Frodo the virtual samurai",BSC,delisted,2024-12-19,2025-07-14,2025-12-19,,2025-12-19,0.00079773,0.00006096341560687896,binance-wallet list price (on-chain) 2026-12-14,7.64,107.63,15900,1952.47,binance-alpha,bought at first available close 2025-07-14 (listed 2024-12-19); no Binance candles after 2025-12-19; on-chain price
+AICell,"AICell",BSC,delisted,2024-12-19,2025-04-17,2026-04-30,,2026-04-30,0.00187824,0.00017551924982038404,binance-wallet list price (on-chain) 2026-12-14,9.34,311.07,37900,3458.94,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-19); no Binance candles after 2026-04-30; on-chain price
+CGPT,"ChainGPT",BSC,spot,2024-12-19,2025-01-10,,2025-01-10,2026-12-14,0.3764,0.01027,last close 2026-12-14,2.73,105.97,70400,22443.30,binance-spot,bought at first available close 2025-01-10 (listed 2024-12-19)
+MONKY,"Wise Monkey",BSC,spot,2024-12-19,2026-06-15,,,2026-12-14,1.9052279430407597e-7,2.13816624575439e-8,last close 2026-12-14,11.22,90.00,18300,10058.62,geckoterminal:bsc:MONKY/WBNB pancakeswap,bought at first available close 2026-06-15 (listed 2024-12-19)
+TERMINUS,"First City in Mars",Ethereum,delisted,2024-12-19,2025-04-17,2025-12-19,,2025-12-19,0.02639426,0.0022719938689659117,binance-wallet list price (on-chain) 2026-12-14,8.61,190.27,24700,3462.80,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-19); no Binance candles after 2025-12-19; on-chain price; no 24h volume, price may be stale
+GRIFFAIN,"test griffain.com",Solana,alpha,2024-12-19,2025-07-02,2026-12-14,,2026-12-14,0.04724717,0.00821149,last close 2026-12-14,17.38,109.87,53100,31725.69,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-19)
+$RIF,"Rifampicin",Solana,delisted,2024-12-19,2025-07-02,2025-10-28,,2025-10-28,0.00236926,0.00011055553243715283,binance-wallet list price (on-chain) 2026-12-14,4.67,123.76,11900,709.29,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-19); no Binance candles after 2025-10-28; on-chain price
+$URO,"Urolithin A",Solana,delisted,2024-12-19,2025-07-02,2025-10-28,,2025-10-28,0.00189551,0.0000880981044267763,binance-wallet list price (on-chain) 2026-12-14,4.65,127.75,11900,717.59,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-19); no Binance candles after 2025-10-28; on-chain price
+CLANKER,"tokenbot",Base,alpha,2024-12-19,2026-06-15,,,2026-12-14,15.8464772005499,8.861063945399389,last close 2026-12-14,55.92,122.21,18300,12948.10,geckoterminal:base:CLANKER/WETH uniswap,bought at first available close 2026-06-15 (listed 2024-12-19)
+LUNAI,"Luna by Virtuals",Base,delisted,2024-12-19,2026-06-15,,,2026-12-14,0.00529860809853727,0.0016286381656080498,last close 2026-12-14,30.74,109.00,18300,7760.76,geckoterminal:base:LUNA/VIRTUAL uniswap,bought at first available close 2026-06-15 (listed 2024-12-19)
+CKP,"Cakepie",BSC,alpha,2024-12-18,2025-04-17,2025-05-15,,2025-05-15,0.99459524,0.5758848065267372,binance-wallet list price (on-chain) 2026-12-14,57.90,90.00,2900,3009.32,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-18); no Binance candles after 2025-05-15; on-chain price
+GEAR,"Gearbox",Ethereum,alpha,2024-12-18,2025-04-17,2026-12-14,,2026-12-14,0.00313743,0.00027891,last close 2026-12-14,8.89,201.65,60700,27307.15,binance-alpha,bought at first available close 2025-04-17 (listed 2024-12-18)
+SD,"Stader",Ethereum,alpha,2024-12-18,2025-07-14,2026-12-14,,2026-12-14,0.41977877,0.058,last close 2026-12-14,13.82,205.40,51900,18412.58,binance-alpha,bought at first available close 2025-07-14 (listed 2024-12-18)
+SYRUP,"Syrup Token",Ethereum,spot,2024-12-18,2025-04-18,2025-05-06,2025-05-07,2026-12-14,0.15575829,0.0675,last close 2026-12-14,43.34,361.43,60600,18312.17,binance-alpha+binance-spot,bought at first available close 2025-04-18 (listed 2024-12-18)
+Fartcoin,"Fartcoin",Solana,spot,2024-12-18,2025-07-02,2026-12-14,,2026-12-14,1.1738,0.05799373,last close 2026-12-14,4.94,127.70,53100,15782.01,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-18)
+KOMA,"Koma Inu",BSC,alpha,2024-12-18,2025-04-18,2026-12-14,,2026-12-14,0.01766953,0.00949512,last close 2026-12-14,53.74,186.95,60600,48547.18,binance-alpha,bought at first available close 2025-04-18 (listed 2024-12-18)
+Cheems,"Cheems",BSC,spot,2024-12-18,2025-02-09,,2025-02-09,2026-12-14,0.000744,0.000279,last close 2026-12-14,37.50,249.19,67400,27002.71,binance-spot,bought at first available close 2025-02-09 (listed 2024-12-18)
+APX,"ApolloX Token",BSC,delisted,2024-12-18,2025-04-21,2025-09-19,,2025-09-19,0.05657949,0.21325006665055424,binance-wallet list price (on-chain) 2026-12-14,376.90,1020.18,15200,43424.72,binance-alpha,bought at first available close 2025-04-21 (listed 2024-12-18); no Binance candles after 2025-09-19; on-chain price
+ai16z,"ai16z",Solana,delisted,2024-12-18,2025-07-02,2025-11-06,,2025-11-06,0.16668236,0.00021580890973440145,binance-wallet list price (on-chain) 2026-12-14,0.13,109.85,12800,27.56,binance-alpha,bought at first available close 2025-07-02 (listed 2024-12-18); dead (<1% of listing)
+AIXBT,"aixbt by Virtuals",Base,spot,2024-12-18,2025-01-10,,2025-01-10,2026-12-14,0.5059,0.00993,last close 2026-12-14,1.96,155.47,70400,20497.95,binance-spot,bought at first available close 2025-01-10 (listed 2024-12-18)

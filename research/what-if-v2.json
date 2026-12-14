@@ -1,0 +1,5131 @@
+{
+ "generatedAt": "2026-12-14T15:39:04.474Z",
+ "asOf": "2026-12-14",
+ "currency": "USD",
+ "sources": {
+  "tokenList": "Binance Alpha token list API (bapi/defi/.../cex/alpha/all/token/list), 690 tokens incl. offline",
+  "alpha": "Binance Alpha daily klines (bapi/defi/v1/public/alpha-trade/klines)",
+  "spot": "Binance spot daily klines (api.binance.com/api/v3/klines), after Alpha candles stop",
+  "dex": "GeckoTerminal daily OHLCV, most liquid pool, for tokens with no Binance candles",
+  "rule": "buy = first daily close; value = latest close, or the token list price when Binance candles stopped; no price found = $0"
+ },
+ "method": "One $100 buy per token at its first daily close, held to 2026-12-14. Daily closes only. Information only, not financial advice.",
+ "totals": {
+  "tokens": 610,
+  "priced": 605,
+  "countedAsZero": 5,
+  "invested": 61000,
+  "valueToday": 71418.29,
+  "x": 1.171,
+  "medianPer100": 8.19,
+  "aboveListing": 41,
+  "boughtAfterListingDay": 165,
+  "top5": [
+   {
+    "symbol": "BTW",
+    "value": 50303.87
+   },
+   {
+    "symbol": "PIEVERSE",
+    "value": 3742.06
+   },
+   {
+    "symbol": "M",
+    "value": 1114.7
+   },
+   {
+    "symbol": "BR",
+    "value": 457.44
+   },
+   {
+    "symbol": "CAP",
+    "value": 444.1
+   }
+  ],
+  "withoutTop1": {
+   "invested": 60900,
+   "valueToday": 21114.42,
+   "x": 0.347
+  },
+  "hindsightSell90AthClose": {
+   "valueToday": 263469.71,
+   "x": 4.319
+  },
+  "dca100PerDay": {
+   "invested": 21165000,
+   "valueToday": 14230542.02,
+   "x": 0.672,
+   "note": "buys stop when a coin has no more daily candles; no-price coins add nothing"
+  }
+ },
+ "delisted": {
+  "tokens": 215,
+  "priced": 210,
+  "countedAsZero": 5,
+  "invested": 21500,
+  "valueToday": 1748.75,
+  "x": 0.081,
+  "medianPer100": 0.53,
+  "aboveListing": 2,
+  "boughtAfterListingDay": 71,
+  "top5": [
+   {
+    "symbol": "APX",
+    "value": 376.9
+   },
+   {
+    "symbol": "TAOCAT",
+    "value": 178.42
+   },
+   {
+    "symbol": "GOUT",
+    "value": 95.26
+   },
+   {
+    "symbol": "FOGO",
+    "value": 86
+   },
+   {
+    "symbol": "OPUS",
+    "value": 71.21
+   }
+  ],
+  "withoutTop1": {
+   "invested": 21400,
+   "valueToday": 1371.85,
+   "x": 0.064
+  },
+  "hindsightSell90AthClose": {
+   "valueToday": 40907.05,
+   "x": 1.903
+  },
+  "dca100PerDay": {
+   "invested": 4955500,
+   "valueToday": 733895.15,
+   "x": 0.148,
+   "note": "buys stop when a coin has no more daily candles; no-price coins add nothing"
+  },
+  "list": [
+   {
+    "symbol": "APX",
+    "name": "ApolloX Token",
+    "listed": "2024-12-18",
+    "alphaEnd": "2025-09-19",
+    "spotFrom": "",
+    "value": 376.9,
+    "status": "bought at first available close 2025-04-21 (listed 2024-12-18); no Binance candles after 2025-09-19; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TAOCAT",
+    "name": "TAOCat by Virtuals",
+    "listed": "2025-01-02",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 178.42,
+    "status": "bought at first available close 2025-08-19 (listed 2025-01-02)",
+    "source": "geckoterminal:base:TAOCAT/SkiBonk+ sushiswap",
+    "nowSource": "last close 2026-12-13"
+   },
+   {
+    "symbol": "GOUT",
+    "name": "GOUT",
+    "listed": "2024-12-24",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 95.26,
+    "status": "bought at first available close 2026-06-15 (listed 2024-12-24)",
+    "source": "geckoterminal:bsc:GOUT/USDT pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "FOGO",
+    "name": "FOGO",
+    "listed": "2026-01-15",
+    "alphaEnd": "2026-01-15",
+    "spotFrom": "",
+    "value": 86,
+    "status": "no Binance candles after 2026-01-15; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "OPUS",
+    "name": "Claude Opus",
+    "listed": "2025-01-06",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 71.21,
+    "status": "bought at first available close 2026-06-12 (listed 2025-01-06)",
+    "source": "geckoterminal:solana:OPUS/SOL raydium",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "COCO",
+    "name": "COCO COIN",
+    "listed": "2024-12-30",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 70.81,
+    "status": "bought at first available close 2026-06-08 (listed 2024-12-30)",
+    "source": "geckoterminal:bsc:COCO/USDT pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ELIZA",
+    "name": "Eliza",
+    "listed": "2025-01-03",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 55.83,
+    "status": "bought at first available close 2026-06-14 (listed 2025-01-03)",
+    "source": "geckoterminal:solana:ELIZA/SOL raydium",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "WHALES",
+    "name": "Whales Market",
+    "listed": "2024-12-23",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 50.51,
+    "status": "bought at first available close 2026-06-14 (listed 2024-12-23)",
+    "source": "geckoterminal:solana:WHALES/SOL raydium",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "FAI",
+    "name": "FAI",
+    "listed": "2025-01-09",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 49.92,
+    "status": "bought at first available close 2026-06-15 (listed 2025-01-09)",
+    "source": "geckoterminal:base:FAI/WETH aerodrome",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BSU",
+    "name": "Baby Shark Universe",
+    "listed": "2025-08-09",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 49.61,
+    "status": "no Binance candles after 2026-05-14; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SIREN",
+    "name": "SIREN",
+    "listed": "2025-02-19",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 46.05,
+    "status": "bought at first available close 2025-04-17 (listed 2025-02-19)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MLG",
+    "name": "360noscope420blazeit",
+    "listed": "2025-02-11",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 37.55,
+    "status": "bought at first available close 2026-06-15 (listed 2025-02-11)",
+    "source": "geckoterminal:solana:MLG/SOL raydium",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "LUNAI",
+    "name": "Luna by Virtuals",
+    "listed": "2024-12-19",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 30.74,
+    "status": "bought at first available close 2026-06-15 (listed 2024-12-19)",
+    "source": "geckoterminal:base:LUNA/VIRTUAL uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GAME",
+    "name": "GAME by Virtuals",
+    "listed": "2024-12-24",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 28.85,
+    "status": "bought at first available close 2026-06-15 (listed 2024-12-24)",
+    "source": "geckoterminal:base:GAME/VIRTUAL uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "WMTX",
+    "name": "WorldMobileToken",
+    "listed": "2026-01-26",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 28.03,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SKI",
+    "name": "SKI MASK DOG",
+    "listed": "2024-12-30",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 27.48,
+    "status": "bought at first available close 2026-06-15 (listed 2024-12-30)",
+    "source": "geckoterminal:base:SKI/WETH uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "PAIN",
+    "name": "PAIN",
+    "listed": "2025-02-26",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 26.41,
+    "status": "bought at first available close 2025-07-01 (listed 2025-02-26); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "VERTAI",
+    "name": "Vertical AI",
+    "listed": "2025-01-09",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 26.01,
+    "status": "bought at first available close 2026-06-15 (listed 2025-01-09)",
+    "source": "geckoterminal:eth:VERTAI/WETH uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ORDER",
+    "name": "Orderly Network",
+    "listed": "2024-12-23",
+    "alphaEnd": "2025-07-17",
+    "spotFrom": "",
+    "value": 24.44,
+    "status": "bought at first available close 2025-04-17 (listed 2024-12-23); no Binance candles after 2025-07-17; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SPACE",
+    "name": "Spacecoin",
+    "listed": "2026-01-23",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 21.42,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "VADER",
+    "name": "VaderAI by Virtuals",
+    "listed": "2025-01-09",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 20.02,
+    "status": "bought at first available close 2026-06-15 (listed 2025-01-09)",
+    "source": "geckoterminal:base:VADER/VIRTUAL uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SEKOIA",
+    "name": "sekoia by Virtuals",
+    "listed": "2025-01-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 17.75,
+    "status": "bought at first available close 2026-03-04 (listed 2025-01-16)",
+    "source": "geckoterminal:base:SEKOIA/VVV sushiswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "UFD",
+    "name": "Unicorn Fart Dust",
+    "listed": "2024-12-24",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 17.71,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-24); no Binance candles after 2026-01-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "LN",
+    "name": "Lnfi Network",
+    "listed": "2025-07-25",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 14.81,
+    "status": "no Binance candles after 2026-05-29; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "AIXCB",
+    "name": "aixCB by Virtuals",
+    "listed": "2025-01-07",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 13.83,
+    "status": "bought at first available close 2026-06-04 (listed 2025-01-07)",
+    "source": "geckoterminal:base:AIXCB/WETH aerodrome",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GAIX",
+    "name": "GaiAI Token",
+    "listed": "2025-11-29",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 13.75,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GM",
+    "name": "GOMBLE",
+    "listed": "2025-04-17",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 13.63,
+    "status": "no Binance candles after 2026-05-14; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "CPOOL",
+    "name": "Clearpool",
+    "listed": "2025-02-21",
+    "alphaEnd": "2026-11-20",
+    "spotFrom": "",
+    "value": 11.15,
+    "status": "bought at first available close 2025-04-17 (listed 2025-02-21); no Binance candles after 2026-11-20; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ALON",
+    "name": "alon",
+    "listed": "2025-01-24",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 10.25,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-24); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BTX",
+    "name": "BeatSwap",
+    "listed": "2025-12-11",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 9.57,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AICell",
+    "name": "AICell",
+    "listed": "2024-12-19",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 9.34,
+    "status": "bought at first available close 2025-04-17 (listed 2024-12-19); no Binance candles after 2026-04-30; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TERMINUS",
+    "name": "First City in Mars",
+    "listed": "2024-12-19",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 8.61,
+    "status": "bought at first available close 2025-04-17 (listed 2024-12-19); no Binance candles after 2025-12-19; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "FROG",
+    "name": "Frodo the virtual samurai",
+    "listed": "2024-12-19",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 7.64,
+    "status": "bought at first available close 2025-07-14 (listed 2024-12-19); no Binance candles after 2025-12-19; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "LYN",
+    "name": "Everlyn AI",
+    "listed": "2026-02-25",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 6.47,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "Wizard",
+    "name": "Wizard Gang",
+    "listed": "2025-04-22",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 6.41,
+    "status": "bought at first available close 2025-07-02 (listed 2025-04-22); no Binance candles after 2026-01-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "FWOG",
+    "name": "FWOG",
+    "listed": "2024-12-27",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 6.27,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-27); no Binance candles after 2026-01-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "vvaifu",
+    "name": "Dasha",
+    "listed": "2024-12-30",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 5.95,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-30); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "Shoggoth",
+    "name": "Shoggoth",
+    "listed": "2024-12-20",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 5.67,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-20); no Binance candles after 2026-01-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "gork",
+    "name": "New XAI gork",
+    "listed": "2025-05-01",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 5.64,
+    "status": "bought at first available close 2025-07-02 (listed 2025-05-01); no Binance candles after 2025-12-19; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PERRY",
+    "name": "Perry",
+    "listed": "2025-02-19",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 5.38,
+    "status": "bought at first available close 2025-04-21 (listed 2025-02-19); no Binance candles after 2025-12-19; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "HAT",
+    "name": "TOP HAT",
+    "listed": "2025-01-07",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 5.3,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-07); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PORT3",
+    "name": "Port3 Network",
+    "listed": "2025-11-26",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 4.95,
+    "status": "no Binance candles after 2026-01-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "$RIF",
+    "name": "Rifampicin",
+    "listed": "2024-12-19",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 4.67,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-19); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "$URO",
+    "name": "Urolithin A",
+    "listed": "2024-12-19",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 4.65,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-19); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "VISTA",
+    "name": "Ethervista",
+    "listed": "2024-12-26",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 4.47,
+    "status": "bought at first available close 2026-03-31 (listed 2024-12-26)",
+    "source": "geckoterminal:eth:VISTA/WETH ethervista",
+    "nowSource": "last close 2026-12-13"
+   },
+   {
+    "symbol": "YNE",
+    "name": "yesnoerror",
+    "listed": "2024-12-24",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 4.44,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-24); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "GNON",
+    "name": "numogram",
+    "listed": "2024-12-20",
+    "alphaEnd": "2025-07-16",
+    "spotFrom": "",
+    "value": 4.3,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-20); no Binance candles after 2025-07-16; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BRIC",
+    "name": "BRIC",
+    "listed": "2025-06-21",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 3.92,
+    "status": "no Binance candles after 2026-01-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "KO",
+    "name": "Kyuzo's Friends",
+    "listed": "2025-11-23",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 3.88,
+    "status": "no Binance candles after 2026-10-09; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "LUCE",
+    "name": "Official Mascot of the Holy Year",
+    "listed": "2024-12-20",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 3.75,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-20); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "LLM",
+    "name": "Large Language Model",
+    "listed": "2025-01-16",
+    "alphaEnd": "2025-07-16",
+    "spotFrom": "",
+    "value": 3.67,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-16); no Binance candles after 2025-07-16; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "NEUR",
+    "name": "neur.sh",
+    "listed": "2025-01-07",
+    "alphaEnd": "2025-07-16",
+    "spotFrom": "",
+    "value": 3.52,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-07); no Binance candles after 2025-07-16; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "HAPPY",
+    "name": "Happy Cat",
+    "listed": "2024-12-27",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 3.41,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-27); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SHARE",
+    "name": "ShareX Token",
+    "listed": "2026-05-08",
+    "alphaEnd": "2026-11-24",
+    "spotFrom": "",
+    "value": 3.39,
+    "status": "no Binance candles after 2026-11-24; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "RESOLV",
+    "name": "Resolv",
+    "listed": "2025-06-10",
+    "alphaEnd": "2025-06-11",
+    "spotFrom": "",
+    "value": 3.35,
+    "status": "no Binance candles after 2025-06-11; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PUMPBTC",
+    "name": "pumpBTC Governance Token",
+    "listed": "2025-04-01",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 3.31,
+    "status": "bought at first available close 2025-04-17 (listed 2025-04-01)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "VINU",
+    "name": "Vita Inu",
+    "listed": "2025-02-26",
+    "alphaEnd": "2026-06-30",
+    "spotFrom": "",
+    "value": 2.99,
+    "status": "bought at first available close 2025-04-17 (listed 2025-02-26); no Binance candles after 2026-06-30; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "CDL",
+    "name": "Creditlink",
+    "listed": "2025-10-11",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 2.98,
+    "status": "no Binance candles after 2026-10-09; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "Ghibli",
+    "name": "GhibliCZ",
+    "listed": "2025-03-27",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 2.91,
+    "status": "bought at first available close 2025-07-14 (listed 2025-03-27); no Binance candles after 2026-04-30; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ELON",
+    "name": "Echelon",
+    "listed": "2026-02-02",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 2.88,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "degenai",
+    "name": "Degen Spartan AI",
+    "listed": "2025-01-02",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 2.78,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-02); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BUZZ",
+    "name": "Hive AI",
+    "listed": "2025-01-23",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 2.64,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-23); no Binance candles after 2025-12-19; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BNBXBT",
+    "name": "BNBXBT",
+    "listed": "2025-02-19",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 2.61,
+    "status": "bought at first available close 2025-04-17 (listed 2025-02-19); no Binance candles after 2026-05-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MIRAI",
+    "name": "Project MIRAI",
+    "listed": "2025-05-16",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 2.53,
+    "status": "bought at first available close 2025-07-02 (listed 2025-05-16); no Binance candles after 2025-12-19; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MAXONSOL",
+    "name": "MAX",
+    "listed": "2025-01-22",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 2.25,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-22); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "Ghibli",
+    "name": "Ghiblification",
+    "listed": "2025-03-27",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 2.14,
+    "status": "bought at first available close 2025-07-02 (listed 2025-03-27); no Binance candles after 2026-04-30; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "哭哭马",
+    "name": "错版马",
+    "listed": "2026-01-20",
+    "alphaEnd": "2026-10-23",
+    "spotFrom": "",
+    "value": 2.1,
+    "status": "no Binance candles after 2026-10-23; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "OVL",
+    "name": "Overlay Protocol",
+    "listed": "2025-08-14",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 2.1,
+    "status": "no Binance candles after 2026-04-30; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ELIZAOS",
+    "name": "elizaOS",
+    "listed": "2025-11-07",
+    "alphaEnd": "2026-10-23",
+    "spotFrom": "",
+    "value": 2.06,
+    "status": "no Binance candles after 2026-10-23; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "LITKEY",
+    "name": "Lit Protocol",
+    "listed": "2025-11-02",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 2.02,
+    "status": "no Binance candles after 2026-05-14; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "AA",
+    "name": "ARAI",
+    "listed": "2025-09-12",
+    "alphaEnd": "2026-10-23",
+    "spotFrom": "",
+    "value": 1.96,
+    "status": "no Binance candles after 2026-10-23; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "WHY",
+    "name": "why",
+    "listed": "2024-12-27",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 1.9,
+    "status": "bought at first available close 2025-04-17 (listed 2024-12-27); no Binance candles after 2026-05-14; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PLAYSOLANA",
+    "name": "Play Solana",
+    "listed": "2025-11-14",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 1.85,
+    "status": "no Binance candles after 2026-05-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PUNDIAI",
+    "name": "PUNDI AI",
+    "listed": "2025-06-12",
+    "alphaEnd": "2025-07-25",
+    "spotFrom": "",
+    "value": 1.81,
+    "status": "no Binance candles after 2025-07-25; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "House",
+    "name": "Housecoin",
+    "listed": "2025-05-01",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 1.73,
+    "status": "bought at first available close 2025-07-02 (listed 2025-05-01); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "Aimonica",
+    "name": "Aimonica Brands",
+    "listed": "2025-01-15",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 1.61,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-15); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DARK",
+    "name": "Dark Eclipse",
+    "listed": "2025-04-17",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 1.46,
+    "status": "bought at first available close 2025-07-02 (listed 2025-04-17); no Binance candles after 2025-12-19; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "GEL",
+    "name": "Gelato",
+    "listed": "2024-12-24",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 1.44,
+    "status": "bought at first available close 2025-08-20 (listed 2024-12-24)",
+    "source": "geckoterminal:eth:GEL/WETH uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "TAT",
+    "name": "Tell A Tale",
+    "listed": "2025-03-22",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 1.43,
+    "status": "bought at first available close 2025-07-14 (listed 2025-03-22); no Binance candles after 2026-03-12; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "HIPPO",
+    "name": "sudeng",
+    "listed": "2025-05-14",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 1.43,
+    "status": "no Binance candles after 2026-05-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SKATE",
+    "name": "Skate",
+    "listed": "2025-06-09",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 1.37,
+    "status": "no Binance candles after 2026-04-30; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "RFC",
+    "name": "Retard Finder Coin",
+    "listed": "2025-04-08",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 1.34,
+    "status": "bought at first available close 2025-07-02 (listed 2025-04-08); no Binance candles after 2025-12-19; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "GAIA",
+    "name": "Gaia",
+    "listed": "2025-07-30",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 1.22,
+    "status": "no Binance candles after 2026-10-09; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TOWNS",
+    "name": "Towns",
+    "listed": "2025-08-05",
+    "alphaEnd": "2025-08-05",
+    "spotFrom": "",
+    "value": 1.17,
+    "status": "no Binance candles after 2025-08-05; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TRISIG",
+    "name": "TRI SIGMA",
+    "listed": "2025-01-22",
+    "alphaEnd": "2025-07-16",
+    "spotFrom": "",
+    "value": 1.17,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-22); no Binance candles after 2025-07-16; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BNB Card",
+    "name": "BNB Card",
+    "listed": "2025-03-21",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 1.16,
+    "status": "bought at first available close 2025-04-17 (listed 2025-03-21); no Binance candles after 2026-03-12; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "GRIFT",
+    "name": "ORBIT",
+    "listed": "2025-01-15",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 1.15,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-15); no Binance candles after 2025-10-28; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BLUM",
+    "name": "Blum",
+    "listed": "2025-08-28",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 1.15,
+    "status": "no Binance candles after 2026-10-09; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "WBAI",
+    "name": "Whitebridge Network",
+    "listed": "2025-10-15",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 1.13,
+    "status": "no Binance candles after 2026-04-30; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "EPT",
+    "name": "Balance",
+    "listed": "2025-04-21",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 1.12,
+    "status": "no Binance candles after 2026-10-09; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PAL",
+    "name": "Palio",
+    "listed": "2025-07-07",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 1.11,
+    "status": "no Binance candles after 2026-05-29; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PENGUIN",
+    "name": "Nietzschean Penguin",
+    "listed": "2026-01-24",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 1.04,
+    "status": "no Binance candles after 2026-09-04; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SNAI",
+    "name": "SwarmNode.ai",
+    "listed": "2025-01-08",
+    "alphaEnd": "2025-12-19",
+    "spotFrom": "",
+    "value": 1.02,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-08); no Binance candles after 2025-12-19; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ECHO",
+    "name": "Echo Protocol",
+    "listed": "2025-07-02",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.95,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SERAPH",
+    "name": "SERAPH",
+    "listed": "2025-09-28",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.93,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "IP",
+    "name": "Story",
+    "listed": "2026-02-12",
+    "alphaEnd": "2026-07-02",
+    "spotFrom": "",
+    "value": 0.92,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "VLR",
+    "name": "Velora",
+    "listed": "2025-09-16",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.89,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "gorilla",
+    "name": "gorilla",
+    "listed": "2025-05-08",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.89,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BUBB",
+    "name": "Bubb",
+    "listed": "2025-03-24",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.83,
+    "status": "bought at first available close 2025-04-17 (listed 2025-03-24); dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "KIN",
+    "name": "Kindred Labs",
+    "listed": "2026-01-30",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.8,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DORA",
+    "name": "DORA",
+    "listed": "2025-08-23",
+    "alphaEnd": "2026-10-23",
+    "spotFrom": "",
+    "value": 0.78,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "恶俗企鹅",
+    "name": "三维威廉泰尔企鹅",
+    "listed": "2025-11-25",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 0.78,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "STRDY",
+    "name": "Sturdy Token",
+    "listed": "2025-02-11",
+    "alphaEnd": "2025-04-28",
+    "spotFrom": "",
+    "value": 0.77,
+    "status": "bought at first available close 2025-04-18 (listed 2025-02-11); dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PUP",
+    "name": "PUP",
+    "listed": "2025-10-09",
+    "alphaEnd": "2026-06-30",
+    "spotFrom": "",
+    "value": 0.73,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "AIA",
+    "name": "DeAgentAI",
+    "listed": "2025-09-18",
+    "alphaEnd": "2025-12-11",
+    "spotFrom": "",
+    "value": 0.67,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PRAI",
+    "name": "Privasea AI",
+    "listed": "2025-05-14",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.65,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "EDGEN",
+    "name": "LayerEdge",
+    "listed": "2025-06-02",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.65,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TOWN",
+    "name": "Alt.town",
+    "listed": "2025-11-27",
+    "alphaEnd": "2026-06-30",
+    "spotFrom": "",
+    "value": 0.53,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "U",
+    "name": "Union",
+    "listed": "2025-09-04",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.52,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "OWL",
+    "name": "Owlto Finance",
+    "listed": "2026-01-15",
+    "alphaEnd": "2026-10-23",
+    "spotFrom": "",
+    "value": 0.49,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DONKEY",
+    "name": "donkey",
+    "listed": "2025-05-05",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.46,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TYCOON",
+    "name": "Dino Tycoon",
+    "listed": "2025-11-04",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 0.45,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TTD",
+    "name": "TradeTide",
+    "listed": "2025-12-20",
+    "alphaEnd": "2026-06-30",
+    "spotFrom": "",
+    "value": 0.44,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "FIR",
+    "name": "Fireverse",
+    "listed": "2025-08-06",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.42,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "memes",
+    "name": "memes will continue",
+    "listed": "2026-01-24",
+    "alphaEnd": "2026-10-23",
+    "spotFrom": "",
+    "value": 0.41,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "CAI",
+    "name": "CharacterX",
+    "listed": "2026-01-12",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.4,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ODOS",
+    "name": "Odos",
+    "listed": "2024-12-20",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 0.4,
+    "status": "bought at first available close 2026-06-15 (listed 2024-12-20)",
+    "source": "geckoterminal:base:ODOS/WETH uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "RDAC",
+    "name": "Redacted",
+    "listed": "2025-05-13",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 0.39,
+    "status": "bought at first available close 2025-07-09 (listed 2025-05-13)",
+    "source": "geckoterminal:base:$RDAC/USDC uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MTP",
+    "name": "Multiple Network",
+    "listed": "2025-09-29",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.38,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TALE",
+    "name": "PrompTale AI",
+    "listed": "2025-07-11",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.37,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MIRROR",
+    "name": " Black Mirror",
+    "listed": "2025-09-08",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 0.37,
+    "status": "bought at first available close 2025-11-18 (listed 2025-09-08); dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "geckoterminal:base:MIRROR / USDC 88%",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DN",
+    "name": "DeepNode",
+    "listed": "2026-01-09",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.35,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "GATA",
+    "name": "Gata",
+    "listed": "2025-09-04",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.33,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DELABS",
+    "name": "Delabs Games",
+    "listed": "2025-07-28",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.32,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BDXN",
+    "name": "Bondex Token",
+    "listed": "2025-06-03",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.32,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BOT",
+    "name": "HyperBot",
+    "listed": "2025-09-03",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.3,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "UPTOP",
+    "name": "UPTOP",
+    "listed": "2025-07-20",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 0.28,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "COMMON",
+    "name": "Common",
+    "listed": "2025-10-27",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.28,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PYTHIA",
+    "name": "PYTHIA",
+    "listed": "2025-01-16",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.24,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-16); dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "AGON",
+    "name": "AGON Agent",
+    "listed": "2025-03-24",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.22,
+    "status": "bought at first available close 2025-04-19 (listed 2025-03-24); dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "XO",
+    "name": "Xociety Token",
+    "listed": "2025-06-26",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.21,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MAIGA",
+    "name": "Maiga.ai",
+    "listed": "2025-09-17",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.2,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "LMT",
+    "name": "LIMITUS",
+    "listed": "2025-01-08",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 0.19,
+    "status": "bought at first available close 2025-07-02 (listed 2025-01-08); dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TANSSI",
+    "name": "TANSSI",
+    "listed": "2025-07-09",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.19,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SUP",
+    "name": "Superp",
+    "listed": "2025-08-05",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.19,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "G",
+    "name": "GIANTS",
+    "listed": "2025-07-18",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 0.16,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SLAY",
+    "name": "SatLayer",
+    "listed": "2025-08-11",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.16,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "VRA",
+    "name": "Verasity",
+    "listed": "2025-07-27",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.16,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PLAY",
+    "name": "PlaysOut",
+    "listed": "2025-07-31",
+    "alphaEnd": "2026-03-23",
+    "spotFrom": "",
+    "value": 0.16,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PFVS",
+    "name": "Puffverse",
+    "listed": "2025-07-03",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.16,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "LONG",
+    "name": "Belong",
+    "listed": "2025-11-06",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.15,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "RVV",
+    "name": "REVIVE",
+    "listed": "2025-10-18",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.15,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ULTI",
+    "name": "Ultiverse Token",
+    "listed": "2025-06-16",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.15,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BOS",
+    "name": "BitcoinOS",
+    "listed": "2025-10-29",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.15,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SLX",
+    "name": "SLIMEX",
+    "listed": "2025-10-08",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.15,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "RCADE",
+    "name": "RCADE",
+    "listed": "2025-07-09",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.13,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ai16z",
+    "name": "ai16z",
+    "listed": "2024-12-18",
+    "alphaEnd": "2025-11-06",
+    "spotFrom": "",
+    "value": 0.13,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-18); dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "STRIKE",
+    "name": "StrikeBit AI",
+    "listed": "2025-10-01",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.13,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "OIK",
+    "name": "Space Nation",
+    "listed": "2025-07-08",
+    "alphaEnd": "2026-06-30",
+    "spotFrom": "",
+    "value": 0.12,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "AIBOT",
+    "name": "CherryAI",
+    "listed": "2025-08-14",
+    "alphaEnd": "2025-11-25",
+    "spotFrom": "",
+    "value": 0.12,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "AIO",
+    "name": "OLAXBT",
+    "listed": "2025-08-02",
+    "alphaEnd": "2025-09-01",
+    "spotFrom": "",
+    "value": 0.11,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "NES",
+    "name": "Nesa",
+    "listed": "2026-06-24",
+    "alphaEnd": "2026-09-05",
+    "spotFrom": "",
+    "value": 0.11,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ARIAIP",
+    "name": "Aria Protocol",
+    "listed": "2025-11-07",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.11,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ZKWASM",
+    "name": "ZKWASM",
+    "listed": "2025-07-22",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.11,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "COA",
+    "name": "Alliance Games",
+    "listed": "2025-07-23",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.11,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "FST",
+    "name": "FreeStyle Classic",
+    "listed": "2025-08-24",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.1,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TOWN",
+    "name": "Alt.town",
+    "listed": "2025-08-26",
+    "alphaEnd": "2025-10-27",
+    "spotFrom": "",
+    "value": 0.1,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TIMI",
+    "name": "MetaArena",
+    "listed": "2025-12-29",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.1,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "XLAB",
+    "name": "Dexlab",
+    "listed": "2025-08-29",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.09,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "Sight",
+    "name": "Empire of Sight",
+    "listed": "2026-01-14",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.09,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "Janitor",
+    "name": "Janitor",
+    "listed": "2025-06-18",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.09,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "JOJO",
+    "name": "JOJOWORLD",
+    "listed": "2025-09-19",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 0.09,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BOOM",
+    "name": "Boom",
+    "listed": "2025-07-08",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 0.08,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "CA",
+    "name": "Caila",
+    "listed": "2025-06-04",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 0.08,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TAKER",
+    "name": "Taker Protocol",
+    "listed": "2025-07-18",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.08,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "RDO",
+    "name": "RDO Token",
+    "listed": "2025-05-29",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.07,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "CUDIS",
+    "name": "CUDIS",
+    "listed": "2025-06-05",
+    "alphaEnd": "2026-10-09",
+    "spotFrom": "",
+    "value": 0.06,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "AFT",
+    "name": "AIFlow Token",
+    "listed": "2025-03-21",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.06,
+    "status": "bought at first available close 2025-04-17 (listed 2025-03-21); dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "AIAV",
+    "name": "AI Avatar",
+    "listed": "2026-01-02",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.06,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ASRR",
+    "name": "Assisterr AI",
+    "listed": "2025-05-30",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 0.05,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SGC",
+    "name": "SGC",
+    "listed": "2025-06-13",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.05,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "REX",
+    "name": "REX",
+    "listed": "2025-05-17",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.05,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SUBHUB",
+    "name": "SubHub",
+    "listed": "2025-10-17",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.05,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "K",
+    "name": "Sidekick",
+    "listed": "2025-08-08",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 0.04,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "WARD",
+    "name": "Warden Protocol",
+    "listed": "2026-02-04",
+    "alphaEnd": "2026-10-29",
+    "spotFrom": "",
+    "value": 0.04,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PHY",
+    "name": "DePHY Network",
+    "listed": "2025-07-26",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.04,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TGT",
+    "name": "TOKYO GAMES TOKEN",
+    "listed": "2025-05-21",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.04,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "CYPR",
+    "name": "Cypher",
+    "listed": "2025-10-05",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 0.04,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "geckoterminal:base:CYPR / USDC 4.8%",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BOMB",
+    "name": "Bombie",
+    "listed": "2025-06-17",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 0.04,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MCH",
+    "name": "Moonchain",
+    "listed": "2025-09-03",
+    "alphaEnd": "2025-10-28",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "CELB",
+    "name": "CeluvPlay",
+    "listed": "2025-08-29",
+    "alphaEnd": "2025-11-25",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DIGI",
+    "name": "MineD",
+    "listed": "2025-11-22",
+    "alphaEnd": "2026-05-29",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SN3",
+    "name": "Nebula3",
+    "listed": "2026-03-11",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DGRAM",
+    "name": "Datagram Network",
+    "listed": "2025-11-18",
+    "alphaEnd": "2026-06-30",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SSS",
+    "name": "Sparkle Token",
+    "listed": "2025-11-24",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PIGGY",
+    "name": "Piggycell",
+    "listed": "2025-10-28",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "KLINK",
+    "name": "Klink Finance",
+    "listed": "2025-10-07",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DGC",
+    "name": "DecentralGPT",
+    "listed": "2025-08-20",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.03,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PTB",
+    "name": "Portal To Bitcoin",
+    "listed": "2025-09-03",
+    "alphaEnd": "2026-10-23",
+    "spotFrom": "",
+    "value": 0.02,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PFVS",
+    "name": "Puffverse Token",
+    "listed": "2025-05-27",
+    "alphaEnd": "2025-07-03",
+    "spotFrom": "",
+    "value": 0.02,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MTP",
+    "name": "Multiple Network",
+    "listed": "2025-08-25",
+    "alphaEnd": "2025-09-29",
+    "spotFrom": "",
+    "value": 0.02,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "GAIN",
+    "name": "Griffin AI",
+    "listed": "2025-09-24",
+    "alphaEnd": "2025-10-01",
+    "spotFrom": "",
+    "value": 0.02,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SVSA",
+    "name": "SavannaSurvival",
+    "listed": "2025-10-20",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.02,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PINGPONG",
+    "name": "PINGPONG",
+    "listed": "2025-09-11",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.02,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SAROS",
+    "name": "Saros",
+    "listed": "2025-09-07",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0.02,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "BOOST",
+    "name": "Boost",
+    "listed": "2025-09-05",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "CORL",
+    "name": "Coral Finance",
+    "listed": "2025-10-12",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "OOOO",
+    "name": "oooo",
+    "listed": "2025-12-30",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "XNAP",
+    "name": "SNAPX",
+    "listed": "2025-10-27",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "ELDE",
+    "name": "Elderglade",
+    "listed": "2025-05-27",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PLANCK",
+    "name": "Planck",
+    "listed": "2025-11-13",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "DARKSTAR",
+    "name": "DarkStar",
+    "listed": "2025-08-04",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SWTCH",
+    "name": "Switchboard",
+    "listed": "2025-09-09",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MORE",
+    "name": "Moonveil",
+    "listed": "2025-06-27",
+    "alphaEnd": "2026-01-29",
+    "spotFrom": "",
+    "value": 0.01,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TAC",
+    "name": "TAC",
+    "listed": "2025-07-15",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "",
+    "value": 0,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MM",
+    "name": "MOMOFUN",
+    "listed": "2025-08-03",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "SHARDS",
+    "name": "WORLDSHARDS",
+    "listed": "2025-09-05",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "YALA",
+    "name": "Yala",
+    "listed": "2025-07-22",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 0,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "H",
+    "name": "Humanity Protocol",
+    "listed": "2025-12-03",
+    "alphaEnd": "2026-06-17",
+    "spotFrom": "",
+    "value": 0,
+    "status": "dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "PORT3",
+    "name": "Port3 Network",
+    "listed": "2025-05-14",
+    "alphaEnd": "2025-11-25",
+    "spotFrom": "",
+    "value": 0,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "FREYA",
+    "name": "Freya by Virtuals",
+    "listed": "2025-01-06",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "METAV",
+    "name": "METAVERSE",
+    "listed": "2025-01-03",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "MIRA",
+    "name": "Mira",
+    "listed": "2024-12-30",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "EVAN",
+    "name": "Evan",
+    "listed": "2024-12-26",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "PSTAKE",
+    "name": "pSTAKE Finance",
+    "listed": "2024-12-20",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   }
+  ]
+ },
+ "movedToSpot": {
+  "tokens": 118,
+  "priced": 118,
+  "countedAsZero": 0,
+  "invested": 11800,
+  "valueToday": 3589.97,
+  "x": 0.304,
+  "medianPer100": 13.03,
+  "aboveListing": 8,
+  "boughtAfterListingDay": 35,
+  "top5": [
+   {
+    "symbol": "BR",
+    "value": 457.44
+   },
+   {
+    "symbol": "jellyjelly",
+    "value": 216.33
+   },
+   {
+    "symbol": "币安人生",
+    "value": 156.01
+   },
+   {
+    "symbol": "MORPHO",
+    "value": 145.08
+   },
+   {
+    "symbol": "MarsCoin",
+    "value": 131.05
+   }
+  ],
+  "withoutTop1": {
+   "invested": 11700,
+   "valueToday": 3132.53,
+   "x": 0.268
+  },
+  "hindsightSell90AthClose": {
+   "valueToday": 40940.5,
+   "x": 3.47
+  },
+  "dca100PerDay": {
+   "invested": 5649700,
+   "valueToday": 3269957.94,
+   "x": 0.579,
+   "note": "buys stop when a coin has no more daily candles; no-price coins add nothing"
+  },
+  "list": [
+   {
+    "symbol": "BR",
+    "name": "Bedrock",
+    "listed": "2025-03-20",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 457.44,
+    "status": "bought at first available close 2025-04-10 (listed 2025-03-20)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "jellyjelly",
+    "name": "jelly-my-jelly",
+    "listed": "2025-02-26",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 216.33,
+    "status": "bought at first available close 2025-07-02 (listed 2025-02-26)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "币安人生",
+    "name": "币安人生",
+    "listed": "2025-10-07",
+    "alphaEnd": "2026-01-07",
+    "spotFrom": "2026-01-08",
+    "value": 156.01,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MORPHO",
+    "name": "Morpho Token",
+    "listed": "2025-02-13",
+    "alphaEnd": "2025-10-03",
+    "spotFrom": "2025-10-04",
+    "value": 145.08,
+    "status": "bought at first available close 2025-04-17 (listed 2025-02-13)",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MarsCoin",
+    "name": "MarsCoin",
+    "listed": "2026-07-30",
+    "alphaEnd": "2026-09-04",
+    "spotFrom": "2026-09-05",
+    "value": 131.05,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ESP",
+    "name": "Espresso",
+    "listed": "2026-02-12",
+    "alphaEnd": "2026-02-12",
+    "spotFrom": "2026-02-13",
+    "value": 126.31,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SKYAI",
+    "name": "SKYAI",
+    "listed": "2025-04-22",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 125.1,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "PREDICT",
+    "name": "Predict",
+    "listed": "2026-12-11",
+    "alphaEnd": "2026-12-11",
+    "spotFrom": "2026-12-12",
+    "value": 109.42,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SENT",
+    "name": "Sentient",
+    "listed": "2026-01-22",
+    "alphaEnd": "2026-01-22",
+    "spotFrom": "2026-01-23",
+    "value": 90.23,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ZAMA",
+    "name": "Zama",
+    "listed": "2026-02-02",
+    "alphaEnd": "2026-02-02",
+    "spotFrom": "2026-02-03",
+    "value": 89.94,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "KOGE",
+    "name": "48 Club Token",
+    "listed": "2024-12-20",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 87.83,
+    "status": "bought at first available close 2025-04-17 (listed 2024-12-20)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "NIGHT",
+    "name": "Midnight",
+    "listed": "2025-12-09",
+    "alphaEnd": "2026-03-11",
+    "spotFrom": "2026-03-12",
+    "value": 87.83,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BANANAS31",
+    "name": "Banana For Scale",
+    "listed": "2024-12-20",
+    "alphaEnd": "",
+    "spotFrom": "2025-03-27",
+    "value": 84.24,
+    "status": "bought at first available close 2025-03-27 (listed 2024-12-20)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AERO",
+    "name": "Aerodrome",
+    "listed": "2025-02-13",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 79.14,
+    "status": "bought at first available close 2026-06-15 (listed 2025-02-13)",
+    "source": "geckoterminal:base:AERO/USDC aerodrome",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "牛来",
+    "name": "牛来",
+    "listed": "2026-08-18",
+    "alphaEnd": "2026-09-09",
+    "spotFrom": "2026-09-10",
+    "value": 78.31,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "KITE",
+    "name": "Kite",
+    "listed": "2025-11-03",
+    "alphaEnd": "2025-11-03",
+    "spotFrom": "2025-11-04",
+    "value": 52.23,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SOON",
+    "name": "SOON",
+    "listed": "2025-11-26",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 50.91,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "VIRTUAL",
+    "name": "Virtuals Protocol",
+    "listed": "2025-02-13",
+    "alphaEnd": "",
+    "spotFrom": "2025-04-11",
+    "value": 49.7,
+    "status": "bought at first available close 2025-04-11 (listed 2025-02-13)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GENIUS",
+    "name": "Genius",
+    "listed": "2026-04-13",
+    "alphaEnd": "2026-05-22",
+    "spotFrom": "2026-05-23",
+    "value": 46.93,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ASTER",
+    "name": "Aster",
+    "listed": "2025-09-19",
+    "alphaEnd": "2025-10-06",
+    "spotFrom": "2025-10-07",
+    "value": 43.99,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SYRUP",
+    "name": "Syrup Token",
+    "listed": "2024-12-18",
+    "alphaEnd": "2025-05-06",
+    "spotFrom": "2025-05-07",
+    "value": 43.34,
+    "status": "bought at first available close 2025-04-18 (listed 2024-12-18)",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "C",
+    "name": "Chainbase",
+    "listed": "2025-07-14",
+    "alphaEnd": "2025-07-18",
+    "spotFrom": "2025-07-19",
+    "value": 39.02,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SPX",
+    "name": "SPX6900",
+    "listed": "2025-04-21",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 38.14,
+    "status": "bought at first available close 2025-04-28 (listed 2025-04-21)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "RE",
+    "name": "Re Protocol",
+    "listed": "2026-06-18",
+    "alphaEnd": "2026-06-18",
+    "spotFrom": "2026-06-19",
+    "value": 38,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "Cheems",
+    "name": "Cheems",
+    "listed": "2024-12-18",
+    "alphaEnd": "",
+    "spotFrom": "2025-02-09",
+    "value": 37.5,
+    "status": "bought at first available close 2025-02-09 (listed 2024-12-18)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "OPG",
+    "name": "OpenGradient",
+    "listed": "2026-04-21",
+    "alphaEnd": "2026-05-22",
+    "spotFrom": "2026-05-23",
+    "value": 37.14,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "NFT",
+    "name": "AINFT",
+    "listed": "2025-07-11",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 36.17,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "PUMP",
+    "name": "Pump.fun",
+    "listed": "2025-07-14",
+    "alphaEnd": "2025-09-11",
+    "spotFrom": "2025-09-12",
+    "value": 36.06,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "CHIP",
+    "name": "USD.AI",
+    "listed": "2026-04-21",
+    "alphaEnd": "2026-04-21",
+    "spotFrom": "2026-04-22",
+    "value": 32.99,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MMT",
+    "name": "MMT",
+    "listed": "2025-11-04",
+    "alphaEnd": "2025-11-04",
+    "spotFrom": "2025-11-05",
+    "value": 32.42,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MYX",
+    "name": "MYX Finance",
+    "listed": "2025-10-19",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 31.52,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MERL",
+    "name": "Merlin Chain",
+    "listed": "2025-10-18",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 28.42,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MET",
+    "name": "Meteora",
+    "listed": "2025-10-23",
+    "alphaEnd": "2025-11-13",
+    "spotFrom": "2025-11-14",
+    "value": 28.3,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GRASS",
+    "name": "Grass",
+    "listed": "2025-04-01",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 27.53,
+    "status": "bought at first available close 2025-07-02 (listed 2025-04-01)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "mubarak",
+    "name": "mubarak",
+    "listed": "2025-03-15",
+    "alphaEnd": "",
+    "spotFrom": "2025-03-27",
+    "value": 25.63,
+    "status": "bought at first available close 2025-03-27 (listed 2025-03-15)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BANK",
+    "name": "Lorenzo Governance Token",
+    "listed": "2025-10-30",
+    "alphaEnd": "2025-11-13",
+    "spotFrom": "2025-11-14",
+    "value": 24.84,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ONDO",
+    "name": "Ondo",
+    "listed": "2025-02-13",
+    "alphaEnd": "",
+    "spotFrom": "2025-04-11",
+    "value": 23.84,
+    "status": "bought at first available close 2025-04-11 (listed 2025-02-13)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SOMI",
+    "name": "Somnia",
+    "listed": "2025-09-02",
+    "alphaEnd": "2025-09-02",
+    "spotFrom": "2025-09-03",
+    "value": 23.36,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "CFG",
+    "name": "Centrifuge",
+    "listed": "2026-03-16",
+    "alphaEnd": "2026-03-16",
+    "spotFrom": "2026-03-17",
+    "value": 23.22,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "KMNO",
+    "name": "Kamino",
+    "listed": "2025-02-13",
+    "alphaEnd": "",
+    "spotFrom": "2025-05-06",
+    "value": 22.66,
+    "status": "bought at first available close 2025-05-06 (listed 2025-02-13)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ZKP",
+    "name": "zkPass",
+    "listed": "2025-12-19",
+    "alphaEnd": "2026-01-07",
+    "spotFrom": "2026-01-08",
+    "value": 21.86,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AIGENSYN",
+    "name": "Gensyn",
+    "listed": "2026-04-29",
+    "alphaEnd": "2026-05-14",
+    "spotFrom": "2026-05-15",
+    "value": 21.01,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "DOLO",
+    "name": "Dolomite",
+    "listed": "2025-04-24",
+    "alphaEnd": "2025-08-27",
+    "spotFrom": "2025-08-28",
+    "value": 20.61,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "TUT",
+    "name": "Tutorial",
+    "listed": "2025-03-18",
+    "alphaEnd": "",
+    "spotFrom": "2025-03-27",
+    "value": 20.18,
+    "status": "bought at first available close 2025-03-27 (listed 2025-03-18)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GIGGLE",
+    "name": "Giggle Fund",
+    "listed": "2025-10-03",
+    "alphaEnd": "2025-10-25",
+    "spotFrom": "2025-10-26",
+    "value": 19.23,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ALLO",
+    "name": "Allora",
+    "listed": "2025-11-11",
+    "alphaEnd": "2025-11-11",
+    "spotFrom": "2025-11-12",
+    "value": 18.75,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "F",
+    "name": "SynFutures",
+    "listed": "2025-06-15",
+    "alphaEnd": "2025-10-25",
+    "spotFrom": "2025-10-26",
+    "value": 18.22,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SAPIEN",
+    "name": "Sapien",
+    "listed": "2025-08-20",
+    "alphaEnd": "2025-11-06",
+    "spotFrom": "2025-11-07",
+    "value": 18.2,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SPK",
+    "name": "Spark",
+    "listed": "2025-06-17",
+    "alphaEnd": "2025-06-17",
+    "spotFrom": "2025-06-18",
+    "value": 18.01,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ALCH",
+    "name": "Alchemist AI",
+    "listed": "2024-12-30",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 16.1,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-30)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "Broccoli",
+    "name": "CZ'S DOG",
+    "listed": "2025-02-19",
+    "alphaEnd": "",
+    "spotFrom": "2025-03-27",
+    "value": 15.49,
+    "status": "bought at first available close 2025-03-27 (listed 2025-02-19)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "STO",
+    "name": "StakeStone",
+    "listed": "2025-04-03",
+    "alphaEnd": "2025-05-02",
+    "spotFrom": "2025-05-03",
+    "value": 15.12,
+    "status": "bought at first available close 2025-04-20 (listed 2025-04-03)",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "HAEDAL",
+    "name": "Haedal",
+    "listed": "2025-04-29",
+    "alphaEnd": "2025-05-21",
+    "spotFrom": "2025-05-22",
+    "value": 14.79,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "EDEN",
+    "name": "OpenEden",
+    "listed": "2025-09-30",
+    "alphaEnd": "2025-09-30",
+    "spotFrom": "2025-10-01",
+    "value": 14.63,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "HYPER",
+    "name": "Hyperlane",
+    "listed": "2025-04-22",
+    "alphaEnd": "",
+    "spotFrom": "2025-04-23",
+    "value": 14.48,
+    "status": "trading",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "VELO",
+    "name": "Velo Protocol",
+    "listed": "2025-06-16",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 14.21,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MOODENG",
+    "name": "Moo Deng",
+    "listed": "2025-05-11",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 13.67,
+    "status": "bought at first available close 2025-07-02 (listed 2025-05-11)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "DOOD",
+    "name": "Doodles",
+    "listed": "2025-05-09",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 13.24,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SIGN",
+    "name": "Sign",
+    "listed": "2025-04-28",
+    "alphaEnd": "2025-04-28",
+    "spotFrom": "2025-04-29",
+    "value": 13.03,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AT",
+    "name": "APRO",
+    "listed": "2025-10-24",
+    "alphaEnd": "2025-11-27",
+    "spotFrom": "2025-11-28",
+    "value": 13,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "KAT",
+    "name": "Katana",
+    "listed": "2026-03-18",
+    "alphaEnd": "2026-03-18",
+    "spotFrom": "2026-03-19",
+    "value": 12.86,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BREV",
+    "name": "Brevis",
+    "listed": "2026-01-06",
+    "alphaEnd": "2026-01-06",
+    "spotFrom": "2026-01-07",
+    "value": 12.49,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "OPEN",
+    "name": "OpenLedger",
+    "listed": "2025-09-08",
+    "alphaEnd": "2025-09-08",
+    "spotFrom": "2025-09-09",
+    "value": 12.21,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "HEMI",
+    "name": "Hemi",
+    "listed": "2025-08-29",
+    "alphaEnd": "2025-09-23",
+    "spotFrom": "2025-09-24",
+    "value": 11.93,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MONKY",
+    "name": "Wise Monkey",
+    "listed": "2024-12-19",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 11.22,
+    "status": "bought at first available close 2026-06-15 (listed 2024-12-19)",
+    "source": "geckoterminal:bsc:MONKY/WBNB pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "PROVE",
+    "name": "Succinct",
+    "listed": "2025-08-05",
+    "alphaEnd": "2025-08-05",
+    "spotFrom": "2025-08-06",
+    "value": 11.1,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GPS",
+    "name": "GoPlus Security",
+    "listed": "2025-02-13",
+    "alphaEnd": "",
+    "spotFrom": "2025-03-04",
+    "value": 10.25,
+    "status": "bought at first available close 2025-03-04 (listed 2025-02-13)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "TURTLE",
+    "name": "Turtle",
+    "listed": "2025-10-22",
+    "alphaEnd": "2025-10-22",
+    "spotFrom": "2025-10-23",
+    "value": 10.16,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ATH",
+    "name": "Aethir Token",
+    "listed": "2025-04-01",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 9.67,
+    "status": "bought at first available close 2025-04-18 (listed 2025-04-01)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "PARTI",
+    "name": "PARTI Token",
+    "listed": "2025-03-25",
+    "alphaEnd": "",
+    "spotFrom": "2025-03-26",
+    "value": 9.58,
+    "status": "trading",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "HOME",
+    "name": "Defi App",
+    "listed": "2025-06-10",
+    "alphaEnd": "2025-06-12",
+    "spotFrom": "2025-06-13",
+    "value": 9.53,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MEW",
+    "name": "cat in a dogs world",
+    "listed": "2025-04-01",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 9.34,
+    "status": "bought at first available close 2025-07-02 (listed 2025-04-01)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GOAT",
+    "name": "Goatseus Maximus",
+    "listed": "2025-05-11",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 8.84,
+    "status": "bought at first available close 2025-07-02 (listed 2025-05-11)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "EUL",
+    "name": "Euler Finance",
+    "listed": "2025-10-10",
+    "alphaEnd": "2025-10-13",
+    "spotFrom": "2025-10-14",
+    "value": 8.84,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "YB",
+    "name": "Yield Basis",
+    "listed": "2025-10-15",
+    "alphaEnd": "2025-10-15",
+    "spotFrom": "2025-10-16",
+    "value": 8.18,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ENSO",
+    "name": "Enso",
+    "listed": "2025-10-14",
+    "alphaEnd": "2025-10-14",
+    "spotFrom": "2025-10-15",
+    "value": 7.73,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "POPCAT",
+    "name": "Popcat",
+    "listed": "2025-04-21",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 7.47,
+    "status": "bought at first available close 2025-07-02 (listed 2025-04-21)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "FF",
+    "name": "Falcon Finance",
+    "listed": "2025-09-29",
+    "alphaEnd": "2025-09-29",
+    "spotFrom": "2025-09-30",
+    "value": 6.72,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ZBT",
+    "name": "ZEROBASE",
+    "listed": "2025-10-17",
+    "alphaEnd": "2025-10-17",
+    "spotFrom": "2025-10-18",
+    "value": 6.72,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SHELL",
+    "name": "MyShell Token",
+    "listed": "2025-02-13",
+    "alphaEnd": "",
+    "spotFrom": "2025-02-27",
+    "value": 6.69,
+    "status": "bought at first available close 2025-02-27 (listed 2025-02-13)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ROBO",
+    "name": "Fabric Protocol",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-03-04",
+    "spotFrom": "2026-03-05",
+    "value": 6.19,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "NEWT",
+    "name": "Newton (NEWT)",
+    "listed": "2025-06-24",
+    "alphaEnd": "2025-06-24",
+    "spotFrom": "2025-06-25",
+    "value": 6.16,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "RWA",
+    "name": "Allo",
+    "listed": "2025-05-22",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 5.83,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "LINEA",
+    "name": "Linea",
+    "listed": "2025-09-10",
+    "alphaEnd": "2025-09-10",
+    "spotFrom": "2025-09-11",
+    "value": 5.68,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BIGTIME",
+    "name": "Big Time",
+    "listed": "2025-04-01",
+    "alphaEnd": "",
+    "spotFrom": "2025-04-11",
+    "value": 5.32,
+    "status": "bought at first available close 2025-04-11 (listed 2025-04-01)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "OPN",
+    "name": "Opinion",
+    "listed": "2026-03-05",
+    "alphaEnd": "2026-03-05",
+    "spotFrom": "2026-03-06",
+    "value": 5.31,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BARD",
+    "name": "Lombard",
+    "listed": "2025-09-18",
+    "alphaEnd": "2025-09-18",
+    "spotFrom": "2025-09-19",
+    "value": 5.2,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "WAL",
+    "name": "Walrus",
+    "listed": "2025-10-09",
+    "alphaEnd": "2025-10-10",
+    "spotFrom": "2025-10-11",
+    "value": 5.17,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SXT",
+    "name": "Space and Time",
+    "listed": "2025-05-08",
+    "alphaEnd": "",
+    "spotFrom": "2025-05-09",
+    "value": 5.15,
+    "status": "trading",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "PLUME",
+    "name": "Plume",
+    "listed": "2025-03-21",
+    "alphaEnd": "2025-08-18",
+    "spotFrom": "2025-08-19",
+    "value": 5.12,
+    "status": "bought at first available close 2025-04-18 (listed 2025-03-21)",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "HUMA",
+    "name": "Huma Finance",
+    "listed": "2025-05-26",
+    "alphaEnd": "2025-05-26",
+    "spotFrom": "2025-05-27",
+    "value": 4.97,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BMT",
+    "name": "Bubblemaps",
+    "listed": "2025-03-11",
+    "alphaEnd": "",
+    "spotFrom": "2025-03-18",
+    "value": 4.94,
+    "status": "bought at first available close 2025-03-18 (listed 2025-03-11)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "Fartcoin",
+    "name": "Fartcoin",
+    "listed": "2024-12-18",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 4.94,
+    "status": "bought at first available close 2025-07-02 (listed 2024-12-18)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "TST",
+    "name": "Test Token",
+    "listed": "2025-02-08",
+    "alphaEnd": "",
+    "spotFrom": "2025-02-09",
+    "value": 4.57,
+    "status": "trading",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ERA",
+    "name": "Caldera",
+    "listed": "2025-07-17",
+    "alphaEnd": "2025-07-17",
+    "spotFrom": "2025-07-18",
+    "value": 4.56,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "HOLO",
+    "name": "Holoworld AI",
+    "listed": "2025-09-11",
+    "alphaEnd": "2025-09-11",
+    "spotFrom": "2025-09-12",
+    "value": 4.51,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AVNT",
+    "name": "Avantis",
+    "listed": "2025-09-09",
+    "alphaEnd": "",
+    "spotFrom": "2025-09-15",
+    "value": 4.23,
+    "status": "bought at first available close 2025-09-15 (listed 2025-09-09)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MIRA",
+    "name": "Mira Network",
+    "listed": "2025-09-26",
+    "alphaEnd": "2025-09-26",
+    "spotFrom": "2025-09-27",
+    "value": 3.78,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "LA",
+    "name": "Lagrange",
+    "listed": "2025-06-04",
+    "alphaEnd": "2025-07-09",
+    "spotFrom": "2025-07-10",
+    "value": 3.15,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "NXPC",
+    "name": "NXPC",
+    "listed": "2025-05-15",
+    "alphaEnd": "2025-05-15",
+    "spotFrom": "2025-05-16",
+    "value": 3.08,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "XPL",
+    "name": "Plasma",
+    "listed": "2025-09-25",
+    "alphaEnd": "2025-09-25",
+    "spotFrom": "2025-09-26",
+    "value": 2.99,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "CGPT",
+    "name": "ChainGPT",
+    "listed": "2024-12-19",
+    "alphaEnd": "",
+    "spotFrom": "2025-01-10",
+    "value": 2.73,
+    "status": "bought at first available close 2025-01-10 (listed 2024-12-19)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ZRC",
+    "name": "Zircuit",
+    "listed": "2025-06-03",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 2.64,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SAHARA",
+    "name": "Sahara AI",
+    "listed": "2025-06-26",
+    "alphaEnd": "2025-06-26",
+    "spotFrom": "2025-06-27",
+    "value": 2.59,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "XTER",
+    "name": "Xterio",
+    "listed": "2025-05-19",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 2.48,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "XMN",
+    "name": "xMoney Token",
+    "listed": "2026-04-15",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 2.41,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AIXBT",
+    "name": "aixbt by Virtuals",
+    "listed": "2024-12-18",
+    "alphaEnd": "",
+    "spotFrom": "2025-01-10",
+    "value": 1.96,
+    "status": "bought at first available close 2025-01-10 (listed 2024-12-18)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "FAIR3",
+    "name": "Fair and Free",
+    "listed": "2025-04-14",
+    "alphaEnd": "2026-04-30",
+    "spotFrom": "",
+    "value": 1.76,
+    "status": "no Binance candles after 2026-04-30; on-chain price; no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "TREE",
+    "name": "Treehouse",
+    "listed": "2025-07-29",
+    "alphaEnd": "2025-07-29",
+    "spotFrom": "2025-07-30",
+    "value": 1.66,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "0G",
+    "name": "0G",
+    "listed": "2025-09-22",
+    "alphaEnd": "2025-09-22",
+    "spotFrom": "",
+    "value": 1.49,
+    "status": "no Binance candles after 2025-09-22; on-chain price",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MITO",
+    "name": "Mitosis",
+    "listed": "2025-08-28",
+    "alphaEnd": "2025-08-29",
+    "spotFrom": "2025-08-30",
+    "value": 1.46,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "2Z",
+    "name": "DoubleZero",
+    "listed": "2025-10-02",
+    "alphaEnd": "2025-10-02",
+    "spotFrom": "2025-10-03",
+    "value": 1.11,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ZKC",
+    "name": "Boundless",
+    "listed": "2025-09-15",
+    "alphaEnd": "2025-09-15",
+    "spotFrom": "2025-09-16",
+    "value": 1.03,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "COOKIE",
+    "name": "Cookie DAO",
+    "listed": "2024-12-23",
+    "alphaEnd": "",
+    "spotFrom": "2025-01-10",
+    "value": 0.99,
+    "status": "bought at first available close 2025-01-10 (listed 2024-12-23)",
+    "source": "binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SOPH",
+    "name": "Sophon",
+    "listed": "2025-05-28",
+    "alphaEnd": "2025-05-28",
+    "spotFrom": "2025-05-29",
+    "value": 0.74,
+    "status": "trading",
+    "source": "binance-alpha+binance-spot",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ZKJ",
+    "name": "Polyhedra Network",
+    "listed": "2025-05-07",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 0.3,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AITECH",
+    "name": "AITECH",
+    "listed": "2024-12-26",
+    "alphaEnd": "2026-04-29",
+    "spotFrom": "",
+    "value": 0.27,
+    "status": "bought at first available close 2025-04-17 (listed 2024-12-26); dead (<1% of listing)",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "MILK",
+    "name": "MilkyWay",
+    "listed": "2025-04-29",
+    "alphaEnd": "2026-03-12",
+    "spotFrom": "",
+    "value": 0.02,
+    "status": "dead (<1% of listing); no 24h volume, price may be stale",
+    "source": "binance-alpha",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   }
+  ]
+ },
+ "stillOnAlpha": {
+  "tokens": 277,
+  "priced": 277,
+  "countedAsZero": 0,
+  "invested": 27700,
+  "valueToday": 66079.57,
+  "x": 2.386,
+  "medianPer100": 19.52,
+  "aboveListing": 31,
+  "boughtAfterListingDay": 59,
+  "top5": [
+   {
+    "symbol": "BTW",
+    "value": 50303.87
+   },
+   {
+    "symbol": "PIEVERSE",
+    "value": 3742.06
+   },
+   {
+    "symbol": "M",
+    "value": 1114.7
+   },
+   {
+    "symbol": "CAP",
+    "value": 444.1
+   },
+   {
+    "symbol": "TAG",
+    "value": 332.02
+   }
+  ],
+  "withoutTop1": {
+   "invested": 27600,
+   "valueToday": 15775.7,
+   "x": 0.572
+  },
+  "hindsightSell90AthClose": {
+   "valueToday": 181622.16,
+   "x": 6.557
+  },
+  "dca100PerDay": {
+   "invested": 10559800,
+   "valueToday": 10226688.93,
+   "x": 0.968,
+   "note": "buys stop when a coin has no more daily candles; no-price coins add nothing"
+  }
+ },
+ "cohorts": [
+  {
+   "month": "2024-12",
+   "tokens": 53,
+   "invested": 5300,
+   "valueToday": 1608.3,
+   "pctAboveListing": 1.9
+  },
+  {
+   "month": "2025-01",
+   "tokens": 29,
+   "invested": 2900,
+   "valueToday": 591.39,
+   "pctAboveListing": 3.4
+  },
+  {
+   "month": "2025-02",
+   "tokens": 27,
+   "invested": 2700,
+   "valueToday": 933.97,
+   "pctAboveListing": 7.4
+  },
+  {
+   "month": "2025-03",
+   "tokens": 16,
+   "invested": 1600,
+   "valueToday": 579.58,
+   "pctAboveListing": 6.3
+  },
+  {
+   "month": "2025-04",
+   "tokens": 28,
+   "invested": 2800,
+   "valueToday": 539.21,
+   "pctAboveListing": 3.6
+  },
+  {
+   "month": "2025-05",
+   "tokens": 40,
+   "invested": 4000,
+   "valueToday": 629.09,
+   "pctAboveListing": 5
+  },
+  {
+   "month": "2025-06",
+   "tokens": 43,
+   "invested": 4300,
+   "valueToday": 1014.94,
+   "pctAboveListing": 4.7
+  },
+  {
+   "month": "2025-07",
+   "tokens": 43,
+   "invested": 4300,
+   "valueToday": 1796.4,
+   "pctAboveListing": 4.7
+  },
+  {
+   "month": "2025-08",
+   "tokens": 43,
+   "invested": 4300,
+   "valueToday": 913.73,
+   "pctAboveListing": 4.7
+  },
+  {
+   "month": "2025-09",
+   "tokens": 50,
+   "invested": 5000,
+   "valueToday": 556.05,
+   "pctAboveListing": 0
+  },
+  {
+   "month": "2025-10",
+   "tokens": 46,
+   "invested": 4600,
+   "valueToday": 605.35,
+   "pctAboveListing": 2.2
+  },
+  {
+   "month": "2025-11",
+   "tokens": 32,
+   "invested": 3200,
+   "valueToday": 4523.02,
+   "pctAboveListing": 12.5
+  },
+  {
+   "month": "2025-12",
+   "tokens": 28,
+   "invested": 2800,
+   "valueToday": 1310.04,
+   "pctAboveListing": 14.3
+  },
+  {
+   "month": "2026-01",
+   "tokens": 37,
+   "invested": 3700,
+   "valueToday": 1304.32,
+   "pctAboveListing": 10.8
+  },
+  {
+   "month": "2026-02",
+   "tokens": 15,
+   "invested": 1500,
+   "valueToday": 724.03,
+   "pctAboveListing": 20
+  },
+  {
+   "month": "2026-03",
+   "tokens": 22,
+   "invested": 2200,
+   "valueToday": 51090.22,
+   "pctAboveListing": 13.6
+  },
+  {
+   "month": "2026-04",
+   "tokens": 8,
+   "invested": 800,
+   "valueToday": 176.93,
+   "pctAboveListing": 0
+  },
+  {
+   "month": "2026-05",
+   "tokens": 9,
+   "invested": 900,
+   "valueToday": 348.92,
+   "pctAboveListing": 22.2
+  },
+  {
+   "month": "2026-06",
+   "tokens": 6,
+   "invested": 600,
+   "valueToday": 661.17,
+   "pctAboveListing": 33.3
+  },
+  {
+   "month": "2026-07",
+   "tokens": 4,
+   "invested": 400,
+   "valueToday": 213.87,
+   "pctAboveListing": 25
+  },
+  {
+   "month": "2026-08",
+   "tokens": 6,
+   "invested": 600,
+   "valueToday": 274.03,
+   "pctAboveListing": 16.7
+  },
+  {
+   "month": "2026-09",
+   "tokens": 17,
+   "invested": 1700,
+   "valueToday": 505.9,
+   "pctAboveListing": 0
+  },
+  {
+   "month": "2026-10",
+   "tokens": 4,
+   "invested": 400,
+   "valueToday": 175.01,
+   "pctAboveListing": 0
+  },
+  {
+   "month": "2026-11",
+   "tokens": 2,
+   "invested": 200,
+   "valueToday": 174.73,
+   "pctAboveListing": 50
+  },
+  {
+   "month": "2026-12",
+   "tokens": 2,
+   "invested": 200,
+   "valueToday": 168.08,
+   "pctAboveListing": 50
+  }
+ ],
+ "distribution": [
+  {
+   "bucket": "0-10",
+   "tokens": 326
+  },
+  {
+   "bucket": "10-50",
+   "tokens": 182
+  },
+  {
+   "bucket": "50-100",
+   "tokens": 61
+  },
+  {
+   "bucket": "100-200",
+   "tokens": 29
+  },
+  {
+   "bucket": "200-1000",
+   "tokens": 9
+  },
+  {
+   "bucket": ">1000",
+   "tokens": 3
+  }
+ ],
+ "top10": [
+  {
+   "symbol": "BTW",
+   "name": "Bitway",
+   "listed": "2026-03-02",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 50303.87,
+   "status": "trading",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  },
+  {
+   "symbol": "PIEVERSE",
+   "name": "Pieverse",
+   "listed": "2025-11-14",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 3742.06,
+   "status": "trading",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  },
+  {
+   "symbol": "M",
+   "name": "MemeCore",
+   "listed": "2025-07-03",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 1114.7,
+   "status": "trading",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  },
+  {
+   "symbol": "BR",
+   "name": "Bedrock",
+   "listed": "2025-03-20",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 457.44,
+   "status": "bought at first available close 2025-04-10 (listed 2025-03-20)",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  },
+  {
+   "symbol": "CAP",
+   "name": "Cap",
+   "listed": "2026-06-26",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 444.1,
+   "status": "trading",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  },
+  {
+   "symbol": "APX",
+   "name": "ApolloX Token",
+   "listed": "2024-12-18",
+   "alphaEnd": "2025-09-19",
+   "spotFrom": "",
+   "value": 376.9,
+   "status": "bought at first available close 2025-04-21 (listed 2024-12-18); no Binance candles after 2025-09-19; on-chain price",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "TAG",
+   "name": "Tagger",
+   "listed": "2025-06-18",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 332.02,
+   "status": "trading",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  },
+  {
+   "symbol": "UB",
+   "name": "Unibase",
+   "listed": "2025-12-24",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 271.96,
+   "status": "trading",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  },
+  {
+   "symbol": "Q",
+   "name": "Quack AI",
+   "listed": "2025-12-31",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 258.81,
+   "status": "trading",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  },
+  {
+   "symbol": "ARIA",
+   "name": "AriaAI",
+   "listed": "2025-08-21",
+   "alphaEnd": "2026-12-14",
+   "spotFrom": "",
+   "value": 239.45,
+   "status": "trading",
+   "source": "binance-alpha",
+   "nowSource": "last close 2026-12-14"
+  }
+ ],
+ "bottom10": [
+  {
+   "symbol": "PORT3",
+   "name": "Port3 Network",
+   "listed": "2025-05-14",
+   "alphaEnd": "2025-11-25",
+   "spotFrom": "",
+   "value": 0,
+   "status": "dead (<1% of listing); no 24h volume, price may be stale",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "H",
+   "name": "Humanity Protocol",
+   "listed": "2025-12-03",
+   "alphaEnd": "2026-06-17",
+   "spotFrom": "",
+   "value": 0,
+   "status": "dead (<1% of listing)",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "YALA",
+   "name": "Yala",
+   "listed": "2025-07-22",
+   "alphaEnd": "2026-04-30",
+   "spotFrom": "",
+   "value": 0,
+   "status": "dead (<1% of listing); no 24h volume, price may be stale",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "SHARDS",
+   "name": "WORLDSHARDS",
+   "listed": "2025-09-05",
+   "alphaEnd": "2026-03-12",
+   "spotFrom": "",
+   "value": 0,
+   "status": "dead (<1% of listing); no 24h volume, price may be stale",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "MM",
+   "name": "MOMOFUN",
+   "listed": "2025-08-03",
+   "alphaEnd": "2026-04-30",
+   "spotFrom": "",
+   "value": 0,
+   "status": "dead (<1% of listing)",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "TAC",
+   "name": "TAC",
+   "listed": "2025-07-15",
+   "alphaEnd": "2026-09-04",
+   "spotFrom": "",
+   "value": 0,
+   "status": "dead (<1% of listing)",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "MORE",
+   "name": "Moonveil",
+   "listed": "2025-06-27",
+   "alphaEnd": "2026-01-29",
+   "spotFrom": "",
+   "value": 0.01,
+   "status": "dead (<1% of listing); no 24h volume, price may be stale",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "SWTCH",
+   "name": "Switchboard",
+   "listed": "2025-09-09",
+   "alphaEnd": "2026-05-14",
+   "spotFrom": "",
+   "value": 0.01,
+   "status": "dead (<1% of listing)",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "DARKSTAR",
+   "name": "DarkStar",
+   "listed": "2025-08-04",
+   "alphaEnd": "2026-04-30",
+   "spotFrom": "",
+   "value": 0.01,
+   "status": "dead (<1% of listing)",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  },
+  {
+   "symbol": "PLANCK",
+   "name": "Planck",
+   "listed": "2025-11-13",
+   "alphaEnd": "2026-03-12",
+   "spotFrom": "",
+   "value": 0.01,
+   "status": "dead (<1% of listing); no 24h volume, price may be stale",
+   "source": "binance-alpha",
+   "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+  }
+ ],
+ "tokenisedStocks": {
+  "tokens": 80,
+  "priced": 36,
+  "countedAsZero": 44,
+  "invested": 8000,
+  "valueToday": 3193.18,
+  "x": 0.399,
+  "medianPer100": 0,
+  "aboveListing": 13,
+  "boughtAfterListingDay": 17,
+  "top5": [
+   {
+    "symbol": "MUon",
+    "value": 199.3
+   },
+   {
+    "symbol": "AAPLon",
+    "value": 125.69
+   },
+   {
+    "symbol": "AMZNon",
+    "value": 119.78
+   },
+   {
+    "symbol": "INTCon",
+    "value": 119.16
+   },
+   {
+    "symbol": "PLTRon",
+    "value": 117.33
+   }
+  ],
+  "withoutTop1": {
+   "invested": 7900,
+   "valueToday": 2993.89,
+   "x": 0.379
+  },
+  "hindsightSell90AthClose": {
+   "valueToday": 4309.23,
+   "x": 0.539
+  },
+  "dca100PerDay": {
+   "invested": 676700,
+   "valueToday": 590347.09,
+   "x": 0.872,
+   "note": "buys stop when a coin has no more daily candles; no-price coins add nothing"
+  },
+  "list": [
+   {
+    "symbol": "MUon",
+    "name": "Micron Technology (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 199.3,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AAPLon",
+    "name": "Apple (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 125.69,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "AMZNon",
+    "name": "Amazon (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 119.78,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "INTCon",
+    "name": "Intel (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 119.16,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "PLTRon",
+    "name": "Palantir Technologies (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 117.33,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "KOon",
+    "name": "Coca-Cola (Ondo)",
+    "listed": "2026-04-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 113.58,
+    "status": "bought at first available close 2026-06-11 (listed 2026-04-16)",
+    "source": "geckoterminal:bsc:KOon/USDT uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SQQQon",
+    "name": "ProShares UltraPro Short QQQ (Ondo)",
+    "listed": "2026-04-09",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 113.48,
+    "status": "bought at first available close 2026-08-03 (listed 2026-04-09)",
+    "source": "geckoterminal:bsc:SQQQon/USDT pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MSFTon",
+    "name": "Microsoft (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 113,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GMEon",
+    "name": "GameStop (Ondo)",
+    "listed": "2026-04-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 110.73,
+    "status": "bought at first available close 2026-08-03 (listed 2026-04-16)",
+    "source": "geckoterminal:bsc:GMEon/USDT pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "PDDon",
+    "name": "PDD Holdings (Ondo)",
+    "listed": "2026-04-09",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 109.49,
+    "status": "bought at first available close 2026-09-08 (listed 2026-04-09)",
+    "source": "geckoterminal:bsc:PDDon/USDT pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "METAon",
+    "name": "Meta Platforms (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 108.95,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "QQQon",
+    "name": "Invesco QQQ (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 106.74,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SPYon",
+    "name": "SPDR S&P 500 ETF (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 103.57,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "LMTon",
+    "name": "Lockheed (Ondo)",
+    "listed": "2026-04-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 99.78,
+    "status": "bought at first available close 2026-07-10 (listed 2026-04-16)",
+    "source": "geckoterminal:bsc:LMTon/USDT uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BIDUon",
+    "name": "Baidu (Ondo)",
+    "listed": "2026-04-13",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 98.09,
+    "status": "bought at first available close 2026-12-07 (listed 2026-04-13)",
+    "source": "geckoterminal:bsc:BIDUon/USDT uniswap",
+    "nowSource": "last close 2026-12-13"
+   },
+   {
+    "symbol": "COSTon",
+    "name": "Costco (Ondo)",
+    "listed": "2026-04-13",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 97.08,
+    "status": "bought at first available close 2026-11-17 (listed 2026-04-13)",
+    "source": "geckoterminal:bsc:COSTon/JPF pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GOOGLon",
+    "name": "Alphabet Class A (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 87.94,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "TSLAon",
+    "name": "Tesla (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 86.57,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MRVLon",
+    "name": "Marvell Technology (Ondo)",
+    "listed": "2026-04-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 86.14,
+    "status": "bought at first available close 2026-07-18 (listed 2026-04-16)",
+    "source": "geckoterminal:bsc:MRVLon/USDT uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "IRENon",
+    "name": "IREN (Ondo)",
+    "listed": "2026-04-10",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 84.61,
+    "status": "bought at first available close 2026-09-28 (listed 2026-04-10)",
+    "source": "geckoterminal:bsc:IRENon/JPF pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "USOon",
+    "name": "United States Oil Fund (Ondo)",
+    "listed": "2026-04-10",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 84.49,
+    "status": "bought at first available close 2026-09-14 (listed 2026-04-10)",
+    "source": "geckoterminal:bsc:USOon/USDT uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "HOODon",
+    "name": "Robinhood Markets (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 83.17,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SNOWon",
+    "name": "Snowflake (Ondo)",
+    "listed": "2026-04-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 79.81,
+    "status": "bought at first available close 2026-10-12 (listed 2026-04-16)",
+    "source": "geckoterminal:bsc:SNOWon/JPF pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "CRCLon",
+    "name": "Circle Internet Group (Ondo)",
+    "listed": "2026-02-24",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 73.7,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "IAUon",
+    "name": "iShares Gold Trust (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 73.17,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "ORCLon",
+    "name": "Oracle (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 67.53,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "NVDAon",
+    "name": "NVIDIA (Ondo)",
+    "listed": "2026-02-12",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 66.5,
+    "status": "bought at first available close 2026-02-24 (listed 2026-02-12)",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "GLDon",
+    "name": "SPDR Gold Shares (Ondo)",
+    "listed": "2026-04-09",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 66.3,
+    "status": "bought at first available close 2026-06-12 (listed 2026-04-09)",
+    "source": "geckoterminal:bsc:GLDon/USDT uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "BABAon",
+    "name": "Alibaba (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 65.83,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "QBTSon",
+    "name": "D-Wave Quantum (Ondo)",
+    "listed": "2026-04-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 64.36,
+    "status": "bought at first available close 2026-10-09 (listed 2026-04-16); no Binance candles after 2026-12-10; on-chain price",
+    "source": "geckoterminal:bsc:QBTSon/USDT uniswap",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "REMXon",
+    "name": "VanEck Rare Earth and Strategic Metals ETF (Ondo)",
+    "listed": "2026-04-10",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 63.23,
+    "status": "bought at first available close 2026-10-04 (listed 2026-04-10)",
+    "source": "geckoterminal:bsc:REMXon/BNB uniswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "SLVon",
+    "name": "iShares Silver Trust (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 51.41,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "COINon",
+    "name": "Coinbase (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 47.91,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "MSTRon",
+    "name": "MicroStrategy (Ondo)",
+    "listed": "2026-03-04",
+    "alphaEnd": "2026-12-14",
+    "spotFrom": "",
+    "value": 42.54,
+    "status": "trading",
+    "source": "binance-alpha",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "HIMSon",
+    "name": "Hims & Hers Health (Ondo)",
+    "listed": "2026-04-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 41.83,
+    "status": "bought at first available close 2026-09-25 (listed 2026-04-16)",
+    "source": "geckoterminal:bsc:HIMSon/JPF pancakeswap",
+    "nowSource": "last close 2026-12-14"
+   },
+   {
+    "symbol": "IVVon",
+    "name": "iShares Core S&P 500 ETF (Ondo)",
+    "listed": "2026-04-16",
+    "alphaEnd": "",
+    "spotFrom": "",
+    "value": 20.43,
+    "status": "bought at first available close 2026-04-26 (listed 2026-04-16); no Binance candles after 2026-10-07; on-chain price",
+    "source": "geckoterminal:bsc:IVVon/USDT uniswap",
+    "nowSource": "binance-wallet list price (on-chain) 2026-12-14"
+   },
+   {
+    "symbol": "XOMon",
+    "name": "Exxon Mobil (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "VRTon",
+    "name": "Vertiv (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "UNHon",
+    "name": "UnitedHealth (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "UBERon",
+    "name": "Uber (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "TCOMon",
+    "name": "Trip.com Group (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "SMCIon",
+    "name": "Super Micro Computer (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "SHOPon",
+    "name": "Shopify (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "RIVNon",
+    "name": "Rivian Automotive (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "QCOMon",
+    "name": "Qualcomm (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "PSQon",
+    "name": "ProShares Short QQQ (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "PFEon",
+    "name": "Pfizer (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "PBRon",
+    "name": "Petrobras (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "OKLOon",
+    "name": "Oklo (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "NVOon",
+    "name": "Novo Nordisk (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "MRNAon",
+    "name": "Moderna (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "MPon",
+    "name": "MP Materials (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "MARAon",
+    "name": "MARA Holdings (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "LRCXon",
+    "name": "Lam Research (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "LLYon",
+    "name": "Eli Lilly (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "IEMGon",
+    "name": "iShares Core MSCI Emerging Markets ETF (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "GRABon",
+    "name": "Grab Holdings (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "EEMon",
+    "name": "iShares MSCI Emerging Markets ETF (Ondo)",
+    "listed": "2026-04-16",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "CRMon",
+    "name": "Salesforce (Ondo)",
+    "listed": "2026-04-13",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "COPon",
+    "name": "ConocoPhillips (Ondo)",
+    "listed": "2026-04-13",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "BILIon",
+    "name": "Bilibili (Ondo)",
+    "listed": "2026-04-13",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "ASMLon",
+    "name": "ASML Holding NV (Ondo)",
+    "listed": "2026-04-13",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "APPon",
+    "name": "AppLovin (Ondo)",
+    "listed": "2026-04-13",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "ANETon",
+    "name": "Arista Networks (Ondo)",
+    "listed": "2026-04-13",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "ACNon",
+    "name": "Accenture (Ondo)",
+    "listed": "2026-04-13",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "AMATon",
+    "name": "Applied Materials (Ondo)",
+    "listed": "2026-04-13",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "PYPLon",
+    "name": "PayPal (Ondo)",
+    "listed": "2026-04-10",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "OXYon",
+    "name": "Occidental Petroleum (Ondo)",
+    "listed": "2026-04-10",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "ONDSon",
+    "name": "Ondas Holdings (Ondo)",
+    "listed": "2026-04-10",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "NFLXon",
+    "name": "Netflix (Ondo)",
+    "listed": "2026-04-10",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "CVXon",
+    "name": "Chevron (Ondo)",
+    "listed": "2026-04-10",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "BMNRon",
+    "name": "BitMine Immersion Technologies (Ondo)",
+    "listed": "2026-04-10",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "ARMon",
+    "name": "Arm Holdings plc (Ondo)",
+    "listed": "2026-04-10",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "TSMon",
+    "name": "Taiwan Semiconductor Manufacturing (Ondo)",
+    "listed": "2026-04-09",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "TQQQon",
+    "name": "ProShares UltraPro QQQ (Ondo)",
+    "listed": "2026-04-09",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "PALLon",
+    "name": "abrdn Physical Palladium Shares ETF (Ondo)",
+    "listed": "2026-04-09",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "COPXon",
+    "name": "Global X Copper Miners ETF (Ondo)",
+    "listed": "2026-04-09",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "AVGOon",
+    "name": "Broadcom (Ondo)",
+    "listed": "2026-04-09",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "AMDon",
+    "name": "AMD (Ondo)",
+    "listed": "2026-04-09",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   },
+   {
+    "symbol": "ADBEon",
+    "name": "Adobe (Ondo)",
+    "listed": "2026-04-09",
+    "value": 0,
+    "status": "no price found → 0",
+    "source": "none",
+    "nowSource": ""
+   }
+  ]
+ }
+}
