@@ -1036,6 +1036,8 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 @media(max-width:700px){#dp .dgr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #dp .dtl{container-type:inline-size}@container (min-width:560px) and (max-width:800px){#dp .dgr2>div{padding:2px 4px 2px 7px!important}#dp .dgr2 b{font-size:11.5px!important;letter-spacing:-.04em}#dp .dgr2 small{font-size:10px!important}}
 @media(min-width:901px){.dp .det{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)!important}}
+/* v11: saved filters */
+.fsv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}.fsv:empty{display:none}.fsv .chip a{color:inherit;text-decoration:none}.fsv .chip button{background:none;border:0;color:var(--mute);cursor:pointer;padding:0 0 0 6px}
 /* v11: compare chart */
 @media(max-width:700px){.cbar{bottom:var(--tabh,0px)!important;border-radius:14px 14px 0 0}body.cmp .cbar{transform:none}.cbar .wrap{height:56px;padding:0 12px}}
 #cmpd{width:min(1100px,96vw)}.cmpc{margin:0 0 14px}.cmph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}#ccv{width:100%;height:300px;display:block}
@@ -1185,7 +1187,7 @@ html[data-theme="light"] .socT a:hover{color:#4d7a00!important;background:color-
         <label><span data-i="lChain"></span><select class="in" id="chain"></select></label>
         <label><span data-i="lSort"></span><select class="in" id="sort"></select></label>
       </div>
-      <div class="bar" style="margin:14px 0 0;position:relative;z-index:1"><button class="btn sm" id="fapply" data-i="fApply"></button><button class="btn sm ghost" id="freset" data-i="fReset"></button></div>
+      <div class="bar" style="margin:14px 0 0;position:relative;z-index:1"><button class="btn sm" id="fapply" data-i="fApply"></button><button class="btn sm ghost" id="freset" data-i="fReset"></button><button class="btn sm ghost" id="fsave" type="button"></button><button class="btn sm ghost" id="ftg" type="button"></button></div><div class="fsv" id="fsv"></div>
     </div>
 
     <div class="tblw"><div class="tbl" id="tbl"><table class="sc">
@@ -2512,7 +2514,7 @@ function connect(){
 // ---- language ----
 function thHead(){const V=L(),per=PER==='24h'?V.cols[3]:PER==='all'?V.perAll:PER;
   $('#th').innerHTML=V.cols.map((c,i)=>`<th data-k="${COLK[i]}" class="${HM.has(i)?'hm':''}" title="${esc(V.colTips[i])}">${i===3?per:i===23?V.crit:c}</th>`).join('')}
-function applyLang(){if(DROPV==='tge')setTimeout(drawDrops);if(DROPV==='sqz')setTimeout(drawSqz);setTimeout(()=>{try{apCalc()}catch(_){}});
+function applyLang(){if(typeof fsvDraw==="function")try{fsvDraw()}catch(_){}if(DROPV==='tge')setTimeout(drawDrops);if(DROPV==='sqz')setTimeout(drawSqz);setTimeout(()=>{try{apCalc()}catch(_){}});
   const V=L();document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=V[e.dataset.i]);
   document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=V[e.dataset.ip]);
@@ -3167,6 +3169,17 @@ function footDraw(){
   $('#fLang').textContent=LANG==='en'?'VI':'EN';T('fCvdT','Colour-blind mode','Chế độ mù màu');$('#fCvd').title=VI('Shows gains in blue and losses in orange instead of green and red','Hiện tăng màu xanh dương, giảm màu cam thay cho xanh lá và đỏ');$('#fCvd').setAttribute('aria-checked',document.body.classList.contains('cvd'));$('#fLang').setAttribute('aria-label',VI('Switch to Vietnamese','Chuyển sang tiếng Anh'));
   const sd=$('#t5dis');if(sd)sd.textContent=VI('Information only · Not financial advice · DYOR','Chỉ để tham khảo · Không phải lời khuyên đầu tư · Tự nghiên cứu');
 }
+
+// saved filters: named, kept in this browser; "Telegram" saves the same filter in the bot (/start f-…, see lib/filters.mjs)
+const FCODE={min:'a',mcMin:'b',mcMax:'c',vmMin:'d',t10Min:'e',athMin:'f',pMax:'g',ageMin:'h',holdMin:'i',potMin:'j',devMax:'k',bsMax:'l',fundMax:'n',oi3Min:'o',likeMin:'q',mcRankMax:'r'};
+function fCode(){if(F.chain||F.q||F.wl||F.scr)return null;const o=[];if(F.min)o.push('a'+F.min);for(const k of NUMK)if(F[k]!=null&&FCODE[k])o.push(FCODE[k]+String(F[k]).replace('-','m').replace('.','p'));if(F.np)o.push('s');if(F.must.length)o.push('t'+F.must.join(''));if(F.smust.length)o.push('u'+F.smust.join(''));const c=o.join('_');return c&&c.length<=62&&/^[a-z0-9_]+$/.test(c)?c:null}
+function fsvDraw(){const L0=store.get('zb.flt',[]);$('#fsave').textContent=VI('Save filter','Lưu bộ lọc');$('#ftg').textContent=VI('🔔 Alert on Telegram','🔔 Báo qua Telegram');
+  $('#fsv').innerHTML=L0.length?`<small class="mute">${VI('Saved','Đã lưu')}:</small>`+L0.map((x,i)=>`<span class="chip"><a href="?${esc(x.q)}" data-fsv="${i}">${esc(x.n)}</a><button type="button" data-fsx="${i}" aria-label="${esc(VI('Delete','Xoá'))}">✕</button></span>`).join(''):''}
+$('#fsave').addEventListener('click',()=>{const q=viewURL().split('?')[1].replace(/(^|&)lang=[^&]*/,'').replace(/^&/,'');if(!q)return toast(VI('Set a filter first','Hãy chọn bộ lọc trước'));const n=(prompt(VI('Name this filter','Đặt tên bộ lọc'),'')||'').trim().slice(0,30);if(!n)return;
+  store.set('zb.flt',[...store.get('zb.flt',[]).filter(x=>x.n!==n),{n,q}].slice(-12));fsvDraw();toast(VI('Filter saved','Đã lưu bộ lọc'))});
+$('#ftg').addEventListener('click',()=>{const c=fCode();if(!c)return toast(VI('The bot can follow number filters and criteria only (not chain, search, watchlist or a signal view).','Bot chỉ theo dõi được bộ lọc số và tiêu chí (không gồm chain, tìm kiếm, watchlist hay mục tín hiệu).'));open('https://t.me/ZeroBotsAlphaBot?start=f-'+c,'_blank','noopener')});
+$('#fsv').addEventListener('click',e=>{const x=e.target.closest('[data-fsx]');if(x){const L0=store.get('zb.flt',[]);L0.splice(+x.dataset.fsx,1);store.set('zb.flt',L0);fsvDraw()}});
+fsvDraw();
 $('#hd').addEventListener('click',e=>{const g=e.target.closest('.tl [data-fgo]');if(!g)return;e.preventDefault();if(document.body.classList.contains('focus'))$('#focus').click();$('#foot').dispatchEvent(new CustomEvent('fgo',{detail:g.dataset.fgo}))});
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#navF').removeAttribute('target');
 $('#foot').addEventListener('fgo',e=>{const a=document.createElement('a');a.dataset.fgo=e.detail;a.hidden=true;$('#foot').append(a);a.click();a.remove()});

@@ -90,13 +90,13 @@ async function run(chat, l, text) {
   const [cmd0, ...args] = text.trim().split(/\s+/);
   let cmd = cmd0.toLowerCase().replace(/@.*$/, '');
   // shortcuts: "STAR", "$STAR" or "/star" all mean /coin STAR
-  const KNOWN = ['/start', '/lang', '/criteria', '/airdrops', '/top5', '/top6', '/coin', '/token', '/alerts', '/help', '/watch', '/unwatch', '/alert', '/sub', '/unsub', '/list', '/stop'];
+  const KNOWN = ['/start', '/lang', '/criteria', '/airdrops', '/top5', '/top6', '/coin', '/token', '/alerts', '/help', '/watch', '/unwatch', '/alert', '/sub', '/unsub', '/filter', '/unfilter', '/list', '/stop'];
   if (cmd === '/token') cmd = '/coin';
   if (!args.length && /^(\/|\$)?[a-z0-9]{1,15}$/.test(cmd) && !KNOWN.includes(cmd) && (cmd[0] !== '/' || cmd.length > 1)) { args.push(cmd.replace(/^[/$]/, '')); cmd = '/coin'; }
   const L = T[l];
   if (cmd === '/start' && args[0]) { const p = startPayload(args[0]); if (p) { cmd = p[0]; args.splice(0, args.length, ...p[1]); } }
   if (cmd === '/start') cmd = '/help'; // English by default; /lang switches to Vietnamese
-  if (['/watch', '/unwatch', '/alert', '/sub', '/unsub', '/list', '/stop'].includes(cmd)) return subs(chat, l, cmd, args);
+  if (['/watch', '/unwatch', '/alert', '/sub', '/unsub', '/filter', '/unfilter', '/list', '/stop'].includes(cmd)) return subs(chat, l, cmd, args);
   if (cmd === '/lang') return askLang(chat);
   if (cmd === '/criteria') {
     return send(chat, l, `<b>${L.critCore}</b>\n${L.CN.map((n, i) => `${i + 1}. ${n}`).join('\n')}\n\n<b>${L.critStrict}</b>\n${L.SN.map((n, i) => `S${i + 1}. ${n}`).join('\n')}`);
