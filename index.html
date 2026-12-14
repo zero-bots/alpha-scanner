@@ -1164,6 +1164,8 @@ body:not(.sidec) .side h6:first-of-type{margin-top:6px!important}
 .shpbl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;min-height:28px}
 .shpbl small{font:500 12px Inter,sans-serif;color:var(--mute)}
 #shpBx[hidden],#shpBrW[hidden]{display:none!important}
+#cviz canvas{cursor:grab;touch-action:pan-y}body.czdr,body.czdr #cviz canvas{cursor:grabbing!important;user-select:none}
+@media(pointer:coarse){.shpw i{width:30px}.shpw i[data-h=l]{left:-15px}.shpw i[data-h=r]{right:-15px}.shpw i::after{left:12px;width:6px;height:28px;margin-top:-14px}}
 #shp .shpk{flex-wrap:nowrap}
 #shp .shpk .btn{white-space:nowrap}
 @media(max-width:700px){#shp .shpk{flex-wrap:wrap}#shp .shpk small{flex-basis:100%}#shp .shpk .btn{flex:1 1 40%}#shp .shpi img{max-height:34vh}}
@@ -2535,8 +2537,8 @@ function cmpRender(){if(!CMPON)return;const C=CMP.map(byId).filter(Boolean),V=L(
   $('#cch').innerHTML=C.map((t,i)=>`<span class="chip"><i style="background:${cmpCol(i)}"></i>${esc(t.symbol)}<button type="button" data-crm="${esc(t.alphaId)}" aria-label="${esc(VI('Remove','Bỏ'))} ${esc(t.symbol)}">✕</button></span>`).join('')+(C.length>1?`<button type="button" class="btn sm ghost" id="cclr">${esc(V.cmpClear)}</button>`:'');
   if(C.length<2){$('#cbody').innerHTML=`<p class="cempty">${C.length?VI('Add at least one more coin.','Thêm ít nhất một coin nữa.'):VI('Type a symbol above, or press “+ Compare” on any coin page.','Gõ mã coin ở trên, hoặc bấm “+ So sánh” trên trang coin bất kỳ.')}</p>`;CSER=CSERF=[];return}
   const seg=(id,on,opts)=>`<div class="iv" id="${id}">${opts.map(([k,n])=>`<button type="button" data-v="${k}" class="${k===on?'on':''}">${n}</button>`).join('')}</div>`;
-  $('#cbody').innerHTML=`<div class="cmph">${seg('cper',CPER,Object.keys(CDAYS).map(k=>[k,k.toUpperCase()]))}${CWIN?`<button type="button" class="btn sm ghost on" id="cwin" title="${esc(VI('Show the full period','Xem cả kỳ'))}">${cwTxt()} ✕</button>`:''}${seg('cmode',cmpMode(),[['ov',VI('Overlay','Chồng')],['sm',VI('Small multiples','Lưới nhỏ')],['cd',VI('Candles','Nến')]])}${seg('cscl',CSCL,[['lin',VI('Linear','Tuyến tính')],['log','Log']])}<button type="button" class="btn sm ghost${CGON?' on':''}" id="ccg" aria-pressed="${CGON}" title="${esc(VI('Show market cap from CoinGecko next to Binance Alpha’s','Hiện vốn hoá theo CoinGecko cạnh vốn hoá Binance Alpha'))}">${CGON?'✓ ':'+ '}${VI('CoinGecko MC','Vốn hoá CoinGecko')}</button><div class="cexg"><button type="button" class="btn sm ghost" id="csave">${VI('Save image','Lưu ảnh')}</button><button type="button" class="btn sm" id="cx">${VI('Share to X','Chia sẻ lên X')}</button></div></div>
-  <div id="cviz"></div><div class="clg" id="clg"></div><p class="mute cnote">${VI('% change since the first daily close of the period (Binance Alpha daily candles). Hover or tap a coin to highlight its line.','% thay đổi so với giá đóng cửa ngày đầu kỳ (nến ngày Binance Alpha). Rê chuột hoặc chạm vào coin để làm nổi đường của coin đó.')}</p>
+  $('#cbody').innerHTML=`<div class="cmph">${seg('cper',CPER,Object.keys(CDAYS).map(k=>[k,k.toUpperCase()]))}<span id="cwinS">${cwChip()}</span>${seg('cmode',cmpMode(),[['ov',VI('Overlay','Chồng')],['sm',VI('Small multiples','Lưới nhỏ')],['cd',VI('Candles','Nến')]])}${seg('cscl',CSCL,[['lin',VI('Linear','Tuyến tính')],['log','Log']])}<button type="button" class="btn sm ghost${CGON?' on':''}" id="ccg" aria-pressed="${CGON}" title="${esc(VI('Show market cap from CoinGecko next to Binance Alpha’s','Hiện vốn hoá theo CoinGecko cạnh vốn hoá Binance Alpha'))}">${CGON?'✓ ':'+ '}${VI('CoinGecko MC','Vốn hoá CoinGecko')}</button><div class="cexg"><button type="button" class="btn sm ghost" id="csave">${VI('Save image','Lưu ảnh')}</button><button type="button" class="btn sm" id="cx">${VI('Share to X','Chia sẻ lên X')}</button></div></div>
+  <div id="cviz"></div><div class="clg" id="clg"></div><p class="mute cnote">${VI('% change since the first daily close of the period (Binance Alpha daily candles). Hover or tap a coin to highlight its line. Scroll or pinch on a chart to zoom, drag to pan (two fingers on a phone).','% thay đổi so với giá đóng cửa ngày đầu kỳ (nến ngày Binance Alpha). Rê chuột hoặc chạm vào coin để làm nổi đường của coin đó. Lăn chuột hoặc chụm hai ngón trên biểu đồ để phóng to, kéo để dời (điện thoại: dùng hai ngón).')}</p>
   <div class="ctw"><table class="cmpt"><thead><tr><th>${VI('Coin','Coin')}</th>${CCOLS().map(c=>`<th>${esc(c.n)}</th>`).join('')}</tr></thead><tbody id="ctb"></tbody></table></div>`;
   cmpRows();cmpChart()}
 function cmpRows(){const C=CMP.map(byId).filter(Boolean),K=CCOLS();if(!$('#ctb'))return;
@@ -2545,8 +2547,8 @@ async function cmpChart(){const C=CMP.map(byId).filter(Boolean),n=CDAYS[CPER];if
   // candles: 4h bars for 7D (42 bars read better than 8 daily ones), daily otherwise
   const civ=CPER==='7d'?'4h':'1d',[K,KC]=await Promise.all([Promise.all(C.map(t=>cmpKl(t.alphaId))),cmpMode()==='cd'?Promise.all(C.map(t=>cmpKl(t.alphaId,civ))):null]);
   CSERF=C.map((t,i)=>{const k=K[i].slice(-(n+1)).filter(x=>x[4]>0),kc=KC?(civ==='4h'?KC[i].slice(-42):KC[i].slice(-(n+1))).filter(x=>x[4]>0):[];return {t,sym:t.symbol,col:cmpCol(i),k:kc,iv:civ,pts:k.length>1?k.map(x=>[x[0],(x[4]/k[0][4]-1)*100]):[]}});
-  cmpWin();cmpDraw();cmpRows();
-  $('#clg').innerHTML=CSER.map((s,i)=>`<button type="button" data-ci="${i}"><i style="background:${s.col}"></i>${cico(s.t,i)}${esc(s.sym)} <b class="${!s.pts.length?'mute':s.pts.at(-1)[1]>=0?'up':'dn'}">${s.pts.length?sp(s.pts.at(-1)[1]):VI('no data','chưa có dữ liệu')}</b></button>`).join('')}
+  cmpWin();cmpDraw();cmpRows();cmpLg()}
+function cmpLg(){$('#clg').innerHTML=CSER.map((s,i)=>`<button type="button" data-ci="${i}"><i style="background:${s.col}"></i>${cico(s.t,i)}${esc(s.sym)} <b class="${!s.pts.length?'mute':s.pts.at(-1)[1]>=0?'up':'dn'}">${s.pts.length?sp(s.pts.at(-1)[1]):VI('no data','chưa có dữ liệu')}</b></button>`).join('')}
 // coin logo for Compare: same-origin /api/icon (cached a month at the CDN), fallback = a circle in the coin's colour with its first letter
 const cico=(t,i)=>`<span class="ic cic" style="background:${cmpCol(i)}" data-l="${esc([...(t.symbol||'?')][0].toUpperCase())}">${t.icon?`<img loading="lazy" decoding="async" width="36" height="36" src="/api/icon?u=${encodeURIComponent(t.icon)}" alt="" onerror="this.remove()">`:''}</span>`;
 var CICO={},CIMG='cd';
@@ -2556,6 +2558,34 @@ const cmpTR=()=>{const T=CSER.flatMap(s=>s.k.map(x=>x[0]));return {T0:Math.min(.
 const cmpH=()=>innerWidth<700?240:340,CDL={L:6,R:6,T:22,B:18},cmpMode=()=>CMODEU||(CMP.length>=8?'sm':'ov');
 // time window (share brush, ?w=): cut every series to [t0,t1] and rebase % to the window start
 const cwd=t=>new Date(t).toLocaleDateString(VI('en-US','vi-VN'),{month:'short',day:'numeric',timeZone:'UTC'}),cwTxt=()=>cwd(CWIN[0])+' – '+cwd(CWIN[1]),cwISO=t=>new Date(t).toISOString().slice(0,10);
+const cwChip=()=>CWIN?`<button type="button" class="btn sm ghost on" id="cwin" title="${esc(VI('Show the full period','Xem cả kỳ'))}">↺ ${VI('Reset zoom','Bỏ phóng to')} · ${cwTxt()}</button>`:'';
+// zoom/pan on the charts (all views share CWIN): wheel or trackpad pinch zooms the time axis around the cursor, drag pans, two fingers on touch
+// (one finger still scrolls the page); clamp: 5 candles (5 days for lines) … full period; redraw once per animation frame, table/legend/URL after a pause
+const cmpDom=()=>{const T=CSERF.flatMap(s=>s.pts.map(p=>p[0]));return T.length>1?[Math.min(...T),Math.max(...T)+864e5-1]:null};
+let CZR=0,CZT=0,CZP=null,CZT2=null,CZDR=0;
+function cmpZoom(w){const D=cmpDom();if(!D)return;const st=cmpMode()==='cd'&&CSERF[0]&&CSERF[0].iv==='4h'?144e5:864e5,full=D[1]-D[0];let [a,b]=w;const sp=Math.min(full,Math.max(5*st,b-a));if(b-a!==sp){const c=(a+b)/2;a=c-sp/2;b=c+sp/2}
+  if(a<D[0]){b+=D[0]-a;a=D[0]}if(b>D[1]){a-=b-D[1];b=D[1]}CWIN=sp>=full-st/2?null:[Math.max(D[0],a),b];
+  if(!CZR)CZR=requestAnimationFrame(()=>{CZR=0;cmpWin();cmpDraw();const c=$('#cwinS');if(c)c.innerHTML=cwChip()});clearTimeout(CZT);CZT=setTimeout(()=>{if(CMPON&&CSER.length)cmpWinDone()},350)}
+const czFr=(x,cv)=>{const r=cv.getBoundingClientRect(),[L,R]=cmpMode()==='cd'?[CDL.L,CDL.R]:cmpMode()==='sm'?[4,4]:[52,12];return Math.min(1,Math.max(0,(x-r.left-L)/Math.max(1,r.width-L-R)))},czCur=()=>CWIN||cmpDom();
+function cmpWinDone(){const z=$('#cviz');if(z)z.dataset.m='';cmpDraw();cmpLg();cmpRows();const c=$('#cwinS');if(c)c.innerHTML=cwChip();history.replaceState(null,'','/'+cmpLink().replace(/^[^/]+\//,'')+location.hash)}
+// range brush (Compare page and share popup): mini-map of the full period; drag the window to move it, its edges to resize, empty space for a new one;
+// ←/→ move it a day (Shift: resize). o={series,get,set(w,final),hint}
+function brMk(pre,o){const E=k=>document.getElementById(pre+k),bx=E('Br'),Wb=E('W'),DAY=864e5;if(!bx)return null;
+  const dom=()=>{const T=o.series().flatMap(s=>s.pts.map(p=>p[0]));return T.length>1?[Math.min(...T),Math.max(...T)]:null},
+    ws=(a,b,D)=>{Wb.style.left=a*100+'%';Wb.style.width=(b-a)*100+'%';E('Bl').textContent=a>.005||b<.995?cwd(D[0]+a*(D[1]-D[0]))+' – '+cwd(D[0]+b*(D[1]-D[0])):o.hint();E('Bx').hidden=!o.get()},
+    snap=(a,b,D)=>{const sp=D[1]-D[0],mn=Math.min(1,Math.max(.04,1.5*DAY/sp));if(b-a<mn){const c=(a+b)/2;a=Math.max(0,Math.min(1-mn,c-mn/2));b=a+mn}return a<=.005&&b>=.995?null:[Math.floor((D[0]+a*sp)/DAY)*DAY,Math.floor((D[0]+b*sp)/DAY)*DAY+DAY-1]};
+  function draw(){const D=dom();E('BrW').hidden=!D;if(!D)return;const cv=E('Bc'),W=bx.clientWidth||600,H=56,d=devicePixelRatio||1,S=o.series().filter(s=>s.pts.length>1),P=S.flatMap(s=>s.pts),v0=Math.min(...P.map(p=>p[1])),v1=Math.max(...P.map(p=>p[1]));
+    cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.lineWidth=1.25;S.forEach(s=>{g.strokeStyle=s.col;g.beginPath();s.pts.forEach(([t,v],j)=>{const x=(t-D[0])/(D[1]-D[0])*W,y=H-5-(v-v0)/(v1-v0||1)*(H-10);j?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});
+    Wb.setAttribute('aria-label',VI('Time window: arrow keys move it, Shift+arrows resize it','Khung thời gian: phím mũi tên để dời, Shift+mũi tên để đổi độ dài'));E('Bx').textContent=VI('Full period','Cả kỳ');
+    const t=o.get();ws(t?Math.max(0,(t[0]-D[0])/(D[1]-D[0])):0,t?Math.min(1,(t[1]-D[0])/(D[1]-D[0])):1,D)}
+  let M=null,last='';const fr=e=>Math.min(1,Math.max(0,(e.clientX-M.r.left)/M.r.width)),put=(w,fin)=>{const k=JSON.stringify(w);if(!fin&&k===last)return;last=k;o.set(w,fin)};
+  bx.addEventListener('pointerdown',e=>{const D=dom();if(!D)return;const a=parseFloat(Wb.style.left)/100||0,b=a+(parseFloat(Wb.style.width)/100||1);M={r:bx.getBoundingClientRect(),D,a,b,m:e.target.dataset.h||(e.target.closest('#'+pre+'W')&&o.get()?'mv':'new')};M.f0=fr(e);last=JSON.stringify(o.get());bx.setPointerCapture(e.pointerId);e.preventDefault()});
+  bx.addEventListener('pointermove',e=>{if(!M)return;const f=fr(e),d=f-M.f0;let a=M.a,b=M.b;if(M.m==='mv'){const w=b-a;a=Math.min(1-w,Math.max(0,a+d));b=a+w}else if(M.m==='l')a=Math.min(f,b);else if(M.m==='r')b=Math.max(f,a);else{a=Math.min(M.f0,f);b=Math.max(M.f0,f)}M.na=a;M.nb=b;ws(a,b,M.D)});
+  bx.addEventListener('pointerup',()=>{if(!M)return;const {D,na,nb}=M;M=null;if(na==null)return draw();put(snap(na,nb,D),true);draw()});
+  bx.addEventListener('pointercancel',()=>{M=null;draw()});
+  Wb.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const D=dom();if(!D)return;const X=D[1]+DAY-1,t=o.get()||[D[0],X],st=(e.key==='ArrowLeft'?-1:1)*DAY,w=e.shiftKey?[t[0],t[1]+st]:[t[0]+st,t[1]+st];if(w[0]<D[0]||w[1]>X||w[1]-w[0]<DAY)return;put(w[0]<=D[0]&&w[1]>=X?null:w,true);draw()});
+  E('Bx').onclick=()=>{put(null,true);draw()};
+  return {draw}}
 function cmpWin(){const I=p=>p[0]>=CWIN[0]&&p[0]<=CWIN[1];if(CWIN&&!CSERF.some(s=>s.pts.some(I)))CWIN=null;
   CSER=!CWIN?CSERF:CSERF.map(s=>{const P=s.pts.filter(I),b=P.length?1+P[0][1]/100:1;return {...s,k:s.k.filter(I),pts:P.length>1?P.map(([t,v])=>[t,((1+v/100)/b-1)*100]):[]}})}
 // share image in either theme without touching the page: read the :root and light rules from the stylesheet
@@ -2646,10 +2676,20 @@ $('#cmps').addEventListener('click',e=>{const b=e.target.closest('[data-ca],[dat
 $('#cmps').addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const b=e.target.closest('#clg [data-ci],#ctb tr,.csm figure');const i=b?+b.dataset.ci:-1;if(i!==CHV){CHV=i;cmpDraw()}});
 $('#cmps').addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;if(CHV>=0||CXT!=null){CHV=-1;CXT=null;cmpDraw()}});
 $('#cmps').addEventListener('click',e=>{if(e.target.closest('#csave,#cx'))cmpShare()});
+$('#cmps').addEventListener('wheel',e=>{const cv=e.target.closest('#cviz canvas'),W=cv&&czCur();if(!W)return;e.preventDefault();const sp=W[1]-W[0],px=e.deltaMode===1?33:1;
+  if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){const d=e.deltaX*px/cv.clientWidth*sp;return cmpZoom([W[0]+d,W[1]+d])}
+  const f=czFr(e.clientX,cv),t=W[0]+f*sp,ns=sp*Math.exp(e.deltaY*px*(e.ctrlKey?.01:.0015));cmpZoom([t-f*ns,t+(1-f)*ns])},{passive:false});
+$('#cmps').addEventListener('pointerdown',e=>{const cv=e.target.closest('#cviz canvas');if(!cv||e.pointerType==='touch'||e.button)return;CZP={x:e.clientX,W:czCur(),w:cv.clientWidth,m:0}});
+addEventListener('pointermove',e=>{if(!CZP)return;const dx=e.clientX-CZP.x;if(!CZP.m&&Math.abs(dx)<4)return;CZP.m=1;document.body.classList.add('czdr');const d=-dx/CZP.w*(CZP.W[1]-CZP.W[0]);cmpZoom([CZP.W[0]+d,CZP.W[1]+d])});
+addEventListener('pointerup',()=>{if(CZP&&CZP.m)CZDR=1;CZP=null;document.body.classList.remove('czdr')});
+$('#cmps').addEventListener('click',e=>{if(CZDR){CZDR=0;e.stopPropagation();e.preventDefault()}},true);
+$('#cmps').addEventListener('touchstart',e=>{const cv=e.target.closest('#cviz canvas');if(!cv||e.touches.length!==2){CZT2=null;return}const [a,b]=e.touches,m=(a.clientX+b.clientX)/2,W=czCur();if(!W)return;CZT2={cv,d:Math.max(20,Math.abs(a.clientX-b.clientX)),m,W,f:czFr(m,cv)};e.preventDefault()},{passive:false});
+$('#cmps').addEventListener('touchmove',e=>{if(!CZT2||e.touches.length!==2)return;e.preventDefault();const [a,b]=e.touches,m=(a.clientX+b.clientX)/2,{W,f,cv}=CZT2,sp=W[1]-W[0],ns=sp*CZT2.d/Math.max(20,Math.abs(a.clientX-b.clientX)),t=W[0]+f*sp-(m-CZT2.m)/Math.max(1,cv.clientWidth)*ns;cmpZoom([t-f*ns,t+(1-f)*ns])},{passive:false});
+$('#cmps').addEventListener('touchend',e=>{if(e.touches.length<2)CZT2=null});
 // share text + deep link (restores coins, period, view, scale and image content)
 function cmpLink(){const M={ov:'overlay',sm:'grid',cd:'candles'};return `alpha.zerobots.network/compare?c=${CMP.map(byId).filter(Boolean).map(t=>encodeURIComponent(t.symbol)).join(',')}&p=${CPER}&m=${M[cmpMode()]}&s=${CSCL}&v=${CEXP}${CWIN?`&w=${cwISO(CWIN[0])}_${cwISO(CWIN[1])}`:''}`}
 function cmpPost(){const S=CMP.map(byId).filter(Boolean).map(t=>t.symbol),n=S.length,lk=cmpLink(),tg=k=>S.slice(0,k).map(ctag).join(' ')+(k<n?VI(` +${n-k} more`,` +${n-k} coin nữa`):'');return xFit(k=>VI(`Comparing ${tg(k)} on Alpha Radar 👇`,`So sánh ${tg(k)} trên Alpha Radar 👇`)+'\n'+lk,n)}
-function cmpShare(){shpOpen({title:VI('Share comparison','Chia sẻ so sánh'),make:()=>cmpImage(CEXP),text:cmpPost,link:cmpLink,name:()=>`alpha-radar-compare-${CPER}-${CEXP}${CSZ==='def'?'':'-'+CSZ}.png`,brush:{series:()=>CSERF,get:()=>CWIN,set:w=>{CWIN=w;cmpWin();cmpRender()}},opts:[
+function cmpShare(){shpOpen({title:VI('Share comparison','Chia sẻ so sánh'),make:()=>cmpImage(CEXP),text:cmpPost,link:cmpLink,name:()=>`alpha-radar-compare-${CPER}-${CEXP}${CSZ==='def'?'':'-'+CSZ}.png`,brush:{series:()=>CSERF,get:()=>CWIN,set:w=>{CWIN=w;cmpWin();cmpWinDone()}},opts:[
   {id:'z',get:()=>CSZ,set:v=>{CSZ=v},items:()=>[['def',VI('Default size','Cỡ mặc định')],['1600x900','1600×900'],['1200x675','1200×675'],['1080x1080','1080×1080']]},
   {id:'t',get:()=>CTHM||(document.documentElement.dataset.theme==='light'?'light':'dark'),set:v=>{CTHM=v},items:()=>[['dark',VI('Dark image','Ảnh tối')],['light',VI('Light image','Ảnh sáng')]]},
   {id:'v',get:()=>CEXP,set:v=>{CEXP=v},items:()=>[['all',VI('Chart + table','Biểu đồ + bảng')],['chart',VI('Chart only','Chỉ biểu đồ')],['table',VI('Table only','Chỉ bảng')]]},
@@ -3414,7 +3454,7 @@ readURL();applyLang();load();
 // share preview: the exact image, its options, the post text (X-weighted count) and the link
 var SHP=null,SHPQ=0;
 function shpOpen(o){SHP=o;o.ed=false;o.blob=null;$('#shpT').textContent=o.title;$('#shpTL').textContent=VI('Post text','Nội dung bài đăng');$('#shpCp').textContent=VI('Copy','Sao chép');$('#shpCl').textContent=VI('Copy link','Sao chép link');$('#shpSv').textContent=VI('Save image','Lưu ảnh');$('#shpX').textContent=VI('Share to X','Chia sẻ lên X');$('#shpC').setAttribute('aria-label',VI('Close','Đóng'));$('#shpImg').alt=o.title;
-  shpOpts();$('#shpTx').value=o.text();shpN();const d=$('#shp');if(!d.open)d.showModal();shpBr();shpDraw()}
+  shpOpts();$('#shpTx').value=o.text();shpN();const d=$('#shp');if(!d.open)d.showModal();SBR.draw();shpDraw()}
 function shpOpts(){$('#shpO').innerHTML=(SHP.opts||[]).filter(g=>!g.show||g.show()).map(g=>`<div class="iv" id="shp-${g.id}">${g.items().map(([k,n])=>`<button type="button" data-v="${k}" class="${k===g.get()?'on':''}">${n}</button>`).join('')}</div>`).join('')}
 function shpN(){const n=xLen($('#shpTx').value),e=$('#shpN');e.textContent=n+' / 280';e.classList.toggle('bad',n>280)}
 async function shpDraw(){const q=++SHPQ,img=$('#shpImg');img.style.opacity=.35;$('#shpSv').disabled=$('#shpX').disabled=true;const b=await SHP.make();if(q!==SHPQ||!b)return;SHP.blob=b;if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(b);img.style.opacity=1;$('#shpSv').disabled=$('#shpX').disabled=false}
@@ -3429,23 +3469,9 @@ $('#shpX').onclick=async()=>{if(!SHP.blob)return;const tx=$('#shpTx').value,f=ne
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:tx});return}catch(e){if(e.name==='AbortError')return}}
   shpSave();open('https://x.com/intent/post?text='+encodeURIComponent(tx),'_blank','noopener');toast(VI('Image saved: attach it to your post','Đã lưu ảnh: đính kèm vào bài đăng'))};
 $('#shpC').onclick=()=>$('#shp').close();
-// range brush: mini-map of the full period; drag to move, drag the edges to resize, drag on empty space for a new window; ←/→ move a day (Shift: resize)
-const shpDom=()=>{const B=SHP&&SHP.brush,T=B?B.series().flatMap(s=>s.pts.map(p=>p[0])):[];return T.length>1?[Math.min(...T),Math.max(...T)]:null};
-function shpWs(a,b,D){const w=$('#shpW').style;w.left=a*100+'%';w.width=(b-a)*100+'%';const t=SHP.brush.get();$('#shpBl').textContent=a>.005||b<.995?cwd(D[0]+a*(D[1]-D[0]))+' – '+cwd(D[0]+b*(D[1]-D[0])):VI('Full period · drag on the mini chart to pick a time window','Cả kỳ · kéo trên biểu đồ nhỏ để chọn khung thời gian');$('#shpBx').hidden=!t}
-function shpBr(){const D=shpDom();$('#shpBrW').hidden=!D;if(!D)return;const cv=$('#shpBc'),W=$('#shpBr').clientWidth||600,H=56,d=devicePixelRatio||1,S=SHP.brush.series().filter(s=>s.pts.length>1),P=S.flatMap(s=>s.pts),v0=Math.min(...P.map(p=>p[1])),v1=Math.max(...P.map(p=>p[1]));
-  cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.lineWidth=1.25;S.forEach(s=>{g.strokeStyle=s.col;g.beginPath();s.pts.forEach(([t,v],j)=>{const x=(t-D[0])/(D[1]-D[0])*W,y=H-5-(v-v0)/(v1-v0||1)*(H-10);j?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});
-  const t=SHP.brush.get();$('#shpW').setAttribute('aria-label',VI('Time window: arrow keys move it, Shift+arrows resize it','Khung thời gian: phím mũi tên để dời, Shift+mũi tên để đổi độ dài'));$('#shpBx').textContent=VI('Full period','Cả kỳ');
-  shpWs(t?Math.max(0,(t[0]-D[0])/(D[1]-D[0])):0,t?Math.min(1,(t[1]-D[0])/(D[1]-D[0])):1,D)}
-function shpBrSet(w){SHP.brush.set(w);shpBr();if(!SHP.ed)$('#shpTx').value=SHP.text();shpN();shpDraw()}
-{let M=null;const bx=$('#shpBr'),fr=e=>Math.min(1,Math.max(0,(e.clientX-M.r.left)/M.r.width));
-  bx.addEventListener('pointerdown',e=>{const D=shpDom();if(!D)return;const w=$('#shpW'),r=bx.getBoundingClientRect(),a=parseFloat(w.style.left)/100||0,b=a+(parseFloat(w.style.width)/100||1);M={r,D,a,b,m:e.target.dataset.h||(e.target.closest('#shpW')&&SHP.brush.get()?'mv':'new')};M.f0=fr(e);bx.setPointerCapture(e.pointerId);e.preventDefault()});
-  bx.addEventListener('pointermove',e=>{if(!M)return;const f=fr(e),d=f-M.f0;let a=M.a,b=M.b;if(M.m==='mv'){const w=b-a;a=Math.min(1-w,Math.max(0,a+d));b=a+w}else if(M.m==='l')a=Math.min(f,b);else if(M.m==='r')b=Math.max(f,a);else{a=Math.min(M.f0,f);b=Math.max(M.f0,f)}M.na=a;M.nb=b;shpWs(a,b,M.D)});
-  const up=()=>{if(!M)return;const {D}=M,sp=D[1]-D[0],mn=Math.min(1,Math.max(.04,1.5*864e5/sp));let a=M.na,b=M.nb;const moved=a!=null;M=null;if(!moved)return shpBr();
-    if(b-a<mn){const c=(a+b)/2;a=Math.max(0,Math.min(1-mn,c-mn/2));b=a+mn}shpBrSet(a<=.005&&b>=.995?null:[Math.floor((D[0]+a*sp)/864e5)*864e5,Math.floor((D[0]+b*sp)/864e5)*864e5+864e5-1])};
-  bx.addEventListener('pointerup',up);bx.addEventListener('pointercancel',()=>{M=null;shpBr()});
-  $('#shpW').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const D=shpDom();if(!D)return;const E=D[1]+864e5-1,t=SHP.brush.get()||[D[0],E],s=(e.key==='ArrowLeft'?-1:1)*864e5,w=e.shiftKey?[t[0],t[1]+s]:[t[0]+s,t[1]+s];if(w[0]<D[0]||w[1]>E||w[1]-w[0]<864e5)return;shpBrSet(w[0]<=D[0]&&w[1]>=E?null:w)});
-  $('#shpBx').onclick=()=>shpBrSet(null);
-  addEventListener('resize',()=>{if($('#shp').open)shpBr()})}
+// share popup brush: same control as the page, applied on release
+const SBR=brMk('shp',{series:()=>SHP&&SHP.brush?SHP.brush.series():[],get:()=>SHP.brush.get(),hint:()=>VI('Full period · drag on the mini chart to pick a time window','Cả kỳ · kéo trên biểu đồ nhỏ để chọn khung thời gian'),set:(w,fin)=>{if(!fin)return;SHP.brush.set(w);if(!SHP.ed)$('#shpTx').value=SHP.text();shpN();shpDraw()}});
+addEventListener('resize',()=>{if($('#shp').open)SBR.draw()});
 $('#shp').addEventListener('click',e=>{if(e.target.id==='shp')$('#shp').close()});
 </script>
 </body>
