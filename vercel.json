@@ -46,6 +46,10 @@
     {
       "source": "/t/:sym",
       "destination": "/"
+    },
+    {
+      "source": "/compare",
+      "destination": "/"
     }
   ]
 }

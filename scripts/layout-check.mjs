@@ -30,6 +30,32 @@ for (const [w, th, fo] of [1280, 1440, 1920, 2560, 390].flatMap((w) => ['light',
   console.log(w, th, fo ? 'focus' : '', 'cards', r.cards.join(','), 'pills', r.pills.length);
   await p.close();
 }
+// sidebar presets and ?fut=1 keep the market section at the content-column width, with the market heading and the preset as a chip;
+// Compare has its own heading. Checked at 1440 and 2560.
+for (const [w, url, nav] of [1440, 2560].flatMap((w) => [[w, '/?fut=1', 'dist'], [w, '/', 'dist'], [w, '/', 'early'], [w, '/?fut=1', null]])) {
+  const p = await b.newPage({ viewport: { width: w, height: 1100 } });
+  await p.addInitScript(() => { localStorage.setItem('zb.a2', '1'); localStorage.setItem('zb.focus', 'false'); });
+  await p.goto(base + url);
+  await p.waitForSelector('#t5 > .t5', { timeout: 30000 }).catch(() => {});
+  await p.waitForTimeout(1500);
+  const r = await p.evaluate((nav) => {
+    if (nav) navGo(nav);
+    const ids = DATA.tokens.slice(0, 3).map((t) => t.alphaId); ids.forEach((id) => toggleCmp(id)); cmpShow(false);
+    const vis = (e) => e && e.offsetParent !== null, box = (e) => { const b = e.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right)]; };
+    const sec = vis(document.querySelector('#rank')) ? document.querySelector('#rank') : document.querySelector('#mkt');
+    const h = sec.querySelector('.sechd h2'), ch = document.querySelector('#cmps .sechd h2');
+    return { sec: sec.id, w: box(sec), col: box(document.querySelector('#top5')), cmp: box(document.querySelector('#cmps')), head: h && vis(h) ? h.textContent.trim() : '', mkHead: document.querySelector('#mkH').textContent.trim(), chip: [...document.querySelectorAll('#rkPre [data-rkx]')].map((x) => x.dataset.rkx).join(','), cmpHead: ch && vis(ch) ? ch.textContent.trim() : '', hs: document.documentElement.scrollWidth > innerWidth };
+  }, nav);
+  const tag = `${w} ${url}${nav ? ' ' + nav : ''}`;
+  if (r.w.join() !== r.col.join()) fails.push(`${tag}: market section ${r.w} vs content column ${r.col}`);
+  if (r.cmp.join() !== r.col.join()) fails.push(`${tag}: Compare ${r.cmp} vs content column ${r.col}`);
+  if (!r.head || r.head !== r.mkHead) fails.push(`${tag}: market heading "${r.head}"`);
+  if (nav && !r.chip.includes('nav')) fails.push(`${tag}: no preset chip`);
+  if (!r.cmpHead) fails.push(`${tag}: Compare has no heading`);
+  if (r.hs) fails.push(`${tag}: horizontal scroll`);
+  console.log(tag, r.sec, r.w.join('-'), r.chip, r.cmpHead);
+  await p.close();
+}
 await b.close();
 if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
 console.log('layout ok');

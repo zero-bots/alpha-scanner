@@ -9,7 +9,7 @@ const T = {
   en: {
     pick: 'Choose your language:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b>\nBinance Alpha screener\n\nI score every coin on Binance Alpha + Futures against <b>20 criteria</b> (10 core + 10 strict, learned from past Alpha pumps).\n\n📢 Auto news: @BNBAlphaRadar',
-    help: '🔎 <b>Look up</b>\n/token STAR – quick look-up (or just type STAR)\n/coin MYX – full 20-criteria score\n/top6 – today\'s Top 6 potential coins\n/criteria – how the 20 criteria work\n\n🚀 <b>Market</b>\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now + new Futures listings\n\n🔔 <b>Your alerts</b>\n/watch STAR – ping me when it moves ±20%\n/alert STAR &gt;0.05 – one-time price alert\n/sub weekly · airdrop · moves · top6 · early · brk · fund · kol · mul – reports and signal channels\n/list – what I saved\n/stop – delete it all\n\n⚙ /lang – change language · /help – this list',
+    help: '🔎 <b>Look up</b>\n/token STAR – quick look-up (or just type STAR)\n/coin MYX – full 20-criteria score\n/top6 – today\'s Top 6 potential coins\n/criteria – how the 20 criteria work\n\n🚀 <b>Market</b>\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now + new Futures listings\n\n🔔 <b>Your alerts</b>\n/watch STAR – ping me when it moves ±20%\n/alert STAR &gt;0.05 – one-time price alert\n/sub weekly · airdrop · moves · top6 · early · brk · fund · kol · mul · cex – reports and signal channels\n/list – what I saved\n/stop – delete it all\n\n⚙ /lang – change language · /help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
     usage: 'Send a symbol, e.g. /token MYX or just MYX',
     suggest: (l) => `Did you mean: ${l}?`, fdv: 'FDV', liq: 'Liquidity', oi: 'OI', fund: 'Funding', fromAth: 'from ATH', web: '🔎 View on web',
@@ -28,7 +28,7 @@ const T = {
   vi: {
     pick: 'Chọn ngôn ngữ:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b>\nCông cụ lọc coin Binance Alpha\n\nMình chấm mọi coin có cả Binance Alpha và Futures theo <b>20 tiêu chí</b> (10 tiêu chí gốc + 10 tiêu chí khắt khe, học từ các đợt pump Alpha trước đây).\n\n📢 Tin tự động: @BNBAlphaRadar',
-    help: '🔎 <b>Tra cứu</b>\n/token STAR – tra nhanh (hoặc gõ luôn STAR)\n/coin MYX – điểm đủ 20 tiêu chí\n/top6 – Top 6 coin tiềm năng hôm nay\n/criteria – 20 tiêu chí hoạt động thế nào\n\n🚀 <b>Thị trường</b>\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump + coin mới lên Futures\n\n🔔 <b>Báo động của bạn</b>\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR &gt;0.05 – báo giá một lần\n/sub weekly · airdrop · moves · top6 · early · brk · fund · kol · mul – báo cáo và kênh tín hiệu\n/list – xem mình đã lưu gì\n/stop – xoá hết\n\n⚙ /lang – đổi ngôn ngữ · /help – danh sách này',
+    help: '🔎 <b>Tra cứu</b>\n/token STAR – tra nhanh (hoặc gõ luôn STAR)\n/coin MYX – điểm đủ 20 tiêu chí\n/top6 – Top 6 coin tiềm năng hôm nay\n/criteria – 20 tiêu chí hoạt động thế nào\n\n🚀 <b>Thị trường</b>\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump + coin mới lên Futures\n\n🔔 <b>Báo động của bạn</b>\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR &gt;0.05 – báo giá một lần\n/sub weekly · airdrop · moves · top6 · early · brk · fund · kol · mul · cex – báo cáo và kênh tín hiệu\n/list – xem mình đã lưu gì\n/stop – xoá hết\n\n⚙ /lang – đổi ngôn ngữ · /help – danh sách này',
     notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
     usage: 'Gửi mã coin, ví dụ /token MYX hoặc gõ luôn MYX',
     suggest: (l) => `Có phải bạn tìm: ${l}?`, fdv: 'FDV', liq: 'Thanh khoản', oi: 'OI', fund: 'Funding', fromAth: 'so với ATH', web: '🔎 Xem trên web',
@@ -185,6 +185,8 @@ async function alertsTick(req, res) {
   if (!storeOn()) return res.status(200).json({ ok: true, off: true });
   const d = await data();
   if (!d) return res.status(502).json({ ok: false });
+  const cf = await fetch('https://raw.githubusercontent.com/zero-bots/alpha-scanner/main/data/cexflow.json', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => null);
+  if (cf && cf.tokens) for (const t of d.tokens) { const c = String(t.chainId) === '56' && t.contract && cf.tokens[t.contract.toLowerCase()]; t.cexPct = c ? c.pct : 0; }
   const drops = await fetch(SITE + '/api/airdrops', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).then((j) => j.upcoming || []).catch(() => []);
   let msgs = [];
   await mutate((s) => { const before = JSON.stringify(s); msgs = tick(s, d, drops); if (JSON.stringify(s) === before) return false; }, 'tick');
