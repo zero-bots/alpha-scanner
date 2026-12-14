@@ -8,8 +8,8 @@ const LANGS = new Map();
 const T = {
   en: {
     pick: 'Choose your language:',
-    welcome: '👋 <b>ZeroBots Alpha Radar</b> – a Binance Alpha Screener.\nI score every coin on Binance Alpha + Futures against 20 criteria (10 core + 10 strict ones learned from past Alpha pumps).\n📢 Auto news channel: @BNBAlphaRadar',
-    help: 'Commands:\n/token SYMBOL – quick look-up of one coin (or just type STAR)\n/top6 – Top 6 potential coins\n/coin SYMBOL – scores of one coin, e.g. /coin MYX\n/criteria – the 20 criteria\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now and new Futures listings\n/watch STAR – message me when it moves ±20%\n/alert STAR >0.05 – one-time price alert\n/sub weekly | airdrop | brk | fund | kol | mul – reports and signal channels\n/list – what I saved · /stop – delete it all\n/lang – change language\n/help – this list',
+    welcome: '👋 <b>ZeroBots Alpha Radar</b>\nBinance Alpha screener\n\nI score every coin on Binance Alpha + Futures against <b>20 criteria</b> (10 core + 10 strict, learned from past Alpha pumps).\n\n📢 Auto news: @BNBAlphaRadar',
+    help: '🔎 <b>Look up</b>\n/token STAR – quick look-up (or just type STAR)\n/coin MYX – full 20-criteria score\n/top6 – today\'s Top 6 potential coins\n/criteria – how the 20 criteria work\n\n🚀 <b>Market</b>\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now + new Futures listings\n\n🔔 <b>Your alerts</b>\n/watch STAR – ping me when it moves ±20%\n/alert STAR &gt;0.05 – one-time price alert\n/sub weekly · airdrop · early · brk · fund · kol · mul – reports and signal channels\n/list – what I saved\n/stop – delete it all\n\n⚙ /lang – change language · /help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
     usage: 'Send a symbol, e.g. /token MYX or just MYX',
     suggest: (l) => `Did you mean: ${l}?`, fdv: 'FDV', liq: 'Liquidity', oi: 'OI', fund: 'Funding', fromAth: 'from ATH', web: '🔎 View on web',
@@ -27,8 +27,8 @@ const T = {
   },
   vi: {
     pick: 'Chọn ngôn ngữ:',
-    welcome: '👋 <b>ZeroBots Alpha Radar</b> – công cụ lọc coin Binance Alpha.\nMình chấm mọi coin có cả Binance Alpha và Futures theo 20 tiêu chí (10 tiêu chí gốc + 10 tiêu chí khắt khe học từ các đợt pump Alpha trước đây).\n📢 Kênh tin tự động: @BNBAlphaRadar',
-    help: 'Lệnh:\n/token MÃ – tra cứu nhanh 1 coin (hoặc gõ luôn STAR)\n/top6 – Top 6 coin tiềm năng\n/coin MÃ – điểm của một coin, ví dụ /coin MYX\n/criteria – 20 tiêu chí\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump và coin mới lên Futures\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR >0.05 – báo giá 1 lần\n/sub weekly | airdrop | brk | fund | kol | mul – báo cáo và kênh tín hiệu\n/list – xem đã lưu gì · /stop – xoá hết\n/lang – đổi ngôn ngữ\n/help – danh sách lệnh',
+    welcome: '👋 <b>ZeroBots Alpha Radar</b>\nCông cụ lọc coin Binance Alpha\n\nMình chấm mọi coin có cả Binance Alpha và Futures theo <b>20 tiêu chí</b> (10 tiêu chí gốc + 10 tiêu chí khắt khe, học từ các đợt pump Alpha trước đây).\n\n📢 Tin tự động: @BNBAlphaRadar',
+    help: '🔎 <b>Tra cứu</b>\n/token STAR – tra nhanh (hoặc gõ luôn STAR)\n/coin MYX – điểm đủ 20 tiêu chí\n/top6 – Top 6 coin tiềm năng hôm nay\n/criteria – 20 tiêu chí hoạt động thế nào\n\n🚀 <b>Thị trường</b>\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump + coin mới lên Futures\n\n🔔 <b>Báo động của bạn</b>\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR &gt;0.05 – báo giá một lần\n/sub weekly · airdrop · early · brk · fund · kol · mul – báo cáo và kênh tín hiệu\n/list – xem mình đã lưu gì\n/stop – xoá hết\n\n⚙ /lang – đổi ngôn ngữ · /help – danh sách này',
     notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
     usage: 'Gửi mã coin, ví dụ /token MYX hoặc gõ luôn MYX',
     suggest: (l) => `Có phải bạn tìm: ${l}?`, fdv: 'FDV', liq: 'Thanh khoản', oi: 'OI', fund: 'Funding', fromAth: 'so với ATH', web: '🔎 Xem trên web',
@@ -156,7 +156,7 @@ async function run(chat, l, text) {
       `\n<b>${L.strict} · ${t.strictScore}/10</b>\n${strict}`,
     ].filter(Boolean).join('\n'), { reply_markup: { inline_keyboard: [[{ text: L.web, url: `${SITE}/t/${encodeURIComponent(t.symbol)}?lang=${l}` }]] } });
   }
-  return send(chat, l, `${L.welcome}\n\n${L.help}\n\n<a href="${siteLink(l)}">${L.site}</a>\n\n<i>${L.disclaimer}</i>`);
+  return send(chat, l, `${L.welcome}\n\n${L.help}`, { reply_markup: { inline_keyboard: [[{ text: L.site, url: siteLink(l) }]] } }); // send() adds the disclaimer once
 }
 
 async function subs(chat, l, cmd, args) {
