@@ -555,7 +555,7 @@ table.mkt th:nth-child(-n+2){text-align:left;cursor:default}table.mkt th.on{colo
 table.mkt td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.mkt td:nth-child(-n+2){text-align:left;font-family:Inter}table.mkt tbody tr{cursor:pointer}table.mkt tbody tr:hover{background:var(--card2,#ffffff08)}
 table.mkt .tok{display:flex;align-items:center;gap:10px}table.mkt .tk1 small{display:block;color:var(--dim);font-size:12px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
-.mkmore{display:flex;justify-content:center;margin:12px 0 0}
+.mkmore{display:flex;justify-content:center;margin:12px 0 0}#mkMore[hidden]{display:none!important}table.mkt td[colspan]{display:table-cell!important;text-align:left}
 @media(max-width:1100px){table.mkt .mkh{display:none}}
 @media(max-width:700px){table.mkt th:nth-child(4),table.mkt td:nth-child(4),table.mkt th:nth-child(7),table.mkt td:nth-child(7),table.mkt th:nth-child(8),table.mkt td:nth-child(8),table.mkt th:nth-child(1),table.mkt td:nth-child(1){display:none}table.mkt td,table.mkt th{padding:9px 8px}.mkr input{width:80px}table.mkt .tk1 small{max-width:120px}}
 .pnh{font-size:18px;margin:0 0 10px}.pnbx{padding:16px 0 8px!important}.pnbx .pnh,.pnbx .note{padding:0 16px}
@@ -2261,7 +2261,7 @@ const NIC={docs:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',wallet:'M3 7h18v12H3zM
   float:'M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',never:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',np:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',watch:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',view:'M6 3h12v18l-6-4-6 4z'};
 const nic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${NIC[k]||NIC.all}"/></svg>`;
 function scrBar(){
-  const V=L(),sv=store.get('zb.views',[]),cur=curNav(),na=DATA?DATA.tokens.filter(t=>anom(t).length).length:0;
+  const V=L(),sv=store.get('zb.views',[]),c0=curNav(),cur=c0==='all'&&MKS.tab==='nw'&&MKS.k==='listingTime'?'newA':c0==='all'&&MKS.k==='mc'&&!MKS.a?'mcTop':c0,na=DATA?DATA.tokens.filter(t=>anom(t).length).length:0;
   $('#side').innerHTML=NAVS.map(([g,ks])=>`<h6>${esc(V.navG[g])}</h6>`+ks.map(k=>`<button type="button" class="${cur===k?'on':''}" data-nav="${k}" data-tip="${esc(navLabel(k))}" title="${esc(V.scr[k]?V.scr[k][1]:'')}">${nic(k)}<span class="lb">${esc(navLabel(k))}</span>${k==='anom'&&na?`<span class="n">${na}</span>`:''}</button>`).join('')).join('')+
     sv.map((v,i)=>`<button type="button" data-view="${i}" data-tip="${esc(v.n)}">${nic('view')}<span class="lb">${esc(v.n)}</span><span class="x" data-del="${i}" aria-label="Delete">✕</span></button>`).join('')+`<h6>${esc(VI('Help','Trợ giúp'))}</h6><button type="button" data-href="/docs" data-tip="Docs">${nic('docs')}<span class="lb">${esc(VI('Docs · user guide','Hướng dẫn sử dụng'))}</span></button>`+socRow('socS');
   $('#side').insertAdjacentHTML('afterbegin',`<button type="button" class="scol" id="sideC" aria-label="${esc(VI('Collapse sidebar','Thu gọn thanh bên'))}" data-tip="${esc(VI('Expand','Mở rộng'))}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="lb">${esc(VI('Collapse','Thu gọn'))}</span></button>`);
@@ -2354,11 +2354,11 @@ function render(){
   mstatsDraw();
   if($('#qsort').querySelector(`option[value="${SORT}"]`))$('#qsort').value=SORT;
   // views that compare with yesterday's snapshot need one earlier day of data; say so instead of an empty table
-  const needPrev=['smUp','devDn'].includes(F.scr)&&!PREV,first='13/12';
+  const needPrev=['smUp','devDn'].includes(F.scr)&&!PREV,first='13/12',sigOnly=!!F.scr&&!F.q&&!F.min&&!F.must.length&&!F.smust.length&&!F.chain&&!F.early&&!F.wash&&!F.cex&&!NUMK.some(k=>F[k]!=null);
   const why=needPrev?VI(`This view compares today with yesterday. Daily snapshots started on 12/12, so data is available from ${first}.`,`Mục này so sánh hôm nay với hôm qua. Bản lưu hằng ngày bắt đầu từ 12/12 nên có dữ liệu từ ${first}.`)
     :F.wl?VI('Your watchlist is empty. Tap ☆ on any coin to add it.','Danh sách theo dõi đang trống. Bấm ☆ ở coin bất kỳ để thêm.')
-    :['smUp','devDn'].includes(F.scr)?VI('No coin matches right now. This list updates every 15 minutes.','Hiện chưa có coin nào. Danh sách cập nhật mỗi 15 phút.'):L().none;
-  $('#list').innerHTML=R.length?R.map(row).join(''):`<tr><td colspan="33" class="empty mute">${why}${needPrev||F.wl?'':`<br><button class="chip on" data-reset>${L().reset}</button>`}</td></tr>`;
+    :sigOnly?VI('No coin matches right now. This list updates every 15 minutes.','Hiện chưa có coin nào. Danh sách cập nhật mỗi 15 phút.'):L().none;
+  $('#list').innerHTML=R.length?R.map(row).join(''):`<tr><td colspan="33" class="empty mute">${why}${needPrev||F.wl||sigOnly?'':`<br><button class="chip on" data-reset>${L().reset}</button>`}</td></tr>`;
   document.querySelectorAll('#th th').forEach(th=>{th.classList.toggle('act',th.dataset.k===SORT&&th.cellIndex!==0);th.classList.toggle('asc',ASC)});
   document.querySelectorAll('#quick .chip[data-min]').forEach(x=>x.classList.toggle('on',+x.dataset.min===F.min));
   $('#minc').classList.toggle('on',F.min>0);if(document.activeElement!==$('#minIn'))$('#minIn').value=F.min;
@@ -2668,7 +2668,7 @@ $('#lng').addEventListener('click',()=>{LANG=LANG==='en'?'vi':'en';store.set('zb
 // ---- filters in the URL (Share view) ----
 function readURL(){
   const g=k=>QS.get(k);
-  F.min=g('min')!=null?Math.max(0,Math.min(20,+g('min')||0)):store.get('zb.min',0);if(g('q'))F.q=g('q').toUpperCase();if(g('wl'))F.wl=1;if(g('np'))F.np=1;if(g('chain'))F.chain=g('chain');if(SCR[g('s')])F.scr=g('s');if(g('early'))F.early=1;if(g('cex'))F.cex=1;if(['1','2'].includes(g('wash')))F.wash=+g('wash');
+  F.min=g('min')!=null?Math.max(0,Math.min(20,+g('min')||0)):store.get('zb.min',0);if(g('q'))F.q=g('q').toUpperCase();if(g('wl'))F.wl=1;if(g('np'))F.np=1;if(g('chain'))F.chain=g('chain');if(SCR[g('s')]){F.scr=g('s');if(SCR[F.scr].s){SORT=SCR[F.scr].s;ASC=!!SCR[F.scr].a}}if(g('early'))F.early=1;if(g('cex'))F.cex=1;if(['1','2'].includes(g('wash')))F.wash=+g('wash');
   const ids=(k,n)=>(g(k)||'').split('.').map(Number).filter(x=>x>=1&&x<=n).map(x=>x-1);
   F.must=ids('must',10);F.smust=ids('smust',10);
   for(const k of NUMK)if(g(k)!=null&&g(k)!==''&&isFinite(+g(k)))F[k]=+g(k);
@@ -2751,7 +2751,7 @@ function navClick(e){
   if(e.target.closest('[data-more]'))return document.body.classList.add('sideo');
   const b=e.target.closest('[data-nav]');if(!b)return;const k=b.dataset.nav;closeDp(false);
   // views live in different sections: jump to the one that changed so every button visibly does something
-  if(k==='newA'||k==='mcTop'){FUTF=0;navGo('all');Object.assign(MKS,k==='newA'?{tab:'nw',ch:'All',k:'listingTime',a:0,n:50}:{k:'mc',a:0,n:50});mkDraw();document.body.classList.remove('sideo');return $('#mkt').scrollIntoView({behavior:'smooth'})}
+  if(k==='newA'||k==='mcTop'){FUTF=0;navGo('all');Object.assign(MKS,k==='newA'?{tab:'nw',ch:'All',k:'listingTime',a:0,n:50}:{k:'mc',a:0,n:50});mkDraw();scrBar();document.body.classList.remove('sideo');return $('#mkt').scrollIntoView({behavior:'smooth'})}
   FUTF=0;navGo(k);if(k!=='tge')$(k==='top5'?'#top5':document.body.classList.contains('vfut')?'#rank':'#mkt').scrollIntoView({behavior:'smooth'})}
 $('#side').addEventListener('click',navClick);
 $('#dtab').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(b){DT=b.dataset.dt;drawDrops()}});
@@ -3190,7 +3190,7 @@ function mkDraw(){
   const age=t=>{if(!t.listingTime)return'—';const dd=Math.floor((now-t.listingTime)/DAY);return dd<1?VI('<1 d','<1 ng'):dd+VI(' d',' ng')};
   $('#mkB').innerHTML=R.length?R.slice(0,S.n).map((t,i)=>{const sc=scoreOf(t);return `<tr data-mk="${esc(t.alphaId)}" style="${tint(t.ch24h)}"><td class="mute">${i+1}</td><td><div class="tok">${ico({icon:iconSrc0(t.icon),symbol:t.symbol})}<div class="tk1"><b>${esc(t.symbol)}</b>${t.mul>1?` <span class="bdg l">×${t.mul}</span>`:''}${t.hot?' <span class="bdg y">HOT</span>':''}${(d=>(d.early?` <span class="bdg l" title="${esc(VI('Early money: 1h volume ≥3× normal, price flat','Tiền vào sớm: volume 1 giờ ≥3 lần bình thường, giá đi ngang'))}">${VI('Early $','Tiền sớm')}</span>`:'')+(d.wash?` <span class="bdg r" title="${esc(VI('Suspected wash / points farming','Nghi wash / cày điểm'))}">Wash?</span>`:''))(FD(t))}<small>${esc(t.chain)} · ${esc(t.name||'')}</small></div></div></td><td class="mk7">${(h=>h&&h.spark?spk({spark:h.spark.slice(-8)}):'')(FD(t).hist)}</td>
     <td>${pct(t.ch24h)}</td><td>${px(t.price)}</td><td>${usd(t.volRaw)}</td><td>${usd(t.mc)}</td><td>${usd(t.liquidity)}</td><td class="mkh">${t.holders!=null?nf(t.holders):'—'}</td><td class="mkh">${t.trades!=null?nf(t.trades):'—'}</td><td class="mkh">${age(t)}</td>${S.fut?(f=>`<td>${usd(f.oiUsd)}</td><td class="${f.funding<0?'dn':f.funding>0?'up':''}">${f.funding!=null?nf(f.funding*100,4)+'%':'—'}</td><td>${f.lsRatio!=null?nf(f.lsRatio,2):'—'}</td>`)(FD(t)):''}<td>${sc!=null?`<b>${sc}</b><span class="mute">/20</span>`:'<span class="mute" title="'+esc(VI('Scored only for coins also on Binance Futures','Chỉ chấm điểm coin có cả Futures'))+'">—</span>'}</td></tr>`}).join('')
-    :`<tr><td colspan="12" class="mute" style="padding:18px">${esc(S.tab==='hot'?VI('Binance has no coin tagged HOT right now.','Hiện Binance chưa gắn nhãn HOT cho coin nào.'):L().none)}</td></tr>`;
+    :`<tr><td colspan="12" class="mute" style="padding:18px">${esc(S.tab==='hot'?VI('Binance has no coin tagged HOT right now.','Hiện Binance chưa gắn nhãn HOT cho coin nào.'):F.wl&&!WL.size?VI('Your watchlist is empty. Tap ☆ on any coin to add it.','Danh sách theo dõi đang trống. Bấm ☆ ở coin bất kỳ để thêm.'):L().none)}</td></tr>`;
   const mb=$('#mkMore'),sh=Math.min(S.n,R.length);mb.hidden=R.length<=S.n;mb.textContent=VI(`Show ${Math.min(100,R.length-S.n)} more`,`Xem thêm ${Math.min(100,R.length-S.n)}`);$('#mkShow').textContent=R.length?VI(`Showing ${nf(sh)} of ${nf(R.length)}`,`Đang hiện ${nf(sh)} / ${nf(R.length)}`):'';
   mstatsDraw();
 }
