@@ -1036,6 +1036,8 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 @media(max-width:700px){#dp .dgr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #dp .dtl{container-type:inline-size}@container (min-width:560px) and (max-width:800px){#dp .dgr2>div{padding:2px 4px 2px 7px!important}#dp .dgr2 b{font-size:11.5px!important;letter-spacing:-.04em}#dp .dgr2 small{font-size:10px!important}}
 @media(min-width:901px){.dp .det{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)!important}}
+/* v11: one-line summary on the token page */
+.d1l{margin:10px 0 6px;font:500 13.5px/1.45 Inter;color:var(--mute)}.d1l b{color:var(--ink)}
 /* v10b: open (ongoing) pump run in the fame table */
 .fon{font:600 10.5px Inter;color:var(--ink);background:color-mix(in srgb,var(--lime,#c6f432) 30%,transparent);border-radius:999px;padding:1px 6px;vertical-align:middle}
 .fnow{display:block;font:500 11px Inter;color:var(--mute)}
@@ -1495,7 +1497,7 @@ const QS=new URLSearchParams(location.search);
 // score breakdown that adds up to the shown score (parts are already rounded to 0.1 in lib/scan.mjs)
 const bkTbl=(title,s,max,items,how,link)=>{const sum=items.reduce((a,x)=>a+x[1],0);
   return `<div class="pbk"><div class="pbh"><span>${title}</span><b>${s}<small>/${max}</small></b></div>${items.map(([n,v,mx])=>`<div class="pbr"><span>${n}</span><i><em style="width:${(v/mx*100).toFixed(0)}%"></em></i><b>${v.toFixed(1)}<small>/${mx}</small></b></div>`).join('')}<div class="pbf"><span>= ${sum.toFixed(1)}${Math.abs(sum-s)>.001?' → '+s:''}</span><a href="${link}">${how} →</a></div></div>`};
-const potTbl=(s,p,n)=>bkTbl(n[0],s,100,['crit','vol','rec','mom','sig','conc','unl'].map((k,i)=>[n[i+1],p[k]??0,[20,20,20,15,15,5,5][i]]),n[8],'/formula');
+const potTbl=(s,p,n)=>bkTbl(n[0],s,100,['crit','vol','rec','mom','sig','conc','unl'].map((k,i)=>[n[i+1],p[k]??0,[20,20,20,15,15,5,5][i]]).concat(p.wash?[[VI('Wash-volume penalty','Trừ điểm wash'),p.wash,10]]:[]),n[8],'/formula');
 const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let LANG=['en','vi'].includes(QS.get('lang'))?QS.get('lang'):store.get('zb.lang','en')==='vi'?'vi':'en';
 const L=()=>I18N[LANG],LOC=()=>LANG==='vi'?'vi-VN':'en-US';
@@ -2001,6 +2003,7 @@ function detail(t){
   return `<div class="det"><div>
     <div class="ccw" id="ccw"><div class="ivh"><div class="iv">${Object.keys(IVS).map(iv=>`<button data-iv="${iv}">${iv==='all'?V.perAll:iv.toUpperCase()}</button>`).join('')}</div>${chTools()}</div><div class="cc" id="ccsvg"></div><div class="cleg">${maLeg()}<span class="mute">${V.candles}</span></div></div>
     <div class="perf" id="perf">${perfCells([lch(t),h&&h.ch7,h&&h.ch30,h&&h.ch90,null,null])}</div>
+    ${oneLine(t)}
     <div class="dtabs" id="dtabs">${(DTAB==='dt'||(DTAB==='fu'&&t.lite)?DTAB='ov':0,DTABS(t)).map(([k,n])=>`<button type="button" data-tab="${k}" class="${k===DTAB?'on':''}">${n}</button>`).join('')}</div>
     <div class="tp${DTAB==='ov'?' on':''}" data-tp="ov">
     ${badges(t)?`<div style="margin:-4px 0 10px">${badges(t)}<span class="mute" style="font-size:12px;margin-left:6px">${[t.hotTag&&V.bHot,t.mulPoint>1&&V.bMul,t.fundingHours&&t.fundingHours<4&&V.bFund(t.fundingHours),t.delistWatch&&V.bDelist].filter(Boolean).map(esc).join(' · ')}</span></div>`:''}
@@ -2046,6 +2049,8 @@ const badges=t=>{const V=L(),b=[];
   if(smUp(t)>0)b.push(`<span class="bdg l" title="${esc(L().scr.smUp[1])}">SM +${smUp(t)}</span>`);
   if(brk7(t))b.push(`<span class="bdg l" title="${esc(L().scr.brk[1])}">7D↑</span>`);
   if(squeeze(t))b.push(`<span class="bdg l" title="${esc(V.bSqz)}">${V.sqz}</span>`);
+  if(t.early)b.push(`<span class="bdg l" title="${esc(VI(`1h volume ${t.early.x24}× the 24h hourly average${t.early.x7?`, ${t.early.x7}× the 7-day one`:''}, price ${sp(t.ch1h)} in 1h`,`Volume 1 giờ gấp ${t.early.x24} lần trung bình mỗi giờ 24h${t.early.x7?`, gấp ${t.early.x7} lần trung bình 7 ngày`:''}, giá ${sp(t.ch1h)} trong 1 giờ`))}">${VI('Early $','Tiền sớm')}</span>`);
+  if(t.wash)b.push(`<span class="bdg r" title="${esc(VI(`24h volume is ${t.wash.turn}× the pool liquidity and buys equal sells within ${t.wash.bal}%: likely points farming or wash trading. −10 on the potential score.`,`Volume 24h gấp ${t.wash.turn} lần thanh khoản, mua và bán chênh nhau dưới ${t.wash.bal}%: nhiều khả năng là cày điểm hoặc wash trade. Trừ 10 điểm tiềm năng.`))}">Wash?</span>`);
   const nw=NEWS&&NEWS.find(n=>Date.now()-n.t<7*864e5&&n.syms.some(x=>x===t.ticker||x===t.symbol.toUpperCase()));
   if(nw)b.push(`<span class="bdg l" title="${esc(nw.title)}">${V.kindShort[nw.kind]}</span>`);
   if(KRNEW.has(t.alphaId))b.push(`<span class="bdg l" title="${esc(V.bKr)}">KR new</span>`);
@@ -2753,6 +2758,17 @@ function openById(id,keep,nav){
   {const iv=CH&&CH.id===t.alphaId?CH.iv:'1d';if(CH&&CH.id===t.alphaId&&CH.k){drawCandles(true);document.querySelectorAll('.iv button').forEach(b=>b.classList.toggle('on',b.dataset.iv===iv))}else loadCandles(t,iv)}
 }
 // right-column summary: score ring, real signal tags, safety line (filled by the risk fetch); hidden when a coin has none of these
+// one plain line per coin from measured facts only (no forecasts)
+function oneLine(t){const h=t.hist||{},o=[],d=x=>new Date(x).toLocaleDateString(LOC(),{day:'2-digit',month:'2-digit'}),n=x=>nf(Math.abs(x),0);
+  if(h.runNow)o.push(VI(`up ${nf(h.runNow.mult,1)}x since ${d(h.runNow.from)}, now ${n(h.runNow.ddFromPeak)}% under that peak`,`tăng ${nf(h.runNow.mult,1)}x từ ${d(h.runNow.from)}, đang thấp hơn đỉnh đợt này ${n(h.runNow.ddFromPeak)}%`));
+  else if(h.fame&&h.fame.ddFromPeak<-50)o.push(VI(`had a ${nf(h.fame.mult,1)}x run (${d(h.fame.from)}), now ${n(h.fame.ddFromPeak)}% under that peak`,`từng tăng ${nf(h.fame.mult,1)}x (${d(h.fame.from)}), đang thấp hơn đỉnh đó ${n(h.fame.ddFromPeak)}%`));
+  if(t.ch24h!=null&&Math.abs(t.ch24h)>=10)o.push(VI(`${t.ch24h>0?'up':'down'} ${n(t.ch24h)}% in 24h`,`${t.ch24h>0?'tăng':'giảm'} ${n(t.ch24h)}% trong 24h`));
+  if(t.early)o.push(VI(`1h volume ${t.early.x24}× normal with a flat price`,`volume 1 giờ gấp ${t.early.x24} lần bình thường, giá đi ngang`));
+  if(t.wash)o.push(VI(`volume ${t.wash.turn}× its liquidity with equal buys and sells (likely farming)`,`volume gấp ${t.wash.turn} lần thanh khoản, mua bán ngang nhau (nhiều khả năng cày điểm)`));
+  if(t.top10!=null&&t.top10>=80)o.push(VI(`top 10 wallets hold ${n(t.top10)}%`,`top 10 ví giữ ${n(t.top10)}%`));
+  if(t.circRatio!=null&&t.circRatio<0.5)o.push(VI(`only ${n(t.circRatio*100)}% of supply circulating`,`mới ${n(t.circRatio*100)}% nguồn cung lưu hành`));
+  if(squeeze(t))o.push(VI('negative funding with rising open interest','funding âm và open interest tăng'));
+  if(!o.length)return '';const s=o.slice(0,3).join('; ');return `<p class="d1l"><b>${esc(t.symbol)}</b>: ${esc(s[0].toUpperCase()+s.slice(1))}.</p>`}
 function dSum(t){const h=t.hist||{},o=[],c=163.4,S=t.lite?null:(t.score||0)+(t.strictScore||0);
   if(h.volWake)o.push(VI('Vol waking','Vol thức dậy'));if(h.testPump)o.push('Test +30%');
   if(!t.lite){if(t.oiCh1d!=null&&t.oiCh1d>=10)o.push('OI ↑ '+sp(t.oiCh1d,0));if(t.funding!=null&&t.funding<0)o.push(VI('Funding < 0','Funding âm'));if(t.futOnboard&&Date.now()-t.futOnboard<=30*DAY)o.push(VI('New on Futures','Mới lên Futures'))}
