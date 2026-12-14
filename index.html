@@ -1175,6 +1175,7 @@ body:not(.sidec) .side h6:first-of-type{margin-top:6px!important}
 #shp .shpk{flex-wrap:nowrap}
 #shp .shpk .btn{white-space:nowrap}
 @media(max-width:700px){#shp .shpk{flex-wrap:wrap}#shp .shpk small{flex-basis:100%}#shp .shpk .btn{flex:1 1 40%}#shp .shpi img{max-height:34vh}}
+.shpinc{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap}.shpinc input{accent-color:var(--lime);width:16px;height:16px;margin:0}
 </style>
 </head>
 <body>
@@ -2525,7 +2526,7 @@ function cmpBar(){
   CPIN=-1;CHV=-1;cmpRender();
 }
 const CMPMAX=20,CPAL=['#c6f432','#4cc9f0','#f72585','#ffb703','#8338ec','#06d6a0','#ef476f','#3a86ff','#fb8500','#90be6d','#e76f51','#2ec4b6','#ff70a6','#9b5de5','#00bbf9','#f15bb5','#fee440','#00f5d4','#adb5bd','#e9c46a'],CDAYS={'7d':7,'30d':30,'90d':90,'1y':365,all:1e5},CKL={};
-var CPER='30d',CSER=[],CSERF=[],CWIN=null,CPW={},CPY={},CYS=1,CSYNC=false,CXI=-1,CSZ='def',CTHM=null,CMPON=0,CHV=-1,CPIN=-1,CMODEU=null,CSCL='lin',CGON=false,CGMC={},CEXP='all',CACI=0;
+var CPER='30d',CSER=[],CSERF=[],CWIN=null,CPW={},CPY={},CYS=1,CSYNC=false,CXI=-1,CSZ='def',CTHM=null,CMPON=0,CHV=-1,CPIN=-1,CMODEU=null,CSCL='lin',CGON=false,CGMC={},CEXP='all',CACI=0,CINC=false;
 const cmpKl=(id,iv='1d')=>CKL[id+iv]||(CKL[id+iv]=klAll(id,iv));
 // klines: whole listed history for daily bars (1000 a page, older pages by endTime, at most 4 pages); 60 bars for 4h
 async function klAll(id,iv,get=fetch){const pg=e=>get(`${AKL}?symbol=${encodeURIComponent(id)}USDT&interval=${iv}&limit=${iv==='1d'?1000:60}${e?'&endTime='+e:''}`).then(r=>r.json()).then(j=>(j.data||[]).map(r=>[+r[0],+r[1],+r[2],+r[3],+r[4]])).catch(()=>[]);
@@ -2540,6 +2541,7 @@ const CCOLS=()=>{const V=L(),R=V.cmpRows;return[
   {n:R[7],f:t=>pc(t.top10,1)??'—',k:1},{n:R[8],f:t=>t.holders!=null?nf(t.holders):'—',k:1},{n:R[9],f:t=>t.smartMoneyHolders!=null?nf(t.smartMoneyHolders):'—'},{n:R[10],f:t=>t.kolHolders!=null?nf(t.kolHolders):'—'},
   {n:R[11],f:t=>t.hist?t.hist.pumps.length:'—',k:1},{n:R[12],f:t=>t.hist?t.hist.dumps.length:'—'},{n:R[13],f:t=>t.hist?sp(t.hist.fromAth):'—',k:1},{n:R[14],f:t=>t.score+'/10'},{n:R[15],f:t=>t.strictScore+'/10'},
   {n:R[16],f:t=>`<b>${t.total}/20</b>`,k:1},{n:R[17],f:t=>`<span class="potc">${t.pot.s}</span>`,k:1}]};
+$('#cmps').addEventListener('click',()=>setTimeout(cmpURL,0));
 function cmpShow(scroll=true){CMPON=1;$('#cmps').hidden=false;$('#cmpH2').textContent=VI('Compare','So sánh');$('#cmpHs').textContent=VI('Up to 20 coins side by side: chart, candles and key numbers','Tối đa 20 coin cạnh nhau: biểu đồ, nến và các chỉ số chính');cmpRender();if(scroll)$('#cmps').scrollIntoView({behavior:'smooth',block:'start'})}
 function cmpRender(){if(!CMPON)return;const C=CMP.map(byId).filter(Boolean),V=L();
   $('#cmpSub').textContent=VI(`Pick 2–${CMPMAX} coins: % change on one chart and the numbers side by side.`,`Chọn 2–${CMPMAX} coin: % thay đổi trên một biểu đồ và các chỉ số đặt cạnh nhau.`);$('#cshut').textContent=VI('Close','Đóng');
@@ -2586,7 +2588,7 @@ const czFr=(x,cv)=>{const r=cv.getBoundingClientRect(),[L,R]=cmpMode()==='cd'?[C
   czAx=(e,cv)=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left;return cmpMode()==='ov'&&!cv.closest('figure')?x<52:x>r.width-40},
   czYs=(i,v)=>{const pp=i!=null&&czPP(),k=CSERF[i]&&CSERF[i].sym;if(v===undefined)return (pp?CPY[k]:CYS)||1;v=Math.min(10,Math.max(.1,v));if(Math.abs(v-1)<.02)v=1;if(pp){if(v===1)delete CPY[k];else CPY[k]=v}else CYS=v;if(!CZR)CZR=requestAnimationFrame(()=>{CZR=0;cmpDraw()});clearTimeout(CZT);CZT=setTimeout(()=>{if(CMPON&&CSER.length)cmpWinDone()},350)},
   czReset=(i,yOnly)=>{const pp=i!=null&&czPP(),k=CSERF[i]&&CSERF[i].sym;if(pp){delete CPY[k];if(!yOnly)delete CPW[k]}else{CYS=1;if(!yOnly)CWIN=null}cmpWinDone()};
-function cmpWinDone(){const z=$('#cviz');if(z)z.dataset.m='';cmpDraw();cmpLg();cmpRows();const c=$('#cwinS');if(c)c.innerHTML=cwChip();history.replaceState(null,'','/'+cmpLink().replace(/^[^/]+\//,'')+location.hash)}
+function cmpWinDone(){const z=$('#cviz');if(z)z.dataset.m='';cmpDraw();cmpLg();cmpRows();const c=$('#cwinS');if(c)c.innerHTML=cwChip();cmpURL()}
 // range brush (Compare page and share popup): mini-map of the full period; drag the window to move it, its edges to resize, empty space for a new one;
 // ←/→ move it a day (Shift: resize). o={series,get,set(w,final),hint}
 function brMk(pre,o){const E=k=>document.getElementById(pre+k),bx=E('Br'),Wb=E('W'),DAY=864e5;if(!bx)return null;
@@ -2720,9 +2722,12 @@ $('#cmps').addEventListener('touchend',e=>{if(e.touches.length<2)CZT2=null;const
 $('#cmps').addEventListener('touchmove',()=>{CZT1=null},{passive:true});
 // share text + deep link (restores coins, period, view, scale and image content)
 const cwUp=t=>Math.ceil(t/864e5)*864e5,d8=t=>cwISO(t).replace(/-/g,''),cmpWQ=()=>{if(czPP()){const E=Object.entries(CPW).filter(([k])=>CSERF.some(s=>s.sym===k));return E.length?'&w='+E.map(([k,[a,b]])=>encodeURIComponent(k)+':'+d8(cwUp(a))+'-'+d8(b)).join(','):''}return CWIN?`&w=${cwISO(cwUp(CWIN[0]))}_${cwISO(CWIN[1])}`:''};
-function cmpLink(){const M={ov:'overlay',sm:'grid',cd:'candles'};return `alpha.zerobots.network/compare?c=${CMP.map(byId).filter(Boolean).map(t=>encodeURIComponent(t.symbol)).join(',')}&p=${CPER}&m=${M[cmpMode()]}&s=${CSCL}&v=${CEXP}${cmpWQ()}`}
+const cmpC=()=>CMP.map(byId).filter(Boolean).map(t=>encodeURIComponent(t.symbol)).join(','),cmpQ=()=>`&p=${CPER}&m=${({ov:'overlay',sm:'grid',cd:'candles'})[cmpMode()]}&s=${CSCL}&v=${CEXP}${cmpWQ()}`;
+function cmpLink(full=CINC){return `alpha.zerobots.network/compare?c=${cmpC()}${full?cmpQ():''}`}
+// address bar = ?c= only; period, mode, scale, view and zoom live in memory + localStorage (a reload of the same coins keeps them)
+function cmpURL(){if(!CMPON||!CMP.length)return;store.set('zb.cmpst',{c:cmpC(),q:cmpQ()});history.replaceState(history.state,'','/compare?c='+cmpC()+location.hash)}
 function cmpPost(){const S=CMP.map(byId).filter(Boolean).map(t=>t.symbol),n=S.length,lk=cmpLink(),tg=k=>S.slice(0,k).map(ctag).join(' ')+(k<n?VI(` +${n-k} more`,` +${n-k} coin nữa`):'');return xFit(k=>VI(`Comparing ${tg(k)} on Alpha Radar 👇`,`So sánh ${tg(k)} trên Alpha Radar 👇`)+'\n'+lk,n)}
-function cmpShare(){shpOpen({title:VI('Share comparison','Chia sẻ so sánh'),make:()=>cmpImage(CEXP),text:cmpPost,link:cmpLink,name:()=>`alpha-radar-compare-${CPER}-${CEXP}${CSZ==='def'?'':'-'+CSZ}.png`,brush:{series:()=>czPP()?[]:CSERF,get:()=>CWIN,set:w=>{CWIN=w;cmpWin();cmpWinDone()}},opts:[
+function cmpShare(){CINC=false;shpOpen({title:VI('Share comparison','Chia sẻ so sánh'),make:()=>cmpImage(CEXP),text:cmpPost,link:()=>cmpLink(),inc:{get:()=>CINC,set:v=>{CINC=v}},name:()=>`alpha-radar-compare-${CPER}-${CEXP}${CSZ==='def'?'':'-'+CSZ}.png`,brush:{series:()=>czPP()?[]:CSERF,get:()=>CWIN,set:w=>{CWIN=w;cmpWin();cmpWinDone()}},opts:[
   {id:'z',get:()=>CSZ,set:v=>{CSZ=v},items:()=>[['def',VI('Default size','Cỡ mặc định')],['1600x900','1600×900'],['1200x675','1200×675'],['1080x1080','1080×1080']]},
   {id:'t',get:()=>CTHM||(document.documentElement.dataset.theme==='light'?'light':'dark'),set:v=>{CTHM=v},items:()=>[['dark',VI('Dark image','Ảnh tối')],['light',VI('Light image','Ảnh sáng')]]},
   {id:'v',get:()=>CEXP,set:v=>{CEXP=v},items:()=>[['all',VI('Chart + table','Biểu đồ + bảng')],['chart',VI('Chart only','Chỉ biểu đồ')],['table',VI('Table only','Chỉ bảng')]]},
@@ -2732,10 +2737,12 @@ function cmpShare(){shpOpen({title:VI('Share comparison','Chia sẻ so sánh'),m
 var CPEND=0;
 function cmpFromURL(){if(location.pathname.replace(/\/+$/,'')!=='/compare')return;const q=new URLSearchParams(location.search),W=(q.get('c')||'').split(',').map(x=>x.trim()).filter(Boolean),ids=[...new Set(W.map(findSym).filter(id=>id&&byId(id)))].slice(0,CMPMAX),M={overlay:'ov',grid:'sm',candles:'cd'};
   if(ids.length<W.length&&!MK.length&&!CPEND){CPEND=1;return}CPEND=0;
+  if(!['p','m','s','v','w'].some(k=>q.has(k))){const sv=store.get('zb.cmpst',null),c=ids.map(id=>encodeURIComponent(byId(id).symbol)).join(',');
+    if(sv&&sv.c===c)new URLSearchParams(sv.q).forEach((v,k)=>q.set(k,v));else{CPER=ids.some(id=>{const t=byId(id);return t&&t.listingTime&&Date.now()-t.listingTime>365*864e5})?'all':'30d';CMODEU=null;CSCL='lin';CEXP='all';CWIN=null;CPW={};CPY={};CYS=1;CSYNC=false}}
   if(CDAYS[q.get('p')])CPER=q.get('p');if(M[q.get('m')])CMODEU=M[q.get('m')];if(['lin','log'].includes(q.get('s')))CSCL=q.get('s');if(['all','chart','table'].includes(q.get('v')))CEXP=q.get('v');{const wq=q.get('w')||'',w=/^(\d{4}-\d\d-\d\d)_(\d{4}-\d\d-\d\d)$/.exec(wq),a=w&&Date.parse(w[1]),b=w&&Date.parse(w[2]),u=x=>Date.UTC(+x.slice(0,4),+x.slice(4,6)-1,+x.slice(6,8));CWIN=w&&a<=b?[a,b+864e5-1]:null;CPW={};
     // per-panel: SYM:yyyymmdd-yyyymmdd,…; a shared window on Candles/Small multiples means Sync was on
     wq.split(',').forEach(x=>{const m=/^(.+):(\d{8})-(\d{8})$/.exec(x);if(m&&u(m[2])<=u(m[3]))CPW[decodeURIComponent(m[1])]=[u(m[2]),u(m[3])+864e5-1]});CSYNC=!!CWIN&&CMODEU!=='ov'}
-  history.replaceState(null,'','/');CMP=ids;cmpBar();if(ids.length)setTimeout(()=>cmpShow(true),400)}
+  history.replaceState(null,'','/');CMP=ids;cmpBar();if(ids.length)setTimeout(()=>{cmpShow(true);cmpURL()},400)}
 
 // CoinGecko market cap (display only, scoring keeps Binance Alpha MC); fetched from our API, cached there 6 h. No match = nothing shown.
 function cgWarn(t){const c=CGMC[t.alphaId];return VI(`MC differs: Binance Alpha ${usd(lmc(t))} vs CoinGecko ${usd(c.mc)} (circulating supply differs)`,`Vốn hoá lệch: Binance Alpha ${usd(lmc(t))} so với CoinGecko ${usd(c.mc)} (lượng lưu hành khác nhau)`)}
@@ -3490,11 +3497,12 @@ readURL();applyLang();load();
 var SHP=null,SHPQ=0;
 function shpOpen(o){SHP=o;o.ed=false;o.blob=null;$('#shpT').textContent=o.title;$('#shpTL').textContent=VI('Post text','Nội dung bài đăng');$('#shpCp').textContent=VI('Copy','Sao chép');$('#shpCl').textContent=VI('Copy link','Sao chép link');$('#shpSv').textContent=VI('Save image','Lưu ảnh');$('#shpX').textContent=VI('Share to X','Chia sẻ lên X');$('#shpC').setAttribute('aria-label',VI('Close','Đóng'));$('#shpImg').alt=o.title;
   shpOpts();$('#shpTx').value=o.text();shpN();const d=$('#shp');if(!d.open)d.showModal();SBR.draw();shpDraw()}
-function shpOpts(){$('#shpO').innerHTML=(SHP.opts||[]).filter(g=>!g.show||g.show()).map(g=>`<div class="iv" id="shp-${g.id}">${g.items().map(([k,n])=>`<button type="button" data-v="${k}" class="${k===g.get()?'on':''}">${n}</button>`).join('')}</div>`).join('')}
+function shpOpts(){$('#shpO').innerHTML=(SHP.opts||[]).filter(g=>!g.show||g.show()).map(g=>`<div class="iv" id="shp-${g.id}">${g.items().map(([k,n])=>`<button type="button" data-v="${k}" class="${k===g.get()?'on':''}">${n}</button>`).join('')}</div>`).join('')+(SHP.inc?`<label class="shpinc"><input type="checkbox" id="shpInc"${SHP.inc.get()?' checked':''}> ${VI('Include current view','Kèm khung đang xem')}</label>`:'')}
 function shpN(){const n=xLen($('#shpTx').value),e=$('#shpN');e.textContent=n+' / 280';e.classList.toggle('bad',n>280)}
 async function shpDraw(){const q=++SHPQ,img=$('#shpImg');img.style.opacity=.35;$('#shpSv').disabled=$('#shpX').disabled=true;const b=await SHP.make();if(q!==SHPQ||!b)return;SHP.blob=b;if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(b);img.style.opacity=1;$('#shpSv').disabled=$('#shpX').disabled=false}
 $('#shpO').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const g=SHP.opts.find(x=>'shp-'+x.id===b.parentElement.id);if(!g)return;g.set(b.dataset.v);shpOpts();if(!SHP.ed)$('#shpTx').value=SHP.text();shpN();shpDraw()});
 $('#shpTx').addEventListener('input',()=>{SHP.ed=true;shpN()});
+$('#shpO').addEventListener('change',e=>{if(e.target.id!=='shpInc'||!SHP.inc)return;SHP.inc.set(e.target.checked);if(!SHP.ed)$('#shpTx').value=SHP.text();shpN()});
 async function shpCopy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(_){toast(VI('Could not copy','Không sao chép được'))}}
 $('#shpCp').onclick=()=>shpCopy($('#shpTx').value,VI('Text and link copied','Đã sao chép chữ và link'));
 $('#shpCl').onclick=()=>shpCopy('https://'+SHP.link(),VI('Link copied','Đã sao chép link'));
