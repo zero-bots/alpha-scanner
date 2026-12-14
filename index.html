@@ -1036,6 +1036,12 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 @media(max-width:700px){#dp .dgr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #dp .dtl{container-type:inline-size}@container (min-width:560px) and (max-width:800px){#dp .dgr2>div{padding:2px 4px 2px 7px!important}#dp .dgr2 b{font-size:11.5px!important;letter-spacing:-.04em}#dp .dgr2 small{font-size:10px!important}}
 @media(min-width:901px){.dp .det{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)!important}}
+/* v11: market table 7d sparkline + 24h row tint, focus mode */
+#mkB td,#tbl tr.r td{background-image:linear-gradient(var(--tn,transparent),var(--tn,transparent))}
+.mk7{width:72px;text-align:center!important;padding-left:4px!important;padding-right:4px!important}.mk7 .spk7{margin:0}
+body.focus .shell{grid-template-columns:minmax(0,1fr)!important}body.focus .side,body.focus #tape,body.focus #mstats,body.focus #heat,body.focus #pumps,body.focus #news,body.focus #t5log,body.focus #apts,body.focus #paper,body.focus #how,body.focus #foot,body.focus #tabs{display:none!important}
+#focus[aria-pressed="true"]{color:var(--ink);border-color:var(--lime);background:color-mix(in srgb,var(--lime) 18%,transparent)}
+@media(max-width:700px){#focus{display:none}}
 /* v11: one-line summary on the token page */
 .d1l{margin:0 0 12px;font:500 13.5px/1.45 Inter;color:var(--mute)}.d1l b{color:var(--ink)}
 /* v10b: open (ongoing) pump run in the fame table */
@@ -1055,7 +1061,7 @@ header#hd.tb{z-index:100!important}
 /* v9 header: compact LIVE / language / theme group, social pill, aligned search */
 .hgrp{display:inline-flex;align-items:center;gap:6px;flex:none}
 .tb .live{padding:0 11px;height:32px;gap:7px;font-weight:600;letter-spacing:.04em}.tb .live span{display:inline!important}
-.tb .lng,.tb #theme{height:32px}.tb #theme{width:32px}
+.tb .lng,.tb #theme,.tb #focus{height:32px}.tb #theme,.tb #focus{width:32px}
 .socT{border:1px solid var(--line2);border-radius:999px;padding:2px;gap:0!important}
 .socT a{width:32px!important;height:28px!important;border:0!important;border-radius:999px!important;color:var(--mute)}
 .socT a:hover,.socT a:focus-visible{color:var(--lime)!important;background:color-mix(in srgb,var(--lime) 14%,transparent)}
@@ -1101,7 +1107,7 @@ html[data-theme="light"] .socT a:hover{color:#4d7a00!important;background:color-
   <span id="socT"></span>
   <span class="hgrp"><span class="live" id="live"><i></i><span></span></span>
   <button class="lng" id="lng"></button>
-  <button class="tbtn" id="theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></span>
+  <button class="tbtn" id="focus" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2.5"/></svg></button><button class="tbtn" id="theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></span>
 </header>
 
 <div class="shell">
@@ -2059,9 +2065,10 @@ const spk=h=>{const a=h&&h.spark?h.spark.slice({'30d':-31,'90d':-60,all:-60}[PER
   const d=a.map((v,i)=>`${i?'L':'M'}${(i/(a.length-1)*62+1).toFixed(1)} ${(19-(v-mn)/r*18).toFixed(1)}`).join('');return `<svg class="spk7" viewBox="0 0 64 20"><path d="${d}" stroke="${a[a.length-1]>=a[0]?'var(--grn)':'var(--coral)'}"/></svg>`};
 const cgrid=t=>{const V=L(),c=Object.values(t.checks).map((x,k)=>[x.s,(k+1)+'. '+V.CN[k]]),s=t.strict.map((x,k)=>[x.s,'S'+(k+1)+'. '+V.SN[k]]);return `<span class="cg" title="${t.score}/10 · ${t.strictScore}/10">${[...c,...s].map(([st,n])=>`<i class="${st}" title="${esc(n)}"></i>`).join('')}</span>`};
 const anBadge=t=>{const a=anom(t);return a.length?`<span class="an" title="${esc(a.map(i=>L().an[i]).join(' · '))}">!</span>`:''};
+const tint=c=>c==null||!isFinite(c)?'':`--tn:color-mix(in srgb,var(${c>=0?'--grn':'--coral'}) ${Math.min(9,Math.abs(c)/4).toFixed(1)}%,transparent)`;
 function row(t,i){
   const h=t.hist,id=esc(t.alphaId),V=L(),oi=ratio(t.oiUsd,t.mc);
-  return `<tr class="r${pumped(t)===true?' pd':''}" data-id="${id}" style="animation-delay:${Math.min(i,15)*25}ms">
+  return `<tr class="r${pumped(t)===true?' pd':''}" data-id="${id}" style="animation-delay:${Math.min(i,15)*25}ms;${tint(t.ch24h)}">
     <td>${i+1}</td>
     <td><div class="tok"><button class="star ${WL.has(t.alphaId)?'on':''}" data-star="${id}" aria-label="Watchlist">${WL.has(t.alphaId)?'★':'☆'}</button>${ico(t)}<div class="tk1"><b>${esc(t.symbol)}</b><span class="scc">${t.total}/20</span>${anBadge(t)}${badges(t)}<small>${esc(t.chain)} · ${esc(t.name)}</small><span class="mp" data-p="${id}">${px(lp(t))}</span></div><div class="mr"><div class="m1"><span class="ag">${esc(t.chain)}${t.listingTime?' · '+ageS(t.listingTime):''}</span><span ${PER==='24h'?`data-c="${id}"`:''}>${pct(chP(t))}</span><b data-m="${id}">${usd(lmc(t))}</b></div><div class="m2"><span>LIQ <b>${usd(t.liquidity)}</b></span><span>VOL <b>${usd(t.volRaw??t.vol24h)}</b></span></div></div></div></td>
     <td><span class="px" data-p="${id}">${px(lp(t))}</span></td>
@@ -2693,6 +2700,8 @@ setInterval(frTick,1000);
   if(q){q.style.marginLeft='';if(innerWidth>700){q.style.marginLeft='0px';const c=[...$('#mainc').children].find(e=>e.offsetWidth&&!e.hidden&&getComputedStyle(e).display!=='none'),d=c?c.getBoundingClientRect().left-q.getBoundingClientRect().left:0;if(d)q.style.marginLeft=Math.max(0,d)+'px'}}};
   new ResizeObserver(set).observe(hd);new ResizeObserver(set).observe($('#mainc'));addEventListener('resize',set);setTimeout(set,0);
   let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)>8){document.body.classList.toggle('srh',d>0&&y>140);ly=y}},{passive:true})}
+{const b=$('#focus'),set=on=>{document.body.classList.toggle('focus',on);b.setAttribute('aria-pressed',on);b.title=on?VI('Focus mode on: only Top 6 and the coin table. Click to show everything.','Đang bật chế độ Focus: chỉ Top 6 và bảng coin. Bấm để hiện lại tất cả.'):VI('Focus mode: show only Top 6 and the coin table','Chế độ Focus: chỉ hiện Top 6 và bảng coin');store.set('zb.focus',on)};
+  set(!!store.get('zb.focus',false));b.addEventListener('click',()=>set(!document.body.classList.contains('focus')))}
 let LASTT=0;setInterval(()=>{if(LASTT&&liveState.startsWith('live'))$('#live').title=L().liveTip+' · '+L().ago(Math.round((Date.now()-LASTT)/1000))},1000); // countdown lives in the tooltip
 const fadeHint=()=>{const t=$('#tbl');t.parentNode.classList.toggle('fr',t.scrollWidth-t.clientWidth-t.scrollLeft>4)};
 $('#tbl').addEventListener('scroll',fadeHint,{passive:true});addEventListener('resize',fadeHint);new ResizeObserver(fadeHint).observe($('#tbl'));
@@ -2993,11 +3002,11 @@ function mkDraw(){
   R.sort((a,b)=>{const x=val(a),y=val(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(x-y)*d});
   const lbl={price:VI('Price','Giá'),liquidity:VI('Liquidity','Thanh khoản'),trades:VI('Trades','Giao dịch'),listingTime:VI('Age','Tuổi'),score:VI('Score','Điểm')};
   const MKC2=S.fut?[...MKC.slice(0,-1),['oi','OI'],['fund','Funding'],['ls','L/S'],MKC[MKC.length-1]]:MKC;
-  $('#mkHd').innerHTML=`<th>#</th><th>Coin</th>`+MKC2.map(([c,l])=>`<th data-mks="${c}" title="${esc(tipOf(c))}" class="${S.k===c?'on':''}${['trades','listingTime','holders'].includes(c)?' mkh':''}">${l||lbl[c]}${S.k===c?(S.a?' ↑':' ↓'):''}</th>`).join('');
+  $('#mkHd').innerHTML=`<th>#</th><th>Coin</th><th class="mk7" title="${esc(VI('Daily closes, last 7 days (coins also on Futures)','Giá đóng cửa 7 ngày (coin có Futures)'))}">7d</th>`+MKC2.map(([c,l])=>`<th data-mks="${c}" title="${esc(tipOf(c))}" class="${S.k===c?'on':''}${['trades','listingTime','holders'].includes(c)?' mkh':''}">${l||lbl[c]}${S.k===c?(S.a?' ↑':' ↓'):''}</th>`).join('');
   const age=t=>{if(!t.listingTime)return'—';const dd=Math.floor((now-t.listingTime)/DAY);return dd<1?VI('<1 d','<1 ng'):dd+VI(' d',' ng')};
-  $('#mkB').innerHTML=R.length?R.slice(0,S.n).map((t,i)=>{const sc=scoreOf(t);return `<tr data-mk="${esc(t.alphaId)}"><td class="mute">${i+1}</td><td><div class="tok">${ico({icon:iconSrc0(t.icon),symbol:t.symbol})}<div class="tk1"><b>${esc(t.symbol)}</b>${t.mul>1?` <span class="bdg l">×${t.mul}</span>`:''}${t.hot?' <span class="bdg y">HOT</span>':''}<small>${esc(t.chain)} · ${esc(t.name||'')}</small></div></div></td>
+  $('#mkB').innerHTML=R.length?R.slice(0,S.n).map((t,i)=>{const sc=scoreOf(t);return `<tr data-mk="${esc(t.alphaId)}" style="${tint(t.ch24h)}"><td class="mute">${i+1}</td><td><div class="tok">${ico({icon:iconSrc0(t.icon),symbol:t.symbol})}<div class="tk1"><b>${esc(t.symbol)}</b>${t.mul>1?` <span class="bdg l">×${t.mul}</span>`:''}${t.hot?' <span class="bdg y">HOT</span>':''}<small>${esc(t.chain)} · ${esc(t.name||'')}</small></div></div></td><td class="mk7">${(h=>h&&h.spark?spk({spark:h.spark.slice(-8)}):'')(FD(t).hist)}</td>
     <td>${pct(t.ch24h)}</td><td>${px(t.price)}</td><td>${usd(t.volRaw)}</td><td>${usd(t.mc)}</td><td>${usd(t.liquidity)}</td><td class="mkh">${t.holders!=null?nf(t.holders):'—'}</td><td class="mkh">${t.trades!=null?nf(t.trades):'—'}</td><td class="mkh">${age(t)}</td>${S.fut?(f=>`<td>${usd(f.oiUsd)}</td><td class="${f.funding<0?'dn':f.funding>0?'up':''}">${f.funding!=null?nf(f.funding*100,4)+'%':'—'}</td><td>${f.lsRatio!=null?nf(f.lsRatio,2):'—'}</td>`)(FD(t)):''}<td>${sc!=null?`<b>${sc}</b><span class="mute">/20</span>`:'<span class="mute" title="'+esc(VI('Scored only for coins also on Binance Futures','Chỉ chấm điểm coin có cả Futures'))+'">—</span>'}</td></tr>`}).join('')
-    :`<tr><td colspan="11" class="mute" style="padding:18px">${esc(S.tab==='hot'?VI('Binance has no coin tagged HOT right now.','Hiện Binance chưa gắn nhãn HOT cho coin nào.'):L().none)}</td></tr>`;
+    :`<tr><td colspan="12" class="mute" style="padding:18px">${esc(S.tab==='hot'?VI('Binance has no coin tagged HOT right now.','Hiện Binance chưa gắn nhãn HOT cho coin nào.'):L().none)}</td></tr>`;
   const mb=$('#mkMore'),sh=Math.min(S.n,R.length);mb.hidden=R.length<=S.n;mb.textContent=VI(`Show ${Math.min(100,R.length-S.n)} more`,`Xem thêm ${Math.min(100,R.length-S.n)}`);$('#mkShow').textContent=R.length?VI(`Showing ${nf(sh)} of ${nf(R.length)}`,`Đang hiện ${nf(sh)} / ${nf(R.length)}`):'';
   mstatsDraw();
 }
@@ -3114,7 +3123,7 @@ function footDraw(){
   $('#fLang').textContent=LANG==='en'?'VI':'EN';T('fCvdT','Colour-blind mode','Chế độ mù màu');$('#fCvd').title=VI('Shows gains in blue and losses in orange instead of green and red','Hiện tăng màu xanh dương, giảm màu cam thay cho xanh lá và đỏ');$('#fCvd').setAttribute('aria-checked',document.body.classList.contains('cvd'));$('#fLang').setAttribute('aria-label',VI('Switch to Vietnamese','Chuyển sang tiếng Anh'));
   const sd=$('#t5dis');if(sd)sd.textContent=VI('Information only · Not financial advice · DYOR','Chỉ để tham khảo · Không phải lời khuyên đầu tư · Tự nghiên cứu');
 }
-$('#hd').addEventListener('click',e=>{const g=e.target.closest('.tl [data-fgo]');if(!g)return;e.preventDefault();$('#foot').dispatchEvent(new CustomEvent('fgo',{detail:g.dataset.fgo}))});
+$('#hd').addEventListener('click',e=>{const g=e.target.closest('.tl [data-fgo]');if(!g)return;e.preventDefault();if(document.body.classList.contains('focus'))$('#focus').click();$('#foot').dispatchEvent(new CustomEvent('fgo',{detail:g.dataset.fgo}))});
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#navF').removeAttribute('target');
 $('#foot').addEventListener('fgo',e=>{const a=document.createElement('a');a.dataset.fgo=e.detail;a.hidden=true;$('#foot').append(a);a.click();a.remove()});
 $('#foot').addEventListener('click',e=>{
