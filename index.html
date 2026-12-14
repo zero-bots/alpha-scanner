@@ -1036,6 +1036,16 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 @media(max-width:700px){#dp .dgr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #dp .dtl{container-type:inline-size}@container (min-width:560px) and (max-width:800px){#dp .dgr2>div{padding:2px 4px 2px 7px!important}#dp .dgr2 b{font-size:11.5px!important;letter-spacing:-.04em}#dp .dgr2 small{font-size:10px!important}}
 @media(min-width:901px){.dp .det{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)!important}}
+/* v10: phone header always on top, search row hides on scroll down, token bar docks under the header, room for the tab bar */
+header#hd.tb{z-index:100!important}
+#dp .dph.dh2{position:static!important;z-index:auto!important}
+.dstk{top:var(--hdh,56px)!important}
+@media(max-width:700px){header#hd.tb{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ body.srh header#hd.tb .srch{display:none!important}
+ #dp .dtl{container-type:normal}
+ .mainc{padding-bottom:calc(var(--tabh,0px) + 12px)!important}
+ #dp .dh2l>.dh2r{grid-column:2;grid-row:4;order:0!important;width:auto;margin:8px 0 0;flex-wrap:wrap;gap:4px 10px!important}
+ #dp .dh2l>.dh2r~.dsoc,#dp .dh2l>.dsoc{grid-row:5}}
 /* v9 header: compact LIVE / language / theme group, social pill, aligned search */
 .hgrp{display:inline-flex;align-items:center;gap:6px;flex:none}
 .tb .live{padding:0 11px;height:32px;gap:7px;font-weight:600;letter-spacing:.04em}.tb .live span{display:inline!important}
@@ -1081,7 +1091,7 @@ html[data-theme="light"] .socT a:hover{color:#4d7a00!important;background:color-
   <button type="button" class="tbtn sdt" id="sideT" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="brandl" href="/" aria-label="Alpha Radar, built by ZeroBots"><img class="alogo lg-d" src="/brand/alpha-logo-tile2.svg" alt="Alpha Radar, built by ZeroBots"><img class="alogo lg-l" src="/brand/alpha-logo-tile2-light.svg" alt="Alpha Radar, built by ZeroBots"></a>
   <label class="srch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" autocomplete="off" maxlength="200" data-ip="qPh"><span class="aitag">AI</span><kbd>/</kbd></label>
-  <nav class="tl"><a href="#pumps" data-i="navPumps"></a><a href="#news" data-i="navNews"></a><a href="#heat" data-i="heatH"></a><a href="#apts" data-i="aptH"></a><a href="/formula" data-i="navHow"></a></nav>
+  <nav class="tl"><a href="#pumps" data-fgo="pumps" data-i="navPumped"></a><a href="#tge" data-fgo="tge" data-i="navAir"></a><a href="#news" data-fgo="news" data-i="navNews"></a><a href="#heat" data-fgo="heat" data-i="navHeat"></a><a href="/formula" id="navF" target="_blank" rel="noopener" data-i="navHow"></a></nav>
   <span id="socT"></span>
   <span class="hgrp"><span class="live" id="live"><i></i><span></span></span>
   <button class="lng" id="lng"></button>
@@ -1276,7 +1286,7 @@ html[data-theme="light"] .socT a:hover{color:#4d7a00!important;background:color-
 const TG_BOT='ZeroBotsAlphaBot';
 const I18N={
 en:{
-  navTop5:'Top 6',navTable:'Screener',navHow:'Top 6 formula',
+  navTop5:'Top 6',navTable:'Screener',navHow:'Top 6 Formula',
   heroPill:'● Live prices · scores refresh every 15 min',heroH1:'Hunt <em>Binance Alpha</em> coins with 20 criteria',
   heroP:'Live prices for every coin on both Binance Alpha and Futures. 10 core criteria plus 10 strict ones learned from past Alpha pumps, a Top 6, your own filters and full pump/dump history. Every number has a source.',
   ctaTop5:'See Top 6 →',ctaTable:'Open screener',chip20:'<span style="color:var(--lime)">20</span> criteria',
@@ -1337,7 +1347,7 @@ en:{
   cmpRows:['Price','24h','Market cap','Vol / MC','OI / MC','Funding','Long/short','Top 10','Holders','Smart money','KOL holders','Pumps','Dumps','Below ATH','Core 10','Strict 10','Total','Potential'],
   srcNames:{alphaList:'Binance Alpha – token list',alphaKlines:'Binance Alpha – daily candles',alphaTokenInfo:'Binance Alpha – holder info',futuresInfo:'Binance Futures – contracts',futuresTicker:'Binance Futures – 24h volume',futuresKlines:'Binance Futures – daily candles (when Alpha has none)',futuresFunding:'Binance Futures – funding / mark price',futuresOI:'Binance Futures – open interest',futuresLS:'Binance Futures – long/short ratio',spotInfo:'Binance Spot – pairs',spotInfoAlt:'Binance Spot – mirror',upbit:'Upbit',bithumb:'Bithumb',coinone:'Coinone',korbit:'Korbit',gopax:'Gopax'},
   liveSrc:'Live prices',
-  navPumps:'Pump history',pumpsH:'Pump history',pumpsSub:'Hall of fame: every coin here whose price went from a daily low to at least 5x within 30 days since listing (daily candles). Tap a row for details.',
+  navPumped:'Pumped',navAir:'Airdrop',navHeat:'Heatmap',navPumps:'Pump history',pumpsH:'Pump history',pumpsSub:'Hall of fame: every coin here whose price went from a daily low to at least 5x within 30 days since listing (daily candles). Tap a row for details.',
   nowH:'Pumping now',nowNote:'24h ≥ +30% or 7 days ≥ +80%, live prices.',nowNone:'Nothing right now.',
   fameCols:['Coin','Multiple','Low → peak','MC at peak','Start · to peak','After Futures','Since peak','S1 · S2 · C5'],restNa:'others n/a',
   t5lH:'Top 6 track record',t5lSub:'Every coin that was in the daily Top 6, price on that day vs now. Recorded once a day from 12/12/26, so the list grows each day. Past results do not predict future prices.',
@@ -1437,7 +1447,7 @@ vi:{
   cmpRows:['Giá','24h','Vốn hoá','Vol/vốn hoá','OI/vốn hoá','Funding','Long/short','Top 10','Holder','Smart money','Ví KOL','Số lần pump','Số lần dump','Cách đỉnh','Gốc 10','Khắt khe 10','Tổng','Điểm tiềm năng'],
   srcNames:{alphaList:'Binance Alpha – danh sách token',alphaKlines:'Binance Alpha – nến ngày',alphaTokenInfo:'Binance Alpha – thông tin holder',futuresInfo:'Binance Futures – danh sách hợp đồng',futuresTicker:'Binance Futures – volume 24h',futuresKlines:'Binance Futures – nến ngày (khi Alpha không có nến)',futuresFunding:'Binance Futures – funding / giá mark',futuresOI:'Binance Futures – open interest',futuresLS:'Binance Futures – tỉ lệ long/short',spotInfo:'Binance Spot – danh sách cặp',spotInfoAlt:'Binance Spot – bản sao',upbit:'Upbit',bithumb:'Bithumb',coinone:'Coinone',korbit:'Korbit',gopax:'Gopax'},
   liveSrc:'Giá realtime',
-  navPumps:'Lịch sử pump',pumpsH:'Lịch sử pump',pumpsSub:'Bảng vàng: mọi coin ở đây từng tăng từ đáy ngày lên ít nhất 5 lần trong 30 ngày kể từ khi list (nến ngày). Bấm dòng để xem chi tiết.',
+  navPumped:'Đã pump',navAir:'Airdrop',navHeat:'Bản đồ nhiệt',navPumps:'Lịch sử pump',pumpsH:'Lịch sử pump',pumpsSub:'Bảng vàng: mọi coin ở đây từng tăng từ đáy ngày lên ít nhất 5 lần trong 30 ngày kể từ khi list (nến ngày). Bấm dòng để xem chi tiết.',
   nowH:'Đang pump',nowNote:'24h ≥ +30% hoặc 7 ngày ≥ +80%, giá realtime.',nowNone:'Hiện chưa có.',
   fameCols:['Coin','Số lần','Đáy → đỉnh','MC lúc đỉnh','Bắt đầu · tới đỉnh','Sau Futures','Từ đỉnh','S1 · S2 · C5'],restNa:'còn lại n/a',
   t5lH:'Nhật ký Top 6',t5lSub:'Mọi coin từng vào Top 6 mỗi ngày, giá hôm đó so với bây giờ. Ghi mỗi ngày từ 12/12/26 nên danh sách dài dần. Kết quả cũ không dự báo giá sau này.',
@@ -2670,6 +2680,11 @@ function frMount(){const g=$('#dp .dgr');if(!g||$('#dp .fresh'))return;const lit
 function frTick(){const e=$('#dp .fresh');if(!e||$('#dp').hidden)return;const now=Date.now(),lv=LASTT;
   e.innerHTML=`<span title="${VI('Price, volume, MC, liquidity, holders: Binance Alpha, every 10 s','Giá, KL, MC, thanh khoản, holder: Binance Alpha, 10 giây/lần')}"><i class="fd"></i>${VI("Market numbers","Số thị trường")} · ${lv?agoTxt(now-lv):"…"}</span>${e.dataset.lite==='1'?'':`<span title="${VI('Score, Futures, top 10 wallets: full scan','Điểm, Futures, top 10 ví: lần quét đầy đủ')}">${VI('Score & Futures','Điểm & Futures')} · ${agoTxt(now-new Date(DATA.updatedAt))}</span>`}<span title="${VI('Audit and links are cached up to 6 h','Audit và link lưu tạm tối đa 6 giờ')}">${VI('Audit','Audit')} · ≤ 6 h</span>`}
 setInterval(frTick,1000);
+
+{const R=document.documentElement.style,hd=$('#hd'),q=$('#hd .srch'),set=()=>{R.setProperty('--hdh',hd.getBoundingClientRect().height+'px');const tb=$('#tabs'),r=tb&&tb.getBoundingClientRect();R.setProperty('--tabh',(r&&r.height&&getComputedStyle(tb).display!=='none'?Math.max(0,innerHeight-r.top):0)+'px');
+  if(q){q.style.marginLeft='';if(innerWidth>700){q.style.marginLeft='0px';const c=[...$('#mainc').children].find(e=>e.offsetWidth&&!e.hidden&&getComputedStyle(e).display!=='none'),d=c?c.getBoundingClientRect().left-q.getBoundingClientRect().left:0;if(d)q.style.marginLeft=Math.max(0,d)+'px'}}};
+  new ResizeObserver(set).observe(hd);new ResizeObserver(set).observe($('#mainc'));addEventListener('resize',set);setTimeout(set,0);
+  let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)>8){document.body.classList.toggle('srh',d>0&&y>140);ly=y}},{passive:true})}
 let LASTT=0;setInterval(()=>{if(LASTT&&liveState.startsWith('live'))$('#live').title=L().liveTip+' · '+L().ago(Math.round((Date.now()-LASTT)/1000))},1000); // countdown lives in the tooltip
 const fadeHint=()=>{const t=$('#tbl');t.parentNode.classList.toggle('fr',t.scrollWidth-t.clientWidth-t.scrollLeft>4)};
 $('#tbl').addEventListener('scroll',fadeHint,{passive:true});addEventListener('resize',fadeHint);new ResizeObserver(fadeHint).observe($('#tbl'));
@@ -2726,7 +2741,7 @@ function openById(id,keep,nav){
   </div></div>${dSum(t)}</div>
   <div class="dstk" id="dstk">${ico(t)}<b class="dsn">${esc(t.symbol)}</b><span class="bp" data-p="${esc(t.alphaId)}">${px(lp(t))}</span><b class="dch" data-c="${esc(t.alphaId)}">${pct(lch(t))}</b><span class="dsm mute">MC <b data-m="${esc(t.alphaId)}">${usd(lmc(t))}</b></span><button type="button" class="btn sm ghost" data-act="watch">${WL.has(t.alphaId)?V.watching:V.watch}</button></div>
   ${detail(t)}`;
-  {const det=dp.querySelector('.det'),top=dp.querySelector('.dtop');if(det&&top&&det.children.length>1){det.firstElementChild.prepend(top.querySelector('.dtl'));det.lastElementChild.prepend(top.querySelector('.dside'));det.lastElementChild.append(top.querySelector('.dside2'));top.remove()}} // header into the chart column, side cards on top of the holders column: no gap in either
+  {const det=dp.querySelector('.det'),top=dp.querySelector('.dtop');if(det&&top&&det.children.length>1){det.firstElementChild.prepend(top.querySelector('.dtl'));det.lastElementChild.prepend(top.querySelector('.dside'));det.lastElementChild.append(top.querySelector('.dside2'));top.remove()}if(matchMedia('(max-width:700px)').matches){const l=dp.querySelector('.dh2l'),r=dp.querySelector('.dh2r');if(l&&r)l.insertBefore(r,l.querySelector('.dsoc'))}} // header into the chart column, side cards on top of the holders column: no gap in either
   if(dp.hidden)SCRY=scrollY;dp.dataset.for=id;dp.classList.add('dr');dp.hidden=false;document.body.classList.add('dpo');scrollTo(0,0);
   const path='/t/'+encodeURIComponent(t.symbol);if(nav!==false&&location.pathname!==path)history.pushState({tok:id},'',path+location.search);document.title=t.symbol+' · Alpha Radar';frMount();
   const r=document.querySelector(`tr.r[data-id="${CSS.escape(id)}"]`);if(r)r.classList.add('open');
@@ -3080,6 +3095,9 @@ function footDraw(){
   $('#fLang').textContent=LANG==='en'?'VI':'EN';T('fCvdT','Colour-blind mode','Chế độ mù màu');$('#fCvd').title=VI('Shows gains in blue and losses in orange instead of green and red','Hiện tăng màu xanh dương, giảm màu cam thay cho xanh lá và đỏ');$('#fCvd').setAttribute('aria-checked',document.body.classList.contains('cvd'));$('#fLang').setAttribute('aria-label',VI('Switch to Vietnamese','Chuyển sang tiếng Anh'));
   const sd=$('#t5dis');if(sd)sd.textContent=VI('Information only · Not financial advice · DYOR','Chỉ để tham khảo · Không phải lời khuyên đầu tư · Tự nghiên cứu');
 }
+$('#hd').addEventListener('click',e=>{const g=e.target.closest('.tl [data-fgo]');if(!g)return;e.preventDefault();$('#foot').dispatchEvent(new CustomEvent('fgo',{detail:g.dataset.fgo}))});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#navF').removeAttribute('target');
+$('#foot').addEventListener('fgo',e=>{const a=document.createElement('a');a.dataset.fgo=e.detail;a.hidden=true;$('#foot').append(a);a.click();a.remove()});
 $('#foot').addEventListener('click',e=>{
   const g=e.target.closest('[data-fgo]');
   if(g){e.preventDefault();let k=g.dataset.fgo;closeDp(false);if(k==='tge')return navGo('tge');if(DROPV)navGo('all');if(k==='all'){navGo('all');k='rank'}

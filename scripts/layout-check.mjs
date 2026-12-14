@@ -18,12 +18,14 @@ for (const w of [1280, 1440, 1920, 2560, 390]) for (const th of ['light', 'dark'
     const cards = [...document.querySelectorAll('#t5 > .t5')].map((c) => Math.round(c.getBoundingClientRect().width));
     const cv = document.createElement('canvas').getContext('2d');
     const pills = [...document.querySelectorAll('#awStrip .awp b')].map((e) => { const st = getComputedStyle(e); cv.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; const t = e.textContent.trim(); const w = e.getBoundingClientRect().width; return { t, ok: w + 1 >= Math.min(cv.measureText(t).width, cv.measureText(t.slice(0, 3) + '…').width) }; });
-    return { cards, pills, hs: document.documentElement.scrollWidth > innerWidth };
+    const q = document.querySelector('#hd .srch').getBoundingClientRect(), c = [...document.querySelector('#mainc').children].find((e) => e.offsetWidth && !e.hidden && getComputedStyle(e).display !== 'none');
+    return { cards, pills, hs: document.documentElement.scrollWidth > innerWidth, srch: Math.round(q.left), col: c ? Math.round(c.getBoundingClientRect().left) : null };
   });
   const mobile = w < 700; // phone: one card per row, pills scroll sideways
   if (!mobile) r.cards.forEach((c, i) => c < 220 && fails.push(`${w} ${th}: Top card #${i + 1} is ${c}px`));
   r.pills.forEach((x) => !x.ok && fails.push(`${w} ${th}: pill ${x.t} shows < 3 characters`));
   if (r.hs) fails.push(`${w} ${th}: horizontal scroll`);
+  if (w >= 1280 && Math.abs(r.srch - r.col) > 1) fails.push(`${w} ${th}: search starts at ${r.srch}px, content at ${r.col}px`);
   console.log(w, th, 'cards', r.cards.join(','), 'pills', r.pills.length);
   await p.close();
 }
