@@ -85,6 +85,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
  .tocm ol{padding-bottom:10px}.tocm a{padding:8px 10px}}
 @media(max-width:640px){.wrap{padding:0 16px}.tocm{margin:0 -16px 16px;padding:0 16px}.tbi{padding:0 16px;gap:10px}.tb nav{display:none}.hgrp{margin-left:auto}.alogo{height:32px}
  .hero{padding:32px 0 18px}.gates{grid-template-columns:minmax(0,1fr)}h2{font-size:21px}th,td{padding:9px 10px}.wrow{padding:14px}body{font-size:15px}}
+.trk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.trc{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}.trc small{font:600 11px Inter;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}.trc b{font:700 22px 'JetBrains Mono',monospace}.trc span{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -130,6 +131,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="card wrow"><div class="wh"><b><span lang="en">Unlock</span><span lang="vi">Mở khoá</span></b><span class="wpts">5<small>/100</small></span></div><div class="wbar"><i style="width:5%"></i></div><p><span lang="en">Circulating ÷ total: 0 at 30%, full at 90%; unknown = 1.5</span><span lang="vi">Lưu hành ÷ tổng cung: 0 điểm ở 30%, đủ điểm ở 90%; không rõ = 1,5</span></p><p class="ev"><span lang="en">Today the median circulating share is <b data-v="cr.circp">…</b> for coins that pumped vs <b data-v="cr.circo">…</b> for the rest.</span><span lang="vi">Hôm nay lưu hành trung vị <b data-v="cr.circp">…</b> ở coin từng pump so với <b data-v="cr.circo">…</b> ở coin còn lại.</span></p></div>
 </div>
 <div class="card tot"><span><span lang="en">Total</span><span lang="vi">Tổng</span></span><span class="wpts">100<small>/100</small></span></div>
+<p class="mute" style="margin-top:14px"><span lang="en">Penalty: a coin whose 24h volume is at least 5× its pool liquidity, with buys and sells within 1% of each other (likely points farming or wash trading), loses 10 points and shows a "Wash?" tag.</span><span lang="vi">Trừ điểm: coin có volume 24h gấp ít nhất 5 lần thanh khoản và lượng mua, bán chênh nhau dưới 1% (nhiều khả năng cày điểm hoặc wash trade) bị trừ 10 điểm và có nhãn "Wash?".</span></p>
 <p class="mute" style="margin-top:14px"><span lang="en">Score = sum of the seven parts (each rounded to 0.1), rounded to a whole number. Each token page shows its own breakdown.</span><span lang="vi">Điểm = tổng 7 phần (mỗi phần làm tròn 0,1), rồi làm tròn thành số nguyên. Trang từng token có bảng điểm chi tiết.</span></p>
 </section>
 
@@ -156,6 +158,9 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 <li><span lang="en">30-day windows overlap. Past results do not guarantee the future.</span><span lang="vi">Các cửa sổ 30 ngày chồng nhau. Kết quả quá khứ không bảo đảm tương lai.</span></li>
 </ul></div>
 <p><a href="https://github.com/zero-bots/alpha-scanner/blob/main/research/squeeze_report.md" target="_blank" rel="noopener"><span lang="en">Full research report (Vietnamese) ↗</span><span lang="vi">Báo cáo nghiên cứu đầy đủ ↗</span></a></p>
+<h3 id="live"><span lang="en">Live track record</span><span lang="vi">Kết quả thực tế</span></h3>
+<p class="mute"><span lang="en">Every coin in the daily Top 6 since 12/12/2026, compared with its recorded price 7 and 30 days later. Hit = higher. Updated daily from data/hist/series.json; nothing estimated.</span><span lang="vi">Mọi coin vào Top 6 mỗi ngày từ 12/12/2026, so với giá ghi nhận 7 và 30 ngày sau. Trúng = cao hơn. Cập nhật mỗi ngày từ data/hist/series.json; không ước tính.</span></p>
+<div class="trk" id="trk"><span class="mute">…</span></div>
 </section>
 
 <section id="squeeze"><h2><span class="n">06</span><span lang="en">Squeeze Top 5 (daily · weekly · monthly)</span><span lang="vi">Squeeze Top 5 (ngày · tuần · tháng)</span></h2>
@@ -178,6 +183,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <section id="changelog"><h2><span class="n">08</span><span lang="en">Changelog</span><span lang="vi">Lịch sử thay đổi</span></h2>
 <ul class="chl">
+<li><b>v1.3 · 2026-12-14</b> — <span lang="en">Wash-volume penalty (−10) and the live Top 6 track record.</span><span lang="vi">Trừ 10 điểm khi volume nghi wash, thêm kết quả thực tế của Top 6.</span></li>
 <li><b>v1.2 · 2026-12-13</b> — <span lang="en">New gate: a coin up more than 50% over the last 7 days is left out of Top 5 (it has already run). Same backtest, Top 5 ≥ 3× within 30 days: each day <b data-v="g.d0">…</b> → <b data-v="g.d1">…</b>; each week <b data-v="g.w0">…</b> → <b data-v="g.w1">…</b>; each month <b data-v="g.m0">…</b> → <b data-v="g.m1">…</b>. The hit rate is a little lower: some coins that were already up kept going. The gate is kept so Top 5 never lists a coin that has already pumped.</span><span lang="vi">Cổng mới: coin đã tăng hơn 50% trong 7 ngày bị loại khỏi Top 5 (đã chạy rồi). Cùng phép kiểm tra, Top 5 đạt ≥ x3 trong 30 ngày: mỗi ngày <b data-v="g.d0">…</b> → <b data-v="g.d1">…</b>; mỗi tuần <b data-v="g.w0">…</b> → <b data-v="g.w1">…</b>; mỗi tháng <b data-v="g.m0">…</b> → <b data-v="g.m1">…</b>. Tỉ lệ trúng thấp hơn một chút vì vài coin đã tăng vẫn tăng tiếp. Vẫn giữ cổng này để Top 5 không bao giờ có coin đã pump.</span></li>
 <li><b>v1.1 · 2026-12-12</b> — <span lang="en">Added signals (15 pts: volume waking up, test pump, Futures ≤ 120 days); criteria 30 → 20, concentration 10 → 5. Backtest, Top 5 each day, ≥ 3× within 30 days: <b data-v="ch.d0">…</b> → <b data-v="ch.d1">…</b>; each week <b data-v="ch.w0">…</b> → <b data-v="ch.w1">…</b>; each month <b data-v="ch.m0">…</b> → <b data-v="ch.m1">…</b> (small sample).</span><span lang="vi">Thêm dấu hiệu (15 điểm: volume thức dậy, nhịp test, Futures ≤ 120 ngày); tiêu chí 30 → 20, tập trung 10 → 5. Kiểm tra quá khứ, Top 5 mỗi ngày, x3 trong 30 ngày: <b data-v="ch.d0">…</b> → <b data-v="ch.d1">…</b>; mỗi tuần <b data-v="ch.w0">…</b> → <b data-v="ch.w1">…</b>; mỗi tháng <b data-v="ch.m0">…</b> → <b data-v="ch.m1">…</b> (mẫu nhỏ).</span></li>
 <li><b>v1.0 · 2026-12-12</b> — <span lang="en">Squeeze Top 5 (daily, weekly, monthly) added.</span><span lang="vi">Thêm Squeeze Top 5 (ngày, tuần, tháng).</span></li>
@@ -221,5 +227,10 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
   }).catch(()=>{});
 })();
 </script>
+<script src="/track.js"></script>
+<script>fetch('/data/hist/series.json').then(function(r){return r.json()}).then(function(S){var T=trackRecord(S),vi=document.documentElement.lang==='vi',dd=function(d){return d?d.slice(8)+'/'+d.slice(5,7):''},f=function(v){return (v>=0?'+':'')+v.toFixed(1)+'%'};
+ function cell(R,n){var h='<div class="trc"><small>'+(vi?'Sau '+n+' ngày':'After '+n+' days')+'</small>';if(!R.n)return h+'<b class="mute">—</b><span class="mute">'+(vi?'kết quả đầu tiên '+dd(R.due)+' · '+R.pend+' lượt đang chờ':'first results '+dd(R.due)+' · '+R.pend+' entries waiting')+'</span></div>';
+  return h+'<b>'+Math.round(R.rate)+'%</b><span>'+(vi?'cao hơn · '+R.hit+'/'+R.n+' lượt · TB '+f(R.avg):'higher · '+R.hit+'/'+R.n+' entries · avg '+f(R.avg))+'</span></div>'}
+ document.getElementById('trk').innerHTML=cell(T.r7,7)+cell(T.r30,30)}).catch(function(){});</script>
 </body>
 </html>

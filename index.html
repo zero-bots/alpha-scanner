@@ -1036,6 +1036,8 @@ body.ftv .tg,body.ftv #tgb,body.ftv #totop{opacity:0;pointer-events:none}
 @media(max-width:700px){#dp .dgr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #dp .dtl{container-type:inline-size}@container (min-width:560px) and (max-width:800px){#dp .dgr2>div{padding:2px 4px 2px 7px!important}#dp .dgr2 b{font-size:11.5px!important;letter-spacing:-.04em}#dp .dgr2 small{font-size:10px!important}}
 @media(min-width:901px){.dp .det{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)!important}}
+/* v11: Top 6 track record */
+.trk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 8px}.trc{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}.trc small{font:600 11px Inter;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}.trc b{font:700 22px 'JetBrains Mono',monospace}.trc span{font-size:12.5px}
 /* v11: market table 7d sparkline + 24h row tint, focus mode */
 #mkB td,#tbl tr.r td{background-image:linear-gradient(var(--tn,transparent),var(--tn,transparent))}
 .mk7{width:72px;text-align:center!important;padding-left:4px!important;padding-right:4px!important}.mk7 .spk7{margin:0}
@@ -1294,6 +1296,7 @@ html[data-theme="light"] .socT a:hover{color:#4d7a00!important;background:color-
 <a class="tg" id="tg" target="_blank" rel="noopener" aria-label="Telegram bot"><span class="bub" id="tgb"></span><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="/track.js"></script>
 <script>
 const TG_BOT='ZeroBotsAlphaBot';
 const I18N={
@@ -1886,7 +1889,9 @@ function t5log(){const el=$('#t5l');if(!el||!SERIES||!DATA)return;const R=[];
   R.sort((a,b)=>b.d.localeCompare(a.d)||(a.t&&b.t?b.t.total-a.t.total:0));
   const rows=R.slice(0,60).map(r=>{const now=r.t?lp(r.t):null,ch=now!=null?(now/r.p-1)*100:null;return `<tr><td>${r.d.split('-').reverse().join('/').replace(/\/(\d\d)(\d\d)$/,'/$2')}</td><td>${r.t?`<a href="${coinURL(r.t)}" data-id="${esc(r.id)}">${esc(r.t.symbol)}</a>`:'—'}</td><td>${px(r.p)}</td><td>${now!=null?px(now):'—'}</td><td>${pct(ch)}</td></tr>`}).join('');
   const days=[...new Set(R.map(r=>r.d))],avg=d=>{const a=R.filter(r=>r.d===d&&r.t).map(r=>(lp(r.t)/r.p-1)*100);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
-  el.innerHTML=R.length?`<div class="mute sgn" style="margin:0 0 8px">${VI(`${days.length} day(s) recorded · average change of each day's Top 6 since then: `,`${days.length} ngày đã ghi · % thay đổi trung bình của Top 6 mỗi ngày tới nay: `)}${days.slice(0,7).map(d=>`${d.slice(8)}/${d.slice(5,7)} ${pct(avg(d))}`).join(' · ')}</div><table class="evt"><thead><tr><th>${VI('Day','Ngày')}</th><th>Coin</th><th>${VI('Price then','Giá hôm đó')}</th><th>${VI('Now','Bây giờ')}</th><th>%</th></tr></thead><tbody>${rows}</tbody></table>`:`<span class="mute">—</span>`}
+  const TR=typeof trackRecord==='function'?trackRecord(SERIES):null,dd=d=>d?d.slice(8)+'/'+d.slice(5,7):'',cell=(R,n)=>R.n?`<div class="trc"><small>${VI(`After ${n} days`,`Sau ${n} ngày`)}</small><b>${nf(R.rate,0)}%</b><span>${VI(`higher · ${R.hit}/${R.n} entries · avg ${sp(R.avg)}`,`cao hơn · ${R.hit}/${R.n} lượt · TB ${sp(R.avg)}`)}</span>${R.pend?`<span class="mute">${VI(`${R.pend} still pending`,`${R.pend} lượt đang chờ`)}</span>`:''}</div>`:`<div class="trc"><small>${VI(`After ${n} days`,`Sau ${n} ngày`)}</small><b class="mute">—</b><span class="mute">${VI(`first results ${dd(R.due)} · ${R.pend} entries waiting`,`kết quả đầu tiên ${dd(R.due)} · ${R.pend} lượt đang chờ`)}</span></div>`;
+  const trk=TR&&TR.e.length?`<div class="trk">${cell(TR.r7,7)}${cell(TR.r30,30)}</div><p class="mute" style="margin:0 0 10px;font-size:12px">${VI(`Hit = the coin's recorded price ${'7 or 30'} days after it entered the daily Top 6 is higher than on that day. Recorded daily since ${dd(TR.first)}; nothing estimated.`,`Trúng = giá ghi nhận 7 hoặc 30 ngày sau ngày coin vào Top 6 cao hơn giá hôm đó. Ghi mỗi ngày từ ${dd(TR.first)}; không ước tính.`)}</p>`:'';
+  el.innerHTML=R.length?trk+`<div class="mute sgn" style="margin:0 0 8px">${VI(`${days.length} day(s) recorded · average change of each day's Top 6 since then: `,`${days.length} ngày đã ghi · % thay đổi trung bình của Top 6 mỗi ngày tới nay: `)}${days.slice(0,7).map(d=>`${d.slice(8)}/${d.slice(5,7)} ${pct(avg(d))}`).join(' · ')}</div><table class="evt"><thead><tr><th>${VI('Day','Ngày')}</th><th>Coin</th><th>${VI('Price then','Giá hôm đó')}</th><th>${VI('Now','Bây giờ')}</th><th>%</th></tr></thead><tbody>${rows}</tbody></table>`:`<span class="mute">—</span>`}
 $('#newRank').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 $('#t5l').addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openCoin(a.dataset.id)}});
 addEventListener('resize',()=>{clearTimeout(heat.t);heat.t=setTimeout(heat,200)});
