@@ -9,7 +9,7 @@ const T = {
   en: {
     pick: 'Choose your language:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b>\nBinance Alpha screener\n\nI score every coin on Binance Alpha + Futures against <b>20 criteria</b> (10 core + 10 strict, learned from past Alpha pumps).\n\n📢 Auto news: @BNBAlphaRadar',
-    help: '🔎 <b>Look up</b>\n/token STAR – quick look-up (or just type STAR)\n/coin MYX – full 20-criteria score\n/top6 – today\'s Top 6 potential coins\n/criteria – how the 20 criteria work\n\n🚀 <b>Market</b>\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now + new Futures listings\n\n🔔 <b>Your alerts</b>\n/watch STAR – ping me when it moves ±20%\n/alert STAR &gt;0.05 – one-time price alert\n/sub weekly · airdrop · early · brk · fund · kol · mul – reports and signal channels\n/list – what I saved\n/stop – delete it all\n\n⚙ /lang – change language · /help – this list',
+    help: '🔎 <b>Look up</b>\n/token STAR – quick look-up (or just type STAR)\n/coin MYX – full 20-criteria score\n/top6 – today\'s Top 6 potential coins\n/criteria – how the 20 criteria work\n\n🚀 <b>Market</b>\n/airdrops – upcoming and past Alpha airdrops\n/alerts – coins pumping now + new Futures listings\n\n🔔 <b>Your alerts</b>\n/watch STAR – ping me when it moves ±20%\n/alert STAR &gt;0.05 – one-time price alert\n/sub weekly · airdrop · moves · top6 · early · brk · fund · kol · mul – reports and signal channels\n/list – what I saved\n/stop – delete it all\n\n⚙ /lang – change language · /help – this list',
     notFound: (s) => `No coin "${s}" found among coins on both Binance Alpha and Futures.`,
     usage: 'Send a symbol, e.g. /token MYX or just MYX',
     suggest: (l) => `Did you mean: ${l}?`, fdv: 'FDV', liq: 'Liquidity', oi: 'OI', fund: 'Funding', fromAth: 'from ATH', web: '🔎 View on web',
@@ -22,13 +22,13 @@ const T = {
     alertNote: 'Live check when you ask. For push alerts: /watch, /alert, /sub.',
     critCore: 'Core 10', critStrict: 'Strict 10 (today\'s values, a pattern, not proof)',
     disclaimer: 'Information only · Not financial advice · DYOR · No token issued.',
-    CN: ['On Binance Alpha', 'On Binance Futures', 'Not on Binance Spot', 'Not on a Korean exchange', 'No pump-and-crash', 'Market cap $10M–$100M', 'Futures volume (7d avg) ≥ 50% of MC', '≥ 30% above 30d low, above 7d avg', 'No big unlock ahead', 'Top 10 wallets ≥ 50%'],
+    CN: ['On Binance Alpha', 'On Binance Futures', 'Not on Binance Spot', 'Not on a Korean exchange', 'No pump-and-crash', 'Market cap $10M–$100M', 'Futures volume (7d avg) ≥ 50% of MC', '≥ 30% above 30d low, above 7d avg', 'Most supply circulating (unlock estimate)', 'Top 10 wallets ≥ 50%'],
     SN: ['Futures listed ≤ 365 days ago', 'Within 50% of ATH', 'Top 10 holders ≥ 80%', 'Liquidity ≤ 5% of MC', 'Open interest ≥ 20% of MC', 'Funding ≤ 0.005%', 'Futures volume ≥ 100% of MC', 'Long/short accounts ≤ 1.2', '30-day return > +50%', 'Holders ≥ 10,000'],
   },
   vi: {
     pick: 'Chọn ngôn ngữ:',
     welcome: '👋 <b>ZeroBots Alpha Radar</b>\nCông cụ lọc coin Binance Alpha\n\nMình chấm mọi coin có cả Binance Alpha và Futures theo <b>20 tiêu chí</b> (10 tiêu chí gốc + 10 tiêu chí khắt khe, học từ các đợt pump Alpha trước đây).\n\n📢 Tin tự động: @BNBAlphaRadar',
-    help: '🔎 <b>Tra cứu</b>\n/token STAR – tra nhanh (hoặc gõ luôn STAR)\n/coin MYX – điểm đủ 20 tiêu chí\n/top6 – Top 6 coin tiềm năng hôm nay\n/criteria – 20 tiêu chí hoạt động thế nào\n\n🚀 <b>Thị trường</b>\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump + coin mới lên Futures\n\n🔔 <b>Báo động của bạn</b>\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR &gt;0.05 – báo giá một lần\n/sub weekly · airdrop · early · brk · fund · kol · mul – báo cáo và kênh tín hiệu\n/list – xem mình đã lưu gì\n/stop – xoá hết\n\n⚙ /lang – đổi ngôn ngữ · /help – danh sách này',
+    help: '🔎 <b>Tra cứu</b>\n/token STAR – tra nhanh (hoặc gõ luôn STAR)\n/coin MYX – điểm đủ 20 tiêu chí\n/top6 – Top 6 coin tiềm năng hôm nay\n/criteria – 20 tiêu chí hoạt động thế nào\n\n🚀 <b>Thị trường</b>\n/airdrops – airdrop Alpha sắp tới và đã qua\n/alerts – coin đang pump + coin mới lên Futures\n\n🔔 <b>Báo động của bạn</b>\n/watch STAR – nhắn khi coin chạy ±20%\n/alert STAR &gt;0.05 – báo giá một lần\n/sub weekly · airdrop · moves · top6 · early · brk · fund · kol · mul – báo cáo và kênh tín hiệu\n/list – xem mình đã lưu gì\n/stop – xoá hết\n\n⚙ /lang – đổi ngôn ngữ · /help – danh sách này',
     notFound: (s) => `Không tìm thấy "${s}" trong các coin có cả Binance Alpha và Futures.`,
     usage: 'Gửi mã coin, ví dụ /token MYX hoặc gõ luôn MYX',
     suggest: (l) => `Có phải bạn tìm: ${l}?`, fdv: 'FDV', liq: 'Thanh khoản', oi: 'OI', fund: 'Funding', fromAth: 'so với ATH', web: '🔎 Xem trên web',
@@ -41,7 +41,7 @@ const T = {
     alertNote: 'Kiểm tra realtime khi bạn hỏi. Muốn được báo tự động: /watch, /alert, /sub.',
     critCore: '10 tiêu chí gốc', critStrict: '10 tiêu chí khắt khe (số liệu hôm nay, là khuôn mẫu, không phải bằng chứng)',
     disclaimer: 'Chỉ để tham khảo · Không phải lời khuyên đầu tư · Tự nghiên cứu · Không phát hành token.',
-    CN: ['Có trên Binance Alpha', 'Có trên Binance Futures', 'Chưa có Binance Spot', 'Chưa có sàn Hàn Quốc', 'Chưa pump rồi sập', 'Vốn hoá $10M–$100M', 'Volume Futures (TB 7 ngày) ≥ 50% vốn hoá', 'Cao hơn đáy 30 ngày ≥ 30%, trên TB 7 ngày', 'Không sắp mở khoá lớn', 'Top 10 ví ≥ 50%'],
+    CN: ['Có trên Binance Alpha', 'Có trên Binance Futures', 'Chưa có Binance Spot', 'Chưa có sàn Hàn Quốc', 'Chưa pump rồi sập', 'Vốn hoá $10M–$100M', 'Volume Futures (TB 7 ngày) ≥ 50% vốn hoá', 'Cao hơn đáy 30 ngày ≥ 30%, trên TB 7 ngày', 'Phần lớn nguồn cung đã lưu hành (ước tính mở khoá)', 'Top 10 ví ≥ 50%'],
     SN: ['Lên Futures ≤ 365 ngày', 'Cách đỉnh không quá 50%', 'Top 10 holder ≥ 80%', 'Thanh khoản ≤ 5% vốn hoá', 'Open interest ≥ 20% vốn hoá', 'Funding ≤ 0,005%', 'Volume Futures ≥ 100% vốn hoá', 'Tỉ lệ long/short ≤ 1,2', 'Tăng > 50% trong 30 ngày', 'Holder ≥ 10.000'],
   },
 };
