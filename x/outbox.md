@@ -127,3 +127,18 @@ tg daily:2026-12-15
 #BinanceAlpha ·…
 
 ```
+
+## 2026-12-15T07:00:33.948Z
+
+```
+tg movers:2026-12-15
+--- dry movers:2026-12-15 (138 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $O +59.8% · MC $188.3M
+• $BR +46.3% · MC $119.6M
+• $ICNT +36.7% · MC $110.9M
+
+#BinanceAlpha · NFA
+
+```
