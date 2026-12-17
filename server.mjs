@@ -64,5 +64,6 @@ const server = http.createServer(async (req, res) => {
     res.end(JSON.stringify({ error: 'server error' }));
   }
 });
-if (process.argv[1] && import.meta.filename === normalize(process.argv[1])) server.listen(process.env.PORT || 10000, () => console.log('alpha listening on', process.env.PORT || 10000));
+// listen only when PORT is set (pm2/Render set it; tests import ttl without a server). pm2 hides argv[1], so no main-module check
+if (process.env.PORT) server.listen(process.env.PORT || 10000, () => console.log('alpha listening on', process.env.PORT || 10000));
 export default server;
