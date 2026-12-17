@@ -1,0 +1,27 @@
+# Render Blueprint for alpha.zerobots.network (Vercel Hobby team paused 2026-12-17). Free plan, Singapore: Binance Futures
+# (fapi) blocks US IPs. Free services sleep after 15 min idle; the x-tick GitHub job (every 10 min, POST /api/tg-alerts)
+# keeps it awake. One service 24/7 = ~744 h, inside the 750 free instance hours a month.
+services:
+  - type: web
+    name: alpha-radar
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev && node scripts/dist.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /favicon.svg
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # secret values are pasted in the Render dashboard, never here
+      - key: TG_BOT_TOKEN
+        sync: false
+      - key: TG_WEBHOOK_SECRET
+        sync: false
+      - key: TG_ADMINS
+        sync: false
+      - key: ALPHA_DATA_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KE
+        sync: false

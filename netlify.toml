@@ -1,5 +1,5 @@
 # Netlify host for alpha.zerobots.network (Vercel Hobby team paused 2026-12-17). Deployed from this machine with the CLI:
-#   node scripts/netlify-dist.mjs && npx netlify-cli deploy --prod --dir dist --functions netlify/functions
+#   node scripts/dist.mjs && npx netlify-cli deploy --prod --dir dist --functions netlify/functions
 # No Git auto-builds (each deploy costs credits). Secrets live in the Netlify UI, never here.
 [build]
   publish = "dist"
