@@ -1,8 +1,6 @@
 // Exchange wallet balances for one token: balanceOf over Etherscan-labelled CEX hot wallets ÷ totalSupply.
 // The wallet list is a lower bound (only labelled wallets), so the page shows it as "at least".
-import { readFileSync } from 'node:fs';
-
-const W = JSON.parse(readFileSync(new URL('../lib/cex-wallets.json', import.meta.url)));
+import W from '../lib/cex-wallets.json' with { type: 'json' }; // a JSON import, so bundlers (Netlify esbuild) include it
 const RPC = { 56: 'https://bsc-rpc.publicnode.com', 1: 'https://ethereum-rpc.publicnode.com' };
 const call = (id, to, data) => ({ jsonrpc: '2.0', id, method: 'eth_call', params: [{ to, data }, 'latest'] });
 

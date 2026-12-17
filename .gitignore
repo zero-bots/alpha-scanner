@@ -4,3 +4,5 @@ node_modules
 shots
 .setup-key
 research/.cache/
+dist
+.netlify

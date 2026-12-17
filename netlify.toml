@@ -1,0 +1,25 @@
+# Netlify host for alpha.zerobots.network (Vercel Hobby team paused 2026-12-17). Deployed from this machine with the CLI:
+#   node scripts/netlify-dist.mjs && npx netlify-cli deploy --prod --dir dist --functions netlify/functions
+# No Git auto-builds (each deploy costs credits). Secrets live in the Netlify UI, never here.
+[build]
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# vercel.json page rewrites (the /api/* and /c/* routes are bound in netlify/functions/api.mjs)
+[[redirects]]
+  from = "/t/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/compare"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
