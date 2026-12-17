@@ -7,7 +7,10 @@ const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
 const list = await (await fetch('https://alpha.zerobots.network/api/list', { signal: AbortSignal.timeout(30000) })).json();
 if (!list || !Array.isArray(list.tokens) || !list.tokens.length) throw new Error('no token list');
 const t0 = Date.now();
-const r = await run({ prev, tokens: list.tokens, rpc: makeRpc(), W: wallets() });
+let r;
+try { r = await run({ prev, tokens: list.tokens, rpc: makeRpc(), W: wallets() }); }
+catch (e) { console.warn(`::warning::cexflow skipped this run, last data kept: ${e.message}`); process.exit(0); } // RPC trouble: keep data/cexflow.json, no failure e-mail
+if (r.skipped) console.warn(`::warning::${r.skipped} block span(s) pruned on every RPC node, skipped`);
 writeFileSync(OUT, JSON.stringify(r));
 const top = Object.values(r.tokens).sort((a, b) => b.pct - a.pct).slice(0, 5).map((x) => `${x.sym} ${x.pct}%`).join(', ');
 console.log(`blocks ${r.fromBlock}-${r.toBlock}, ${r.calls} calls, ${r.scanned} BSC tokens, ${Object.keys(r.tokens).length} with inflow, ${Math.round((Date.now() - t0) / 1000)} s. Top: ${top}`);
