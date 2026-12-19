@@ -274,3 +274,9 @@ tg failed 500: movers:2026-12-19
 #BinanceAlpha · NFA
 
 ```
+
+## 2026-12-19T07:59:20.274Z
+
+```
+tg movers:2026-12-19
+```
