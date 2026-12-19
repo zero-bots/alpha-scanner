@@ -259,3 +259,18 @@ tg daily:2026-12-19
 #BinanceAlpha · NFA
 
 ```
+
+## 2026-12-19T07:16:54.871Z
+
+```
+tg failed 500: movers:2026-12-19
+--- dry movers:2026-12-19 (141 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $SKYAI +31.8% · MC $64.5M
+• $RIVER +25.4% · MC $52.4M
+• $ARX +18.2% · MC $43.3M
+
+#BinanceAlpha · NFA
+
+```
