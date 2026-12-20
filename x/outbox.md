@@ -280,3 +280,21 @@ tg failed 500: movers:2026-12-19
 ```
 tg movers:2026-12-19
 ```
+
+## 2026-12-20T02:13:17.806Z
+
+```
+tg daily:2026-12-20
+--- dry daily:2026-12-20 (277 chars)
+📡 Today's Top 6 Binance Alpha setups
+
+1. $IDOL · 14/20 · MC $27.5M · +1.1%
+2. $STAR · 11/20 · MC $7.8M · +4.2%
+3. $B2 · 14/20 · MC $30.7M · +0.3%
+4. $BLUAI · 12/20 · MC $7.7M · +1.7%
+5. $ZEREBRO · 11/20 · MC $24.8M · +1.7%
+6. $H · 12/20 · MC $9.0M · -4.2%
+
+#BinanceAlpha · NFA
+
+```
