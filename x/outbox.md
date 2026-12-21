@@ -350,3 +350,18 @@ tg weekly:2026-12-21
 ```
 tg daily:2026-12-21
 ```
+
+## 2026-12-21T08:00:44.767Z
+
+```
+tg movers:2026-12-21
+--- dry movers:2026-12-21 (145 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $POWER +22.6% · MC $29.7M
+• $SKYAI +22.0% · MC $92.1M
+• $GRIFFAIN +14.2% · MC $9.3M
+
+#BinanceAlpha · NFA
+
+```
