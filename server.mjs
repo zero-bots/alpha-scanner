@@ -48,6 +48,22 @@ export async function apiCached(request) {
   return pending.get(key);
 }
 
+// data/*.json is rewritten daily by the GitHub jobs (snap, cexflow) on main; the VPS copy is not a git checkout, so read
+// those files from GitHub (10 min cache) and fall back to the local copy when GitHub is unreachable.
+export const RAW = 'https://raw.githubusercontent.com/zero-bots/alpha-scanner/main';
+const dataCache = new Map();
+export async function fresh(path, f = fetch) {
+  const e = dataCache.get(path);
+  if (e && Date.now() - e.at < 600000) return e.body;
+  try {
+    const r = await f(RAW + path, { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return r.status === 404 ? null : e?.body ?? null;
+    const body = Buffer.from(await r.arrayBuffer());
+    dataCache.set(path, { body, at: Date.now() });
+    return body;
+  } catch { return e?.body ?? null; }
+}
+
 async function file(pathname) {
   let p = normalize(decodeURIComponent(pathname)).replace(/^([\\/])+/, '');
   if (p.startsWith('..')) return null;
@@ -68,6 +84,10 @@ const server = http.createServer(async (req, res) => {
       const e = await apiCached(request);
       for (const [k, v] of e.headers) if (k !== 'content-length' && k !== 'content-encoding') res.setHeader(k, v);
       res.writeHead(e.status); return res.end(e.body);
+    }
+    if (/^\/data\/[\w./-]+\.json$/.test(u.pathname) && !u.pathname.includes('..')) {
+      const d = await fresh(u.pathname);
+      if (d) { res.writeHead(200, { 'content-type': TYPES['.json'], 'cache-control': 'public, max-age=300' }); return res.end(d); }
     }
     const f = await file(u.pathname);
     if (!f) { res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('Not found'); }
