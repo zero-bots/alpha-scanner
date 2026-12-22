@@ -5,6 +5,21 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, normalize, extname } from 'node:path';
 import api from './netlify/functions/api.mjs';
+import dns from 'node:dns';
+
+// The VPS provider's DNS resolvers went dark on 2026-12-22 (every outbound fetch failed). Resolve through public DNS first,
+// then the system resolver. fetch (undici -> net.connect) reads dns.lookup at call time, so this covers every fetch.
+const pub = new dns.Resolver({ timeout: 3000, tries: 2 }); pub.setServers(['1.1.1.1', '8.8.8.8']);
+const sysLookup = dns.lookup;
+dns.lookup = (host, opts, cb) => {
+  if (typeof opts === 'function') [cb, opts] = [opts, {}];
+  if (typeof opts === 'number') opts = { family: opts };
+  if (opts.family === 6) return sysLookup(host, opts, cb);
+  pub.resolve4(host, (err, a) => {
+    if (err || !a.length) return sysLookup(host, opts, cb);
+    opts.all ? cb(null, a.map((address) => ({ address, family: 4 }))) : cb(null, a[0], 4);
+  });
+};
 
 const ROOT = join(import.meta.dirname, 'dist');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.md': 'text/markdown; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.xml': 'application/xml', '.pdf': 'application/pdf' };
