@@ -1,8 +1,8 @@
-# Supply moved to exchanges (BSC, last 24 h): Transfer logs into known exchange wallets, read from a public RPC every 2 hours.
+# Supply moved to exchanges (BSC, last 24 h): Transfer logs into known exchange wallets, read from a public RPC every 30 min (the free nodes keep logs for about 1.5 h).
 name: cexflow
 on:
   schedule:
-    - cron: '45 */2 * * *'
+    - cron: '15,45 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
