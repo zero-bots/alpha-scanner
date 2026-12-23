@@ -208,3 +208,226 @@ tg movers:2026-12-17
 #BinanceAlpha · NFA
 
 ```
+
+## 2026-12-18T02:29:21.891Z
+
+```
+tg daily:2026-12-18
+--- dry daily:2026-12-18 (279 chars)
+📡 Today's Top 6 Binance Alpha setups
+
+1. $IDOL · 13/20 · MC $25.9M · -5.2%
+2. $UAI · 12/20 · MC $10.3M · -1.6%
+3. $B2 · 15/20 · MC $30.9M · +6.2%
+4. $KOMA · 9/20 · MC $3.8M · +2.8%
+5. $ZEREBRO · 10/20 · MC $24.7M · +12.1%
+6. $TRIA · 12/20 · MC $6.6M · +0.2%
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-18T07:28:10.191Z
+
+```
+tg movers:2026-12-18
+--- dry movers:2026-12-18 (140 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $BLESS +43.5% · MC $30.8M
+• $TAKE +37.3% · MC $26.1M
+• $STAR +29.1% · MC $8.0M
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-19T02:26:52.024Z
+
+```
+tg daily:2026-12-19
+--- dry daily:2026-12-19 (279 chars)
+📡 Today's Top 6 Binance Alpha setups
+
+1. $IDOL · 14/20 · MC $27.2M · +5.3%
+2. $STAR · 11/20 · MC $7.6M · +23.8%
+3. $B2 · 14/20 · MC $30.8M · -1.6%
+4. $UAI · 12/20 · MC $10.4M · -0.3%
+5. $DATAIP · 13/20 · MC $16.3M · 0.0%
+6. $BLUAI · 13/20 · MC $7.5M · +4.3%
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-19T07:16:54.871Z
+
+```
+tg failed 500: movers:2026-12-19
+--- dry movers:2026-12-19 (141 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $SKYAI +31.8% · MC $64.5M
+• $RIVER +25.4% · MC $52.4M
+• $ARX +18.2% · MC $43.3M
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-19T07:59:20.274Z
+
+```
+tg movers:2026-12-19
+```
+
+## 2026-12-20T02:13:17.806Z
+
+```
+tg daily:2026-12-20
+--- dry daily:2026-12-20 (277 chars)
+📡 Today's Top 6 Binance Alpha setups
+
+1. $IDOL · 14/20 · MC $27.5M · +1.1%
+2. $STAR · 11/20 · MC $7.8M · +4.2%
+3. $B2 · 14/20 · MC $30.7M · +0.3%
+4. $BLUAI · 12/20 · MC $7.7M · +1.7%
+5. $ZEREBRO · 11/20 · MC $24.8M · +1.7%
+6. $H · 12/20 · MC $9.0M · -4.2%
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-20T07:48:48.753Z
+
+```
+tg movers:2026-12-20
+--- dry movers:2026-12-20 (143 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $CYS +31.2% · MC $7.7M
+• $USELESS +18.6% · MC $116.4M
+• $SKYAI +14.9% · MC $75.2M
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-21T02:38:22.072Z
+
+```
+tg failed 500: daily:2026-12-21
+--- dry daily:2026-12-21 (279 chars)
+📡 Today's Top 6 Binance Alpha setups
+
+1. $STAR · 11/20 · MC $7.4M · -2.6%
+2. $IDOL · 14/20 · MC $27.1M · -2.3%
+3. $BLUAI · 12/20 · MC $7.7M · +1.3%
+4. $COLLECT · 13/20 · MC $36.7M · +7.8%
+5. $APR · 14/20 · MC $9.2M · +9.6%
+6. $B2 · 13/20 · MC $28.8M · -6.0%
+
+#BinanceAlpha · NFA
+
+tg weekly:2026-12-21
+--- dry weekly:2026-12-21 (273 chars)
+📡 Weekly Top 6 · Binance Alpha
+
+1. $STAR · 11/20 · MC $7.4M · -2.6%
+2. $IDOL · 14/20 · MC $27.1M · -2.3%
+3. $BLUAI · 12/20 · MC $7.7M · +1.3%
+4. $COLLECT · 13/20 · MC $36.7M · +7.8%
+5. $APR · 14/20 · MC $9.2M · +9.6%
+6. $B2 · 13/20 · MC $28.8M · -6.0%
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-21T03:31:40.471Z
+
+```
+tg daily:2026-12-21
+```
+
+## 2026-12-21T08:00:44.767Z
+
+```
+tg movers:2026-12-21
+--- dry movers:2026-12-21 (145 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $POWER +22.6% · MC $29.7M
+• $SKYAI +22.0% · MC $92.1M
+• $GRIFFAIN +14.2% · MC $9.3M
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-22T03:06:08.043Z
+
+```
+tg daily:2026-12-22
+--- dry daily:2026-12-22 (278 chars)
+📡 Today's Top 6 Binance Alpha setups
+
+1. $GRIFFAIN · 13/20 · MC $9.9M · +12.9%
+2. $BLUAI · 13/20 · MC $8.1M · +5.4%
+3. $B2 · 13/20 · MC $30.7M · +6.6%
+4. $APR · 14/20 · MC $8.8M · -6.1%
+5. $IDOL · 14/20 · MC $26.7M · -2.1%
+6. $COLLECT · 13/20 · MC $37.5M · +3.5%
+
+#BinanceAlph…
+
+```
+
+## 2026-12-22T07:06:02.724Z
+
+```
+tg movers:2026-12-22
+--- dry movers:2026-12-22 (141 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $龙虾 +22.5% · MC $9.8M
+• $GRIFFAIN +20.1% · MC $10.6M
+• $EDGE +15.4% · MC $82.0M
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-23T02:33:44.492Z
+
+```
+tg daily:2026-12-23
+--- dry daily:2026-12-23 (280 chars)
+📡 Today's Top 6 Binance Alpha setups
+
+1. $GRIFFAIN · 13/20 · MC $10.1M · +2.6%
+2. $IDOL · 14/20 · MC $27.1M · +1.4%
+3. $B2 · 13/20 · MC $32.2M · +5.3%
+4. $BLUAI · 12/20 · MC $7.8M · -3.3%
+5. $APR · 13/20 · MC $8.8M · -0.2%
+6. $STAR · 10/20 · MC $6.8M · -0.8%
+
+#BinanceAlpha · NFA
+
+```
+
+## 2026-12-23T07:06:31.259Z
+
+```
+tg movers:2026-12-23
+--- dry movers:2026-12-23 (139 chars)
+🚀 Biggest Binance Alpha movers (24h)
+
+• $龙虾 +40.7% · MC $13.8M
+• $SKYAI +32.7% · MC $107.5M
+• $KOMA +20.8% · MC $4.7M
+
+#BinanceAlpha · NFA
+
+```
