@@ -199,6 +199,7 @@ import { load, mutate, storeOn } from '../lib/store.mjs';
 import { command, startPayload, listText, tick, LIM } from '../lib/alerts.mjs';
 import setup from '../lib/tgsetup.mjs';
 import channel from '../lib/tgchannel.mjs';
+import xoutbox from '../lib/xoutbox.mjs';
 import { parseDrop, xNew, xClaim, tgNew, tgClaim, xLen, claimDue, cardUrl, POLL_TG, POLL_X } from '../lib/drop.mjs';
 
 // ---- /drop (owner only): preview → ✅ → Telegram channel (VI) + X outbox (EN, dry) ----
@@ -272,6 +273,7 @@ async function dropTick() {
 export default async function handler(req, res) {
   if (req.query && req.query.setup) return setup(req, res); // /api/tg-setup rewrite (Hobby plan: 12 functions max)
   if (req.query && req.query.channel) return channel(req, res); // /api/tg-channel rewrite
+  if (req.query && req.query.xoutbox) return xoutbox(req, res); // approved /drop posts for the X feed job
   if (req.query && req.query.alerts) return alertsTick(req, res); // /api/tg-alerts rewrite
   const secret = process.env.TG_WEBHOOK_SECRET;
   if (req.method !== 'POST' || !secret || !process.env.TG_BOT_TOKEN || req.headers['x-telegram-bot-api-secret-token'] !== secret) {
