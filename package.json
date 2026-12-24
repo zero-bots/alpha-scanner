@@ -8,7 +8,7 @@
     "snapshot": "node scripts/snapshot.mjs"
   },
   "type": "module",
-  "description": "ZeroBots Alpha Radar – Binance Alpha Screener (20 criteria) – alpha.zerobots.network",
+  "description": "ZeroBots Alpha Radar – Binance Alpha Screener (20 criteria) – alpharadar.org",
   "engines": {
     "node": ">=20"
   },

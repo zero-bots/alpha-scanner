@@ -511,8 +511,8 @@ function draw(c,W,H){
   // footer
   let bot=H-P;const fl=[S.date?dstr(L):'',S.nfa?(L==='vi'?'Không phải lời khuyên đầu tư':'Not financial advice'):''].filter(Boolean).join(' · ');
   if(S.url||fl){font(c,700,1.85*Ub,IN);c.textAlign='left';
-    if(S.url){if(band){c.fillStyle=th.ink;c.fillText('alpha.zerobots.network',P,bot)}else{const tw=c.measureText('alpha.zerobots.network').width+3.6*Ub,ph=4.4*Ub;rr(c,P,bot-ph,tw,ph,ph/2);c.fillStyle=th.fill;c.fill();c.fillStyle=th.fillInk;c.fillText('alpha.zerobots.network',P+1.8*Ub,bot-ph*.32)}}
-    if(fl){if(band&&tp.kind==='hero'){const ux=S.url?(font(c,700,1.85*Ub,IN),c.measureText('alpha.zerobots.network').width+2*Ub):0;font(c,500,1.45*Ub,IN);c.fillStyle=th.mute;c.fillText(fl,P+ux,bot)}else{font(c,500,1.45*Ub,IN);c.fillStyle=th.mute;c.textAlign='right';c.fillText(fl,W-P,bot-(band||!S.url?0:1.3*Ub));c.textAlign='left'}}
+    if(S.url){if(band){c.fillStyle=th.ink;c.fillText('alpharadar.org',P,bot)}else{const tw=c.measureText('alpharadar.org').width+3.6*Ub,ph=4.4*Ub;rr(c,P,bot-ph,tw,ph,ph/2);c.fillStyle=th.fill;c.fill();c.fillStyle=th.fillInk;c.fillText('alpharadar.org',P+1.8*Ub,bot-ph*.32)}}
+    if(fl){if(band&&tp.kind==='hero'){const ux=S.url?(font(c,700,1.85*Ub,IN),c.measureText('alpharadar.org').width+2*Ub):0;font(c,500,1.45*Ub,IN);c.fillStyle=th.mute;c.fillText(fl,P+ux,bot)}else{font(c,500,1.45*Ub,IN);c.fillStyle=th.mute;c.textAlign='right';c.fillText(fl,W-P,bot-(band||!S.url?0:1.3*Ub));c.textAlign='left'}}
     bot-=(band?3.5:S.url?8:5)*Ub}
   // body
   const bw=W-2*P,bh=bot-top;

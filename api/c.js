@@ -1,5 +1,5 @@
 // Share page for one coin: crawlers read the per-coin card, people are sent on to the screener with the coin open.
-const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network';
+const SITE = process.env.SITE_URL || 'https://alpharadar.org';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export default function handler(req, res) {

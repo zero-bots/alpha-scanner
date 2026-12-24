@@ -1,7 +1,7 @@
 // Telegram webhook for the ZeroBots Alpha Radar bot.
 // Env: TG_BOT_TOKEN (BotFather token), TG_WEBHOOK_SECRET (same value passed to setWebhook as secret_token).
-// Optional: SITE_URL (default https://alpha.zerobots.network).
-const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network';
+// Optional: SITE_URL (default https://alpharadar.org).
+const SITE = process.env.SITE_URL || 'https://alpharadar.org';
 // shortcut: per-instance memory, lost on cold start (the bot then asks the language again); move to a KV store if that annoys users.
 const LANGS = new Map();
 

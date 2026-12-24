@@ -37,7 +37,7 @@ export default async function handler(req, res) {
 
 // Health check: each data source the site depends on, with status and time taken. Never cached.
 async function health(req, res) {
-  const site = `https://${req.headers.host || 'alpha.zerobots.network'}`;
+  const site = `https://${req.headers.host || 'alpharadar.org'}`;
   const probe = async (name, url, ok) => {
     const t0 = Date.now();
     try { const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(12000) }); const j = await r.json(); return { name, ok: r.ok && ok(j), ms: Date.now() - t0 }; }
