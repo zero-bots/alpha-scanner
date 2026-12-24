@@ -7,7 +7,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PW || 'playwright');
-const base = process.argv[2] || 'https://alpha.zerobots.network';
+const base = process.argv[2] || 'https://alpharadar.org';
 const fails = [];
 const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 for (const [w, th, fo] of [1280, 1440, 1920, 2560, 390].flatMap((w) => ['light', 'dark'].map((th) => [w, th, 0])).concat([[1440, 'dark', 1], [2560, 'light', 1]])) {

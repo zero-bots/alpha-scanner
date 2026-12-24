@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import * as P from '../lib/xposts.mjs';
 import { tweet } from '../lib/xpost.mjs';
 
-const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network';
+const SITE = process.env.SITE_URL || 'https://alpharadar.org';
 const LIST = 'https://www.binance.com/bapi/defi/v1/public/wallet-direct/buw/wallet/cex/alpha/all/token/list';
 const MODE = process.env.X_POST_MODE === 'live' ? 'live' : 'dry';
 const CAP = +process.env.X_MAX_POSTS_PER_DAY || 8;

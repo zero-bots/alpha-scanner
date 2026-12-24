@@ -7,11 +7,11 @@
 <meta name="description" content="ZeroBots Alpha Radar: a Binance Alpha Screener with live prices, 20 criteria, Top 6 potential coins, filters and pump/dump history. Real public API data. Research only, not financial advice.">
 <meta name="theme-color" content="#0A0C0F">
 <meta property="og:title" content="ZeroBots Alpha Radar · Binance Alpha Screener">
-<meta property="og:url" content="https://alpha.zerobots.network">
+<meta property="og:url" content="https://alpharadar.org">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://alpha.zerobots.network/brand/cover-alpha-radar/og-image_1200x630.png?v=4">
+<meta name="twitter:image" content="https://alpharadar.org/brand/cover-alpha-radar/og-image_1200x630.png?v=5">
 <meta property="og:description" content="Which Binance Alpha coins pass 20 criteria? Live prices, Top 6 potential, strict criteria learned from past pumps, pump/dump history. Real data.">
-<meta property="og:image" content="https://alpha.zerobots.network/brand/cover-alpha-radar/og-image_1200x630.png?v=4">
+<meta property="og:image" content="https://alpharadar.org/brand/cover-alpha-radar/og-image_1200x630.png?v=5">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -1959,7 +1959,7 @@ async function heatPng(){if(!DATA&&!MK.length)throw new Error("no data");
     g.fillStyle=ch==null?'#161b21':ch>=0?`rgba(46,204,113,${.18+.62*k})`:`rgba(255,107,90,${.18+.62*k})`;g.fillRect(x+1,y+1,w-2,h-2);
     if(w>54&&h>30){const fs=Math.max(12,Math.min(34,Math.min(w/5,h/3)));g.fillStyle='#fff';g.font=`700 ${fs}px Inter,sans-serif`;g.textAlign='center';g.fillText(t.symbol,x+w/2,y+h/2-(h>56?fs*.15:-fs*.35),w-8);
       if(h>56){g.font=`600 ${Math.max(11,fs*.62)}px "JetBrains Mono",monospace`;g.fillText((ch>=0?'+':'')+(ch??0).toFixed(1)+'%',x+w/2,y+h/2+fs*.75,w-8)}g.textAlign='left'}}
-  g.fillStyle='#9aa3b0';g.font='500 18px Inter,sans-serif';g.fillText(VI('alpha.zerobots.network · Information only, not financial advice','alpha.zerobots.network · Chỉ để tham khảo, không phải lời khuyên đầu tư'),40,872);
+  g.fillStyle='#9aa3b0';g.font='500 18px Inter,sans-serif';g.fillText(VI('alpharadar.org · Information only, not financial advice','alpharadar.org · Chỉ để tham khảo, không phải lời khuyên đầu tư'),40,872);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 $('#hmV').addEventListener('click',e=>{const b=e.target.closest('[data-hmv]');if(!b)return;HMV=b.dataset.hmv;store.set('zb.hmv',HMV);heat()});
@@ -1967,7 +1967,7 @@ $('#hmV').addEventListener('click',e=>{const b=e.target.closest('[data-hmv]');if
  $('#hmTog').addEventListener('click',()=>hmOpen($('#hmBody').hidden));
  document.addEventListener('click',e=>{if(e.target.closest('a[href="#heat"],[data-href="#heat"]'))hmOpen(true)},true);
  if(location.hash==='#heat')setTimeout(()=>hmOpen(true),0)}
-$('#hmShare').addEventListener('click',()=>shpOpen({title:VI('Share heatmap','Chia sẻ bản đồ nhiệt'),make:heatPng,text:()=>VI('Binance Alpha heatmap on Alpha Radar 👇','Bản đồ nhiệt Binance Alpha trên Alpha Radar 👇')+'\nalpha.zerobots.network/#heat',link:()=>'alpha.zerobots.network/#heat',name:()=>'alpha-heatmap.png',opts:[]}));
+$('#hmShare').addEventListener('click',()=>shpOpen({title:VI('Share heatmap','Chia sẻ bản đồ nhiệt'),make:heatPng,text:()=>VI('Binance Alpha heatmap on Alpha Radar 👇','Bản đồ nhiệt Binance Alpha trên Alpha Radar 👇')+'\nalpharadar.org/#heat',link:()=>'alpharadar.org/#heat',name:()=>'alpha-heatmap.png',opts:[]}));
 function t5log(){const el=$('#t5l');if(!el||!SERIES||!DATA)return;const R=[];
   for(const id in SERIES){const t=byId(id);for(const x of SERIES[id])if(x[3]&&x[2])R.push({t,id,d:x[0],p:x[2]})}
   R.sort((a,b)=>b.d.localeCompare(a.d)||(a.t&&b.t?b.t.total-a.t.total:0));
@@ -2675,7 +2675,7 @@ async function cmpImage(kind){const th=CTHM||(document.documentElement.dataset.t
     C.forEach((t,i)=>{const yy=y+i*RH;if(i%2){g.fillStyle=ln;g.globalAlpha=.35;g.fillRect(24,yy,W-48,RH);g.globalAlpha=1}icoPaint(g,IM[i],34,yy+RH/2-10,20,cmpCol(i),t.symbol);icoRing(g,34,yy+RH/2-10,20,cmpCol(i));g.fillStyle=ink;g.font="700 15px 'JetBrains Mono',monospace";g.textAlign='left';g.textBaseline='middle';g.fillText(t.symbol,62,yy+RH/2);
       g.font="500 14px 'JetBrains Mono',monospace";g.textAlign='right';K.forEach((c,j)=>{const v=c.s?c.s(t,i):null;g.fillStyle=v==null?ink:v>=0?up:dn;g.fillText(v!=null?sp(v,1):c.t?c.t(t,i):txt(c.f(t,i)),32+c0+(j+1)*cw-4,yy+RH/2)})});y+=C.length*RH+16}
   const lg=new Image();lg.src=dark?'/brand/alpha-logo-tile2.svg':'/brand/alpha-logo-tile2-light.svg';try{await lg.decode();const lh=20,lw=lg.naturalWidth/lg.naturalHeight*lh||100;g.globalAlpha=.75;g.drawImage(lg,32,H-36,lw,lh)}catch(_){}g.globalAlpha=.7;
-  g.fillStyle=mute;g.font="500 13px Inter,sans-serif";g.textAlign='right';g.textBaseline='top';g.fillText('alpha.zerobots.network · @BNBAlphaRadar',W-32,H-31);g.globalAlpha=1;
+  g.fillStyle=mute;g.font="500 13px Inter,sans-serif";g.textAlign='right';g.textBaseline='top';g.fillText('alpharadar.org · @BNBAlphaRadar',W-32,H-31);g.globalAlpha=1;
   let out=cv;if(Z){out=document.createElement('canvas');out.width=+Z[1];out.height=+Z[2];const q=out.getContext('2d'),k=Math.min(out.width/cv.width,out.height/cv.height);q.fillStyle=cs.getPropertyValue('--bg').trim()||(dark?'#0b0d10':'#f6f7f9');q.fillRect(0,0,out.width,out.height);q.imageSmoothingQuality='high';q.drawImage(cv,(out.width-cv.width*k)/2,(out.height-cv.height*k)/2,cv.width*k,cv.height*k)}
   return new Promise(r=>out.toBlob(r,'image/png'))}
 // autocomplete: symbol prefix first, then symbol/name contains
@@ -2724,7 +2724,7 @@ $('#cmps').addEventListener('touchmove',()=>{CZT1=null},{passive:true});
 // share text + deep link (restores coins, period, view, scale and image content)
 const cwUp=t=>Math.ceil(t/864e5)*864e5,d8=t=>cwISO(t).replace(/-/g,''),cmpWQ=()=>{if(czPP()){const E=Object.entries(CPW).filter(([k])=>CSERF.some(s=>s.sym===k));return E.length?'&w='+E.map(([k,[a,b]])=>encodeURIComponent(k)+':'+d8(cwUp(a))+'-'+d8(b)).join(','):''}return CWIN?`&w=${cwISO(cwUp(CWIN[0]))}_${cwISO(CWIN[1])}`:''};
 const cmpC=()=>CMP.map(byId).filter(Boolean).map(t=>encodeURIComponent(t.symbol)).join(','),cmpQ=()=>`&p=${CPER}&m=${({ov:'overlay',sm:'grid',cd:'candles'})[cmpMode()]}&s=${CSCL}&v=${CEXP}${cmpWQ()}`;
-function cmpLink(full=CINC){return `alpha.zerobots.network/compare?c=${cmpC()}${full?cmpQ():''}`}
+function cmpLink(full=CINC){return `alpharadar.org/compare?c=${cmpC()}${full?cmpQ():''}`}
 // address bar = ?c= only; period, mode, scale, view and zoom live in memory + localStorage (a reload of the same coins keeps them)
 function cmpURL(){if(!CMPON||!CMP.length)return;store.set('zb.cmpst',{c:cmpC(),q:cmpQ()});history.replaceState(history.state,'','/compare?c='+cmpC()+location.hash)}
 function cmpPost(){const S=CMP.map(byId).filter(Boolean).map(t=>t.symbol),n=S.length,lk=cmpLink(),tg=k=>S.slice(0,k).map(ctag).join(' ')+(k<n?VI(` +${n-k} more`,` +${n-k} coin nữa`):'');return xFit(k=>VI(`Comparing ${tg(k)} on Alpha Radar 👇`,`So sánh ${tg(k)} trên Alpha Radar 👇`)+'\n'+lk,n)}
@@ -2962,7 +2962,7 @@ ${ic(0,'#34C759','<rect x="4" y="7" width="9.5" height="8" rx="2" fill="#fff"/><
 <polygon points="128,73 246,26 246,95 128,93" fill="url(#a2-beam)"/><rect x="106" y="72" width="22" height="22" rx="5.5" fill="#0A0C0F"/><image href="/brand/icon-192.png" x="106" y="72" width="22" height="22" clip-path="url(#a2-zi)"/><rect x="104.8" y="70.8" width="24.4" height="24.4" rx="6.5" fill="none" stroke="#C6FF3D" stroke-width="1.6"/></g>
 <polygon points="133,74 246,30 246,91 133,92" fill="url(#a2-beam)" opacity=".7"/><rect x="0" y="84" width="150" height="42" fill="url(#a2-fade)"/><circle class="a2-pulse" cx="282.5" cy="60.5" r="56" fill="url(#a2-glow)"/><rect x="244" y="22" width="77" height="77" rx="18" fill="#0A0C0F"/><image href="/brand/icon-512.png" x="244" y="22" width="77" height="77" clip-path="url(#a2-big)"/><rect x="244" y="22" width="77" height="77" rx="18" fill="none" stroke="#C6FF3D" stroke-width="1.5" stroke-opacity=".8"/></svg>`}
 function a2Open(){if($('.a2-bg'))return;const ios=A2IOS,br=/CriOS/.test(navigator.userAgent)?'Chrome':/FxiOS/.test(navigator.userAgent)?'Firefox':'Safari',SH='M12 3v12M8 7l4-4 4 4M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16',PL='M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 8.5v7M8.5 12h7';
-  const safari=`<div class="a2-pic" aria-hidden="true"><div class="a2-url"><span class="a2-aa">AA</span><span class="a2-dom"><svg width="7.8" height="9.5" viewBox="0 0 9 11"><path d="M2.2 4.6V3.3a2.3 2.3 0 0 1 4.6 0v1.3" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x=".5" y="4.4" width="8" height="6.1" rx="1.5" fill="currentColor"/></svg>alpha.zerobots.network</span>${a2i('M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5',15)}</div><div class="a2-tb">${a2i('M15 5l-7 7 7 7')}<span class="a2-off">${a2i('M9 5l7 7-7 7')}</span>${a2tgt(a2i(SH,22,2))}${a2i('M7 4h10a2 2 0 0 1 2 2v15l-7-4-7 4V6a2 2 0 0 1 2-2z')}${a2i('M8 8h11v11H8zM5 15V6a1 1 0 0 1 1-1h9')}</div></div>`;
+  const safari=`<div class="a2-pic" aria-hidden="true"><div class="a2-url"><span class="a2-aa">AA</span><span class="a2-dom"><svg width="7.8" height="9.5" viewBox="0 0 9 11"><path d="M2.2 4.6V3.3a2.3 2.3 0 0 1 4.6 0v1.3" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x=".5" y="4.4" width="8" height="6.1" rx="1.5" fill="currentColor"/></svg>alpharadar.org</span>${a2i('M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5',15)}</div><div class="a2-tb">${a2i('M15 5l-7 7 7 7')}<span class="a2-off">${a2i('M9 5l7 7-7 7')}</span>${a2tgt(a2i(SH,22,2))}${a2i('M7 4h10a2 2 0 0 1 2 2v15l-7-4-7 4V6a2 2 0 0 1 2-2z')}${a2i('M8 8h11v11H8zM5 15V6a1 1 0 0 1 1-1h9')}</div></div>`;
   const share=`<div class="a2-pic" aria-hidden="true"><div class="a2-list"><div class="a2-row"><span>${VI('Find on Page','Tìm trên trang')}</span>${a2i('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20',18)}</div><div class="a2-row a2-on"><span>${VI('Add to Home Screen','Thêm vào MH chính')}</span>${a2tgt(a2i(PL,22,2))}</div></div></div>`;
   const steps=ios?`<div class="a2-s"><p><span class="a2-n">01</span>${br==='Safari'?VI('In your Safari browser menu, tap the <b>Share icon</b>','Trên menu trình duyệt Safari, bấm <b>biểu tượng Chia sẻ</b>'):VI(`In ${br}, tap the <b>Share icon</b> in the address bar`,`Trong ${br}, bấm <b>biểu tượng Chia sẻ</b> ở thanh địa chỉ`)}</p>${safari}</div><div class="a2-s"><p><span class="a2-n">02</span>${VI('Choose <b>Add to Home Screen</b> in the options.','Chọn <b>Thêm vào Màn hình chính</b> trong danh sách.')}</p>${share}</div>`
     :BIP?`<button type="button" class="btn a2-go" id="a2go">${VI('Install Alpha Radar','Cài Alpha Radar')}</button>`

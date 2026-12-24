@@ -6,7 +6,7 @@ import { execSync, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
-const SITE = 'https://alpha.zerobots.network';
+const SITE = 'https://alpharadar.org';
 const FILE = '.setup-key';
 const sh = (cmd, input) => spawnSync(cmd, { shell: true, input, encoding: 'utf8', stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'] });
 

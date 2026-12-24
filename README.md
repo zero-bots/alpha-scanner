@@ -1,6 +1,6 @@
 # ZeroBots Alpha Radar
 
-**Binance Alpha screener** · Live: https://alpha.zerobots.network · English by default, Vietnamese with the EN/VI button (or `?lang=vi`).
+**Binance Alpha screener** · Live: https://alpharadar.org · English by default, Vietnamese with the EN/VI button (or `?lang=vi`).
 
 Scores every coin that trades on both Binance Alpha and Binance Futures against 20 criteria, shows live prices (Binance Futures WebSocket, 10 s REST fallback), a Top 5 by a public potential formula, pump/dump history and candlestick charts.
 

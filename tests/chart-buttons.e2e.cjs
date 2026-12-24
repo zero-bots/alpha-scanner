@@ -2,7 +2,7 @@
 // Run: node tests/chart-buttons.e2e.cjs [baseUrl]   (default http://127.0.0.1:5178, api proxied to live)
 const PW = process.env.PW || 'C:/Users/khanhuet/AppData/Roaming/npm/node_modules/@playwright/cli/node_modules/playwright';
 const { chromium, webkit, devices } = require(PW);
-const BASE = process.argv[2] || 'http://127.0.0.1:5178', LIVE = 'https://alpha.zerobots.network';
+const BASE = process.argv[2] || 'http://127.0.0.1:5178', LIVE = 'https://alpharadar.org';
 const COINS = ['IDOL', 'STAR', '雪球'];
 (async () => {
   let fails = 0;

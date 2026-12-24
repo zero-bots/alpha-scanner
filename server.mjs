@@ -1,4 +1,4 @@
-// Plain Node host (Render free, Singapore) for alpha.zerobots.network: static files from dist/ (node scripts/dist.mjs)
+// Plain Node host (Render free, Singapore) for alpharadar.org: static files from dist/ (node scripts/dist.mjs)
 // plus /api/* and /c/* through the same Vercel-style handlers (netlify/functions/api.mjs). No CDN in front on Render free,
 // so public s-maxage / stale-while-revalidate responses are cached here in memory, as Vercel's edge did.
 import http from 'node:http';
@@ -61,7 +61,7 @@ async function file(pathname) {
 
 const server = http.createServer(async (req, res) => {
   try {
-    const u = new URL(req.url, `https://${req.headers.host || 'alpha.zerobots.network'}`);
+    const u = new URL(req.url, `https://${req.headers.host || 'alpharadar.org'}`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/c/')) {
       const chunks = []; for await (const c of req) chunks.push(c);

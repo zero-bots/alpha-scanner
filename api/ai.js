@@ -2,7 +2,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 const AKEY = process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KE; // the Vercel variable may be named ANTHROPIC_API_KE
 
-const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network';
+const SITE = process.env.SITE_URL || 'https://alpharadar.org';
 const MAX_PER_DAY = 30;
 // shortcut: per-instance counter (the CDN cache below is the real limiter); use a KV store for a hard global cap.
 let day = '', calls = 0;

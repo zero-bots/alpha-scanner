@@ -2,7 +2,7 @@
 // Usage (PowerShell): $env:TG_BOT_TOKEN='...'; $env:TG_WEBHOOK_SECRET='...'; node scripts/tg-setup.mjs
 // Use the same TG_WEBHOOK_SECRET as the Vercel env var. Never commit the token.
 const { TG_BOT_TOKEN: TOKEN, TG_WEBHOOK_SECRET: SECRET } = process.env;
-const SITE = process.env.SITE_URL || 'https://alpha.zerobots.network';
+const SITE = process.env.SITE_URL || 'https://alpharadar.org';
 if (!TOKEN || !SECRET) { console.error('Set TG_BOT_TOKEN and TG_WEBHOOK_SECRET first.'); process.exit(1); }
 
 import { T } from '../lib/tgtexts.mjs';

@@ -6,7 +6,7 @@ const base=process.argv[2],tag=process.argv[3],shot=process.argv[4]!=='noshot',l
 for(const [dev,pwa] of [['iPhone 13',0],['iPhone SE',0],['iPhone 13',1]])for(const th of ['light','dark'])for(const pg of ['/t/TAIKO','/t/TMX','/']){
  const ctx=await wk.newContext({...pw.devices[dev],serviceWorkers:'block',colorScheme:th});const p=await ctx.newPage();
  await p.addInitScript(([t,pwa])=>{localStorage.setItem('zb.a2','1');localStorage.setItem('zb.alpha.theme',t);if(pwa){const m=window.matchMedia;window.matchMedia=q=>q.includes('standalone')?{matches:true,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:m.call(window,q)}},[th,pwa]);
- if(local){await p.route(/127\.0\.0\.1:5178\/api\//,async r=>{try{r.fulfill({response:await p.request.fetch(r.request().url().replace('http://127.0.0.1:5178','https://alpha.zerobots.network'))})}catch(e){r.abort()}});
+ if(local){await p.route(/127\.0\.0\.1:5178\/api\//,async r=>{try{r.fulfill({response:await p.request.fetch(r.request().url().replace('http://127.0.0.1:5178','https://alpharadar.org'))})}catch(e){r.abort()}});
   await p.route(/127\.0\.0\.1:5178\/t\//,async r=>r.fulfill({response:await p.request.fetch('http://127.0.0.1:5178/index.html')}));}
  await p.goto(base+pg);await p.waitForTimeout(7000);
  const H=await p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);
