@@ -62,6 +62,7 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
 .foot{margin-top:28px;font-size:12px}
 @media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 360px}.gal{grid-column:1/-1}.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
 @media(max-width:780px){.app{grid-template-columns:minmax(0,1fr)}.pv{position:static}#cv{max-height:60vh}.tl{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+html.emb #gal,html.emb header,html.emb h1,html.emb #lead,html.emb #foot,html.emb #dlall,html.emb #cp{display:none}html.emb main{padding:0 0 8px}html.emb .app{margin-top:0}html.emb body{background:transparent}html.emb .fld:has(#vars){display:none}@media(max-width:780px){html.emb .tl{display:flex;flex-direction:row;overflow-x:auto;scrollbar-width:none}html.emb .tl::-webkit-scrollbar{display:none}html.emb .tl button{width:auto;flex:none;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -136,6 +137,7 @@ const TPL=[
  {id:'top5',cat:'data',kind:'list',en:'Daily Top 6',vi:'Top 6 mỗi ngày',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
   d:{en:{badge:"Today's Top 6",kicker:'ALPHA RADAR',title:"Today's Top 6",title2:'on Binance Alpha',sub:'Scored on 20 criteria learned from past big pumps. Coins up more than 50% in 7 days are left out.'},
      vi:{badge:'Top 6 hôm nay',kicker:'ALPHA RADAR',title:'Top 6 hôm nay',title2:'trên Binance Alpha',sub:'Chấm điểm theo 20 tiêu chí học từ các đợt pump lớn. Coin đã tăng hơn 50% trong 7 ngày bị loại.'}}},
+ {id:'onchain',cat:'data',kind:'list',adm:1,en:'From the admin page',vi:'Số liệu chọn từ trang admin',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),d:{en:{},vi:{}}},
  {id:'almost',cat:'data',kind:'list',en:'Almost Top 6',vi:'Sắp vào Top 6',fmts:ALL,f:F('badge','kicker','title','title2','sub',ROWS),
   d:{en:{badge:'Watchlist',kicker:'ALPHA RADAR',title:'Close to Top 6',title2:'today',sub:'Next in line by score. Not in Top 6 yet.'},
      vi:{badge:'Theo dõi',kicker:'ALPHA RADAR',title:'Sắp vào Top 6',title2:'hôm nay',sub:'Xếp ngay sau Top 6 theo điểm. Chưa vào Top 6.'}}},
@@ -218,10 +220,11 @@ const TPL=[
   d:{en:{badge:'Telegram bot',kicker:'@ZEROBOTSALPHABOT',title:'Alpha Radar',title2:'in your Telegram',sub:'Free. English by default, /lang for Vietnamese.',rows:'Daily Top 6 | on\nNew Alpha listings | on\nAirdrop & TGE alerts | on\nPump alerts | on\nCoin lookup: send a symbol | on\nWatchlist alerts | off'},
      vi:{badge:'Bot Telegram',kicker:'@ZEROBOTSALPHABOT',title:'Alpha Radar',title2:'ngay trong Telegram',sub:'Miễn phí. Mặc định tiếng Anh, gõ /lang để chuyển tiếng Việt.',rows:'Top 6 mỗi ngày | on\nCoin mới lên Alpha | on\nBáo Airdrop & TGE | on\nCảnh báo pump | on\nTra coin: gửi mã coin | on\nBáo theo danh sách theo dõi | off'}}}];
 const BY=Object.fromEntries(TPL.map(t=>[t.id,t]));
+const EMB=self!==top&&new URLSearchParams(location.search).has('embed'); // shown inside /studio/admin
 const CATS={data:['Live data','Dữ liệu trực tiếp'],drop:['Airdrop & TGE','Airdrop & TGE'],brand:['Brand & updates','Thương hiệu & cập nhật'],social:['Community','Cộng đồng']};
 
 // ---------- state ----------
-const KEY='zb.studio';
+const KEY=EMB?'zb.studio.adm':'zb.studio';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const S=Object.assign({tpl:'top5',fmt:'x',lang:UI,theme:'dark',bg:'grid',acc:'',scale:100,align:'left',logo:1,built:1,badge:1,url:1,nfa:1,date:1,icons:1,tags:1,tab:'text'},saved.s||{});
 const V=saved.v||{};      // user edits: V[tpl.lang][field]
@@ -344,7 +347,7 @@ function coinLive(){
 
 // ---------- canvas drawing ----------
 const cv=$('#cv'),IMG={};
-function img(src){if(!src)return null;if(IMG[src])return IMG[src].complete&&IMG[src].naturalWidth?IMG[src]:null;const i=new Image();i.decoding='async';i.onload=()=>render();i.src=src;IMG[src]=i;return null}
+function img(src){if(!src)return null;if(IMG[src])return IMG[src].complete&&IMG[src].naturalWidth?IMG[src]:null;const i=new Image();i.decoding='async';i.onload=()=>{render();const a=window.__studio&&window.__studio.loaded;if(a)a()};i.src=src;IMG[src]=i;return null}
 const LOGO='/favicon.svg';
 function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function font(c,w,s,fam){c.font=`${w} ${Math.round(s)}px ${fam}`}
@@ -531,17 +534,18 @@ function draw(c,W,H){
     if(tp.kind==='hero')radar(c,pb.x,pb.y,pb.w,pb.h,th,U);else PANEL[tp.kind](c,pb,th,U);
   }
 }
-let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const f=FMT[S.fmt];cv.width=f.w;cv.height=f.h;draw(cv.getContext('2d'),f.w,f.h);caption()})}
+let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const f=FMT[S.fmt];cv.width=f.w;cv.height=f.h;draw(cv.getContext('2d'),f.w,f.h);caption();if(window.__studio&&window.__studio.changed)window.__studio.changed()})}
 
 // ---------- captions (post text) ----------
 const TAGS='#BinanceAlpha #BNBChain';
-function capGen(l){
+function capGen(l,short){
   const vi=l==='vi',g=k=>get(k,S.tpl,l),R=cells(g('rows')),NFA='';
   const rows=R.map((r,i)=>`${i+1}. $${(r[0]||'').replace('$','')} · ${r[1]||''}`).join('\n');
   const C=cells(g('cards')).map(r=>`${r[0]}: ${r[1]}${r[2]?' ('+r[2]+')':''}`).join('\n');
   const st=cells(g('steps')).map((r,i)=>`${i+1}. ${r[0]}: ${r[1]||''}`).join('\n');
   const t={
    top5:vi?`Top 6 hôm nay trên Alpha Radar:\n\n${rows}\n\nChấm điểm từ dữ liệu Binance Alpha. Coin đã tăng hơn 50% trong 7 ngày bị loại.\n\n${NFA}`:`Today's Top 6 on Alpha Radar:\n\n${rows}\n\nScored on Binance Alpha data. Coins already up more than 50% in 7 days are left out.\n\n${NFA}`,
+   onchain:vi?`${g('title')} ${g('title2')}\n\n${rows}\n\n${g(short?'when':'sub')}`:`${g('title')} ${g('title2')}\n\n${rows}\n\n${g(short?'when':'sub')}`,
    almost:vi?`Sắp vào Top 6 hôm nay:\n\n${rows}\n\nXếp ngay sau Top 6 theo điểm.\n\n${NFA}`:`Close to Top 6 today:\n\n${rows}\n\nNext in line by score.\n\n${NFA}`,
    movers:vi?`Biến động 24h lớn nhất trên Binance Alpha:\n\n${rows}\n\nBiến động lớn có thể đảo chiều rất nhanh.\n\n${NFA}`:`Biggest 24h moves on Binance Alpha:\n\n${rows}\n\nMoves this big can reverse fast.\n\n${NFA}`,
    listings:vi?`Coin mới lên Binance Alpha:\n\n${rows}\n\nTự tìm hiểu kỹ trước khi giao dịch.`:`New on Binance Alpha:\n\n${rows}\n\nDo your own research before you trade.`,
@@ -586,14 +590,14 @@ function warn(){const el=$('#warn');if(!el)return;const tp=BY[S.tpl],bad=[];for(
 
 // ---------- UI ----------
 function gal(){
-  $('#gal').innerHTML=Object.entries(CATS).map(([k,[en,vi]])=>`<h3>${T(en,vi)}</h3><div class="tl">${TPL.filter(t=>t.cat===k).map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${S.tpl===t.id}"><b>${esc(T(t.en,t.vi))}</b><span>${t.kind==='list'||k==='data'||t.id==='milestone'||(k==='drop'&&t.kind==='stats')?T('Live data · ','Dữ liệu thật · '):''}${t.fmts.length} ${T('sizes','khổ')}</span></button>`).join('')}</div>`).join('');
+  $('#gal').innerHTML=Object.entries(CATS).map(([k,[en,vi]])=>`<h3>${T(en,vi)}</h3><div class="tl">${TPL.filter(t=>t.cat===k&&(!t.adm||EMB)).map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${S.tpl===t.id}"><b>${esc(T(t.en,t.vi))}</b><span>${t.kind==='list'||k==='data'||t.id==='milestone'||(k==='drop'&&t.kind==='stats')?T('Live data · ','Dữ liệu thật · '):''}${t.fmts.length} ${T('sizes','khổ')}</span></button>`).join('')}</div>`).join('');
 }
 function textTab(){
   const tp=BY[S.tpl];
   $('#tp-text').innerHTML=`<h3>${T('Text on the image','Chữ trên ảnh')} · ${esc(T(tp.en,tp.vi))}</h3>`+tp.f.map(([k,ty,en,vi])=>{const v=get(k),id='f-'+k,lv=isLive(k)?`<span class="live">${T('LIVE','DỮ LIỆU THẬT')}</span>`:'';
     return `<div class="fld"><label for="${id}">${esc(T(en,vi))}${lv}</label>${ty==='text'?`<input type="text" id="${id}" data-k="${k}" value="${esc(v)}">`:`<textarea id="${id}" data-k="${k}" spellcheck="false">${esc(v)}</textarea>${ty==='rows'||ty==='cards'?`<div class="h">${T('One per line. Use | between parts.','Mỗi dòng một mục. Dùng | để tách các phần.')}</div>`:''}`}</div>`}).join('')
     +`<div class="fld"><label for="vars">${T('Shared values','Giá trị dùng chung')}</label><textarea id="vars" spellcheck="false" placeholder="price = $0.0273">${esc(VARS)}</textarea><div class="h">${T('One per line: name = value. Write {name} in any text box or the post text and it fills in everywhere. Built in: {date} {coins} {top1} {since}, and any field of this template, e.g. {title}.','Mỗi dòng: tên = giá trị. Gõ {tên} vào bất kỳ ô chữ nào là tự điền ở mọi chỗ, cả trong bài đăng. Có sẵn: {date} {coins} {top1} {since}, và mọi ô của mẫu này, ví dụ {title}.')}</div></div>`
-    +`<div class="bar"><button class="btn" type="button" id="reset">${T('Reset text','Về chữ mặc định')}</button><button class="btn" type="button" id="refresh">${T('Refresh live data','Tải lại dữ liệu')}</button></div>`;
+    +`<div class="bar">${tp.adm?'':`<button class="btn" type="button" id="reset">${T('Reset text','Về chữ mặc định')}</button>`}<button class="btn" type="button" id="refresh">${T('Refresh live data','Tải lại dữ liệu')}</button></div>`;
 }
 function seg(name,opts,cur,dis){return `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v,l])=>`<button type="button" data-s="${name}" data-v="${v}" aria-pressed="${String(cur)===String(v)}"${dis&&dis(v)?' disabled':''}>${esc(l)}</button>`).join('')}</div>`}
 function styleTab(){
@@ -618,7 +622,7 @@ function postTab(){
   caption();
 }
 function tabs(){
-  $('#tabs').innerHTML=[['text',T('Text','Chữ')],['style',T('Settings','Cài đặt')],['post',T('Post text','Nội dung đăng')]].map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('');
+  $('#tabs').innerHTML=[['text',T('Text','Chữ')],['style',T('Settings','Cài đặt')],...(EMB?[]:[['post',T('Post text','Nội dung đăng')]])].map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('');
   for(const k of ['text','style','post'])$('#tp-'+k).hidden=S.tab!==k;
 }
 function chrome(){
@@ -655,11 +659,24 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 
 // deep link: /studio?t=top5&f=sq&l=vi
 const Q=new URLSearchParams(location.search);if(BY[Q.get('t')])S.tpl=Q.get('t');if(FMT[Q.get('f')])S.fmt=Q.get('f');if(Q.get('l')==='en'||Q.get('l')==='vi')S.lang=Q.get('l');
-if(!BY[S.tpl])S.tpl='top5';if(!BY[S.tpl].fmts.includes(S.fmt))S.fmt=BY[S.tpl].fmts[0];
+if(!BY[S.tpl]||(BY[S.tpl].adm&&!EMB))S.tpl='top5';if(EMB){document.documentElement.classList.add('emb');if(S.tab==='post')S.tab='text'}if(!BY[S.tpl].fmts.includes(S.fmt))S.fmt=BY[S.tpl].fmts[0];
 img(LOGO);all();
 Promise.all(['700 40px "Space Grotesk"','600 40px "Space Grotesk"','400 20px Inter','600 20px Inter','700 20px Inter','700 20px "JetBrains Mono"','500 20px "JetBrains Mono"'].map(f=>document.fonts.load(f).catch(()=>0))).then(render);
-loadData().then(()=>textTab());
-window.__studio={S,TPL,FMT,render,blobOf,xlen};
+const READY=loadData().then(()=>textTab(),()=>0);
+const sym=t=>{if(SYMT[t])symLive(t);if(t==='coin')coinLive()}; // figures of the coin a template is about
+window.__studio={S,TPL,FMT,render,blobOf,xlen,
+  // for /studio/admin: fill a template, read the post texts, draw the image in one language
+  fill(id,en,vi){for(const [l,o] of [['en',en],['vi',vi]])V[id+'.'+l]={...o};if(SYMT[id])symLive(id);if(id==='coin')coinLive();pickTpl(id)},
+  caps:l=>({tg:capGen(l),x:capGen(l,1)}),lang(l){S.lang=l;save();styleTab();textTab();render()},bad:()=>{warn();return $('#warn').hidden?'':$('#warn').textContent},
+  image(l){const o=S.lang;S.lang=l;try{return blobOf(S.fmt)}finally{S.lang=o}}, // drawn before it returns, so S is back at once
+  // the admin library: every template (or saved post it = {tpl,v,s}) as small pictures and texts, without touching what is being edited
+  ready:READY,list:()=>TPL.filter(t=>!t.adm).map(t=>({id:t.id,cat:t.cat,name:t.vi})),
+  peek(id,it){const o={...S},tid=it?it.tpl:id;if(!BY[tid])return null;const ks=[tid+'.en',tid+'.vi'],ov=ks.map(k=>V[k]);
+    try{S.tpl=tid;if(it){V[ks[0]]=it.v.en;V[ks[1]]=it.v.vi;Object.assign(S,it.s)}else{delete V[ks[0]];delete V[ks[1]]}sym(tid);if(!BY[tid].fmts.includes(S.fmt)||!it)S.fmt=BY[tid].fmts[0];
+      const r={};for(const l of ['en','vi']){S.lang=l;const F=FMT[S.fmt],k=800/Math.max(F.w,F.h),c=document.createElement('canvas');c.width=Math.round(F.w*k);c.height=Math.round(F.h*k);draw(c.getContext('2d'),c.width,c.height);r[l]={img:new Promise(q=>c.toBlob(q,'image/png')),tg:capGen(l),x:capGen(l,1)}}return r}
+    finally{Object.assign(S,o);ks.forEach((k,i)=>{if(ov[i])V[k]=ov[i];else delete V[k]});sym(tid)}},
+  open(id,it){const t=it?it.tpl:id;for(const l of ['en','vi']){if(it)V[t+'.'+l]={...it.v[l]};else delete V[t+'.'+l]}if(it)Object.assign(S,it.s);sym(t);pickTpl(t)},
+  state(){const s={};for(const k of ['fmt','theme','bg','acc','scale','align','logo','built','badge','url','nfa','date','icons'])s[k]=S[k];return{tpl:S.tpl,v:{en:{...V[S.tpl+'.en']},vi:{...V[S.tpl+'.vi']}},s}}};
 })();
 </script>
 </body>

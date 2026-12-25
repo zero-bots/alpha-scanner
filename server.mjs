@@ -54,7 +54,7 @@ async function file(pathname) {
   if (p.startsWith('..')) return null;
   const tries = [p, p + '.html', join(p, 'index.html')];
   if (p === '' || p === '.') tries.unshift('index.html');
-  if (/^(t[\\/].+|compare)$/.test(p)) tries.unshift('index.html'); // vercel.json rewrites
+  if (/^(t[\\/].+|compare|tge)$/.test(p)) tries.unshift('index.html'); // vercel.json rewrites
   for (const t of tries) { const f = join(ROOT, t); try { if ((await stat(f)).isFile()) return f; } catch { /* next */ } }
   return null;
 }
@@ -84,6 +84,37 @@ const server = http.createServer(async (req, res) => {
     res.end(JSON.stringify({ error: 'server error' }));
   }
 });
+// Telegram alerts from this process every 10 minutes on the clock: GitHub's schedule really ran 35-75 minutes apart (12/2026).
+const STEP = 300000, ALERT_STEP = 600000;
+export const nextTick = (now, step = STEP) => (Math.floor(now / step) + 1) * step;
+export function alertTimer(env, call = api) {
+  if (!env.TG_BOT_TOKEN || !env.TG_WEBHOOK_SECRET || !env.ALPHA_DATA_TOKEN || env.TG_ALERT_TIMER === 'off') return null;
+  let busy = false, id;
+  const run = async () => {
+    if (busy) return; // never overlap a slow tick
+    busy = true;
+    try {
+      const r = await call(new Request('https://alpharadar.org/api/tg-alerts', { method: 'POST', headers: { 'x-cron-secret': env.TG_WEBHOOK_SECRET } }));
+      if (r.status !== 200) console.error('alert tick', r.status);
+    } catch (e) { console.error('alert tick', e.message); } finally { busy = false; }
+  };
+  const plan = () => { const at = nextTick(Date.now(), ALERT_STEP); id = setTimeout(() => { run(); plan(); }, at - Date.now() + 1000); };
+  plan();
+  return { run, stop: () => clearTimeout(id) };
+}
+// Scheduled posts (lib/autopost.mjs), on the same 5-minute clock: 20:00, 20:05, 22:00 Vietnam time, new tokens, airdrops and their claim reminders
+export function postTimer(env, load = () => import('./lib/autopost.mjs')) {
+  if (!env.TG_BOT_TOKEN || !env.ALPHA_DATA_TOKEN || env.AUTOPOST_TIMER === 'off') return null;
+  let busy = false, id;
+  const run = async (at) => {
+    if (busy) return;
+    busy = true;
+    try { await (await load()).tick(at); } catch (e) { console.error('autopost tick', e.message); } finally { busy = false; }
+  };
+  const plan = () => { const at = nextTick(Date.now()); id = setTimeout(() => { run(at); plan(); }, at - Date.now() + 1500); };
+  plan();
+  return { run, stop: () => clearTimeout(id) };
+}
 // listen only when PORT is set (pm2/Render set it; tests import ttl without a server). pm2 hides argv[1], so no main-module check
-if (process.env.PORT) server.listen(process.env.PORT || 10000, () => console.log('alpha listening on', process.env.PORT || 10000));
+if (process.env.PORT) server.listen(process.env.PORT || 10000, () => { console.log('alpha listening on', process.env.PORT || 10000); alertTimer(process.env); postTimer(process.env); });
 export default server;

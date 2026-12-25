@@ -1,5 +1,6 @@
 // Netlify host (Vercel team paused 2026-12-17): one function serves every /api/* route and /c/:sym with the unchanged
 // Vercel-style handlers in api/*.js, through a small req/res shim. Same URLs and the same rewrites as vercel.json.
+import admin from '../../api/admin.js';
 import ai from '../../api/ai.js';
 import airdrops from '../../api/airdrops.js';
 import ask from '../../api/ask.js';
@@ -12,7 +13,7 @@ import scan from '../../api/scan.js';
 import tg from '../../api/tg.js';
 import { GET as og } from '../../api/og.js';
 
-const H = { ai, airdrops, ask, c, holders, icon, list, risk, scan, tg };
+const H = { admin, ai, airdrops, ask, c, holders, icon, list, risk, scan, tg };
 // vercel.json rewrites
 const ALIAS = { health: ['list', { health: '1' }], cgmc: ['list', { cgmc: '1' }], news: ['list', { news: '1' }], 'tg-channel': ['tg', { channel: '1' }], 'tg-alerts': ['tg', { alerts: '1' }], 'tg-setup': ['tg', { setup: '1' }] };
 

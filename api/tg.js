@@ -2,8 +2,9 @@
 // Env: TG_BOT_TOKEN (BotFather token), TG_WEBHOOK_SECRET (same value passed to setWebhook as secret_token).
 // Optional: SITE_URL (default https://alpharadar.org).
 const SITE = process.env.SITE_URL || 'https://alpharadar.org';
-// shortcut: per-instance memory, lost on cold start (the bot then asks the language again); move to a KV store if that annoys users.
+// Chat language: a memory cache over the private store (store.lang = { chatId: 'vi' }; English is the default and is not stored).
 const LANGS = new Map();
+const BOT = (process.env.TG_BOT_NAME || 'ZeroBotsAlphaBot').toLowerCase();
 
 const T = {
   en: {
@@ -51,6 +52,20 @@ const nf = (l, v, d = 0) => (+v).toLocaleString(loc(l), { minimumFractionDigits:
 const usd = (l, v) => (v == null ? '—' : v >= 1e9 ? '$' + nf(l, v / 1e9, 2) + 'B' : v >= 1e6 ? '$' + nf(l, v / 1e6, 1) + 'M' : '$' + nf(l, v / 1e3) + 'K');
 const price = (l, v) => (v == null ? '—' : '$' + (+v).toLocaleString(loc(l), { maximumSignificantDigits: 4 }));
 const futMult = (s) => (/^1000000/.test(s) ? 1e6 : /^(1000|1M)/.test(s) ? 1e3 : 1);
+async function langOf(chat) {
+  if (LANGS.has(chat)) return LANGS.get(chat);
+  if (!storeOn()) return 'en';
+  try {
+    const { data: s } = await load(), key = String(chat);
+    const l = (s.lang && s.lang[key]) || (s[key] && s[key].l) || 'en';
+    LANGS.set(chat, l); return l;
+  } catch (e) { console.error('lang read', e.message); return 'en'; } // not cached: the next message tries again
+}
+async function saveLang(chat, l) {
+  LANGS.set(chat, l);
+  if (!storeOn()) return;
+  try { await mutate((s) => setLang(s, chat, l), 'lang'); } catch (e) { console.error('lang save', e.message); }
+}
 const mark = (s) => (s === 'pass' ? '✅' : s === 'fail' ? '❌' : '❔');
 
 async function tg(method, body) {
@@ -165,7 +180,7 @@ async function subs(chat, l, cmd, args) {
   try {
     const key = String(chat);
     if (cmd === '/list') { const { data } = await load(); return send(chat, l, listText(data[key], l)); }
-    if (cmd === '/stop') { await mutate((d) => { if (!d[key]) return false; delete d[key]; }, 'stop'); return send(chat, l, vi ? 'Đã xoá toàn bộ dữ liệu của chat này.' : 'Deleted everything saved for this chat.'); }
+    if (cmd === '/stop') { await mutate((d) => { const had = d[key] || (d.lang && d.lang[key]); if (!had) return false; delete d[key]; if (d.lang) delete d.lang[key]; }, 'stop'); return send(chat, l, vi ? 'Đã xoá toàn bộ dữ liệu của chat này.' : 'Deleted everything saved for this chat.'); }
     let syms = new Set();
     if (cmd === '/watch' || cmd === '/alert') { const d = await data(); if (!d) return send(chat, l, T[l].down); syms = new Set(d.tokens.map((t) => t.symbol.toUpperCase())); }
     const r = command(cmd, args, l, syms);
@@ -178,13 +193,16 @@ async function subs(chat, l, cmd, args) {
   } catch (e) { console.error('subs', e.message); return send(chat, l, T[l].down); }
 }
 
-// POST /api/tg-alerts (rewrite to /api/tg?alerts=1), called by the 10-minute GitHub job. Auth: x-cron-secret = TG_WEBHOOK_SECRET.
+// POST /api/tg-alerts (rewrite to /api/tg?alerts=1), called every 10 minutes by server.mjs (the GitHub x-tick job also calls it, as a late backup). Auth: x-cron-secret = TG_WEBHOOK_SECRET.
 async function alertsTick(req, res) {
   const secret = process.env.TG_WEBHOOK_SECRET;
   if (req.method !== 'POST' || !secret || req.headers['x-cron-secret'] !== secret) return res.status(401).end();
   if (!storeOn()) return res.status(200).json({ ok: true, off: true });
   const d = await data();
   if (!d) return res.status(502).json({ ok: false });
+  // /api/scan may be up to an hour old (edge-style cache): price alerts and moves need the price of right now
+  const list = await fetch(SOURCES.alphaList, { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => null);
+  livePrices(d, list && list.data);
   const cf = await fetch('https://raw.githubusercontent.com/zero-bots/alpha-scanner/main/data/cexflow.json', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => null);
   d.noCex = !usable(cf); // stale or partial: keep the last list, send nothing
   if (!d.noCex) for (const t of d.tokens) { const c = String(t.chainId) === '56' && t.contract && cf.tokens[t.contract.toLowerCase()]; t.cexPct = c ? c.pct : 0; }
@@ -192,21 +210,21 @@ async function alertsTick(req, res) {
   let msgs = [];
   await mutate((s) => { const before = JSON.stringify(s); msgs = tick(s, d, drops); if (JSON.stringify(s) === before) return false; }, 'tick');
   for (const m of msgs) await tg('sendMessage', { chat_id: m.chat, text: m.text, parse_mode: 'HTML', disable_web_page_preview: true });
-  const reminders = await dropTick().catch((e) => { console.error('dropTick', e.message); return -1; });
-  res.status(200).json({ ok: true, sent: msgs.length, reminders });
+  res.status(200).json({ ok: true, sent: msgs.length });
 }
 
 import { load, mutate, storeOn } from '../lib/store.mjs';
+import { command, startPayload, listText, tick, livePrices, setLang, LIM } from '../lib/alerts.mjs';
+import { SOURCES } from '../lib/scan.mjs';
 import { usable } from '../lib/cexflow.mjs';
-import { command, startPayload, listText, tick, LIM } from '../lib/alerts.mjs';
 import setup from '../lib/tgsetup.mjs';
+import { canControl } from '../lib/cancontrol.mjs';
+import { isTeam, teamCmd, teamButton, draft, isDraftReply, showPosts, resultLines, place } from '../lib/teampanel.mjs';
 import channel from '../lib/tgchannel.mjs';
-import { parseDrop, xNew, xClaim, tgNew, tgClaim, xLen, claimDue, cardUrl, POLL_TG, POLL_X } from '../lib/drop.mjs';
+import { parseDrop } from '../lib/drop.mjs';
 
-// ---- /drop (owner only): preview → ✅ → Telegram channel (VI) + X outbox (EN, dry) ----
+// ---- /drop (owner or the team group): preview → ✅ → every connected place, through lib/autopost.mjs, which also sends the claim reminder ----
 const ADMINS = () => String(process.env.TG_ADMINS || '').split(',').map((x) => x.trim()).filter(Boolean);
-const CHANNEL = () => process.env.TG_CHANNEL || '@BNBAlphaRadar';
-const X_POLL_REPLY = () => (process.env.X_POLL_REPLY || 'on') !== 'off';
 async function lookup(sym) {
   try { const j = await fetch(SITE + '/api/list', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()); const T = j.tokens || j;
     const k = sym.normalize('NFC').toUpperCase(), t = T.find((x) => String(x.symbol).normalize('NFC').toUpperCase() === k);
@@ -224,9 +242,27 @@ async function futMark(sym) {
   } catch (e) { return null; }
 }
 const tgJ = (m, b) => fetch(`https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/${m}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then((r) => r.json());
-const tokLink = (sym) => `${SITE}/t/${encodeURIComponent(sym)}`;
+// lib/autopost.mjs owns what is posted and the switches; loaded on use so the rest of the bot works without it
+let AP;
+const autopost = async () => (AP ??= await import('../lib/autopost.mjs').catch((e) => { console.error('autopost', e.message); return null; }));
+export const useAutopost = (m) => { AP = m; }; // tests
+const tgFile = async (p) => { const r = await fetch(`https://api.telegram.org/file/bot${process.env.TG_BOT_TOKEN}/${p}`, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('không tải được ảnh từ Telegram'); return Buffer.from(await r.arrayBuffer()); };
+// /admin: the address of the web admin. The page itself asks for the owner wallet's signature, so the address is not a secret.
+let AUTH;
+export const useAuth = (m) => { AUTH = m; }; // tests
+async function adminCmd(m) {
+  const chat = m.chat.id, say = (text, button) => tg('sendMessage', { chat_id: chat, text, disable_web_page_preview: true, ...(button ? { reply_markup: { inline_keyboard: [[button]] } } : {}) });
+  if (!(await canControl(m.from && m.from.id))) return say('Bạn không có quyền vào trang admin.');
+  AUTH ??= await import('../lib/adminauth.mjs').catch((e) => { console.error('adminauth', e.message); return null; });
+  if (!AUTH) return say('Trang admin chưa sẵn sàng.');
+  const url = await AUTH.loginLink(m.from.id);
+  return say(`Trang admin: ${url}\n\nĐăng nhập bằng ví chủ, nên mở link này trong trình duyệt của app ví.`, { text: 'Mở trang admin', url });
+}
+const teamCtx = async () => ({ api: tgJ, file: tgFile, load, mutate, admins: ADMINS(), bot: BOT, ap: await autopost() });
+// the owner anywhere, or anyone inside the registered team group
+const mayPost = async (chat, from) => ADMINS().includes(String(from)) || (String(chat).startsWith('-') && storeOn() && isTeam((await load()).data, chat));
 async function dropCmd(chat, from, args) {
-  if (!ADMINS().includes(String(from))) return tg('sendMessage', { chat_id: chat, text: `/drop is for the channel owner. Your Telegram ID: ${from}` });
+  if (!(await mayPost(chat, from))) return tg('sendMessage', { chat_id: chat, text: `/drop is for the channel owner. Your Telegram ID: ${from}` });
   if (!storeOn()) return tg('sendMessage', { chat_id: chat, text: 'Storage is off (ALPHA_DATA_TOKEN missing).' });
   const r = parseDrop(args);
   if (r.error) return tg('sendMessage', { chat_id: chat, parse_mode: 'HTML', text: 'Cú pháp: <code>/drop MÃ ĐIỂM SỐ_LƯỢNG fcfs|fixed YYYY-MM-DD HH:MM [SỐ_SUẤT] [VN]</code>\nVí dụ: <code>/drop STRN 230 1500 fcfs 2026-12-13 12:00 5000</code>\nGiờ mặc định là UTC; thêm VN ở cuối nếu nhập giờ Việt Nam. Dùng - nếu chưa biết.' });
@@ -235,42 +271,27 @@ async function dropCmd(chat, from, args) {
   let id = (d.sym + '-' + d.t.toString(36)).replace(/[^\w-]/g, '').slice(0, 40) || 'd' + d.t.toString(36);
   // a repeat /drop for a drop already posted gets its own preview id, so the posted record (and its points/amount on /api/airdrops) is never reset to pending
   await mutate((s) => { s.drops = s.drops || {}; const o = s.drops[id]; if (o && (o.status === 'posted' || o.status === 'posting')) id = (id + '-' + Date.now().toString(36)).slice(0, 48); s.drops[id] = { ...d, status: 'pending', at: Date.now() }; }, 'drop ' + id);
-  const xa = xNew(d), xb = xClaim(d);
-  await tgJ('sendPhoto', { chat_id: chat, photo: cardUrl(SITE, d, 'new', 'vi'), caption: '🇻🇳 VI · kênh Telegram\n\n' + tgNew(d), parse_mode: 'HTML',
-    reply_markup: { inline_keyboard: [[{ text: '✅ Đăng lên kênh', callback_data: 'd:ok:' + id }, { text: '🗑 Huỷ', callback_data: 'd:no:' + id }]] } });
-  // EN version (for X and English readers, UTC) with its own card; still a draft until ✅ and the X API is on
-  await tgJ('sendPhoto', { chat_id: chat, photo: cardUrl(SITE, d, 'new', 'en'), caption: `🇬🇧 EN · X draft, not posted · ${xLen(xa)}/280\n\n${xa}`.slice(0, 1024) });
-  await tg('sendMessage', { chat_id: chat, text: `${info ? '' : '⚠ Không thấy mã này trong danh sách Binance Alpha: không có tên, logo, giá DEX.\n\n'}${xLen(xa) > 280 ? '⚠ Bài X EN dài quá 280 ký tự, cần rút gọn.\n\n' : ''}— Bài X nhắc 20 phút (EN) · ${xLen(xb)}/280:\n\n${xb}\n\n✅ đăng bản VI lên kênh Telegram và xếp bản EN vào hàng chờ X (chưa đăng thật cho tới khi bật X).` });
+  const ap = await autopost(); if (!ap) return tg('sendMessage', { chat_id: chat, text: 'Phần đăng bài chưa sẵn sàng.' });
+  const st = await ap.status(), pv = await ap.previewDrop(d), ctx = await teamCtx(), a = await showPosts(ctx, chat, pv.drop, st);
+  const go = ap.SINKS.filter((k) => (st.targets[k.key] || {}).connected && st.targets[k.key].on).map(place), off = st.paused || !(st.kinds.drop || {}).on;
+  const first = ap.SINKS.map((k) => pv.claim[k.key]).find((p) => p && p.text);
+  await tg('sendMessage', { chat_id: chat, disable_web_page_preview: true, text: [info ? null : '⚠ Không thấy mã này trong danh sách Binance Alpha: không có tên, logo, giá DEX.', a.text, first && `Tin nhắc trước giờ mở 20 phút:\n${first.text.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')}`,
+    off ? '⚠ Bài airdrop đang tắt trong /post, bật lại rồi mới đăng được.' : go.length ? `✅ sẽ đăng lên: ${go.join(', ')}.` : '⚠ Chưa có nơi đăng nào được bật.'].filter(Boolean).join('\n\n'),
+    reply_markup: { inline_keyboard: [[{ text: '✅ Đăng', callback_data: 'd:ok:' + id }, { text: '🗑 Huỷ', callback_data: 'd:no:' + id }]] } });
 }
 async function dropOk(q, id) {
   const chat = q.message.chat.id;
-  if (!ADMINS().includes(String(q.from.id))) return;
-  let d = null;
-  await mutate((s) => { const x = s.drops && s.drops[id]; if (!x || x.status !== 'pending') return false; d = x; x.status = 'posting'; }, 'drop posting ' + id);
-  if (!d) return tg('sendMessage', { chat_id: chat, text: 'Đợt này đã xử lý rồi.' });
-  const r = await tgJ('sendPhoto', { chat_id: CHANNEL(), photo: cardUrl(SITE, d, 'new', 'vi'), caption: tgNew(d), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'Xem trên Alpha Radar', url: tokLink(d.sym) }]] } });
-  await mutate((s) => { const x = s.drops[id]; x.status = r.ok ? 'posted' : 'pending'; if (r.ok) { x.postedAt = Date.now(); s.xOutbox = (s.xOutbox || []).concat({ at: Date.now(), kind: 'drop-new', id, text: xNew(d), image: cardUrl(SITE, d, 'new', 'en') }).slice(-50); } }, 'drop posted ' + id);
-  await tg('sendMessage', { chat_id: chat, text: r.ok ? `✅ Đã đăng lên ${CHANNEL()}. Bài X đã lưu nháp. Nhắc 20 phút trước giờ mở sẽ tự đăng.` : `Không đăng được: ${r.description || 'lỗi'}` });
+  if (!(await mayPost(chat, q.from.id))) return;
+  const ap = await autopost(), say = (text) => tg('sendMessage', { chat_id: chat, text, disable_web_page_preview: true });
+  if (!ap) return say('Phần đăng bài chưa sẵn sàng.');
+  const r = await ap.publishDrop(id, q.from.id).catch((e) => ({ error: e.message })); // takes the pending record first, so a double press posts once
+  return tg('sendMessage', { chat_id: chat, parse_mode: 'HTML', disable_web_page_preview: true, text: r.error ? `❌ ${esc(r.error)}` : ['Bài airdrop:', ...resultLines(ap.SINKS, r.results), '', 'Tin nhắc 20 phút trước giờ mở sẽ tự đăng ngay dưới các bài này.'].join('\n') });
 }
 async function dropNo(q, id) {
-  if (!ADMINS().includes(String(q.from.id))) return;
+  if (!(await mayPost(q.message.chat.id, q.from.id))) return;
   await mutate((s) => { const x = s.drops && s.drops[id]; if (!x || x.status !== 'pending') return false; x.status = 'cancelled'; }, 'drop cancel ' + id);
   await tg('sendMessage', { chat_id: q.message.chat.id, text: '🗑 Đã huỷ.' });
 }
-// called from the 10-minute alerts tick: the claim reminder (card + native poll) for posted drops
-async function dropTick() {
-  const now = Date.now(); let due = [];
-  await mutate((s) => { due = Object.entries(s.drops || {}).filter(([, d]) => claimDue(d, now)); if (!due.length) return false; for (const [, d] of due) d.claimAt = now; }, 'drop reminders');
-  for (const [id, d0] of due) {
-    const info = await lookup(d0.sym), d = { ...d0, price: info && info.price != null ? info.price : d0.price };
-    await tgJ('sendPhoto', { chat_id: CHANNEL(), photo: cardUrl(SITE, d, 'claim', 'vi'), caption: tgClaim(d), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'Xem trên Alpha Radar', url: tokLink(d.sym) }]] } });
-    await tgJ('sendPoll', { chat_id: CHANNEL(), question: POLL_TG.q, options: POLL_TG.o.map((text) => ({ text })), is_anonymous: true });
-    await mutate((s) => { s.xOutbox = (s.xOutbox || []).concat({ at: now, kind: 'drop-claim', id, text: xClaim(d), image: cardUrl(SITE, d, 'claim', 'en'), ...(X_POLL_REPLY() ? { replyPoll: { options: POLL_X, minutes: 60 } } : {}) }).slice(-50); }, 'x outbox ' + id);
-  }
-  return due.length;
-}
-
-
 export default async function handler(req, res) {
   if (req.query && req.query.setup) return setup(req, res); // /api/tg-setup rewrite (Hobby plan: 12 functions max)
   if (req.query && req.query.channel) return channel(req, res); // /api/tg-channel rewrite
@@ -283,17 +304,29 @@ export default async function handler(req, res) {
     const u = req.body || {};
     if (u.callback_query) {
       const q = u.callback_query, m = /^l:(en|vi):?(.*)$/.exec(q.data || ''), dm = /^d:(ok|no):(.+)$/.exec(q.data || '');
+      if (/^p:/.test(q.data || '') && q.message) { await teamButton(await teamCtx(), q); return res.status(200).json({ ok: true }); }
       await tg('answerCallbackQuery', { callback_query_id: q.id });
       if (dm && q.message) { await (dm[1] === 'ok' ? dropOk : dropNo)(q, dm[2]); return res.status(200).json({ ok: true }); }
       if (m && q.message) {
-        const chat = q.message.chat.id; LANGS.set(chat, m[1]);
+        const chat = q.message.chat.id; await saveLang(chat, m[1]);
         await run(chat, m[1], m[2] && m[2] !== '/start' && m[2] !== '/lang' ? m[2] : '/help');
       }
+    } else if (u.message && u.message.migrate_to_chat_id) { // Telegram gives a group a new id when it becomes a supergroup
+      if (storeOn()) await mutate((s) => { if (!isTeam(s, u.message.chat.id)) return false; s.team.chat = u.message.migrate_to_chat_id; }, 'team moved');
+    } else if (u.message && storeOn() && (/^\/new(@\w+)?(\s|$)/i.test(u.message.text || u.message.caption || '') || isDraftReply(u.message, BOT))) {
+      const to = /^\/new@(\w+)/i.exec(u.message.text || u.message.caption || '');
+      if (!to || to[1].toLowerCase() === BOT) await draft(await teamCtx(), u.message);
     } else if (u.message && typeof u.message.text === 'string') {
       const chat = u.message.chat.id, text = u.message.text, cmd = text.trim().split(/\s+/)[0].toLowerCase().replace(/@.*$/, '');
-      const l = LANGS.get(chat);
+      const group = String(chat).startsWith('-'), to = /^\S+@(\w+)/.exec(text.trim());
+      if (group && (text.trim()[0] !== '/' || (to && to[1].toLowerCase() !== BOT))) return res.status(200).json({ ok: true }); // people talking, or another bot's command
+      if (cmd === '/admin' || (cmd === '/start' && text.trim().split(/\s+/)[1] === 'admin')) { await adminCmd(u.message); return res.status(200).json({ ok: true }); }
+      if (cmd === '/team' || cmd === '/post') {
+        if (storeOn()) await teamCmd(await teamCtx(), u.message, cmd); else await tg('sendMessage', { chat_id: chat, text: 'Storage is off (ALPHA_DATA_TOKEN missing).' });
+        return res.status(200).json({ ok: true });
+      }
       if (cmd === '/drop') { await dropCmd(chat, u.message.from && u.message.from.id, text.trim().split(/\s+/).slice(1)); return res.status(200).json({ ok: true }); }
-      await run(chat, l || 'en', text);
+      await run(chat, await langOf(chat), text);
     }
   } catch (e) { console.error('tg', e); }
   res.status(200).json({ ok: true }); // always 200 so Telegram does not retry forever

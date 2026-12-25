@@ -1,6 +1,7 @@
 // Per-coin share image (1200x630) for links like alpharadar.org/c/MYX. Numbers come from /api/scan.
 import { ImageResponse } from '@vercel/og';
 import { dropCard, dropFonts } from '../lib/dropcard.mjs';
+import { readCard, renderCard } from '../lib/postcard.mjs';
 
 const SITE = process.env.SITE_URL || 'https://alpharadar.org';
 const h = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children } });
@@ -9,6 +10,10 @@ const pct = (v) => (v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`);
 
 export async function GET(request) {
   const q = new URL(request.url).searchParams;
+  if (q.get('card')) { // scheduled post card: signed rows, see lib/postcard.mjs
+    const c = readCard(q.get('card'), q.get('sig'));
+    return c ? renderCard(c, ImageResponse) : new Response('bad card', { status: 400 });
+  }
   if (q.get('drop')) { // airdrop card for /drop posts: /api/og?drop=1&k=new|claim&l=en|vi&s=SYM&t=ms&ty=fcfs|fixed[&n&p&a&sl&pr&lg]
     const num = (k) => (q.get(k) == null || !isFinite(+q.get(k)) ? null : +q.get(k));
     const lg = q.get('lg'), d = { kind: q.get('k') === 'claim' ? 'claim' : 'new', lang: q.get('l') === 'vi' ? 'vi' : 'en', sym: String(q.get('s') || '').slice(0, 20), name: (q.get('n') || '').slice(0, 40) || null,
