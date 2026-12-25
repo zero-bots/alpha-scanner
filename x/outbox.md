@@ -464,3 +464,21 @@ tg movers:2026-12-24
 #BinanceAlpha · NFA
 
 ```
+
+## 2026-12-25T02:42:11.098Z
+
+```
+tg daily:2026-12-25
+--- dry daily:2026-12-25 (272 chars)
+📡 Today's Top 6 Binance Alpha setups
+
+1. $4 · 14/20 · MC $10.1M · +26.4%
+2. $STAR · 10/20 · MC $7.4M · -0.4%
+3. $KOMA · 11/20 · MC $5.6M · +0.7%
+4. $UAI · 13/20 · MC $10.8M · +4.9%
+5. $APR · 13/20 · MC $9.4M · +0.6%
+6. $B2 · 13/20 · MC $32.4M · -0.4%
+
+#BinanceAlpha · NFA
+
+```

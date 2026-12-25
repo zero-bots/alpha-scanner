@@ -186,7 +186,8 @@ async function alertsTick(req, res) {
   const d = await data();
   if (!d) return res.status(502).json({ ok: false });
   const cf = await fetch('https://raw.githubusercontent.com/zero-bots/alpha-scanner/main/data/cexflow.json', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => null);
-  if (cf && cf.tokens) for (const t of d.tokens) { const c = String(t.chainId) === '56' && t.contract && cf.tokens[t.contract.toLowerCase()]; t.cexPct = c ? c.pct : 0; }
+  d.noCex = !usable(cf); // stale or partial: keep the last list, send nothing
+  if (!d.noCex) for (const t of d.tokens) { const c = String(t.chainId) === '56' && t.contract && cf.tokens[t.contract.toLowerCase()]; t.cexPct = c ? c.pct : 0; }
   const drops = await fetch(SITE + '/api/airdrops', { signal: AbortSignal.timeout(15000) }).then((r) => r.json()).then((j) => j.upcoming || []).catch(() => []);
   let msgs = [];
   await mutate((s) => { const before = JSON.stringify(s); msgs = tick(s, d, drops); if (JSON.stringify(s) === before) return false; }, 'tick');
@@ -196,6 +197,7 @@ async function alertsTick(req, res) {
 }
 
 import { load, mutate, storeOn } from '../lib/store.mjs';
+import { usable } from '../lib/cexflow.mjs';
 import { command, startPayload, listText, tick, LIM } from '../lib/alerts.mjs';
 import setup from '../lib/tgsetup.mjs';
 import channel from '../lib/tgchannel.mjs';
