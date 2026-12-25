@@ -30,3 +30,5 @@ Research only, not financial advice. Every number comes straight from the APIs l
 - Telegram: `TG_CHANNEL_EN` (default `TG_CHANNEL`, then `@BNBAlphaRadar`), `TG_CHANNEL_VI`. The bot must be an admin of the channel.
 - X: one app (`X_API_KEY`, `X_API_SECRET`), one token pair per account: `X_ACCESS_TOKEN`/`X_ACCESS_SECRET` (English), `X_VI_ACCESS_TOKEN`/`X_VI_ACCESS_SECRET` (Vietnamese). Names shown in the panels: `X_NAME`, `X_VI_NAME`. Nothing is sent to X until `X_POST_MODE=live`. `X_MONTHLY_BUDGET_USD` (default 10) covers both accounts.
 - X rules for pay-per-use accounts: 1 cashtag per post, replies only under our own posts.
+
+Data posts (`lib/dataposts.mjs`: exchange deposits and withdrawals, unusual moves, net buying, open interest, funding and more) have no time yet, so they go out by hand from the bot or the admin page. To put one on the clock, give it an `at` and a `utc` in `KINDS`. Exchange withdrawals need about 20 hours of collected data after the first deploy.

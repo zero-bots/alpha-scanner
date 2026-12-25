@@ -4,7 +4,7 @@ import { run, makeRpc, wallets } from '../lib/cexflow.mjs';
 
 const OUT = new URL('../data/cexflow.json', import.meta.url);
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
-const list = await (await fetch('https://alpha.zerobots.network/api/list', { signal: AbortSignal.timeout(30000) })).json();
+const list = await (await fetch('https://alpharadar.org/api/list', { signal: AbortSignal.timeout(30000) })).json();
 if (!list || !Array.isArray(list.tokens) || !list.tokens.length) throw new Error('no token list');
 const t0 = Date.now();
 let r;
