@@ -247,17 +247,16 @@ let AP;
 const autopost = async () => (AP ??= await import('../lib/autopost.mjs').catch((e) => { console.error('autopost', e.message); return null; }));
 export const useAutopost = (m) => { AP = m; }; // tests
 const tgFile = async (p) => { const r = await fetch(`https://api.telegram.org/file/bot${process.env.TG_BOT_TOKEN}/${p}`, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('không tải được ảnh từ Telegram'); return Buffer.from(await r.arrayBuffer()); };
-// /admin or t.me/<bot>?start=admin: a one-time login link for the web admin, private chat only
+// /admin: the address of the web admin. The page itself asks for the owner wallet's signature, so the address is not a secret.
 let AUTH;
 export const useAuth = (m) => { AUTH = m; }; // tests
 async function adminCmd(m) {
-  const chat = m.chat.id, say = (text, button) => tg('sendMessage', { chat_id: chat, text, ...(button ? { reply_markup: { inline_keyboard: [[button]] } } : {}) });
-  if (m.chat.type !== 'private') return say('Link đăng nhập chỉ gửi trong chat riêng với bot.', { text: 'Mở chat riêng', url: `https://t.me/${process.env.TG_BOT_NAME || 'ZeroBotsAlphaBot'}?start=admin` });
+  const chat = m.chat.id, say = (text, button) => tg('sendMessage', { chat_id: chat, text, disable_web_page_preview: true, ...(button ? { reply_markup: { inline_keyboard: [[button]] } } : {}) });
   if (!(await canControl(m.from && m.from.id))) return say('Bạn không có quyền vào trang admin.');
   AUTH ??= await import('../lib/adminauth.mjs').catch((e) => { console.error('adminauth', e.message); return null; });
   if (!AUTH) return say('Trang admin chưa sẵn sàng.');
-  // the link is only in the button: a link in the text would be opened by Telegram's preview and used up
-  return say('Bấm để vào trang admin. Link chỉ dùng được một lần, hết hạn sau 10 phút. Đừng chuyển tiếp tin này.', { text: '🔐 Mở trang admin', url: await AUTH.loginLink(m.from.id) });
+  const url = await AUTH.loginLink(m.from.id);
+  return say(`Trang admin: ${url}\n\nĐăng nhập bằng ví chủ, nên mở link này trong trình duyệt của app ví.`, { text: 'Mở trang admin', url });
 }
 const teamCtx = async () => ({ api: tgJ, file: tgFile, load, mutate, admins: ADMINS(), bot: BOT, ap: await autopost() });
 // the owner anywhere, or anyone inside the registered team group
