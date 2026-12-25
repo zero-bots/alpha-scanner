@@ -54,7 +54,7 @@ async function file(pathname) {
   if (p.startsWith('..')) return null;
   const tries = [p, p + '.html', join(p, 'index.html')];
   if (p === '' || p === '.') tries.unshift('index.html');
-  if (/^(t[\\/].+|compare)$/.test(p)) tries.unshift('index.html'); // vercel.json rewrites
+  if (/^(t[\\/].+|compare|tge)$/.test(p)) tries.unshift('index.html'); // vercel.json rewrites
   for (const t of tries) { const f = join(ROOT, t); try { if ((await stat(f)).isFile()) return f; } catch { /* next */ } }
   return null;
 }

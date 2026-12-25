@@ -32,3 +32,11 @@ Research only, not financial advice. Every number comes straight from the APIs l
 - X rules for pay-per-use accounts: 1 cashtag per post, replies only under our own posts.
 
 Data posts (`lib/dataposts.mjs`: exchange deposits and withdrawals, unusual moves, net buying, open interest, funding and more) have no time yet, so they go out by hand from the bot or the admin page. To put one on the clock, give it an `at` and a `utc` in `KINDS`. Exchange withdrawals need about 20 hours of collected data after the first deploy.
+
+## Admin page
+
+`/studio/admin` (`studio/admin.html`, `api/admin.js`): every image and post in English and Vietnamese, live figures, posting by hand and the automatic-post switches. `/studio` stays open to everyone.
+
+- `ADMIN_WALLETS`: addresses that may log in, comma separated. Empty = nobody. The wallet signs a text (EIP-4361); the server checks the signature. No transaction, no approval, no key.
+- Saved edits are kept in `studio.json` of the data repo (`ALPHA_DATA_TOKEN`).
+- New packages: `@noble/curves`, `@noble/hashes`, so run `npm ci --omit=dev` when deploying.
